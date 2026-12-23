@@ -26,8 +26,11 @@ html.app {
 }
 html.app::-webkit-scrollbar { display: none; }
 html.app.locked, html.app.locked body { overflow: hidden; }
+html.app { --maxw: 1180px; }
 @media (min-width: 600px) { html.app { --head: 64px; --pad: 24px; } }
 @media (min-width: 1000px) { html.app { --pad: 32px; } }
+/* Laptops: content keeps a centred maximum width; the bars span the screen but align with it. */
+@media (min-width: 1280px) { html.app { --maxw: 1320px; --gutter: max(var(--pad), (100vw - var(--maxw)) / 2 + var(--pad)); } }
 html.app * { box-sizing: border-box; }
 html.app body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.45 var(--sans); -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
 /* Resets carry zero specificity, so every designed class wins over them. */
@@ -103,6 +106,7 @@ html[data-head="hidden"] .hdr { transform: translateY(-100%); }
   .hlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; font: 600 14px/1 var(--sans); color: var(--text); }
 }
 @media (max-width: 999px) { .hlink { display: none; } }
+@media (min-width: 1280px) { html.app :is(.hdr, .ptitle, .blurb, .prog) { padding-inline: var(--gutter); } html.app .catnav { padding-inline: calc(var(--gutter) - 12px); } html.app .back { padding-left: var(--gutter); } }
 
 /* ---------- Dock (phones only) ---------- */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--dock); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgb(10 27 61 / 6%); }
@@ -118,15 +122,18 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 @media (min-width: 600px) { html.has-dock .page { padding-bottom: 32px; } }
 
 /* ---------- Sections ---------- */
-.wrap { padding-inline: var(--pad); max-width: 1180px; margin-inline: auto; }
+.wrap { padding-inline: var(--pad); max-width: var(--maxw); margin-inline: auto; }
 .sec { padding-block: 24px 8px; }
 .sec-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .sec-h .tlink { flex: none; font-size: 14px; }
 .sec-k { display: block; margin-bottom: 4px; color: var(--muted); font: 600 14px/1.3 var(--sans); }
 
 /* ---------- Hero (approved scene: panorama + separate cut-outs) ---------- */
-.hero { position: relative; overflow: hidden; height: var(--hero-h); background: #c9d9ea; isolation: isolate; }
-.hero-canvas { position: absolute; left: var(--cx); top: var(--cy); width: var(--cw); aspect-ratio: 3 / 1; }
+/* The canvas is the 3:1 panorama; cut-outs and price tags sit on its pedestals by percentage,
+   exactly as on the live site. The stage is a size container, so every position is in cqw of it. */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero-stage { position: relative; container-type: inline-size; overflow: hidden; }
+.hero-canvas { position: absolute; left: var(--cx); top: var(--cy, auto); bottom: var(--cb, auto); width: var(--cw); aspect-ratio: 3 / 1; }
 .hero-canvas > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stand { position: absolute; z-index: 2; transform: translate(-50%, -100%); }
 .stand img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 8px rgb(10 26 46 / 22%)); }
@@ -135,27 +142,47 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .stand-multix { left: 62.5%; top: 64.15%; width: 7.83%; height: 37.6%; }
 .stand-ozone { left: 74.85%; top: 70.4%; width: 4.45%; height: 30.9%; }
 .stand-softi { left: 52.05%; top: 76.1%; width: 3.24%; height: 22.9%; }
-.cue { position: absolute; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: rgb(255 255 255 / 94%); color: var(--blue); box-shadow: 0 4px 14px rgb(10 27 61 / 16%); transform: translate(-50%, -50%); transition: transform var(--fast) var(--ease); }
-.cue:active { transform: translate(-50%, -50%) scale(.94); }
-.hero-copy { position: relative; z-index: 4; padding: 18px var(--pad) 0; max-width: 560px; }
-.hero-copy .h-hero span { color: var(--blue); display: block; }
-.hero-copy .tlink { margin-top: 4px; }
+/* Price tag on the pedestal front, like a gallery plinth label. */
+.ptag { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0 8px; border-radius: 999px; background: rgb(255 255 255 / 86%); color: var(--ink); font: 800 14px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 70%), 0 3px 10px rgb(10 27 61 / 18%); transform: translate(-50%, -50%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ptag .cur { font: 600 12px/1 var(--sans); color: var(--muted); letter-spacing: 0; }
+.ptag::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+.hero-copy { position: relative; z-index: 4; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: #123e8f; font: 600 12px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.eyebrow::before { content: ""; flex: none; width: 24px; height: 2px; border-radius: 2px; background: var(--blue); }
+.hero-copy .h-hero { margin-top: 8px; }
+.hero-copy .h-hero span { display: block; color: var(--blue); }
 .hero-lede { display: none; }
-/* The canvas is the 3:1 panorama; cut-outs sit on its pedestals by percentage,
-   exactly as on the live site. Phones: stand to the right, headline over the wall. */
-html.app { --cw: 231vw; --cx: -80.3vw; --cy: 0px; --hero-h: 69.3vw; }
-@media (max-width: 359px) { .h-hero { font-size: 26px; } .hero-copy .tlink { font-size: 14px; } }
+.hero-copy .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
+.btn-hero { min-height: 52px; padding: 0 22px 0 24px; box-shadow: 0 8px 18px -8px rgb(10 27 61 / 40%); } /* a plain shadow: no glow */
+.hero-alt { display: none; }
+@media (max-width: 359px) { .h-hero { font-size: 26px; } .eyebrow { display: none; } .hero-copy .h-hero { margin-top: 0; } }
+
+/* Chosen after comparing two tries (review/hero-try1-showroom-wall.jpg and
+   review/hero-try2-framed-stage.jpg): "Showroom wall". On phones the wall continues up behind
+   the copy and the whole stand stands below it, so the headline never meets a bottle or the arch. */
+.hero { background: linear-gradient(180deg, #f4f8fc 0%, #dde8f2 46%, #9db6ca 100%); }
+.hero .hero-copy { padding: 20px var(--pad) 12px; }
+.hero-stage { height: 72vw; }
+.hero-canvas { --cw: 250cqw; --cx: -107.5cqw; --cy: -5.5cqw; -webkit-mask-image: linear-gradient(#0000 6%, #000 14%); mask-image: linear-gradient(#0000 6%, #000 14%); }
+
 @media (min-width: 600px) {
-  html.app { --cw: 180vw; --cx: -40.5vw; --cy: calc(88px - 15.93vw); --hero-h: calc(88px + 38.07vw); }
-  .hero-copy { padding: 48px var(--pad) 0; max-width: 46%; }
-  .hero-lede { display: block; margin-top: 14px; color: #17314f; font-size: 16px; }
-  .hero-copy .actions { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin-top: 20px; }
+  .hero-lede { display: block; max-width: 440px; margin-top: 12px; color: #17314f; font-size: 16px; }
+  .hero-alt { display: inline-flex; }
+  .hero-copy .actions { margin-top: 20px; }
+  /* Tablets: the full scene behind; the copy over the plain wall on the left, washed lighter.
+     The stage is anchored to the bottom, so extra copy only adds wall above it. */
+  .hero { min-height: 48vw; background: linear-gradient(180deg, #eef4f9 0%, #a9c0d4 100%); }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(244 248 252 / 74%) 0%, rgb(244 248 252 / 42%) 34%, rgb(244 248 252 / 0%) 52%); pointer-events: none; }
+  .hero .hero-copy { padding: 40px var(--pad) 32px; max-width: 48%; }
+  .hero-stage { position: absolute; inset: 0; height: auto; margin: 0; }
+  .hero-canvas { --cw: 150cqw; --cx: -21.5cqw; --cy: auto; --cb: -2cqw; -webkit-mask-image: linear-gradient(#0000 0%, #000 8%); mask-image: linear-gradient(#0000 0%, #000 8%); }
 }
 @media (min-width: 1000px) {
-  html.app { --cw: 150vw; --cx: -19.75vw; --cy: calc(96px - 13.28vw); --hero-h: calc(96px + 29.7vw); }
-  .hero-copy { padding-top: 64px; max-width: 46%; }
+  .hero { min-height: calc(96px + 31vw); }
+  .hero .hero-copy { padding-top: 64px; max-width: 46%; }
+  .hero-canvas { --cx: -19.75cqw; --cb: -5.5cqw; }
 }
-.hero-b .h-hero { font-size: 26px; }
+@media (min-width: 1280px) { .hero .hero-copy { margin-left: max(0px, (100vw - var(--maxw)) / 2); } }
 .stand-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px var(--pad) 4px; background: #fff; border-bottom: 1px solid var(--line); }
 .stand-strip .sk { display: block; grid-column: 1 / -1; color: var(--muted); font: 600 14px/1.2 var(--sans); }
 .mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -164,18 +191,51 @@ html.app { --cw: 231vw; --cx: -80.3vw; --cy: 0px; --hero-h: 69.3vw; }
 .mini .btn { min-height: 44px; padding: 0 8px; font-size: 14px; gap: 4px; }
 
 /* ---------- Product card (one card per product, sizes inside) ---------- */
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 600px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
-@media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.pc { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--card); border-radius: 16px; box-shadow: 0 1px 2px rgb(10 27 61 / 6%), 0 2px 12px rgb(10 27 61 / 5%); overflow: hidden; }
-.pc-photo { position: relative; display: flex; align-items: flex-end; justify-content: center; height: var(--ph, 136px); padding: 8px 8px 2px; background: #fff; }
+/* Columns come from the chosen density (--cols): phones 1-3, tablets 2-4, laptops 3-5. */
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; }
+.grid.d3 { gap: 8px; }
+@media (min-width: 600px) { .grid, .grid.d3 { gap: 16px; } }
+@media (min-width: 1280px) { .grid, .grid.d3 { gap: 20px; } }
+/* Each card sizes itself from its own width (container units), so every density is designed. */
+.pc { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--card); border-radius: 16px; box-shadow: 0 1px 2px rgb(10 27 61 / 6%), 0 2px 12px rgb(10 27 61 / 5%); overflow: hidden; container-type: inline-size; }
+.rail > li > .pc { height: 100%; }
+.pc-photo { position: relative; display: flex; align-items: flex-end; justify-content: center; height: clamp(112px, 80cqw, 240px); padding: 8px 8px 2px; background: #fff; }
 .pc-photo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; transition: opacity var(--fast); }
-.pc-photo .tag { position: absolute; top: 8px; left: 8px; }
+.pc-photo .tag { position: absolute; top: 8px; left: 8px; max-width: calc(100% - 16px); }
 .pc-body { display: flex; flex-direction: column; flex: 1; padding: 8px 10px 8px; border-top: 1px solid #f0f3f8; }
+@media (min-width: 600px) { .pc-body { padding: 10px 12px 12px; } }
 .pc-name { display: block; min-height: 44px; padding-block: 3px; }
-.pc-name b, .pc-name span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; line-height: 19px; }
+/* Names wrap rather than being cut off; sizes, price and Add sit at the bottom so rows still line up. */
+.pc-name b, .pc-name span, .pc-name .psz { display: block; font-size: 14px; line-height: 19px; overflow-wrap: anywhere; }
 .pc-name b { font-weight: 600; color: var(--ink); }
 .pc-name span { color: var(--muted); }
+.pc-name .psz { display: none; font-style: normal; color: var(--muted); }
+.pc .sizes { margin-top: auto; padding-top: 2px; }
+.addtx { display: none; }
+/* Three per row on a phone (cards ~90-127px): its own compact layout. Name in full, the chosen
+   size as a line (the other sizes are on the product page), price above a full-width Add. */
+@container (max-width: 132px) {
+  .pc-photo { height: 92px; padding: 6px 4px 0; }
+  .pc-photo .tag { top: 4px; left: 4px; max-width: calc(100% - 8px); height: auto; min-height: 20px; padding: 2px 6px; white-space: normal; line-height: 1.2; }
+  .pc-body { padding: 6px 7px 8px; }
+  .pc-name { min-height: 0; padding-block: 2px 6px; }
+  .pc-name span { display: none; }
+  .pc-name .psz { display: block; }
+  .pc .sizes { display: none; }
+  .pc .buy { flex-direction: column; align-items: stretch; gap: 6px; margin-top: auto; }
+  .pc .buy .pr { min-height: 0; }
+  .pc .pr .price .cur { display: block; margin: 0 0 2px; }
+  .pc .note { white-space: normal; }
+  .pc .note:empty { display: block; height: 14px; } /* the stock-note slot is kept, so prices line up */
+  .pc .buy .ibtn { display: flex; gap: 4px; width: 100%; border-radius: 999px; font: 600 14px/1 var(--sans); }
+  .pc .buy .ibtn .ic { width: 20px; height: 20px; }
+  .pc .addtx { display: inline; }
+}
+/* One per row on a phone: a list row, photo beside the details. */
+.grid.d1 .pc { flex-direction: row; }
+.grid.d1 .pc-photo { flex: none; width: 112px; height: auto; min-height: 164px; align-items: center; padding: 10px 6px; }
+.grid.d1 .pc-photo img { height: 140px; }
+.grid.d1 .pc-body { min-width: 0; border-top: 0; border-left: 1px solid #f0f3f8; padding: 10px 12px; }
 .sizes { display: flex; gap: 6px; margin-top: 2px; overflow-x: auto; scrollbar-width: none; }
 .sizes::-webkit-scrollbar { display: none; }
 .chip { flex: none; display: inline-flex; align-items: center; min-width: 44px; height: 44px; padding: 6px 0; }
@@ -193,8 +253,6 @@ html.app { --cw: 231vw; --cx: -80.3vw; --cy: 0px; --hero-h: 69.3vw; }
 .swap { animation: swap 200ms var(--ease); }
 @keyframes swap { from { opacity: .2; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (max-width: 359px) { .pc .pr .price .cur { display: block; margin: 0 0 2px; } .pc .buy { gap: 4px; } }
-@media (min-width: 600px) { .pc { --ph: 176px; } .pc-body { padding: 10px 12px 12px; } }
-@media (min-width: 1000px) { .pc { --ph: 168px; } }
 
 /* ---------- Rails (Curated Shelf etc.) ---------- */
 .rail { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 4px var(--pad) 12px; margin: 0; list-style: none; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -209,15 +267,35 @@ html.app { --cw: 231vw; --cx: -80.3vw; --cy: 0px; --hero-h: 69.3vw; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 600px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
 @media (min-width: 1000px) { .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.tile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 52px; grid-template-rows: auto 1fr auto; gap: 4px 6px; min-height: 112px; padding: 12px; border-radius: 16px; border: 1px solid rgb(255 255 255 / 12%); color: #fff; background: linear-gradient(132deg, var(--a), var(--b) 76%); overflow: hidden; transition: transform var(--fast) var(--ease); }
+/* No product photo: number top-left, ArrowSwap top-right, the name across the full width at the
+   bottom. Each part has its own grid cell, so nothing can overlap in either language. */
+.tile { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; align-items: start; gap: 4px 8px; min-height: 112px; padding: 12px 12px 14px; border-radius: 16px; border: 1px solid rgb(255 255 255 / 12%); color: #fff; background: linear-gradient(132deg, var(--a), var(--b) 76%); overflow: hidden; transition: transform var(--fast) var(--ease); }
 .tile:active { transform: scale(.98); }
-.tile .num { color: #c5d8ee; font: 600 12px/1.4 var(--sans); }
-.tile img { grid-row: 1 / 3; grid-column: 2; align-self: start; width: 52px; height: 72px; object-fit: contain; filter: drop-shadow(5px 7px 5px rgb(0 0 0 / 33%)); }
-.tile .lbl { grid-row: 3; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 600 16px/1.25 var(--sans); }
-.tile .lbl svg { width: 18px; height: 18px; flex: none; }
-.tile-laundry { --a: #14417f; --b: #0a2249; } .tile-kitchen { --a: #12513f; --b: #092722; } .tile-washroom { --a: #1c3e82; --b: #101a40; }
-.tile-housekeeping { --a: #22568f; --b: #0e2547; } .tile-personal { --a: #1b6b4a; --b: #0a2c26; } .tile-vehicle { --a: #1f5f74; --b: #0b2a35; }
-@media (min-width: 1000px) { .tile { min-height: 150px; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; } .tile img { grid-row: 2; grid-column: 1; justify-self: center; width: 64px; height: 92px; } .tile .lbl { grid-row: 3; } }
+.tile .num { grid-row: 1; grid-column: 1; color: #c5d8ee; font: 600 12px/1.4 var(--sans); }
+.tile .aswap { grid-row: 1; grid-column: 2; }
+.tile .lbl { grid-row: 3; grid-column: 1 / -1; font: 600 16px/1.25 var(--sans); overflow-wrap: break-word; }
+.tile-laundry { --a: #14417f; --b: #0a2249; --accent: #7aeaff; } .tile-kitchen { --a: #12513f; --b: #092722; --accent: #ffb04a; } .tile-washroom { --a: #1c3e82; --b: #101a40; --accent: #ffe488; }
+.tile-housekeeping { --a: #22568f; --b: #0e2547; --accent: #e0cfff; } .tile-personal { --a: #1b6b4a; --b: #0a2c26; --accent: #ffbada; } .tile-vehicle { --a: #1f5f74; --b: #0b2a35; --accent: #9df2cf; }
+@media (min-width: 1000px) { .tile { min-height: 132px; } }
+/* The need's line pattern: right-hand side, faded at its edges, behind the words. Lines keep a
+   steady 1.4px at any tile size. */
+.mclip { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.motif { pointer-events: none; }
+.motif * { vector-effect: non-scaling-stroke; }
+.tile .motif { position: absolute; z-index: -1; top: 50%; right: -20%; width: 88%; aspect-ratio: 1; height: auto; transform: translateY(-50%); color: var(--accent); opacity: .36; stroke-width: 1.4;
+  /* Faded at its edges and towards the left, where the name starts. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 52%, #0000 100%), linear-gradient(100deg, #0000 26%, #000 66%); -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(closest-side, #000 52%, #0000 100%), linear-gradient(100deg, #0000 26%, #000 66%); mask-composite: intersect; }
+.tile .motif [stroke-width] { stroke-width: 2.6; }
+.tile-washroom .motif { opacity: .24; }
+.tile .lbl { text-shadow: 0 1px 2px rgb(4 14 32 / 45%); }
+.mtiles .tile .motif { top: 44%; right: -24%; width: 78%; }
+
+/* ArrowSwap: the span is the hover area (arrow + 9px each side); the negative margin keeps the
+   layout exactly the size of the arrow. The svg clips the travelling pair of arrows. */
+.aswap { display: grid; place-items: center; padding: 9px; margin: -9px; border-radius: 999px; }
+.aswap svg { display: block; width: 18px; height: 18px; overflow: hidden; pointer-events: none; }
+.tiles .aswap svg { width: 20px; height: 20px; }
 
 /* ---------- Shop By Need (phones & tablets: a swipeable row; never holds the scroll) ---------- */
 .needs { --rw: min(82vw, 320px); }
@@ -227,8 +305,14 @@ html.app { --cw: 231vw; --cx: -80.3vw; --cy: 0px; --hero-h: 69.3vw; }
 .need .nk i { font-style: normal; color: var(--accent); }
 .need h3 { margin-top: 10px; font: 800 20px/1.2 var(--display); }
 .need p { margin-top: 4px; color: #c9d6ea; font-size: 14px; }
-.need .cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 12px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 600 14px/1 var(--sans); }
-.need img { margin-top: auto; width: 112%; max-width: none; margin-left: -12%; margin-bottom: -10px; }
+.need .cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 600 14px/1 var(--sans); }
+.need { isolation: isolate; }
+.need .pic { position: relative; display: block; margin: auto 0 -10px -12%; width: 112%; }
+.need .pic .mclip { inset: -30% 0 -10%; overflow: visible; }
+.need .pic img { position: relative; width: 100%; max-width: none; }
+/* As on the desktop (need-carousel.css): the pattern behind the products, faded at its edges. */
+.need .pic .motif { position: absolute; left: 71%; top: 50%; width: 74%; aspect-ratio: 1; height: auto; transform: translate(-50%, -50%); color: var(--accent); opacity: .34; stroke-width: 1.5; -webkit-mask-image: radial-gradient(closest-side, #000 62%, #0000 100%); mask-image: radial-gradient(closest-side, #000 62%, #0000 100%); }
+.need .pic .motif [stroke-width] { stroke-width: 3; }
 .need-laundry { --sea: #0f2a5c; --mid: #1d4c94; --light: #3b78cf; --accent: #7aeaff; }
 .need-kitchen { --sea: #102b5b; --mid: #1f509a; --light: #3d78cc; --accent: #ffb04a; }
 .need-washroom { --sea: #12305f; --mid: #2357a2; --light: #4380d4; --accent: #ffe488; }
@@ -243,7 +327,8 @@ html.app { --cw: 231vw; --cx: -80.3vw; --cy: 0px; --hero-h: 69.3vw; }
 .logos .k { display: block; margin: 0 var(--pad) 12px; color: var(--muted); font: 600 14px/1.3 var(--sans); text-align: center; }
 .loop { display: flex; width: max-content; gap: 36px; align-items: center; animation: loop 42s linear infinite; }
 .loop:hover, .loop:active { animation-play-state: paused; }
-.loop img { height: 36px; width: auto; }
+.loop > a { flex: none; } /* never squeeze the logos (the reduced-motion row scrolls instead) */
+.loop img { height: 36px; width: auto; max-width: none; }
 @keyframes loop { to { transform: translateX(-50%); } }
 
 /* ---------- Surfex & steps ---------- */
@@ -287,12 +372,59 @@ html[data-head="hidden"] .stb { top: 0; }
 .gsplit { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 8px 0 -2px; color: var(--muted); font: 600 14px/1.2 var(--sans); }
 .gsplit::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
 .gsplit:first-child { margin-top: 0; }
-.more { display: flex; justify-content: center; padding: 20px 0 4px; }
+/* ---------- Paging: range, per page, per row, pagers ---------- */
+/* width: 100% matters: cards size themselves from their own width, so they add nothing to the
+   column's natural width; without it the centred column would shrink to the toolbar's width. */
+.results { position: relative; width: 100%; padding-top: 4px; overflow-x: clip; overflow-clip-margin: 16px; }
+.results > .grid[data-grid] { position: relative; z-index: 1; }
+.results > .grid.ghost { z-index: 0; pointer-events: none; }
+/* Phones: range + compact pager, then per page + per row. Tablets and laptops: one row. */
+.ptools { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "range mini" "per dens"; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
+.ptools:not(:has(.pmini)) { grid-template-areas: "range range" "per dens"; }
+.ptools .range { grid-area: range; }
+.ptools .perpage { grid-area: per; justify-self: start; }
+.ptools .seg { grid-area: dens; justify-self: end; }
+.ptools .pmini { grid-area: mini; }
+@media (min-width: 600px) { .ptools { display: flex; flex-wrap: wrap; gap: 8px 12px; } .ptools .range { margin-right: auto; } }
+.range { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.range b { margin: 0 .12em; color: var(--ink); font-weight: 600; }
+.range b:first-child { margin-left: 0; }
+.range:focus { outline: 0; }
+.perpage { position: relative; display: inline-flex; align-items: center; }
+.perpage select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 36px 0 14px; border-radius: 999px; border: 0; box-shadow: inset 0 0 0 1px var(--line-2); background: #fff; font: 600 14px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.perpage select:focus-visible { outline: 3px solid #8fb2f0; outline-offset: 2px; }
+.perpage .ic-s { position: absolute; right: 12px; z-index: 1; color: var(--muted); pointer-events: none; }
+/* Segmented choice with a gliding highlight (also used for the page numbers). */
+.seg { position: relative; display: inline-flex; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
+.seg button { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #5d6c85; transition: color 200ms; }
+.seg button[aria-pressed="true"] { color: var(--blue); }
+.glide { position: absolute; left: 0; top: 4px; bottom: 4px; width: 44px; border-radius: 999px; background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--blue); pointer-events: none; }
+.glide[hidden] { display: none; }
+.pmini { display: inline-flex; align-items: center; gap: 2px; }
+.pm-t { min-width: 40px; text-align: center; color: var(--muted); font: 600 14px/1 var(--sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pm-t b { color: var(--ink); font-weight: 600; }
+@media (max-width: 429px) { .pm-w { display: none; } }
+.pmini .ibtn[disabled], .pg-step[disabled] { color: #8a97ad; cursor: not-allowed; opacity: .6; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 24px 0 4px; }
+.pg-step { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); font: 600 14px/1 var(--sans); color: var(--ink); }
+.pg-nums { position: relative; display: inline-flex; gap: 4px; }
+.pg-nums button { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 999px; font: 600 16px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; transition: color 200ms; }
+.pg-nums button[aria-current="page"] { color: #fff; }
+.pg-nums .glide { top: 0; bottom: 0; background: var(--blue); box-shadow: 0 4px 10px -6px rgb(10 27 61 / 45%); }
+.pg-gap { display: grid; place-items: center; width: 20px; color: var(--muted); }
+.pg-sum { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.pg-sum b { margin: 0 .12em; color: var(--ink); font-weight: 600; }
+@media (max-width: 599px) { .pg-txt { display: none; } .pg-step { width: 44px; padding: 0; } }
+/* Rolling numbers: the old value leaves as the new one arrives; clipped to the number's own box. */
+[data-roll] { display: inline-block; position: relative; }
+[data-roll].rolling { -webkit-clip-path: inset(0 -6px); clip-path: inset(0 -6px); }
+[data-roll] > span { display: inline-block; }
+[data-roll] > .r-old { position: absolute; left: 0; top: 0; }
 .qchip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px 0 14px; border-radius: 999px; background: var(--tint); color: #123e8f; font: 600 14px/1 var(--sans); }
 .shop-layout { display: block; }
 .side { display: none; }
 @media (min-width: 1000px) {
-  .shop-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; padding-inline: var(--pad); max-width: 1180px; margin: 0 auto; }
+  .shop-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; padding-inline: var(--pad); max-width: var(--maxw); margin: 0 auto; }
   .shop-layout .wrap { padding-inline: 0; }
   .side { display: block; position: sticky; top: calc(var(--head) + 64px); align-self: start; padding-top: 12px; }
   .side h3 { margin: 16px 0 6px; font: 600 14px/1.2 var(--sans); color: var(--muted); }
@@ -334,15 +466,42 @@ html[data-head="hidden"] .stb { top: 0; }
 .srow .tx > b { display: block; font: 600 14px/1.35 var(--sans); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .srow .tx > span { display: block; color: var(--muted); font-size: 14px; }
 .mtiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.mtiles .tile { min-height: 76px; grid-template-columns: minmax(0, 1fr) 36px; grid-template-rows: auto auto; padding: 10px 12px; }
+.mtiles .tile { min-height: 80px; grid-template-rows: auto 1fr; padding: 10px 12px 12px; }
 .mtiles .tile .num { display: none; }
-.mtiles .tile img { width: 36px; height: 56px; grid-row: 1 / 3; grid-column: 2; justify-self: end; align-self: center; }
-.mtiles .tile .lbl { grid-row: 1 / 3; grid-column: 1; align-self: center; font-size: 14px; }
-@media (min-width: 600px) { .mtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .side-panel .mtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Tablet menu: a panel as tall as its content, not a half-empty column. */
-@media (min-width: 600px) {
-  .sheet.side-panel.pop { top: 12px; right: 12px; bottom: auto; max-height: calc(100% - 24px); border-radius: 20px; transform: translateY(-10px); opacity: 0; transition: transform var(--med) var(--ease), opacity var(--med) var(--ease); }
-  .ov.open .sheet.side-panel.pop { transform: none; opacity: 1; }
+.mtiles .tile .aswap { grid-row: 1; grid-column: 2; }
+.mtiles .tile .lbl { grid-row: 2; grid-column: 1 / -1; align-self: end; font-size: 14px; line-height: 1.3; }
+@media (min-width: 600px) { .mtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Side drawer: menu and cart, on every device ----------
+   The desktop SlideOver (src/components/ui/SlideOver.tsx, src/app/globals.css .slide-over…):
+   blue panel 510ms, green 95ms later, then the drawer 630ms after 180ms, all
+   cubic-bezier(.22,.75,.24,1); contents rise 26px in a stagger (540ms, quint-out, from 370ms,
+   80ms apart, capped at the 7th); the close icon turns in from -135deg. Leaving: the drawer
+   420ms cubic-bezier(.4,0,1,1), the backdrop fades 320ms ease-in. Phones keep a dimmed sliver. */
+html.app { --sliver: clamp(40px, 12vw, 64px); --dw: min(464px, calc(100vw - var(--sliver))); }
+.dscrim { background: rgb(15 23 42 / 40%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: opacity 320ms ease-in; }
+.ov.open .dscrim { transition: opacity 390ms ease-out; }
+.dlayer { position: fixed; top: 0; bottom: 0; right: 0; z-index: 61; width: var(--dw); transform: translateX(100%); }
+.dl-blue { background: #1e5fd0; }
+.dl-green { background: #78c030; }
+.ov.open .dlayer { transform: none; transition: transform 510ms cubic-bezier(.22, .75, .24, 1); }
+.ov.open .dl-green { transition-delay: 95ms; }
+.drawer { position: fixed; top: 0; bottom: 0; right: 0; z-index: 62; display: flex; flex-direction: column; width: var(--dw); background: #fff; box-shadow: -12px 0 48px rgb(10 27 61 / 18%); transform: translateX(105%); transition: transform 420ms cubic-bezier(.4, 0, 1, 1); }
+.ov.open .drawer { transform: none; transition: transform 630ms cubic-bezier(.22, .75, .24, 1) 180ms; }
+.ov.open:not(.settled) .drawer [data-di] { animation: di-in 540ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(370ms + var(--i, 0) * 80ms); }
+@keyframes di-in { from { opacity: 0; transform: translateY(26px); } }
+.dclose svg { transform: rotate(-135deg); transition: transform 350ms; }
+.ov.open .dclose svg { transform: none; }
+.drawer .hsearch { width: 100%; margin-bottom: 14px; }
+.drawer .mtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.drawer .mlist { margin-top: 12px; }
+.cfoot { display: grid; gap: 6px; }
+/* Narrow drawers (the 320 phone): the stepper and line total take their own full-width row. */
+.drawer .sh-b { container-type: inline-size; }
+@container (max-width: 290px) {
+  .line { grid-template-columns: 56px minmax(0, 1fr); }
+  .line img { grid-row: 1; width: 56px; height: 64px; }
+  .line .ctl { grid-column: 1 / -1; }
 }
 .sk { display: block; margin: 16px 0 8px; color: var(--muted); font: 600 14px/1.2 var(--sans); }
 .sk:first-child { margin-top: 4px; }
@@ -428,7 +587,7 @@ html[data-head="hidden"] .stb { top: 0; }
 .pbar .btn { flex: none; }
 html.has-dock .pbar { bottom: var(--dock); }
 @media (min-width: 600px) {
-  .pdp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 8px var(--pad) 0; max-width: 1180px; margin: 0 auto; }
+  .pdp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 8px var(--pad) 0; max-width: var(--maxw); margin: 0 auto; }
   .pdp .gal { position: sticky; top: calc(var(--head) + 16px); align-self: start; border-radius: 20px; overflow: hidden; }
   .gal-slide { height: 400px; }
   .thumbs { display: flex; gap: 8px; padding: 0 12px 12px; }
@@ -502,7 +661,7 @@ textarea.inp { height: 88px; padding: 12px 14px; resize: none; }
 .done-step .ic-c { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green-bg); color: var(--green); flex: none; }
 .form { padding: 16px var(--pad) 8px; background: #fff; }
 .form h2 { margin-bottom: 14px; }
-.co-layout { display: block; max-width: 1180px; margin: 0 auto; }
+.co-layout { display: block; max-width: var(--maxw); margin: 0 auto; }
 @media (min-width: 1000px) { .co-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; padding: 16px var(--pad); } .co-layout .form, .co-layout .done-step { border-radius: 16px; } .co-layout .done-step { margin-bottom: 12px; border-bottom: 0; } .co-layout aside { position: sticky; top: calc(var(--head) + 16px); } }
 .co-aside { display: none; }
 @media (min-width: 1000px) { .co-aside { display: block; } }
@@ -530,6 +689,11 @@ html.reduce .enter { animation: fade 160ms ease-out both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 html.reduce .sheet, html.reduce .sheet.side-panel, html.reduce .sheet.center, html.reduce .sheet.full.top { transition: opacity 160ms ease-out; transform: none !important; opacity: 0; }
 html.reduce .ov.open .sheet { opacity: 1; }
+html.reduce .drawer { transition: opacity 160ms ease-out; transform: none !important; opacity: 0; }
+html.reduce .ov.open .drawer { opacity: 1; }
+html.reduce .dscrim { transition: opacity 160ms ease-out; }
+html.reduce .drawer [data-di] { animation: none !important; }
+html.reduce .dclose svg { transform: none; transition: none; }
 @media (min-width: 600px) {
   html.reduce .sheet.center { transform: translate(-50%, -50%) !important; }
   html.reduce .sheet.full.top { transform: translate(-50%, 0) !important; }
@@ -539,7 +703,7 @@ html.reduce .loop { animation: none; overflow-x: auto; width: auto; }
 html.reduce .logos { overflow-x: auto; }
 html.reduce .lang-card { transform: none; }
 html.reduce .badge.pop, html.reduce .swap { animation: fade 120ms both; }
-html.reduce .btn:active, html.reduce .ibtn-p:active, html.reduce .tile:active, html.reduce .cue:active { transform: none; }
+html.reduce .btn:active, html.reduce .ibtn-p:active, html.reduce .tile:active { transform: none; }
 @media (prefers-reduced-motion: reduce) { html.app:not(.motion-on) { scroll-behavior: auto; } }
 
 </style>
@@ -582,6 +746,10 @@ html.app #viewer { display: none; }
 .v-dev.tablet { border-radius: 30px; padding: 16px; }
 .v-scr { position: relative; overflow: hidden; border-radius: 32px; background: #fff; }
 .v-dev.tablet .v-scr { border-radius: 16px; }
+/* Laptop: a thin screen bezel on a slim base. */
+.v-dev.laptop { position: relative; padding: 14px 14px 30px; border-radius: 18px 18px 8px 8px; }
+.v-dev.laptop .v-scr { border-radius: 6px; }
+.v-dev.laptop::after { content: ""; position: absolute; left: 50%; bottom: 11px; width: 72px; height: 6px; margin-left: -36px; border-radius: 3px; background: #2b313b; }
 .v-scr iframe { display: block; border: 0; width: 100%; height: 100%; }
 .v-now { width: 100%; height: 100%; overflow-y: auto; background: #f2f4f7; scrollbar-width: thin; }
 .v-now img { display: block; width: 100%; height: auto; }
@@ -595,7 +763,7 @@ html.app #viewer { display: none; }
 <body>
 <div id="app"></div><div id="ov"></div><div id="live" class="vh" role="status" aria-live="polite"></div>
 <div id="viewer"></div>
-<script>window.JOJO_DATA = {"exported":"2026-12-22T12:46:29.338Z","source":"local Supabase product_shelf / brands / categories / delivery_zones","currency":"TSh","brands":[{"slug":"bubbles","name":"Bubbles"},{"slug":"chap-chap","name":"Chap Chap"},{"slug":"drainex","name":"Drainex"},{"slug":"flax","name":"Flax"},{"slug":"greez-off","name":"Greez Off"},{"slug":"krystal","name":"Krystal"},{"slug":"lumira","name":"Lumira"},{"slug":"multix","name":"Multix"},{"slug":"oxy","name":"Oxy"},{"slug":"ozone","name":"Ozone"},{"slug":"quack","name":"Quack"},{"slug":"satixa","name":"Satixa"},{"slug":"simba","name":"Simba"},{"slug":"soapy-soaker","name":"Soapy Soaker"},{"slug":"softi","name":"Softi"},{"slug":"surfex","name":"Surfex"},{"slug":"tashu","name":"Tashu"},{"slug":"vexa","name":"Vexa"},{"slug":"win","name":"Win"},{"slug":"wow","name":"Wow"},{"slug":"zaptic","name":"Zaptic"},{"slug":"zero-stain","name":"Zero Stain"}],"categories":[{"slug":"housekeeping","name":"Housekeeping"},{"slug":"laundry-care","name":"Laundry Care"},{"slug":"personal-care","name":"Personal Care"},{"slug":"vehicle-care","name":"Vehicle Care"},{"slug":"washroom-and-surface-care","name":"Washroom & Surface Care"}],"zones":[{"slug":"kariakoo","name":"Kariakoo (local)","fee":4000,"free":false},{"slug":"masaki","name":"Masaki (local)","fee":4000,"free":false},{"slug":"mikocheni","name":"Mikocheni (local)","fee":4000,"free":false},{"slug":"upanga","name":"Upanga (local)","fee":4000,"free":false},{"slug":"local-qa-review","name":"Local QA Review","fee":4000,"free":false}],"curated":["EP01-A02","EP05-A03","EP09-A07","EP02-B06","EP04-A06","EP06-A03"],"stand":["EP09-A07","EP01-A02","EP05-A03"],"families":[{"id":"ep01-a","name":"Multipurpose Detergent Lemon Fresh","brand":"multix","brandName":"Multix","category":"housekeeping","kitchen":true,"order":0,"sizes":[{"sku":"EP01-A06","slug":"multix-multipurpose-detergent-lemon-fresh-750ml","size":"750ML","pack":"bottle","price":11400,"was":null,"available":150,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":750,"image":"assets/p/EP01-A06.webp","ratio":0.366},{"sku":"EP01-A02","slug":"multix-multipurpose-detergent-lemon-fresh-5lt","size":"5LT","pack":"jerrycan","price":34000,"was":null,"available":511,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP01-A02.webp","ratio":0.645}],"bestSeller":true},{"id":"ep01-b","name":"Multipurpose Detergent Lime Fresh","brand":"multix","brandName":"Multix","category":"housekeeping","kitchen":true,"order":1,"sizes":[{"sku":"EP01-B06","slug":"multix-multipurpose-detergent-lime-fresh-750ml","size":"750ML","pack":"bottle","price":12000,"was":null,"available":129,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":750,"image":"assets/p/EP01-B06.webp","ratio":0.366},{"sku":"EP01-B02","slug":"multix-multipurpose-detergent-lime-fresh-5lt","size":"5LT","pack":"jerrycan","price":41600,"was":null,"available":146,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP01-B02.webp","ratio":0.642}],"bestSeller":true},{"id":"ep01-c","name":"Multipurpose Detergent Orange Fresh","brand":"multix","brandName":"Multix","category":"housekeeping","kitchen":true,"order":2,"sizes":[{"sku":"EP01-C06","slug":"multix-multipurpose-detergent-orange-fresh-750ml","size":"750ML","pack":"bottle","price":10400,"was":null,"available":144,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP01-C06.webp","ratio":0.366},{"sku":"EP01-C02","slug":"multix-multipurpose-detergent-orange-fresh-5lt","size":"5LT","pack":"jerrycan","price":42000,"was":null,"available":113,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP01-C02.webp","ratio":0.64}],"bestSeller":true},{"id":"ep01-d","name":"Multipurpose Detergent Blue Fresh","brand":"multix","brandName":"Multix","category":"housekeeping","kitchen":true,"order":3,"sizes":[{"sku":"EP01-D06","slug":"multix-multipurpose-detergent-blue-fresh-750ml","size":"750ML","pack":"bottle","price":9800,"was":null,"available":94,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP01-D06.webp","ratio":0.366},{"sku":"EP01-D02","slug":"multix-multipurpose-detergent-blue-fresh-5lt","size":"5LT","pack":"jerrycan","price":41200,"was":null,"available":167,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP01-D02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep02-a","name":"Dishwashing Liquid Lemon Fresh","brand":"chap-chap","brandName":"Chap Chap","category":"housekeeping","kitchen":true,"order":4,"sizes":[{"sku":"EP02-A06","slug":"chap-chap-dishwashing-liquid-lemon-fresh-750ml","size":"750ML","pack":"bottle","price":11200,"was":null,"available":92,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP02-A06.webp","ratio":0.368},{"sku":"EP02-A02","slug":"chap-chap-dishwashing-liquid-lemon-fresh-5lt","size":"5LT","pack":"jerrycan","price":46400,"was":null,"available":181,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP02-A02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep02-b","name":"Dishwashing Liquid Lime Fresh","brand":"chap-chap","brandName":"Chap Chap","category":"housekeeping","kitchen":true,"order":5,"sizes":[{"sku":"EP02-B06","slug":"chap-chap-dishwashing-liquid-lime-fresh-750ml","size":"750ML","pack":"bottle","price":8600,"was":null,"available":123,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP02-B06.webp","ratio":0.368},{"sku":"EP02-B02","slug":"chap-chap-dishwashing-liquid-lime-fresh-5lt","size":"5LT","pack":"jerrycan","price":33200,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP02-B02.webp","ratio":0.637}],"bestSeller":false},{"id":"ep02-c","name":"Dishwashing Liquid Orange Fresh","brand":"chap-chap","brandName":"Chap Chap","category":"housekeeping","kitchen":true,"order":6,"sizes":[{"sku":"EP02-C06","slug":"chap-chap-dishwashing-liquid-orange-fresh-750ml","size":"750ML","pack":"bottle","price":9600,"was":null,"available":128,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP02-C06.webp","ratio":0.366},{"sku":"EP02-C02","slug":"chap-chap-dishwashing-liquid-orange-fresh-5lt","size":"5LT","pack":"jerrycan","price":40000,"was":null,"available":115,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP02-C02.webp","ratio":0.64}],"bestSeller":false},{"id":"ep02-d","name":"Dishwashing Liquid Blue Fresh","brand":"chap-chap","brandName":"Chap Chap","category":"housekeeping","kitchen":true,"order":7,"sizes":[{"sku":"EP02-D06","slug":"chap-chap-dishwashing-liquid-blue-fresh-750ml","size":"750ML","pack":"bottle","price":9000,"was":null,"available":132,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP02-D06.webp","ratio":0.366},{"sku":"EP02-D02","slug":"chap-chap-dishwashing-liquid-blue-fresh-5lt","size":"5LT","pack":"jerrycan","price":47000,"was":null,"available":202,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP02-D02.webp","ratio":0.638}],"bestSeller":false},{"id":"ep03-a","name":"Floor Disinfectant Lavender","brand":"flax","brandName":"Flax","category":"housekeeping","kitchen":false,"order":8,"sizes":[{"sku":"EP03-A04","slug":"flax-floor-disinfectant-lavender-1lt","size":"1LT","pack":"bottle","price":17200,"was":null,"available":122,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP03-A04.webp","ratio":0.49},{"sku":"EP03-A02","slug":"flax-floor-disinfectant-lavender-5lt","size":"5LT","pack":"jerrycan","price":36600,"was":null,"available":148,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP03-A02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep03-b","name":"Floor Disinfectant Pine","brand":"flax","brandName":"Flax","category":"housekeeping","kitchen":false,"order":9,"sizes":[{"sku":"EP03-B04","slug":"flax-floor-disinfectant-pine-1lt","size":"1LT","pack":"bottle","price":15600,"was":null,"available":4,"inStock":true,"low":true,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP03-B04.webp","ratio":0.488},{"sku":"EP03-B02","slug":"flax-floor-disinfectant-pine-5lt","size":"5LT","pack":"jerrycan","price":39200,"was":null,"available":163,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP03-B02.webp","ratio":0.637}],"bestSeller":false},{"id":"ep03-c","name":"Floor Disinfectant Rose","brand":"flax","brandName":"Flax","category":"housekeeping","kitchen":false,"order":10,"sizes":[{"sku":"EP03-C04","slug":"flax-floor-disinfectant-rose-1lt","size":"1LT","pack":"bottle","price":23400,"was":null,"available":146,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP03-C04.webp","ratio":0.498},{"sku":"EP03-C02","slug":"flax-floor-disinfectant-rose-5lt","size":"5LT","pack":"jerrycan","price":41200,"was":null,"available":181,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP03-C02.webp","ratio":0.705}],"bestSeller":false},{"id":"ep03-d","name":"Floor Disinfectant Eucalyptus","brand":"flax","brandName":"Flax","category":"housekeeping","kitchen":false,"order":11,"sizes":[{"sku":"EP03-D04","slug":"flax-floor-disinfectant-eucalyptus-1lt","size":"1LT","pack":"bottle","price":19200,"was":null,"available":121,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP03-D04.webp","ratio":0.48},{"sku":"EP03-D02","slug":"flax-floor-disinfectant-eucalyptus-5lt","size":"5LT","pack":"jerrycan","price":40600,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP03-D02.webp","ratio":0.63}],"bestSeller":false},{"id":"ep04-a","name":"Toilet Cleaner Ocean Bliss","brand":"quack","brandName":"Quack","category":"washroom-and-surface-care","kitchen":false,"order":12,"sizes":[{"sku":"EP04-A06","slug":"quack-toilet-cleaner-ocean-bliss-750ml","size":"750ML","pack":"bottle","price":9200,"was":null,"available":85,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP04-A06.webp","ratio":0.408},{"sku":"EP04-A02","slug":"quack-toilet-cleaner-ocean-bliss-5lt","size":"5LT","pack":"jerrycan","price":40600,"was":null,"available":192,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP04-A02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep04-b","name":"Toilet Cleaner Lavender Breeze","brand":"quack","brandName":"Quack","category":"washroom-and-surface-care","kitchen":false,"order":13,"sizes":[{"sku":"EP04-B06","slug":"quack-toilet-cleaner-lavender-breeze-750ml","size":"750ML","pack":"bottle","price":10200,"was":null,"available":212,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP04-B06.webp","ratio":0.408},{"sku":"EP04-B02","slug":"quack-toilet-cleaner-lavender-breeze-5lt","size":"5LT","pack":"jerrycan","price":48800,"was":null,"available":154,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP04-B02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep04-c","name":"Toilet Cleaner Lemon Burst","brand":"quack","brandName":"Quack","category":"washroom-and-surface-care","kitchen":false,"order":14,"sizes":[{"sku":"EP04-C06","slug":"quack-toilet-cleaner-lemon-burst-750ml","size":"750ML","pack":"bottle","price":11400,"was":null,"available":181,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP04-C06.webp","ratio":0.39},{"sku":"EP04-C02","slug":"quack-toilet-cleaner-lemon-burst-5lt","size":"5LT","pack":"jerrycan","price":40600,"was":null,"available":150,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP04-C02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep04-d","name":"Toilet Cleaner Pine Blast","brand":"quack","brandName":"Quack","category":"washroom-and-surface-care","kitchen":false,"order":15,"sizes":[{"sku":"EP04-D06","slug":"quack-toilet-cleaner-pine-blast-750ml","size":"750ML","pack":"bottle","price":11800,"was":null,"available":129,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP04-D06.webp","ratio":0.408},{"sku":"EP04-D02","slug":"quack-toilet-cleaner-pine-blast-5lt","size":"5LT","pack":"jerrycan","price":30000,"was":null,"available":3,"inStock":true,"low":true,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP04-D02.webp","ratio":0.645}],"bestSeller":true},{"id":"ep05-a","name":"Liquid Laundry Detergent Ocean Breeze","brand":"ozone","brandName":"Ozone","category":"laundry-care","kitchen":false,"order":16,"sizes":[{"sku":"EP05-A03","slug":"ozone-liquid-laundry-detergent-ocean-breeze-1500ml","size":"1500ML","pack":"bottle","price":22000,"was":null,"available":149,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":1500,"image":"assets/p/EP05-A03.webp","ratio":0.465},{"sku":"EP05-A02","slug":"ozone-liquid-laundry-detergent-ocean-breeze-5lt","size":"5LT","pack":"jerrycan","price":38400,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP05-A02.webp","ratio":0.642}],"bestSeller":true},{"id":"ep05-b","name":"Liquid Laundry Detergent White Breeze","brand":"ozone","brandName":"Ozone","category":"laundry-care","kitchen":false,"order":17,"sizes":[{"sku":"EP05-B03","slug":"ozone-liquid-laundry-detergent-white-breeze-1500ml","size":"1500ML","pack":"bottle","price":17200,"was":null,"available":191,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":1500,"image":"assets/p/EP05-B03.webp","ratio":0.465},{"sku":"EP05-B02","slug":"ozone-liquid-laundry-detergent-white-breeze-5lt","size":"5LT","pack":"jerrycan","price":48200,"was":null,"available":100,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP05-B02.webp","ratio":0.643}],"bestSeller":true},{"id":"ep05-c","name":"Liquid Laundry Detergent Pink Breeze","brand":"ozone","brandName":"Ozone","category":"laundry-care","kitchen":false,"order":18,"sizes":[{"sku":"EP05-C03","slug":"ozone-liquid-laundry-detergent-pink-breeze-1500ml","size":"1500ML","pack":"bottle","price":23800,"was":null,"available":133,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP05-C03.webp","ratio":0.465},{"sku":"EP05-C02","slug":"ozone-liquid-laundry-detergent-pink-breeze-5lt","size":"5LT","pack":"jerrycan","price":42400,"was":null,"available":159,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP05-C02.webp","ratio":0.635}],"bestSeller":false},{"id":"ep06-a","name":"Fabric Softener Floral Fantasy","brand":"tashu","brandName":"Tashu","category":"laundry-care","kitchen":false,"order":19,"sizes":[{"sku":"EP06-A03","slug":"tashu-fabric-softener-floral-fantasy-1500ml","size":"1500ML","pack":"bottle","price":22400,"was":null,"available":101,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP06-A03.webp","ratio":0.495},{"sku":"EP06-A02","slug":"tashu-fabric-softener-floral-fantasy-5lt","size":"5LT","pack":"jerrycan","price":31000,"was":null,"available":137,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP06-A02.webp","ratio":0.703}],"bestSeller":false},{"id":"ep06-b","name":"Fabric Softener Lavender Dream","brand":"tashu","brandName":"Tashu","category":"laundry-care","kitchen":false,"order":20,"sizes":[{"sku":"EP06-B03","slug":"tashu-fabric-softener-lavender-dream-1500ml","size":"1500ML","pack":"bottle","price":17000,"was":null,"available":94,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP06-B03.webp","ratio":0.467},{"sku":"EP06-B02","slug":"tashu-fabric-softener-lavender-dream-5lt","size":"5LT","pack":"jerrycan","price":33800,"was":null,"available":80,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP06-B02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep06-c","name":"Fabric Softener Ocean Paradise","brand":"tashu","brandName":"Tashu","category":"laundry-care","kitchen":false,"order":21,"sizes":[{"sku":"EP06-C03","slug":"tashu-fabric-softener-ocean-paradise-1500ml","size":"1500ML","pack":"bottle","price":16000,"was":null,"available":81,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP06-C03.webp","ratio":0.47},{"sku":"EP06-C02","slug":"tashu-fabric-softener-ocean-paradise-5lt","size":"5LT","pack":"jerrycan","price":40400,"was":null,"available":190,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP06-C02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep06-d","name":"Fabric Softener Enchanted Rose","brand":"tashu","brandName":"Tashu","category":"laundry-care","kitchen":false,"order":22,"sizes":[{"sku":"EP06-D03","slug":"tashu-fabric-softener-enchanted-rose-1500ml","size":"1500ML","pack":"bottle","price":21600,"was":null,"available":112,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP06-D03.webp","ratio":0.465},{"sku":"EP06-D02","slug":"tashu-fabric-softener-enchanted-rose-5lt","size":"5LT","pack":"jerrycan","price":43400,"was":null,"available":152,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP06-D02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep07-a","name":"Bleach Regular","brand":"win","brandName":"Win","category":"laundry-care","kitchen":false,"order":23,"sizes":[{"sku":"EP07-A06","slug":"win-bleach-regular-750ml","size":"750ML","pack":"bottle","price":8600,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP07-A06.webp","ratio":0.365},{"sku":"EP07-A02","slug":"win-bleach-regular-5lt","size":"5LT","pack":"jerrycan","price":44000,"was":null,"available":100,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP07-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep08-a","name":"Bleach Colors","brand":"oxy","brandName":"Oxy","category":"laundry-care","kitchen":false,"order":24,"sizes":[{"sku":"EP08-A06","slug":"oxy-bleach-colors-750ml","size":"750ML","pack":"bottle","price":11000,"was":null,"available":125,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP08-A06.webp","ratio":0.366},{"sku":"EP08-A02","slug":"oxy-bleach-colors-5lt","size":"5LT","pack":"jerrycan","price":41400,"was":null,"available":125,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP08-A02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep09-a","name":"Handwash Aloevera","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":25,"sizes":[{"sku":"EP09-A07","slug":"softi-handwash-aloevera-500ml","size":"500ML","pack":"bottle","price":7200,"was":null,"available":131,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-A07.webp","ratio":0.456},{"sku":"EP09-A02","slug":"softi-handwash-aloevera-5lt","size":"5LT","pack":"jerrycan","price":48400,"was":null,"available":138,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep09-b","name":"Handwash Strawberry","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":26,"sizes":[{"sku":"EP09-B07","slug":"softi-handwash-strawberry-500ml","size":"500ML","pack":"bottle","price":10000,"was":null,"available":170,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-B07.webp","ratio":0.488},{"sku":"EP09-B02","slug":"softi-handwash-strawberry-5lt","size":"5LT","pack":"jerrycan","price":43400,"was":null,"available":91,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-B02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep09-c","name":"Handwash Rose","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":27,"sizes":[{"sku":"EP09-C07","slug":"softi-handwash-rose-500ml","size":"500ML","pack":"bottle","price":8600,"was":null,"available":111,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-C07.webp","ratio":0.453},{"sku":"EP09-C02","slug":"softi-handwash-rose-5lt","size":"5LT","pack":"jerrycan","price":43000,"was":null,"available":201,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-C02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep09-d","name":"Handwash Lavender","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":28,"sizes":[{"sku":"EP09-D07","slug":"softi-handwash-lavender-500ml","size":"500ML","pack":"bottle","price":11400,"was":null,"available":132,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-D07.webp","ratio":0.465},{"sku":"EP09-D02","slug":"softi-handwash-lavender-5lt","size":"5LT","pack":"jerrycan","price":44400,"was":null,"available":160,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-D02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep09-e","name":"Handwash Apple","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":29,"sizes":[{"sku":"EP09-E07","slug":"softi-handwash-apple-500ml","size":"500ML","pack":"bottle","price":11400,"was":null,"available":111,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-E07.webp","ratio":0.463},{"sku":"EP09-E02","slug":"softi-handwash-apple-5lt","size":"5LT","pack":"jerrycan","price":44000,"was":null,"available":142,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-E02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep09-f","name":"Handwash Orange","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":30,"sizes":[{"sku":"EP09-F07","slug":"softi-handwash-orange-500ml","size":"500ML","pack":"bottle","price":9000,"was":null,"available":156,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-F07.webp","ratio":0.463},{"sku":"EP09-F02","slug":"softi-handwash-orange-5lt","size":"5LT","pack":"jerrycan","price":32200,"was":null,"available":191,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-F02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep09-g","name":"Handwash Lemon","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":31,"sizes":[{"sku":"EP09-G07","slug":"softi-handwash-lemon-500ml","size":"500ML","pack":"bottle","price":10200,"was":null,"available":6,"inStock":true,"low":true,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-G07.webp","ratio":0.46},{"sku":"EP09-G02","slug":"softi-handwash-lemon-5lt","size":"5LT","pack":"jerrycan","price":46000,"was":null,"available":149,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-G02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep09-h","name":"Handwash Oud","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":32,"sizes":[{"sku":"EP09-H07","slug":"softi-handwash-oud-500ml","size":"500ML","pack":"bottle","price":10800,"was":null,"available":140,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-H07.webp","ratio":0.458},{"sku":"EP09-H02","slug":"softi-handwash-oud-5lt","size":"5LT","pack":"jerrycan","price":38800,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-H02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep10-a","name":"Shower Gel Bubblegum","brand":"bubbles","brandName":"Bubbles","category":"personal-care","kitchen":false,"order":33,"sizes":[{"sku":"EP10-A05","slug":"bubbles-shower-gel-bubblegum-800ml","size":"800ML","pack":"bottle","price":8800,"was":null,"available":180,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":800,"image":"assets/p/EP10-A05.webp","ratio":0.366},{"sku":"EP10-A02","slug":"bubbles-shower-gel-bubblegum-5lt","size":"5LT","pack":"jerrycan","price":46400,"was":null,"available":74,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP10-A02.webp","ratio":0.642}],"bestSeller":true},{"id":"ep10-b","name":"Shower Gel Romantic","brand":"bubbles","brandName":"Bubbles","category":"personal-care","kitchen":false,"order":34,"sizes":[{"sku":"EP10-B05","slug":"bubbles-shower-gel-romantic-800ml","size":"800ML","pack":"bottle","price":10400,"was":null,"available":122,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":800,"image":"assets/p/EP10-B05.webp","ratio":0.361},{"sku":"EP10-B02","slug":"bubbles-shower-gel-romantic-5lt","size":"5LT","pack":"jerrycan","price":30000,"was":null,"available":59,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP10-B02.webp","ratio":0.642}],"bestSeller":true},{"id":"ep10-c","name":"Shower Gel Aqua Splash","brand":"bubbles","brandName":"Bubbles","category":"personal-care","kitchen":false,"order":35,"sizes":[{"sku":"EP10-C05","slug":"bubbles-shower-gel-aqua-splash-800ml","size":"800ML","pack":"bottle","price":8200,"was":null,"available":73,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":800,"image":"assets/p/EP10-C05.webp","ratio":0.365},{"sku":"EP10-C02","slug":"bubbles-shower-gel-aqua-splash-5lt","size":"5LT","pack":"jerrycan","price":46800,"was":null,"available":104,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP10-C02.webp","ratio":0.643}],"bestSeller":true},{"id":"ep10-d","name":"Shower Gel Limette & Aloevera","brand":"bubbles","brandName":"Bubbles","category":"personal-care","kitchen":false,"order":36,"sizes":[{"sku":"EP10-D05","slug":"bubbles-shower-gel-limette-aloevera-800ml","size":"800ML","pack":"bottle","price":8000,"was":null,"available":132,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":800,"image":"assets/p/EP10-D05.webp","ratio":0.365},{"sku":"EP10-D02","slug":"bubbles-shower-gel-limette-aloevera-5lt","size":"5LT","pack":"jerrycan","price":32200,"was":null,"available":153,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP10-D02.webp","ratio":0.643}],"bestSeller":true},{"id":"ep12-a","name":"Window & Glass Cleaner","brand":"krystal","brandName":"Krystal","category":"housekeeping","kitchen":false,"order":37,"sizes":[{"sku":"EP12-A07","slug":"krystal-window-glass-cleaner-500ml","size":"500ML","pack":"bottle","price":8200,"was":null,"available":139,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP12-A07.webp","ratio":0.383},{"sku":"EP12-A02","slug":"krystal-window-glass-cleaner-5lt","size":"5LT","pack":"jerrycan","price":43600,"was":null,"available":101,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP12-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep13-a","name":"Drain Flow Liquid","brand":"drainex","brandName":"Drainex","category":"washroom-and-surface-care","kitchen":false,"order":38,"sizes":[{"sku":"EP13-A04","slug":"drainex-drain-flow-liquid-1lt","size":"1LT","pack":"bottle","price":19200,"was":null,"available":77,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP13-A04.webp","ratio":0.512},{"sku":"EP13-A02","slug":"drainex-drain-flow-liquid-5lt","size":"5LT","pack":"jerrycan","price":38800,"was":null,"available":104,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP13-A02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep14-a","name":"Acidic Tile & Grout Cleaner","brand":"zero-stain","brandName":"Zero Stain","category":"washroom-and-surface-care","kitchen":false,"order":39,"sizes":[{"sku":"EP14-A04","slug":"zero-stain-acidic-tile-grout-cleaner-1lt","size":"1LT","pack":"bottle","price":22600,"was":null,"available":159,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP14-A04.webp","ratio":0.512},{"sku":"EP14-A02","slug":"zero-stain-acidic-tile-grout-cleaner-5lt","size":"5LT","pack":"jerrycan","price":38400,"was":null,"available":132,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP14-A02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep15-a","name":"Carpet Shampoo","brand":"soapy-soaker","brandName":"Soapy Soaker","category":"housekeeping","kitchen":false,"order":40,"sizes":[{"sku":"EP15-A04","slug":"soapy-soaker-carpet-shampoo-1lt","size":"1LT","pack":"bottle","price":22200,"was":null,"available":80,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP15-A04.webp","ratio":0.483},{"sku":"EP15-A02","slug":"soapy-soaker-carpet-shampoo-5lt","size":"5LT","pack":"jerrycan","price":43600,"was":null,"available":90,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP15-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep16-a","name":"Car Wash Shampoo","brand":"simba","brandName":"Simba","category":"vehicle-care","kitchen":false,"order":41,"sizes":[{"sku":"EP16-A02","slug":"simba-car-wash-shampoo-5lt","size":"5LT","pack":"jerrycan","price":39200,"was":null,"available":135,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP16-A02.webp","ratio":0.647}],"bestSeller":true},{"id":"ep17-a","name":"Degreaser","brand":"greez-off","brandName":"Greez Off","category":"housekeeping","kitchen":true,"order":42,"sizes":[{"sku":"EP17-A07","slug":"greez-off-degreaser-500ml","size":"500ML","pack":"bottle","price":7400,"was":null,"available":190,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP17-A07.webp","ratio":0.403},{"sku":"EP17-A02","slug":"greez-off-degreaser-5lt","size":"5LT","pack":"jerrycan","price":40600,"was":null,"available":111,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP17-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep18-a","name":"Surface Sanitizer","brand":"surfex","brandName":"Surfex","category":"housekeeping","kitchen":false,"order":43,"sizes":[{"sku":"EP18-A07","slug":"surfex-surface-sanitizer-500ml","size":"500ML","pack":"bottle","price":12000,"was":null,"available":166,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP18-A07.webp","ratio":0.384},{"sku":"EP18-A02","slug":"surfex-surface-sanitizer-5lt","size":"5LT","pack":"jerrycan","price":36800,"was":null,"available":138,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP18-A02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep19-a","name":"Hand Sanitizer Original Gel","brand":"satixa","brandName":"Satixa","category":"personal-care","kitchen":false,"order":44,"sizes":[{"sku":"EP19-A07","slug":"satixa-hand-sanitizer-original-gel-500ml","size":"500ML","pack":"bottle","price":7800,"was":null,"available":108,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP19-A07.webp","ratio":0.455},{"sku":"EP19-A02","slug":"satixa-hand-sanitizer-original-gel-5lt","size":"5LT","pack":"jerrycan","price":34400,"was":null,"available":135,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP19-A02.webp","ratio":0.637}],"bestSeller":false},{"id":"ep19-b","name":"Hand Sanitizer Original Liquid","brand":"satixa","brandName":"Satixa","category":"personal-care","kitchen":false,"order":45,"sizes":[{"sku":"EP19-B02","slug":"satixa-hand-sanitizer-original-liquid-5lt","size":"5LT","pack":"jerrycan","price":30600,"was":null,"available":142,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP19-B02.webp","ratio":0.703}],"bestSeller":false},{"id":"ep20-a","name":"Antiseptic","brand":"zaptic","brandName":"Zaptic","category":"personal-care","kitchen":false,"order":46,"sizes":[{"sku":"EP20-A10","slug":"zaptic-antiseptic-100ml","size":"100ML","pack":"bottle","price":3200,"was":null,"available":169,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":100,"image":"assets/p/EP20-A10.webp","ratio":0.417},{"sku":"EP20-A09","slug":"zaptic-antiseptic-250ml","size":"250ML","pack":"bottle","price":3000,"was":null,"available":86,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":250,"image":"assets/p/EP20-A09.webp","ratio":0.418},{"sku":"EP20-A02","slug":"zaptic-antiseptic-5lt","size":"5LT","pack":"jerrycan","price":50000,"was":null,"available":169,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP20-A02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep21-a","name":"Body Lotion","brand":"lumira","brandName":"Lumira","category":"personal-care","kitchen":false,"order":47,"sizes":[{"sku":"EP21-A07","slug":"lumira-body-lotion-500ml","size":"500ML","pack":"bottle","price":7000,"was":null,"available":200,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP21-A07.webp","ratio":0.441},{"sku":"EP21-A02","slug":"lumira-body-lotion-5lt","size":"5LT","pack":"jerrycan","price":40000,"was":null,"available":121,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP21-A02.webp","ratio":0.642}],"bestSeller":false}]};
+<script>window.JOJO_DATA = {"exported":"2026-12-22T12:46:29.338Z","source":"local Supabase product_shelf / brands / categories / delivery_zones","currency":"TZS","brands":[{"slug":"bubbles","name":"Bubbles"},{"slug":"chap-chap","name":"Chap Chap"},{"slug":"drainex","name":"Drainex"},{"slug":"flax","name":"Flax"},{"slug":"greez-off","name":"Greez Off"},{"slug":"krystal","name":"Krystal"},{"slug":"lumira","name":"Lumira"},{"slug":"multix","name":"Multix"},{"slug":"oxy","name":"Oxy"},{"slug":"ozone","name":"Ozone"},{"slug":"quack","name":"Quack"},{"slug":"satixa","name":"Satixa"},{"slug":"simba","name":"Simba"},{"slug":"soapy-soaker","name":"Soapy Soaker"},{"slug":"softi","name":"Softi"},{"slug":"surfex","name":"Surfex"},{"slug":"tashu","name":"Tashu"},{"slug":"vexa","name":"Vexa"},{"slug":"win","name":"Win"},{"slug":"wow","name":"Wow"},{"slug":"zaptic","name":"Zaptic"},{"slug":"zero-stain","name":"Zero Stain"}],"categories":[{"slug":"housekeeping","name":"Housekeeping"},{"slug":"laundry-care","name":"Laundry Care"},{"slug":"personal-care","name":"Personal Care"},{"slug":"vehicle-care","name":"Vehicle Care"},{"slug":"washroom-and-surface-care","name":"Washroom & Surface Care"}],"zones":[{"slug":"kariakoo","name":"Kariakoo (local)","fee":4000,"free":false},{"slug":"masaki","name":"Masaki (local)","fee":4000,"free":false},{"slug":"mikocheni","name":"Mikocheni (local)","fee":4000,"free":false},{"slug":"upanga","name":"Upanga (local)","fee":4000,"free":false},{"slug":"local-qa-review","name":"Local QA Review","fee":4000,"free":false}],"curated":["EP01-A02","EP05-A03","EP09-A07","EP02-B06","EP04-A06","EP06-A03"],"stand":["EP09-A07","EP01-A02","EP05-A03"],"families":[{"id":"ep01-a","name":"Multipurpose Detergent Lemon Fresh","brand":"multix","brandName":"Multix","category":"housekeeping","kitchen":true,"order":0,"sizes":[{"sku":"EP01-A06","slug":"multix-multipurpose-detergent-lemon-fresh-750ml","size":"750ML","pack":"bottle","price":11400,"was":null,"available":150,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":750,"image":"assets/p/EP01-A06.webp","ratio":0.366},{"sku":"EP01-A02","slug":"multix-multipurpose-detergent-lemon-fresh-5lt","size":"5LT","pack":"jerrycan","price":34000,"was":null,"available":511,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP01-A02.webp","ratio":0.645}],"bestSeller":true},{"id":"ep01-b","name":"Multipurpose Detergent Lime Fresh","brand":"multix","brandName":"Multix","category":"housekeeping","kitchen":true,"order":1,"sizes":[{"sku":"EP01-B06","slug":"multix-multipurpose-detergent-lime-fresh-750ml","size":"750ML","pack":"bottle","price":12000,"was":null,"available":129,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":750,"image":"assets/p/EP01-B06.webp","ratio":0.366},{"sku":"EP01-B02","slug":"multix-multipurpose-detergent-lime-fresh-5lt","size":"5LT","pack":"jerrycan","price":41600,"was":null,"available":146,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP01-B02.webp","ratio":0.642}],"bestSeller":true},{"id":"ep01-c","name":"Multipurpose Detergent Orange Fresh","brand":"multix","brandName":"Multix","category":"housekeeping","kitchen":true,"order":2,"sizes":[{"sku":"EP01-C06","slug":"multix-multipurpose-detergent-orange-fresh-750ml","size":"750ML","pack":"bottle","price":10400,"was":null,"available":144,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP01-C06.webp","ratio":0.366},{"sku":"EP01-C02","slug":"multix-multipurpose-detergent-orange-fresh-5lt","size":"5LT","pack":"jerrycan","price":42000,"was":null,"available":113,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP01-C02.webp","ratio":0.64}],"bestSeller":true},{"id":"ep01-d","name":"Multipurpose Detergent Blue Fresh","brand":"multix","brandName":"Multix","category":"housekeeping","kitchen":true,"order":3,"sizes":[{"sku":"EP01-D06","slug":"multix-multipurpose-detergent-blue-fresh-750ml","size":"750ML","pack":"bottle","price":9800,"was":null,"available":94,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP01-D06.webp","ratio":0.366},{"sku":"EP01-D02","slug":"multix-multipurpose-detergent-blue-fresh-5lt","size":"5LT","pack":"jerrycan","price":41200,"was":null,"available":167,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP01-D02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep02-a","name":"Dishwashing Liquid Lemon Fresh","brand":"chap-chap","brandName":"Chap Chap","category":"housekeeping","kitchen":true,"order":4,"sizes":[{"sku":"EP02-A06","slug":"chap-chap-dishwashing-liquid-lemon-fresh-750ml","size":"750ML","pack":"bottle","price":11200,"was":null,"available":92,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP02-A06.webp","ratio":0.368},{"sku":"EP02-A02","slug":"chap-chap-dishwashing-liquid-lemon-fresh-5lt","size":"5LT","pack":"jerrycan","price":46400,"was":null,"available":181,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP02-A02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep02-b","name":"Dishwashing Liquid Lime Fresh","brand":"chap-chap","brandName":"Chap Chap","category":"housekeeping","kitchen":true,"order":5,"sizes":[{"sku":"EP02-B06","slug":"chap-chap-dishwashing-liquid-lime-fresh-750ml","size":"750ML","pack":"bottle","price":8600,"was":null,"available":123,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP02-B06.webp","ratio":0.368},{"sku":"EP02-B02","slug":"chap-chap-dishwashing-liquid-lime-fresh-5lt","size":"5LT","pack":"jerrycan","price":33200,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP02-B02.webp","ratio":0.637}],"bestSeller":false},{"id":"ep02-c","name":"Dishwashing Liquid Orange Fresh","brand":"chap-chap","brandName":"Chap Chap","category":"housekeeping","kitchen":true,"order":6,"sizes":[{"sku":"EP02-C06","slug":"chap-chap-dishwashing-liquid-orange-fresh-750ml","size":"750ML","pack":"bottle","price":9600,"was":null,"available":128,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP02-C06.webp","ratio":0.366},{"sku":"EP02-C02","slug":"chap-chap-dishwashing-liquid-orange-fresh-5lt","size":"5LT","pack":"jerrycan","price":40000,"was":null,"available":115,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP02-C02.webp","ratio":0.64}],"bestSeller":false},{"id":"ep02-d","name":"Dishwashing Liquid Blue Fresh","brand":"chap-chap","brandName":"Chap Chap","category":"housekeeping","kitchen":true,"order":7,"sizes":[{"sku":"EP02-D06","slug":"chap-chap-dishwashing-liquid-blue-fresh-750ml","size":"750ML","pack":"bottle","price":9000,"was":null,"available":132,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP02-D06.webp","ratio":0.366},{"sku":"EP02-D02","slug":"chap-chap-dishwashing-liquid-blue-fresh-5lt","size":"5LT","pack":"jerrycan","price":47000,"was":null,"available":202,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP02-D02.webp","ratio":0.638}],"bestSeller":false},{"id":"ep03-a","name":"Floor Disinfectant Lavender","brand":"flax","brandName":"Flax","category":"housekeeping","kitchen":false,"order":8,"sizes":[{"sku":"EP03-A04","slug":"flax-floor-disinfectant-lavender-1lt","size":"1LT","pack":"bottle","price":17200,"was":null,"available":122,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP03-A04.webp","ratio":0.49},{"sku":"EP03-A02","slug":"flax-floor-disinfectant-lavender-5lt","size":"5LT","pack":"jerrycan","price":36600,"was":null,"available":148,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP03-A02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep03-b","name":"Floor Disinfectant Pine","brand":"flax","brandName":"Flax","category":"housekeeping","kitchen":false,"order":9,"sizes":[{"sku":"EP03-B04","slug":"flax-floor-disinfectant-pine-1lt","size":"1LT","pack":"bottle","price":15600,"was":null,"available":4,"inStock":true,"low":true,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP03-B04.webp","ratio":0.488},{"sku":"EP03-B02","slug":"flax-floor-disinfectant-pine-5lt","size":"5LT","pack":"jerrycan","price":39200,"was":null,"available":163,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP03-B02.webp","ratio":0.637}],"bestSeller":false},{"id":"ep03-c","name":"Floor Disinfectant Rose","brand":"flax","brandName":"Flax","category":"housekeeping","kitchen":false,"order":10,"sizes":[{"sku":"EP03-C04","slug":"flax-floor-disinfectant-rose-1lt","size":"1LT","pack":"bottle","price":23400,"was":null,"available":146,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP03-C04.webp","ratio":0.498},{"sku":"EP03-C02","slug":"flax-floor-disinfectant-rose-5lt","size":"5LT","pack":"jerrycan","price":41200,"was":null,"available":181,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP03-C02.webp","ratio":0.705}],"bestSeller":false},{"id":"ep03-d","name":"Floor Disinfectant Eucalyptus","brand":"flax","brandName":"Flax","category":"housekeeping","kitchen":false,"order":11,"sizes":[{"sku":"EP03-D04","slug":"flax-floor-disinfectant-eucalyptus-1lt","size":"1LT","pack":"bottle","price":19200,"was":null,"available":121,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP03-D04.webp","ratio":0.48},{"sku":"EP03-D02","slug":"flax-floor-disinfectant-eucalyptus-5lt","size":"5LT","pack":"jerrycan","price":40600,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP03-D02.webp","ratio":0.63}],"bestSeller":false},{"id":"ep04-a","name":"Toilet Cleaner Ocean Bliss","brand":"quack","brandName":"Quack","category":"washroom-and-surface-care","kitchen":false,"order":12,"sizes":[{"sku":"EP04-A06","slug":"quack-toilet-cleaner-ocean-bliss-750ml","size":"750ML","pack":"bottle","price":9200,"was":null,"available":85,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP04-A06.webp","ratio":0.408},{"sku":"EP04-A02","slug":"quack-toilet-cleaner-ocean-bliss-5lt","size":"5LT","pack":"jerrycan","price":40600,"was":null,"available":192,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP04-A02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep04-b","name":"Toilet Cleaner Lavender Breeze","brand":"quack","brandName":"Quack","category":"washroom-and-surface-care","kitchen":false,"order":13,"sizes":[{"sku":"EP04-B06","slug":"quack-toilet-cleaner-lavender-breeze-750ml","size":"750ML","pack":"bottle","price":10200,"was":null,"available":212,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP04-B06.webp","ratio":0.408},{"sku":"EP04-B02","slug":"quack-toilet-cleaner-lavender-breeze-5lt","size":"5LT","pack":"jerrycan","price":48800,"was":null,"available":154,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP04-B02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep04-c","name":"Toilet Cleaner Lemon Burst","brand":"quack","brandName":"Quack","category":"washroom-and-surface-care","kitchen":false,"order":14,"sizes":[{"sku":"EP04-C06","slug":"quack-toilet-cleaner-lemon-burst-750ml","size":"750ML","pack":"bottle","price":11400,"was":null,"available":181,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP04-C06.webp","ratio":0.39},{"sku":"EP04-C02","slug":"quack-toilet-cleaner-lemon-burst-5lt","size":"5LT","pack":"jerrycan","price":40600,"was":null,"available":150,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP04-C02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep04-d","name":"Toilet Cleaner Pine Blast","brand":"quack","brandName":"Quack","category":"washroom-and-surface-care","kitchen":false,"order":15,"sizes":[{"sku":"EP04-D06","slug":"quack-toilet-cleaner-pine-blast-750ml","size":"750ML","pack":"bottle","price":11800,"was":null,"available":129,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP04-D06.webp","ratio":0.408},{"sku":"EP04-D02","slug":"quack-toilet-cleaner-pine-blast-5lt","size":"5LT","pack":"jerrycan","price":30000,"was":null,"available":3,"inStock":true,"low":true,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP04-D02.webp","ratio":0.645}],"bestSeller":true},{"id":"ep05-a","name":"Liquid Laundry Detergent Ocean Breeze","brand":"ozone","brandName":"Ozone","category":"laundry-care","kitchen":false,"order":16,"sizes":[{"sku":"EP05-A03","slug":"ozone-liquid-laundry-detergent-ocean-breeze-1500ml","size":"1500ML","pack":"bottle","price":22000,"was":null,"available":149,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":1500,"image":"assets/p/EP05-A03.webp","ratio":0.465},{"sku":"EP05-A02","slug":"ozone-liquid-laundry-detergent-ocean-breeze-5lt","size":"5LT","pack":"jerrycan","price":38400,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP05-A02.webp","ratio":0.642}],"bestSeller":true},{"id":"ep05-b","name":"Liquid Laundry Detergent White Breeze","brand":"ozone","brandName":"Ozone","category":"laundry-care","kitchen":false,"order":17,"sizes":[{"sku":"EP05-B03","slug":"ozone-liquid-laundry-detergent-white-breeze-1500ml","size":"1500ML","pack":"bottle","price":17200,"was":null,"available":191,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":1500,"image":"assets/p/EP05-B03.webp","ratio":0.465},{"sku":"EP05-B02","slug":"ozone-liquid-laundry-detergent-white-breeze-5lt","size":"5LT","pack":"jerrycan","price":48200,"was":null,"available":100,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP05-B02.webp","ratio":0.643}],"bestSeller":true},{"id":"ep05-c","name":"Liquid Laundry Detergent Pink Breeze","brand":"ozone","brandName":"Ozone","category":"laundry-care","kitchen":false,"order":18,"sizes":[{"sku":"EP05-C03","slug":"ozone-liquid-laundry-detergent-pink-breeze-1500ml","size":"1500ML","pack":"bottle","price":23800,"was":null,"available":133,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP05-C03.webp","ratio":0.465},{"sku":"EP05-C02","slug":"ozone-liquid-laundry-detergent-pink-breeze-5lt","size":"5LT","pack":"jerrycan","price":42400,"was":null,"available":159,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP05-C02.webp","ratio":0.635}],"bestSeller":false},{"id":"ep06-a","name":"Fabric Softener Floral Fantasy","brand":"tashu","brandName":"Tashu","category":"laundry-care","kitchen":false,"order":19,"sizes":[{"sku":"EP06-A03","slug":"tashu-fabric-softener-floral-fantasy-1500ml","size":"1500ML","pack":"bottle","price":22400,"was":null,"available":101,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP06-A03.webp","ratio":0.495},{"sku":"EP06-A02","slug":"tashu-fabric-softener-floral-fantasy-5lt","size":"5LT","pack":"jerrycan","price":31000,"was":null,"available":137,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP06-A02.webp","ratio":0.703}],"bestSeller":false},{"id":"ep06-b","name":"Fabric Softener Lavender Dream","brand":"tashu","brandName":"Tashu","category":"laundry-care","kitchen":false,"order":20,"sizes":[{"sku":"EP06-B03","slug":"tashu-fabric-softener-lavender-dream-1500ml","size":"1500ML","pack":"bottle","price":17000,"was":null,"available":94,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP06-B03.webp","ratio":0.467},{"sku":"EP06-B02","slug":"tashu-fabric-softener-lavender-dream-5lt","size":"5LT","pack":"jerrycan","price":33800,"was":null,"available":80,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP06-B02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep06-c","name":"Fabric Softener Ocean Paradise","brand":"tashu","brandName":"Tashu","category":"laundry-care","kitchen":false,"order":21,"sizes":[{"sku":"EP06-C03","slug":"tashu-fabric-softener-ocean-paradise-1500ml","size":"1500ML","pack":"bottle","price":16000,"was":null,"available":81,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP06-C03.webp","ratio":0.47},{"sku":"EP06-C02","slug":"tashu-fabric-softener-ocean-paradise-5lt","size":"5LT","pack":"jerrycan","price":40400,"was":null,"available":190,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP06-C02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep06-d","name":"Fabric Softener Enchanted Rose","brand":"tashu","brandName":"Tashu","category":"laundry-care","kitchen":false,"order":22,"sizes":[{"sku":"EP06-D03","slug":"tashu-fabric-softener-enchanted-rose-1500ml","size":"1500ML","pack":"bottle","price":21600,"was":null,"available":112,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1500,"image":"assets/p/EP06-D03.webp","ratio":0.465},{"sku":"EP06-D02","slug":"tashu-fabric-softener-enchanted-rose-5lt","size":"5LT","pack":"jerrycan","price":43400,"was":null,"available":152,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP06-D02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep07-a","name":"Bleach Regular","brand":"win","brandName":"Win","category":"laundry-care","kitchen":false,"order":23,"sizes":[{"sku":"EP07-A06","slug":"win-bleach-regular-750ml","size":"750ML","pack":"bottle","price":8600,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP07-A06.webp","ratio":0.365},{"sku":"EP07-A02","slug":"win-bleach-regular-5lt","size":"5LT","pack":"jerrycan","price":44000,"was":null,"available":100,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP07-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep08-a","name":"Bleach Colors","brand":"oxy","brandName":"Oxy","category":"laundry-care","kitchen":false,"order":24,"sizes":[{"sku":"EP08-A06","slug":"oxy-bleach-colors-750ml","size":"750ML","pack":"bottle","price":11000,"was":null,"available":125,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":750,"image":"assets/p/EP08-A06.webp","ratio":0.366},{"sku":"EP08-A02","slug":"oxy-bleach-colors-5lt","size":"5LT","pack":"jerrycan","price":41400,"was":null,"available":125,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP08-A02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep09-a","name":"Handwash Aloevera","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":25,"sizes":[{"sku":"EP09-A07","slug":"softi-handwash-aloevera-500ml","size":"500ML","pack":"bottle","price":7200,"was":null,"available":131,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-A07.webp","ratio":0.456},{"sku":"EP09-A02","slug":"softi-handwash-aloevera-5lt","size":"5LT","pack":"jerrycan","price":48400,"was":null,"available":138,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep09-b","name":"Handwash Strawberry","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":26,"sizes":[{"sku":"EP09-B07","slug":"softi-handwash-strawberry-500ml","size":"500ML","pack":"bottle","price":10000,"was":null,"available":170,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-B07.webp","ratio":0.488},{"sku":"EP09-B02","slug":"softi-handwash-strawberry-5lt","size":"5LT","pack":"jerrycan","price":43400,"was":null,"available":91,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-B02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep09-c","name":"Handwash Rose","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":27,"sizes":[{"sku":"EP09-C07","slug":"softi-handwash-rose-500ml","size":"500ML","pack":"bottle","price":8600,"was":null,"available":111,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-C07.webp","ratio":0.453},{"sku":"EP09-C02","slug":"softi-handwash-rose-5lt","size":"5LT","pack":"jerrycan","price":43000,"was":null,"available":201,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-C02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep09-d","name":"Handwash Lavender","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":28,"sizes":[{"sku":"EP09-D07","slug":"softi-handwash-lavender-500ml","size":"500ML","pack":"bottle","price":11400,"was":null,"available":132,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-D07.webp","ratio":0.465},{"sku":"EP09-D02","slug":"softi-handwash-lavender-5lt","size":"5LT","pack":"jerrycan","price":44400,"was":null,"available":160,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-D02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep09-e","name":"Handwash Apple","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":29,"sizes":[{"sku":"EP09-E07","slug":"softi-handwash-apple-500ml","size":"500ML","pack":"bottle","price":11400,"was":null,"available":111,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-E07.webp","ratio":0.463},{"sku":"EP09-E02","slug":"softi-handwash-apple-5lt","size":"5LT","pack":"jerrycan","price":44000,"was":null,"available":142,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-E02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep09-f","name":"Handwash Orange","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":30,"sizes":[{"sku":"EP09-F07","slug":"softi-handwash-orange-500ml","size":"500ML","pack":"bottle","price":9000,"was":null,"available":156,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-F07.webp","ratio":0.463},{"sku":"EP09-F02","slug":"softi-handwash-orange-5lt","size":"5LT","pack":"jerrycan","price":32200,"was":null,"available":191,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-F02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep09-g","name":"Handwash Lemon","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":31,"sizes":[{"sku":"EP09-G07","slug":"softi-handwash-lemon-500ml","size":"500ML","pack":"bottle","price":10200,"was":null,"available":6,"inStock":true,"low":true,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-G07.webp","ratio":0.46},{"sku":"EP09-G02","slug":"softi-handwash-lemon-5lt","size":"5LT","pack":"jerrycan","price":46000,"was":null,"available":149,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-G02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep09-h","name":"Handwash Oud","brand":"softi","brandName":"Softi","category":"personal-care","kitchen":false,"order":32,"sizes":[{"sku":"EP09-H07","slug":"softi-handwash-oud-500ml","size":"500ML","pack":"bottle","price":10800,"was":null,"available":140,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP09-H07.webp","ratio":0.458},{"sku":"EP09-H02","slug":"softi-handwash-oud-5lt","size":"5LT","pack":"jerrycan","price":38800,"was":null,"available":0,"inStock":false,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP09-H02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep10-a","name":"Shower Gel Bubblegum","brand":"bubbles","brandName":"Bubbles","category":"personal-care","kitchen":false,"order":33,"sizes":[{"sku":"EP10-A05","slug":"bubbles-shower-gel-bubblegum-800ml","size":"800ML","pack":"bottle","price":8800,"was":null,"available":180,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":800,"image":"assets/p/EP10-A05.webp","ratio":0.366},{"sku":"EP10-A02","slug":"bubbles-shower-gel-bubblegum-5lt","size":"5LT","pack":"jerrycan","price":46400,"was":null,"available":74,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP10-A02.webp","ratio":0.642}],"bestSeller":true},{"id":"ep10-b","name":"Shower Gel Romantic","brand":"bubbles","brandName":"Bubbles","category":"personal-care","kitchen":false,"order":34,"sizes":[{"sku":"EP10-B05","slug":"bubbles-shower-gel-romantic-800ml","size":"800ML","pack":"bottle","price":10400,"was":null,"available":122,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":800,"image":"assets/p/EP10-B05.webp","ratio":0.361},{"sku":"EP10-B02","slug":"bubbles-shower-gel-romantic-5lt","size":"5LT","pack":"jerrycan","price":30000,"was":null,"available":59,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP10-B02.webp","ratio":0.642}],"bestSeller":true},{"id":"ep10-c","name":"Shower Gel Aqua Splash","brand":"bubbles","brandName":"Bubbles","category":"personal-care","kitchen":false,"order":35,"sizes":[{"sku":"EP10-C05","slug":"bubbles-shower-gel-aqua-splash-800ml","size":"800ML","pack":"bottle","price":8200,"was":null,"available":73,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":800,"image":"assets/p/EP10-C05.webp","ratio":0.365},{"sku":"EP10-C02","slug":"bubbles-shower-gel-aqua-splash-5lt","size":"5LT","pack":"jerrycan","price":46800,"was":null,"available":104,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP10-C02.webp","ratio":0.643}],"bestSeller":true},{"id":"ep10-d","name":"Shower Gel Limette & Aloevera","brand":"bubbles","brandName":"Bubbles","category":"personal-care","kitchen":false,"order":36,"sizes":[{"sku":"EP10-D05","slug":"bubbles-shower-gel-limette-aloevera-800ml","size":"800ML","pack":"bottle","price":8000,"was":null,"available":132,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":800,"image":"assets/p/EP10-D05.webp","ratio":0.365},{"sku":"EP10-D02","slug":"bubbles-shower-gel-limette-aloevera-5lt","size":"5LT","pack":"jerrycan","price":32200,"was":null,"available":153,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP10-D02.webp","ratio":0.643}],"bestSeller":true},{"id":"ep12-a","name":"Window & Glass Cleaner","brand":"krystal","brandName":"Krystal","category":"housekeeping","kitchen":false,"order":37,"sizes":[{"sku":"EP12-A07","slug":"krystal-window-glass-cleaner-500ml","size":"500ML","pack":"bottle","price":8200,"was":null,"available":139,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP12-A07.webp","ratio":0.383},{"sku":"EP12-A02","slug":"krystal-window-glass-cleaner-5lt","size":"5LT","pack":"jerrycan","price":43600,"was":null,"available":101,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP12-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep13-a","name":"Drain Flow Liquid","brand":"drainex","brandName":"Drainex","category":"washroom-and-surface-care","kitchen":false,"order":38,"sizes":[{"sku":"EP13-A04","slug":"drainex-drain-flow-liquid-1lt","size":"1LT","pack":"bottle","price":19200,"was":null,"available":77,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP13-A04.webp","ratio":0.512},{"sku":"EP13-A02","slug":"drainex-drain-flow-liquid-5lt","size":"5LT","pack":"jerrycan","price":38800,"was":null,"available":104,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP13-A02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep14-a","name":"Acidic Tile & Grout Cleaner","brand":"zero-stain","brandName":"Zero Stain","category":"washroom-and-surface-care","kitchen":false,"order":39,"sizes":[{"sku":"EP14-A04","slug":"zero-stain-acidic-tile-grout-cleaner-1lt","size":"1LT","pack":"bottle","price":22600,"was":null,"available":159,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP14-A04.webp","ratio":0.512},{"sku":"EP14-A02","slug":"zero-stain-acidic-tile-grout-cleaner-5lt","size":"5LT","pack":"jerrycan","price":38400,"was":null,"available":132,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP14-A02.webp","ratio":0.645}],"bestSeller":false},{"id":"ep15-a","name":"Carpet Shampoo","brand":"soapy-soaker","brandName":"Soapy Soaker","category":"housekeeping","kitchen":false,"order":40,"sizes":[{"sku":"EP15-A04","slug":"soapy-soaker-carpet-shampoo-1lt","size":"1LT","pack":"bottle","price":22200,"was":null,"available":80,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":1000,"image":"assets/p/EP15-A04.webp","ratio":0.483},{"sku":"EP15-A02","slug":"soapy-soaker-carpet-shampoo-5lt","size":"5LT","pack":"jerrycan","price":43600,"was":null,"available":90,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP15-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep16-a","name":"Car Wash Shampoo","brand":"simba","brandName":"Simba","category":"vehicle-care","kitchen":false,"order":41,"sizes":[{"sku":"EP16-A02","slug":"simba-car-wash-shampoo-5lt","size":"5LT","pack":"jerrycan","price":39200,"was":null,"available":135,"inStock":true,"low":false,"bestSeller":true,"featured":false,"ml":5000,"image":"assets/p/EP16-A02.webp","ratio":0.647}],"bestSeller":true},{"id":"ep17-a","name":"Degreaser","brand":"greez-off","brandName":"Greez Off","category":"housekeeping","kitchen":true,"order":42,"sizes":[{"sku":"EP17-A07","slug":"greez-off-degreaser-500ml","size":"500ML","pack":"bottle","price":7400,"was":null,"available":190,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP17-A07.webp","ratio":0.403},{"sku":"EP17-A02","slug":"greez-off-degreaser-5lt","size":"5LT","pack":"jerrycan","price":40600,"was":null,"available":111,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP17-A02.webp","ratio":0.643}],"bestSeller":false},{"id":"ep18-a","name":"Surface Sanitizer","brand":"surfex","brandName":"Surfex","category":"housekeeping","kitchen":false,"order":43,"sizes":[{"sku":"EP18-A07","slug":"surfex-surface-sanitizer-500ml","size":"500ML","pack":"bottle","price":12000,"was":null,"available":166,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP18-A07.webp","ratio":0.384},{"sku":"EP18-A02","slug":"surfex-surface-sanitizer-5lt","size":"5LT","pack":"jerrycan","price":36800,"was":null,"available":138,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP18-A02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep19-a","name":"Hand Sanitizer Original Gel","brand":"satixa","brandName":"Satixa","category":"personal-care","kitchen":false,"order":44,"sizes":[{"sku":"EP19-A07","slug":"satixa-hand-sanitizer-original-gel-500ml","size":"500ML","pack":"bottle","price":7800,"was":null,"available":108,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP19-A07.webp","ratio":0.455},{"sku":"EP19-A02","slug":"satixa-hand-sanitizer-original-gel-5lt","size":"5LT","pack":"jerrycan","price":34400,"was":null,"available":135,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP19-A02.webp","ratio":0.637}],"bestSeller":false},{"id":"ep19-b","name":"Hand Sanitizer Original Liquid","brand":"satixa","brandName":"Satixa","category":"personal-care","kitchen":false,"order":45,"sizes":[{"sku":"EP19-B02","slug":"satixa-hand-sanitizer-original-liquid-5lt","size":"5LT","pack":"jerrycan","price":30600,"was":null,"available":142,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP19-B02.webp","ratio":0.703}],"bestSeller":false},{"id":"ep20-a","name":"Antiseptic","brand":"zaptic","brandName":"Zaptic","category":"personal-care","kitchen":false,"order":46,"sizes":[{"sku":"EP20-A10","slug":"zaptic-antiseptic-100ml","size":"100ML","pack":"bottle","price":3200,"was":null,"available":169,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":100,"image":"assets/p/EP20-A10.webp","ratio":0.417},{"sku":"EP20-A09","slug":"zaptic-antiseptic-250ml","size":"250ML","pack":"bottle","price":3000,"was":null,"available":86,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":250,"image":"assets/p/EP20-A09.webp","ratio":0.418},{"sku":"EP20-A02","slug":"zaptic-antiseptic-5lt","size":"5LT","pack":"jerrycan","price":50000,"was":null,"available":169,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP20-A02.webp","ratio":0.642}],"bestSeller":false},{"id":"ep21-a","name":"Body Lotion","brand":"lumira","brandName":"Lumira","category":"personal-care","kitchen":false,"order":47,"sizes":[{"sku":"EP21-A07","slug":"lumira-body-lotion-500ml","size":"500ML","pack":"bottle","price":7000,"was":null,"available":200,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":500,"image":"assets/p/EP21-A07.webp","ratio":0.441},{"sku":"EP21-A02","slug":"lumira-body-lotion-5lt","size":"5LT","pack":"jerrycan","price":40000,"was":null,"available":121,"inStock":true,"low":false,"bestSeller":false,"featured":false,"ml":5000,"image":"assets/p/EP21-A02.webp","ratio":0.642}],"bestSeller":false}]};
 window.JOJO_NOW = [{"dev":"1180x820","lang":"en","screen":"cart","full":true,"src":"now/1180x820_en_cart.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"checkout","full":true,"src":"now/1180x820_en_checkout.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"contact","full":true,"src":"now/1180x820_en_contact.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"drawer","full":false,"src":"now/1180x820_en_drawer.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"home","full":true,"src":"now/1180x820_en_home.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"menu","full":false,"src":"now/1180x820_en_menu.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"product","full":true,"src":"now/1180x820_en_product.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"search","full":false,"src":"now/1180x820_en_search.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"shop","full":true,"src":"now/1180x820_en_shop.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"en","screen":"track","full":true,"src":"now/1180x820_en_track.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"cart","full":true,"src":"now/1180x820_sw_cart.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"checkout","full":true,"src":"now/1180x820_sw_checkout.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"contact","full":true,"src":"now/1180x820_sw_contact.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"drawer","full":false,"src":"now/1180x820_sw_drawer.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"home","full":true,"src":"now/1180x820_sw_home.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"menu","full":false,"src":"now/1180x820_sw_menu.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"product","full":true,"src":"now/1180x820_sw_product.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"search","full":false,"src":"now/1180x820_sw_search.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"shop","full":true,"src":"now/1180x820_sw_shop.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"1180x820","lang":"sw","screen":"track","full":true,"src":"now/1180x820_sw_track.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"cart","full":true,"src":"now/360x800_sw_cart.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"checkout","full":true,"src":"now/360x800_sw_checkout.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"contact","full":true,"src":"now/360x800_sw_contact.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"drawer","full":false,"src":"now/360x800_sw_drawer.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"home","full":true,"src":"now/360x800_sw_home.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"menu","full":false,"src":"now/360x800_sw_menu.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"product","full":true,"src":"now/360x800_sw_product.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"search","full":false,"src":"now/360x800_sw_search.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"shop","full":true,"src":"now/360x800_sw_shop.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"360x800","lang":"sw","screen":"track","full":true,"src":"now/360x800_sw_track.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"cart","full":true,"src":"now/820x1180_sw_cart.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"checkout","full":true,"src":"now/820x1180_sw_checkout.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"contact","full":true,"src":"now/820x1180_sw_contact.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"drawer","full":false,"src":"now/820x1180_sw_drawer.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"home","full":true,"src":"now/820x1180_sw_home.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"menu","full":false,"src":"now/820x1180_sw_menu.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"product","full":true,"src":"now/820x1180_sw_product.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"search","full":false,"src":"now/820x1180_sw_search.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"shop","full":true,"src":"now/820x1180_sw_shop.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."},{"dev":"820x1180","lang":"sw","screen":"track","full":true,"src":"now/820x1180_sw_track.full.jpg","note":"Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit."}];</script>
 <script>
 /* Interface wording. Taken from src/lib/i18n/dictionaries (en.ts, sw.ts),
@@ -633,7 +801,9 @@ const STR = {
     filters: "Filter & Sort", filter: "Filter", category: "Category", brand: "Brand", sortLabel: "Sort Products",
     sorts: { best: "Best Sellers First", low: "Price: Low To High", high: "Price: High To Low", az: "Alphabetical (A–Z)" },
     showMany: "Show {count} Products", showOne: "Show {count} Product", clear: "Clear", allBrands: "Show All Brands", // allBrands new
-    countMany: "{count} Products", countOne: "{count} Product", more: "Show More Products ({count} Left)",
+    countMany: "{count} Products", countOne: "{count} Product",
+    rangeOf: "{from}–{to} of {total}", perPage: "Products Per Page", nPerPage: "{n} per page", perRow: "Products Per Row", nPerRow: "{n} per row", // new (paging)
+    pages: "Pages", page: "Page {n}", prevPage: "Previous", nextPage: "Next", prevPageAria: "Previous page", nextPageAria: "Next page", // new (paging)
     bestSellers: "Best Sellers", moreProducts: "More Products", bestSeller: "Best Seller",
     resultsFor: "Results For “{q}”", // new (S20)
     emptyTitle: "No Match For “{q}”", emptyBody: "We could not find a product for that. Try another search, or browse the full shelf.", emptyCta: "Browse All Products",
@@ -707,7 +877,9 @@ const STR = {
     filters: "Chuja Na Panga", filter: "Chuja", category: "Kategoria", brand: "Chapa", sortLabel: "Panga Bidhaa", // filter new
     sorts: { best: "Zinazouzwa Zaidi Kwanza", low: "Bei: Chini Kwenda Juu", high: "Bei: Juu Kwenda Chini", az: "Kialfabeti (A–Z)" },
     showMany: "Onyesha Bidhaa {count}", showOne: "Onyesha Bidhaa {count}", clear: "Futa", allBrands: "Onyesha Chapa Zote", // allBrands new
-    countMany: "Bidhaa {count}", countOne: "Bidhaa {count}", more: "Onyesha Zaidi (Zimebaki {count})",
+    countMany: "Bidhaa {count}", countOne: "Bidhaa {count}",
+    rangeOf: "{from}–{to} kati ya {total}", perPage: "Bidhaa Kwa Ukurasa", nPerPage: "{n} kwa ukurasa", perRow: "Bidhaa Kwa Mstari", nPerRow: "{n} kwa mstari", // new (paging)
+    pages: "Kurasa", page: "Ukurasa {n}", prevPage: "Iliyotangulia", nextPage: "Inayofuata", prevPageAria: "Ukurasa uliotangulia", nextPageAria: "Ukurasa unaofuata", // new (paging)
     bestSellers: "Zinazouzwa Zaidi", moreProducts: "Bidhaa Zaidi", bestSeller: "Inayouzwa Zaidi",
     resultsFor: "Matokeo Ya “{q}”", // new
     emptyTitle: "Hakuna Matokeo Ya “{q}”", emptyBody: "Hatukupata bidhaa kwa hilo. Jaribu utafutaji mwingine, au vinjari rafu nzima.", emptyCta: "Vinjari Bidhaa Zote",
@@ -765,7 +937,7 @@ if (document.documentElement.classList.contains("app")) {
   FAMS.forEach(f => f.sizes.forEach(s => bySku.set(s.sku, { f, s })));
   const zones = D.zones.filter(z => !/qa/i.test(z.slug));
   const CAT_ORDER = ["laundry-care", "kitchen", "washroom-and-surface-care", "housekeeping", "personal-care", "vehicle-care"];
-  const TILE = { "laundry-care": ["laundry", "ozone-15l.webp"], kitchen: ["kitchen", "chap-chap-750ml.webp"], "washroom-and-surface-care": ["washroom", "quack-750ml.webp"], housekeeping: ["housekeeping", "multix-5l.webp"], "personal-care": ["personal", "softi-500ml.webp"], "vehicle-care": ["vehicle", "cut-vehicle.webp"] };
+  const TILE = { "laundry-care": "laundry", kitchen: "kitchen", "washroom-and-surface-care": "washroom", housekeeping: "housekeeping", "personal-care": "personal", "vehicle-care": "vehicle" };
   const TYPES = /^(Multipurpose Detergent|Dishwashing Liquid|Floor Disinfectant|Toilet Cleaner|Liquid Laundry Detergent|Fabric Softener|Bleach|Handwash|Shower Gel|Hand Sanitizer)\s+(.+)$/;
   const SAMPLE = { name: "Asha Juma", phone: "0712 884 210", order: "JU-10428", directions: "Mikocheni B, near the market" };
 
@@ -773,17 +945,21 @@ if (document.documentElement.classList.contains("app")) {
   const S = {
     lang: saved.lang || "en", cart: saved.cart || [], sel: {}, top: saved.top || "a", reduce: !!saved.reduce,
     route: { name: "home", id: null, q: {} }, ov: null, ovData: {},
-    shop: { cat: null, sort: "best", brands: [], q: "", limit: 24 }, draft: null,
+    shop: { cat: null, sort: "best", brands: [], q: "", page: 1 }, draft: null,
+    // Remembered: products per page, and products per row for each kind of screen.
+    view: { per: [12, 24, 48].includes(saved.view?.per) ? saved.view.per : 12, dens: { ...(saved.view?.dens || {}) } },
     co: { step: 1, name: "", phone: "", email: "", remember: true, zone: null, directions: "", notes: "", time: "any", pay: "cash", err: {} },
     order: null, track: { shown: false, no: "", phone: "" }, open: {}, search: "", allBrands: false, annIdx: 0,
   };
-  const persist = () => { try { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: S.lang, cart: S.cart, top: S.top, reduce: S.reduce })); } catch {} };
+  const persist = () => { try { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: S.lang, cart: S.cart, top: S.top, reduce: S.reduce, view: S.view })); } catch {} };
 
   /* ---------- helpers ---------- */
   const t = (k, v = {}) => { let s = STR[S.lang][k] ?? STR.en[k] ?? k; if (typeof s === "string") for (const [a, b] of Object.entries(v)) s = s.replaceAll(`{${a}}`, b); return s; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const fmt = n => Number(n).toLocaleString("en-US");
-  const P = (n, cls = "") => `<span class="price ${cls}"><span class="cur">TSh</span>${fmt(n)}</span>`;
+  // Money is written TZS (owner, 23 Dec 2026), never "TSh".
+  const CUR = "TZS";
+  const P = (n, cls = "") => `<span class="price ${cls}"><span class="cur">${CUR}</span>${fmt(n)}</span>`;
   const catName = slug => t("cats")[slug] ?? slug;
   const parts = f => { const m = TYPES.exec(f.name); return m ? { main: `${f.brandName} ${m[2]}`, sub: m[1] } : { main: f.brandName, sub: f.name }; };
   const full = f => `${f.brandName} ${f.name}`;
@@ -817,6 +993,13 @@ if (document.documentElement.classList.contains("app")) {
   const I = (n, c = "ic") => n === "whatsapp"
     ? `<svg class="${c}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01ZM12.05 20.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>`
     : `<svg class="${c}" viewBox="0 0 24 24" fill="${n === "play" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(PATHS[n] || []).map(d => `<path d="${d}"/>`).join("")}</svg>`;
+  /* The site's ArrowSwap (src/components/ui/ArrowSwap.tsx): two copies of the arrow in a clipped
+     box; the group travels one box, so the first arrow leaves as the second takes its place.
+     The span is the hover area: the arrow plus 9px on every side. */
+  const AS = (h = false) => {
+    const d = h ? "M3 12H21M14 5L21 12L14 19" : "M5 19 19 5M6 5h13v13";
+    return `<span class="aswap${h ? " h" : ""}" data-swap aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><g><path d="${d}"/><path transform="${h ? "translate(-24 0)" : "translate(-24 24)"}" d="${d}"/></g></svg></span>`;
+  };
 
   /* ---------- shared pieces ---------- */
   const logo = (light = false) => `<a class="logo" href="#/home" aria-label="${t("homeLabel")}"><img src="assets/s/jojo-usafi.webp" alt="" width="36" height="36"><span${light ? ' style="color:#fff"' : ""}>JOJO <i>USAFI</i></span></a>`;
@@ -877,10 +1060,10 @@ if (document.documentElement.classList.contains("app")) {
     return `<article class="pc" data-card="${f.id}">
       <a class="pc-photo" href="#/p/${f.id}?s=${sku}" aria-label="${esc(full(f))}, ${s.size}">${tag}<img src="${s.image}" alt="" loading="lazy" style="aspect-ratio:${s.ratio}"></a>
       <div class="pc-body">
-        <a class="pc-name" href="#/p/${f.id}?s=${sku}"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span></a>
+        <a class="pc-name" href="#/p/${f.id}?s=${sku}"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span><i class="psz">${s.size}</i></a>
         <div class="sizes" role="group" aria-label="${t("chooseSize")}">${chips}</div>
         <div class="buy"><div class="pr">${P(s.price)}<span class="note ${nc}">${nt}</span></div>
-          <button class="ibtn ibtn-p" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus")}</button></div>
+          <button class="ibtn ibtn-p" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus")}<span class="addtx" aria-hidden="true">${t("add")}</span></button></div>
       </div></article>`;
   }
 
@@ -888,23 +1071,47 @@ if (document.documentElement.classList.contains("app")) {
     return `<ul class="rail" data-rail data-drag aria-label="${esc(o.label || "")}">${fams.map(f => `<li>${card(f, o)}</li>`).join("")}</ul>${o.bar ? `<div class="sbar" data-sbar aria-hidden="true"><i></i></div>` : ""}`;
   }
 
-  function tiles(cls = "tiles", arrow = "arrowRight") {
-    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const [k, img] = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}"><span class="num">${String(i + 1).padStart(2, "0")}</span><img src="assets/s/${img}" alt="" loading="lazy"><span class="lbl">${catName(c)}${I(arrow)}</span></a>`; }).join("")}</div>`;
+  /* Shop By Need line patterns, ported from src/components/home/NeedMotif.tsx (640 × 640 drawing,
+     2px round-capped lines, light fills). Vehicle Care had none on the site: a new drawing in the
+     same linework (a tyre with tread, a rim with five spoke slots, speed lines and shine glints). */
+  const glint = (x, y, size) => `<path transform="translate(${x} ${y}) scale(${size / 20})" fill="currentColor" stroke="none" d="M0-20Q2-2 16 0Q2 2 0 20Q-2 2-16 0Q-2-2 0-20Z"/>`;
+  const citrus = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 100})"><circle r="100"/><circle r="92"/>${Array.from({ length: 9 }, (_, i) => `<path transform="rotate(${i * 40 + 8})" d="M-4-15Q0-6 4-15L26-76Q28-82 21-84A86 86 0 0 0-21-84Q-28-82-26-76Z" fill="currentColor" fill-opacity=".14"/>`).join("")}</g>`;
+  const MOTIF = {
+    laundry: Array.from({ length: 10 }, (_, i) => `<path transform="translate(0 ${i * 15})" d="M-30 ${140 + i * 9} C160 ${-30 + i * 6} 370 ${640 - i * 28} 685 ${192 - i * 4}"/>`).join("") + `<path d="M0 436Q130 555 320 458T665 485"/>`,
+    kitchen: citrus(147, 193, 125) + citrus(520, 422, 102) + `<circle cx="534" cy="210" r="14"/><circle cx="568" cy="174" r="6"/><circle cx="96" cy="373" r="8"/>`,
+    washroom: `<g transform="rotate(-12 320 320)">${Array.from({ length: 64 }, (_, i) => `<rect x="${i % 8 * 80}" y="${Math.floor(i / 8) * 80}" width="75" height="75" rx="10" fill="currentColor" fill-opacity="${i % 7 === 0 ? ".32" : ".04"}"/>`).join("")}</g>` + glint(103, 202, 23) + glint(537, 374, 17),
+    housekeeping: Array.from({ length: 5 }, (_, i) => `<ellipse cx="320" cy="278" rx="${328 - i * 15}" ry="${154 - i * 9}" transform="rotate(${-26 + i * 2} 320 278)"/>`).join("") + glint(139, 134, 34) + glint(181, 101, 13) + glint(583, 379, 24) + glint(567, 422, 10),
+    personal: [[88, 320, 60], [148, 176, 31], [78, 223, 13], [177, 426, 46], [525, 210, 78], [573, 334, 20], [507, 397, 36], [128, 477, 11], [501, 91, 11]].map(([x, y, r]) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="currentColor" fill-opacity=".12"/><path d="M${-r * .78} 0A${r * .78} ${r * .78} 0 0 1 0 ${-r * .78}" stroke-width="4"/></g>`).join(""),
+    vehicle: `<g transform="translate(430 372)"><circle r="176"/><circle r="160"/>${Array.from({ length: 30 }, (_, i) => `<path transform="rotate(${i * 12})" d="M0-162V-174"/>`).join("")}<circle r="108"/><circle r="26" fill="currentColor" fill-opacity=".14"/>${Array.from({ length: 5 }, (_, i) => `<path transform="rotate(${i * 72 + 18})" d="M-9-40Q0-44 9-40L20-84Q21-90 15-91A92 92 0 0 0-15-91Q-21-90-20-84Z" fill="currentColor" fill-opacity=".14"/>`).join("")}</g>`
+      + `<path d="M24 300H196"/><path d="M64 344H220"/><path d="M8 388H204"/><path d="M76 432H218"/><circle cx="96" cy="214" r="12"/><circle cx="128" cy="246" r="6"/>` + glint(150, 158, 28) + glint(214, 110, 12) + glint(604, 140, 16),
+  };
+  // The clip layer keeps the enlarged drawing from adding any overflow to its tile or card.
+  const motif = k => `<span class="mclip" aria-hidden="true"><svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">${MOTIF[k] || ""}</svg></span>`;
+
+  /* Category tiles: no product photo; the need's line pattern behind. Number, ArrowSwap and the
+     name each have their own grid cell. */
+  function tiles(cls = "tiles") {
+    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost>${motif(k)}<span class="num">${String(i + 1).padStart(2, "0")}</span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
   }
 
   /* ---------- Home ---------- */
+  /* Hero: the approved scene (panorama + separate cut-outs on its pedestals) with the copy kept
+     clear of every bottle and the arch. The cut-outs are the links; no arrow circles.
+     Price tags sit on the pedestal fronts (Version A only: Version B lists the prices below). */
   function hero(b) {
-    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 53.9, 55], ["multix", "EP01-A02", "multix-5l.webp", 66.6, 29.5], ["ozone", "EP05-A03", "ozone-15l.webp", 72.2, 42.5]];
+    // [key, sku, cut-out, pedestal-front centre x %, y % of the panorama]
+    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 52.1, 82.4], ["multix", "EP01-A02", "multix-5l.webp", 62.5, 75], ["ozone", "EP05-A03", "ozone-15l.webp", 74.9, 77.6]];
     return `<section class="hero ${b ? "hero-b" : ""}" aria-labelledby="hero-t">
-      <div class="hero-canvas" aria-hidden="false"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
-        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
-        ${stand.map(([k, sku, , x, y]) => { const { f } = bySku.get(sku); return `<a class="cue" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true">${I("arrowUpRight", "ic-s")}</a>`; }).join("")}
-      </div>
       <div class="hero-copy">
-        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]}<span>${t("heroLines")[1]}</span></h1>
+        <p class="eyebrow">${t("heroLabel")}</p>
+        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]} <span>${t("heroLines")[1]}</span></h1>
         <p class="hero-lede">${t("heroBody")}</p>
-        <div class="actions">${isPhone() ? `<a class="tlink" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a>` : `<a class="btn btn-p" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a>`}</div>
-      </div></section>`;
+        <div class="actions"><a class="btn btn-p btn-hero" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink hero-alt" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a></div>
+      </div>
+      <div class="hero-stage"><div class="hero-canvas"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
+        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size} · ${CUR} ${fmt(s.price)}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
+        ${b ? "" : stand.map(([k, sku, , x, y]) => { const { f, s } = bySku.get(sku); return `<a class="ptag ptag-${k}" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true"><span class="cur">${CUR}</span>${fmt(s.price)}</a>`; }).join("")}
+      </div></div></section>`;
   }
   function standStrip() {
     return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}<button class="btn btn-p" data-act="add" data-sku="${sku}" aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus", "ic-s")}${t("add")}</button></div></div>`; }).join("")}</section>`;
@@ -915,8 +1122,8 @@ if (document.documentElement.classList.contains("app")) {
   function needsSec() {
     const cards = t("needCards");
     return `<section class="sec" aria-labelledby="need-t"><div class="wrap sec-h"><div><h2 class="h-sec" id="need-t">${t("needs")}</h2><p class="t14 muted">${t("needsTitle")}</p></div></div>
-      <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}">
-        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${I("arrowRight", "ic-s")}</span><img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></a></li>`).join("")}</ul>
+      <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}" data-swaphost>
+        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${AS(true)}</span><span class="pic">${motif(k)}<img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></span></a></li>`).join("")}</ul>
       <div class="dots" data-dotsfor="need">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></section>`;
   }
   function logosSec() {
@@ -951,17 +1158,59 @@ if (document.documentElement.classList.contains("app")) {
     if (sh.sort === "az") list.sort((a, b) => full(a).localeCompare(full(b)));
     return list;
   }
+  /* ---------- Shop paging ----------
+     A range ("1–12 of 48"), products per page (12 / 24 / 48), products per row (phones 1-3,
+     tablets 2-4, laptops 3-5), a compact pager at the top and a full one at the bottom.
+     Remembered across visits; filtering, sorting and searching return to page 1. */
+  const PER = [12, 24, 48];
+  const DENS = { phone: [1, 2, 3], tablet: [2, 3, 4], laptop: [3, 4, 5] };
+  const devClass = () => innerWidth < 600 ? "phone" : innerWidth < 1280 ? "tablet" : "laptop";
+  const dens = () => { const c = devClass(), v = S.view.dens[c]; return DENS[c].includes(v) ? v : c === "phone" ? 2 : c === "laptop" ? 4 : innerWidth >= 1000 ? 4 : 3; };
+  function pageInfo(total) {
+    const per = S.view.per, pages = Math.max(1, Math.ceil(total / per));
+    const page = S.shop.page = Math.min(Math.max(1, S.shop.page || 1), pages);
+    return { per, total, pages, page, from: total ? (page - 1) * per + 1 : 0, to: Math.min(total, page * per) };
+  }
+  const pageNums = (page, pages) => {
+    if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+    const keep = [...new Set([1, 2, page - 1, page, page + 1, pages - 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+    return keep.flatMap((n, i) => i && n - keep[i - 1] > 1 ? ["…", n] : [n]);
+  };
+  /* Grid density icons: n columns of cells in two rows (1 = a list). */
+  const densIcon = n => { const g = 2, w = (20 - g * (n - 1)) / n; let r = ""; for (let row = 0; row < 2; row++) for (let c = 0; c < n; c++) r += `<rect x="${2 + c * (w + g)}" y="${3 + row * 10}" width="${w}" height="8" rx="1.6"/>`; return `<svg class="ic-s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${r}</svg>`; };
+  const rangeTxt = (pi, k) => t("rangeOf", { from: `<b data-roll="${k}from">${pi.from}</b>`, to: `<b data-roll="${k}to">${pi.to}</b>`, total: `<b>${pi.total}</b>` });
+  const stepBtn = (pi, d, cls = "ibtn ibtn-soft", label = false) => { const p = pi.page + d, off = p < 1 || p > pi.pages; return `<button class="${cls}" data-act="page" data-p="${p}" data-step="${d}" ${off ? "disabled" : ""} aria-label="${t(d < 0 ? "prevPageAria" : "nextPageAria")}">${d < 0 ? I("chevronLeft", "ic-s") : ""}${label ? `<span class="pg-txt">${t(d < 0 ? "prevPage" : "nextPage")}</span>` : ""}${d > 0 ? I("chevronRight", "ic-s") : ""}</button>`; };
+  function toolsHTML(pi) {
+    const d = dens(), c = devClass();
+    return `<div class="ptools" data-ptools>
+      <p class="range" tabindex="-1" aria-live="polite">${rangeTxt(pi, "t")}</p>
+      <label class="perpage">${I("chevronDown", "ic-s")}<select data-per aria-label="${t("perPage")}">${PER.map(n => `<option value="${n}" ${n === pi.per ? "selected" : ""}>${t("nPerPage", { n })}</option>`).join("")}</select></label>
+      <div class="seg" role="group" aria-label="${t("perRow")}" data-glide="dens"><span class="glide" aria-hidden="true"></span>${DENS[c].map(n => `<button data-act="dens" data-n="${n}" aria-pressed="${n === d}" aria-label="${t("nPerRow", { n })}">${densIcon(n)}</button>`).join("")}</div>
+      ${pi.pages > 1 ? `<div class="pmini" role="group" aria-label="${t("pages")}">${stepBtn(pi, -1)}<span class="pm-t" aria-label="${t("page", { n: pi.page })} / ${pi.pages}"><span class="pm-w" aria-hidden="true">${t("page", { n: "" }).trim()} </span><b data-roll="mpage" aria-hidden="true">${pi.page}</b><span aria-hidden="true"> / ${pi.pages}</span></span>${stepBtn(pi, 1)}</div>` : ""}
+    </div>`;
+  }
+  function pagerHTML(pi) {
+    if (pi.pages <= 1) return `<div data-pager></div>`;
+    return `<nav class="pager" data-pager aria-label="${t("pages")}">
+      ${stepBtn(pi, -1, "pg-step", true)}
+      <div class="pg-nums" data-glide="pages"><span class="glide" aria-hidden="true"></span>${pageNums(pi.page, pi.pages).map(n => n === "…" ? `<span class="pg-gap" aria-hidden="true">…</span>` : `<button data-act="page" data-p="${n}" ${n === pi.page ? 'aria-current="page"' : ""} aria-label="${t("page", { n })}">${n}</button>`).join("")}</div>
+      ${stepBtn(pi, 1, "pg-step", true)}
+      <p class="pg-sum">${rangeTxt(pi, "b")}</p></nav>`;
+  }
+  function cardsHTML(list, pi) {
+    const sh = S.shop, grouped = sh.sort === "best" && !sh.q, shown = list.slice(pi.from - 1, pi.to);
+    // Grouped order: every page opens with the name of the group it starts in.
+    return shown.map((f, i) => ((grouped && (i === 0 || shown[i - 1].bestSeller !== f.bestSeller)) ? `<p class="gsplit">${t(f.bestSeller ? "bestSellers" : "moreProducts")}</p>` : "") + card(f, { badge: !grouped })).join("");
+  }
+  const shopHash = () => { const q = new URLSearchParams(); const sh = S.shop; if (sh.cat) q.set("cat", sh.cat); if (sh.q) q.set("q", sh.q); if (sh.brands.length === 1) q.set("brand", sh.brands[0]); if (sh.page > 1) q.set("page", sh.page); const s = q.toString(); return `#/shop${s ? "?" + s : ""}`; };
+
   function shopScreen() {
-    const sh = S.shop, list = shopList(), shown = list.slice(0, sh.limit), nFilters = sh.brands.length + (sh.sort !== "best" ? 1 : 0);
+    const sh = S.shop, list = shopList(), nFilters = sh.brands.length + (sh.sort !== "best" ? 1 : 0);
     const title = sh.q ? t("resultsFor", { q: esc(sh.q) }) : sh.cat ? catName(sh.cat) : t("allProducts");
-    const grouped = sh.sort === "best" && !sh.q;
-    let cards = "";
-    if (!list.length) cards = `<div class="empty" style="grid-column:1/-1"><span class="ic-big">${I("search")}</span><h2 class="h-sec">${t("emptyTitle", { q: esc(sh.q) })}</h2><p class="muted">${t("emptyBody")}</p><a class="btn btn-p" href="#/shop" data-act="clearq">${t("emptyCta")}</a></div>`;
-    else shown.forEach((f, i) => {
-      if (grouped && i === 0 && f.bestSeller) cards += `<p class="gsplit">${t("bestSellers")}</p>`;
-      if (grouped && !f.bestSeller && i > 0 && shown[i - 1].bestSeller) cards += `<p class="gsplit">${t("moreProducts")}</p>`;
-      cards += card(f, { badge: !grouped });
-    });
+    const pi = pageInfo(list.length), d = dens();
+    const results = !list.length
+      ? `<div class="empty"><span class="ic-big">${I("search")}</span><h2 class="h-sec">${t("emptyTitle", { q: esc(sh.q) })}</h2><p class="muted">${t("emptyBody")}</p><a class="btn btn-p" href="#/shop" data-act="clearq">${t("emptyCta")}</a></div>`
+      : `${toolsHTML(pi)}<div class="grid d${d}" style="--cols:${d}" data-grid>${cardsHTML(list, pi)}</div>${pagerHTML(pi)}`;
     // Wide tablets: categories live in the header bar, so the sidebar only refines (sort, brand).
     const brandsHere = D.brands.filter(b => FAMS.some(f => f.brand === b.slug && inCat(f, sh.cat)));
     const side = `<aside class="side"><h3>${t("sortLabel")}</h3>${Object.entries(t("sorts")).map(([k, v]) => `<button data-act="sort" data-s="${k}" aria-pressed="${sh.sort === k}">${v}</button>`).join("")}
@@ -972,9 +1221,110 @@ if (document.documentElement.classList.contains("app")) {
       <div class="stb wide-hide">${sh.q ? `<button class="qchip" data-act="clearq">${esc(sh.q)}${I("close", "ic-s")}<span class="vh">${t("clearSearch")}</span></button>` : ""}
         <div class="cats" data-drag role="group" aria-label="${t("category")}">${[null, ...CAT_ORDER].map(c => `<button class="pill" data-act="cat" data-c="${c || ""}" aria-pressed="${(sh.cat || null) === c}"><span>${c ? catName(c) : t("allProducts")}</span></button>`).join("")}</div>
         <button class="fbtn" data-act="open" data-ov="filter" aria-label="${t("filters")}">${I("sliders", "ic-s")}${t("filter")}${nFilters ? `<span class="badge">${nFilters}</span>` : ""}</button></div>
-      <div class="shop-layout">${side}<div class="wrap"><div class="grid">${cards}</div>
-      ${list.length > shown.length ? `<div class="more"><button class="btn btn-s" data-act="more">${t("more", { count: list.length - shown.length })}</button></div>` : ""}</div></div>
+      <div class="shop-layout">${side}<div class="wrap results" data-results>${results}</div></div>
       ${footer()}</main>`;
+  }
+
+  /* Paging and density changes update only the results, so they can move instead of popping:
+     the range numbers roll, the cards cross-slide in the direction of travel (page) or reflow
+     from where they were (density, per page), and the selection pills glide. */
+  const EASE = "cubic-bezier(.22,.75,.24,1)";
+  function updateResults(kind, dir = 1, from = null) {
+    const res = root.querySelector("[data-results]"), grid = res?.querySelector("[data-grid]");
+    if (!grid) return render(true);
+    const list = shopList(), pi = pageInfo(list.length), d = dens();
+    // Before: numbers, pill positions, card positions, and where focus was.
+    const rolls = new Map([...res.querySelectorAll("[data-roll]")].map(el => [el.dataset.roll, { v: el.textContent, w: el.getBoundingClientRect().width }]));
+    const pills = new Map([...res.querySelectorAll("[data-glide]")].map(c => [c.dataset.glide, c.querySelector(".glide")?._at]));
+    const rects = new Map([...grid.querySelectorAll("[data-card]")].map(el => [el.dataset.card, el.getBoundingClientRect()]));
+    const focus = document.activeElement?.closest?.("[data-results] [data-act], [data-per]");
+    const focusKey = focus && (focus.matches("[data-per]") ? "[data-per]" : focus.dataset.step ? `${focus.closest(".pager") ? ".pager" : ".pmini"} [data-step="${focus.dataset.step}"]` : `[data-act="${focus.dataset.act}"][data-n="${focus.dataset.n}"]`);
+    let ghost = null;
+    if (kind === "page" && !S.reduce) {
+      const gr = grid.getBoundingClientRect(), hr = res.getBoundingClientRect();
+      ghost = grid.cloneNode(true); ghost.removeAttribute("data-grid"); ghost.classList.add("ghost"); ghost.inert = true; ghost.setAttribute("aria-hidden", "true");
+      Object.assign(ghost.style, { position: "absolute", left: gr.left - hr.left + "px", top: gr.top - hr.top + "px", width: gr.width + "px", margin: 0 });
+    }
+    // Write the new state.
+    res.querySelector("[data-ptools]").outerHTML = toolsHTML(pi);
+    grid.className = `grid d${d}`; grid.style.setProperty("--cols", d);
+    if (kind !== "dens") grid.innerHTML = cardsHTML(list, pi);
+    res.querySelector("[data-pager]").outerHTML = pagerHTML(pi);
+    if (ghost) res.append(ghost);
+    history.replaceState(null, "", shopHash());
+    // Paging from below the fold: bring the top of the results into view (instantly, then animate).
+    const tools = res.querySelector("[data-ptools]");
+    if (kind === "page" && tools.getBoundingClientRect().top < stickyTop()) tools.scrollIntoView({ block: "start", behavior: "instant" });
+    // After: animate.
+    rollNumbers(res, rolls);
+    placePills(res, pills);
+    const cards = [...grid.children];
+    if (S.reduce) grid.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
+    else if (kind === "page") {
+      ghost.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-dir * 48}px)`, opacity: 0 }], { duration: 300, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }).onfinish = () => ghost.remove();
+      cards.forEach((c, i) => c.animate([{ transform: `translateX(${dir * 56}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, delay: 60 + Math.min(i, 8) * 30, easing: EASE, fill: "backwards" }));
+    } else reflow(cards, rects);
+    if (from === "bottom") res.querySelector(".range")?.focus({ preventScroll: true });
+    else if (focusKey) (res.querySelector(`${focusKey}:not([disabled])`) || res.querySelector('.pager [aria-current="page"]'))?.focus({ preventScroll: true });
+    tell();
+  }
+  /* Cards move from where they were to where they are (FLIP); new ones rise in. */
+  function reflow(cards, rects) {
+    const vh = innerHeight;
+    cards.forEach((el, i) => {
+      const b = rects.get(el.dataset.card), a = el.getBoundingClientRect();
+      if (!el.dataset.card) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" }); return; }
+      if (!b) { el.animate([{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, delay: Math.min(i, 10) * 24, easing: EASE, fill: "backwards" }); return; }
+      if ((a.bottom < 0 && b.bottom < 0) || (a.top > vh && b.top > vh)) return;
+      const dx = b.left - a.left, dy = b.top - a.top, sx = b.width / a.width, sy = b.height / a.height;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) return;
+      el.animate([{ transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }, { transformOrigin: "0 0", transform: "none" }], { duration: 480, easing: EASE });
+    });
+  }
+  /* A changed number rolls: the old one leaves upwards as the new one arrives from below (or the
+     other way when the number goes down). Reduced motion: a quick fade. */
+  function rollNumbers(scope, before) {
+    scope.querySelectorAll("[data-roll]").forEach(el => {
+      const old = before.get(el.dataset.roll), now = el.textContent;
+      if (!old || old.v === now) return;
+      if (S.reduce) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" }); return; }
+      const up = +now > +old.v ? 1 : -1, w = el.getBoundingClientRect().width;
+      el.classList.add("rolling");
+      el.innerHTML = `<span>${now}</span><span class="r-old" aria-hidden="true">${old.v}</span>`;
+      const [n, o] = el.children, opt = { duration: 460, easing: EASE };
+      el.animate([{ minWidth: old.w + "px" }, { minWidth: w + "px" }], opt);
+      o.animate([{ transform: "none", opacity: 1 }, { transform: `translateY(${-up * 100}%)`, opacity: 0 }], { ...opt, fill: "forwards" });
+      n.animate([{ transform: `translateY(${up * 100}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], opt).onfinish = () => { el.textContent = now; el.classList.remove("rolling"); };
+    });
+  }
+  /* The highlight pill under the chosen density and the current page glides to its new place. */
+  function placePills(scope, before) {
+    scope.querySelectorAll("[data-glide]").forEach(c => {
+      const p = c.querySelector(".glide"), on = c.querySelector('[aria-pressed="true"], [aria-current="page"]');
+      if (!p) return; if (!on) { p.hidden = true; return; }
+      const at = { x: on.offsetLeft, w: on.offsetWidth }, b = before?.get(c.dataset.glide);
+      p._at = at; p.hidden = false;
+      Object.assign(p.style, { transform: `translateX(${at.x}px)`, width: at.w + "px" });
+      if (b && !S.reduce && (b.x !== at.x || b.w !== at.w)) p.animate([{ transform: `translateX(${b.x}px)`, width: b.w + "px" }, { transform: `translateX(${at.x}px)`, width: at.w + "px" }], { duration: 380, easing: EASE });
+    });
+  }
+  /* Height of the bars stuck to the top of the screen, so scrolled-to content sits below them. */
+  const stickyTop = () => [...document.querySelectorAll(".hdr, .catnav, .stb")].reduce((m, el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return cs.display !== "none" && cs.position === "sticky" && r.bottom > 0 ? Math.max(m, r.bottom) : m; }, 0) + 8;
+  function goPage(p, el) {
+    const pi = pageInfo(shopList().length); p = Math.max(1, Math.min(pi.pages, p));
+    if (p === pi.page) return;
+    const dir = p > pi.page ? 1 : -1; S.shop.page = p;
+    updateResults("page", dir, el?.closest(".pager") ? "bottom" : "top");
+  }
+  function setPer(n) {
+    if (!PER.includes(n) || n === S.view.per) return;
+    const first = (S.shop.page - 1) * S.view.per + 1; // keep the first product on screen in view
+    S.view.per = n; S.shop.page = Math.ceil(first / n); persist();
+    updateResults("per");
+  }
+  function setDens(n) {
+    const c = devClass(); if (!DENS[c].includes(n) || n === dens()) return;
+    S.view.dens[c] = n; persist(); updateResults("dens");
   }
 
   /* ---------- Product page ---------- */
@@ -1065,7 +1415,7 @@ if (document.documentElement.classList.contains("app")) {
       <h2 class="h-sec" style="margin:20px 0 4px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
       <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${P(z?.fee || 0)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (z?.fee || 0))}</div></div></section>`;
     const fee = z ? z.fee : null;
-    const action = step === 1 ? t("toDelivery") : step === 2 ? t("toPayment") : t("placeOrder", { total: "TSh " + fmt(cartTotal() + (fee || 0)) });
+    const action = step === 1 ? t("toDelivery") : step === 2 ? t("toPayment") : t("placeOrder", { total: `${CUR} ${fmt(cartTotal() + (fee || 0))}` });
     const aside = `<aside class="co-aside panel" style="padding:16px"><h2 class="h-sec" style="margin-bottom:8px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><img src="${s.image}" alt="" style="width:40px;height:48px;object-fit:contain"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
       <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${fee == null ? `<span class="muted t14">${t("calculated")}</span>` : P(fee)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (fee || 0))}</div></div>
       <button class="btn btn-p btn-block" data-act="conext" style="margin-top:16px">${action}</button></aside>`;
@@ -1134,19 +1484,25 @@ if (document.documentElement.classList.contains("app")) {
         <div class="sh-b" data-sres>${q ? (res.length ? res.slice(0, 8).map(row).join("") + `<button class="btn btn-s btn-block" style="margin-top:14px" data-act="sall">${t(res.length === 1 ? "seeOne" : "seeAll", { count: res.length })}</button>` : `<div class="empty" style="padding:32px 8px"><h2 class="h-sec">${t("none", { q: esc(S.search) })}</h2><p class="muted">${t("emptyBody")}</p></div>`)
           : `<span class="sk">${t("popular")}</span>${popular.map(row).join("")}<span class="sk">${t("byCategory")}</span>${tiles("mtiles")}`}</div></div>`;
     }
-    if (o === "menu") return `<div class="scrim" data-act="close"></div><div class="sheet side-panel pop" role="dialog" aria-modal="true" aria-label="${t("menu")}"><div class="grab"></div>
-      <div class="sh-h">${logo()}<span style="flex:1"></span><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
-      <div class="sh-b"><button class="hsearch" style="width:100%;margin-bottom:14px" data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
-        <span class="sk">${t("byCategory")}</span>${tiles("mtiles", "arrowUpRight")}
-        <nav class="mlist" style="margin-top:12px"><a href="#/shop" data-act="close">${I("store")}${t("allProducts")}${I("chevronRight", "ic-s end")}</a><a href="#/track" data-act="close">${I("truck")}${t("trackOrder")}${I("chevronRight", "ic-s end")}</a><a href="#/contact" data-act="close">${I("message")}${t("contactUs")}${I("chevronRight", "ic-s end")}</a>
-        <button data-act="open" data-ov="lang">${I("globe")}${t("language")}<span class="end">${t("langName")}${I("chevronRight", "ic-s")}</span></button></nav>
-        <p class="mnote">${t("announcements")[1]}</p></div></div>`;
+    /* Menu and cart: the desktop side drawer (src/components/ui/SlideOver.tsx), from the right on
+       every device: blue then green colour panels, then the drawer, then its contents in a stagger.
+       [data-di] marks the staggered items; --i is their order, capped at 6 as on the site. */
+    const di = (() => { let n = 0; return () => `data-di style="--i:${Math.min(n++, 6)}"`; })();
+    const drawer = (label, inner) => `<div class="scrim dscrim" data-act="close"></div>${S.reduce ? "" : `<div class="dlayer dl-blue" aria-hidden="true"></div><div class="dlayer dl-green" aria-hidden="true"></div>`}<div class="drawer" role="dialog" aria-modal="true" aria-label="${label}" data-swipe>${inner}</div>`;
+    const closeBtn = `<button class="ibtn ibtn-soft dclose" data-act="close" aria-label="${t("close")}">${I("close")}</button>`;
+    if (o === "menu") return drawer(t("menu"), `
+      <div class="sh-h">${logo()}<span style="flex:1"></span>${closeBtn}</div>
+      <div class="sh-b"><button class="hsearch" ${di()} data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
+        <span class="sk" ${di()}>${t("byCategory")}</span><div ${di()}>${tiles("mtiles")}</div>
+        <nav class="mlist"><a href="#/shop" data-act="close" ${di()}>${I("store")}${t("allProducts")}${I("chevronRight", "ic-s end")}</a><a href="#/track" data-act="close" ${di()}>${I("truck")}${t("trackOrder")}${I("chevronRight", "ic-s end")}</a><a href="#/contact" data-act="close" ${di()}>${I("message")}${t("contactUs")}${I("chevronRight", "ic-s end")}</a>
+        <button data-act="open" data-ov="lang" ${di()}>${I("globe")}${t("language")}<span class="end">${t("langName")}${I("chevronRight", "ic-s")}</span></button></nav>
+        <p class="mnote" ${di()}>${t("announcements")[1]}</p></div>`);
     if (o === "cart") {
       const n = cartCount();
-      return `<div class="scrim" data-act="close"></div><div class="sheet side-panel" role="dialog" aria-modal="true" aria-label="${t("yourCart")}"><div class="grab"></div>
-        <div class="sh-h"><h2 class="h-sec">${t("yourCart")} <span class="t14 muted" style="font-family:var(--sans);font-weight:400">${t(n === 1 ? "itemsOne" : "itemsMany", { count: n })}</span></h2><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
-        <div class="sh-b" style="padding-top:0">${n ? S.cart.map(line).join("") : emptyCart()}</div>
-        ${n ? `<div class="sh-f" style="flex-direction:column;gap:6px"><div class="sum"><div><span class="w6">${t("subtotal")}</span>${P(cartTotal())}</div></div><p class="t14 muted">${t("feeNote")}</p><a class="btn btn-p btn-block" href="#/checkout/1" data-act="close">${t("checkout")}${I("arrowRight", "ic-s")}</a><a class="tlink" style="justify-content:center" href="#/cart" data-act="close">${t("viewFullCart")}</a></div>` : ""}</div>`;
+      return drawer(t("yourCart"), `
+        <div class="sh-h"><h2 class="h-sec">${t("yourCart")} <span class="t14 muted" style="font-family:var(--sans);font-weight:400">${t(n === 1 ? "itemsOne" : "itemsMany", { count: n })}</span></h2>${closeBtn}</div>
+        <div class="sh-b" style="padding-top:0">${n ? S.cart.map(l => line(l).replace('<div class="line"', `<div class="line" ${di()}`)).join("") : `<div ${di()}>${emptyCart()}</div>`}</div>
+        ${n ? `<div class="sh-f" style="flex-direction:column;gap:6px"><div class="cfoot" data-di style="--i:${Math.min(S.cart.length, 6)}"><div class="sum"><div><span class="w6">${t("subtotal")}</span>${P(cartTotal())}</div></div><p class="t14 muted">${t("feeNote")}</p><a class="btn btn-p btn-block" href="#/checkout/1" data-act="close">${t("checkout")}${I("arrowRight", "ic-s")}</a><a class="tlink" style="justify-content:center" href="#/cart" data-act="close">${t("viewFullCart")}</a></div></div>` : ""}`);
     }
     if (o === "filter") {
       const d = S.draft, n = shopList(d).length;
@@ -1208,6 +1564,7 @@ if (document.documentElement.classList.contains("app")) {
     const add = root.querySelector("[data-addrow]"), bar = root.querySelector("[data-pbar]");
     if (add && bar) { pbarObs = new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", !show); bar.querySelector("button").tabIndex = show ? 0 : -1; }); pbarObs.observe(add); }
     document.querySelectorAll("[data-drag]").forEach(dragScroll);
+    placePills(root);
   }
   function refreshPdp() { S.ovData.keepSel = true; render(true); S.ovData.keepSel = false; }
 
@@ -1239,9 +1596,11 @@ if (document.documentElement.classList.contains("app")) {
     if (name === "filter") { S.draft = JSON.parse(JSON.stringify(S.shop)); S.allBrands = false; }
     if (name === "search") S.search = S.shop.q && S.route.name === "shop" ? S.shop.q : "";
     opener = from || document.activeElement; S.ov = name; lock(true);
-    ovRoot.innerHTML = `<div class="ov">${ovHTML()}</div>`;
+    ovRoot.innerHTML = `<div class="ov${isDrawer(name) ? " ov-drawer" : ""}">${ovHTML()}</div>`;
     const ov = ovRoot.firstElementChild;
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add("open")));
+    // After the opening has played, updates (a quantity change in the cart) must not replay the stagger.
+    clearTimeout(ov._settle); ov._settle = setTimeout(() => ov.classList.add("settled"), S.reduce ? 200 : 1500);
     setTimeout(() => {
       const box = ov.querySelector("[role=dialog]");
       const target = ov.querySelector("[data-search]") || box;
@@ -1256,12 +1615,14 @@ if (document.documentElement.classList.contains("app")) {
     const body = ov.querySelector(".sh-b"), y = body?.scrollTop || 0;
     ov.innerHTML = ovHTML(); const b2 = ov.querySelector(".sh-b"); if (b2) b2.scrollTop = y;
   }
+  const isDrawer = name => name === "menu" || name === "cart";
   function closeOv(instant) {
     const ov = ovRoot.firstElementChild; const was = S.ov; S.ov = null;
     if (!ov) { lock(false); return; }
     ov.classList.remove("open");
-    const done = () => { if (!S.ov) { ovRoot.innerHTML = ""; lock(false); } };
-    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : 250);
+    const done = () => { if (!S.ov && ovRoot.firstElementChild === ov) { ovRoot.innerHTML = ""; lock(false); } };
+    // Drawer leave: 420ms accelerating (globals.css .slide-over-panel); other panels 240ms.
+    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : isDrawer(was) ? 440 : 250);
     if (!instant) { opener?.focus?.({ preventScroll: true }); tell(); }
     return was;
   }
@@ -1280,7 +1641,7 @@ if (document.documentElement.classList.contains("app")) {
     if (S.ov) closeOv(true), lock(false);
     const prev = S.route.name;
     S.route = r;
-    if (r.name === "shop") { const fresh = prev !== "shop"; S.shop.cat = r.q.cat || null; S.shop.brands = r.q.brand ? [r.q.brand] : []; S.shop.q = r.q.q || ""; S.shop.limit = 24; if (fresh) S.shop.sort = "best"; }
+    if (r.name === "shop") { const fresh = prev !== "shop"; S.shop.cat = r.q.cat || null; S.shop.brands = r.q.brand ? [r.q.brand] : []; S.shop.q = r.q.q || ""; S.shop.page = Math.max(1, parseInt(r.q.page, 10) || 1); if (fresh) S.shop.sort = "best"; }
     if (r.name === "checkout") { S.co.step = Math.min(3, Math.max(1, +r.id || 1)); if (!S.cart.length) seedCart(); }
     if (r.name === "p") S.pdpQty = 1;
     if (r.name === "track" && r.q.no) { S.track.no = r.q.no; S.track.shown = true; }
@@ -1296,9 +1657,10 @@ if (document.documentElement.classList.contains("app")) {
     const a = e.target.closest("a[href^='#']");
     const el = e.target.closest("[data-act]");
     if (a && a.getAttribute("href") === "#categories") { e.preventDefault(); document.getElementById("categories")?.scrollIntoView({ behavior: S.reduce ? "instant" : "smooth" }); return; }
-    if (!el) { if (a && S.ov) { closeOv(true); lock(false); } return; }
+    // A link inside a drawer: the drawer slides away while the page changes behind it.
+    if (!el) { if (a && S.ov) { if (isDrawer(S.ov)) closeOv(); else { closeOv(true); lock(false); } } return; }
     const act = el.dataset.act, d = el.dataset;
-    if (act === "close") { if (a) { closeOv(true); lock(false); return; } e.preventDefault(); closeOv(); return; }
+    if (act === "close") { if (a) { if (isDrawer(S.ov)) closeOv(); else { closeOv(true); lock(false); } return; } e.preventDefault(); closeOv(); return; }
     e.preventDefault();
     switch (act) {
       case "open": openOv(d.ov, el); break;
@@ -1310,16 +1672,17 @@ if (document.documentElement.classList.contains("app")) {
       case "lang": setLang(d.l); break;
       case "pick": { closeOv(true); lock(false); setLang(d.l); break; }
       case "cat": go(`#/shop${d.c ? `?cat=${d.c}` : ""}`); break;
-      case "sort": S.shop.sort = d.s; render(true); break;
-      case "sbrand": { const b = S.shop.brands; S.shop.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; S.shop.limit = 24; render(true); break; }
-      case "more": S.shop.limit += 24; render(true); break;
+      case "sort": S.shop.sort = d.s; S.shop.page = 1; render(true); break;
+      case "sbrand": { const b = S.shop.brands; S.shop.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; S.shop.page = 1; history.replaceState(null, "", shopHash()); render(true); break; }
+      case "page": goPage(+d.p, el); break;
+      case "dens": setDens(+d.n); break;
       case "clearq": go("#/shop"); break;
       case "dcat": S.draft.cat = d.c || null; S.draft.brands = []; refreshOv(); break;
       case "dsort": S.draft.sort = d.s; refreshOv(); break;
       case "dbrand": { const b = S.draft.brands; S.draft.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; refreshOv(); break; }
       case "allbrands": S.allBrands = true; refreshOv(); break;
       case "dclear": S.draft = { ...S.draft, cat: null, brands: [], sort: "best" }; refreshOv(); break;
-      case "dapply": { S.shop = { ...S.draft, limit: 24 }; closeOv(true); lock(false); history.replaceState(null, "", `#/shop${S.shop.cat ? `?cat=${S.shop.cat}` : ""}`); S.route = parse(); render(); break; }
+      case "dapply": { S.shop = { ...S.draft, page: 1 }; closeOv(true); lock(false); history.replaceState(null, "", shopHash()); S.route = parse(); render(); break; }
       case "sclear": S.search = ""; refreshOv(); document.querySelector("[data-search]")?.focus(); break;
       case "sall": { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); break; }
       case "acc": S.open[d.k] = !S.open[d.k]; { const btn = el, body = btn.nextElementSibling; btn.setAttribute("aria-expanded", S.open[d.k]); body.hidden = !S.open[d.k]; } break;
@@ -1337,6 +1700,7 @@ if (document.documentElement.classList.contains("app")) {
       case "report": S.reportSent = true; render(true); break;
     }
   });
+  document.addEventListener("change", e => { if (e.target.matches("[data-per]")) setPer(+e.target.value); });
   document.addEventListener("input", e => {
     const el = e.target;
     if (el.matches("[data-search]")) { S.search = el.value; const pos = el.selectionStart; refreshOv(); const n = document.querySelector("[data-search]"); n.focus(); n.setSelectionRange(pos, pos); }
@@ -1347,6 +1711,19 @@ if (document.documentElement.classList.contains("app")) {
     if (e.key === "Escape" && S.ov) { e.preventDefault(); closeOv(); }
     if (e.key === "Enter" && e.target.matches("[data-search]") && S.search.trim()) { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); }
     if (e.key === "Tab" && S.ov) { const box = ovRoot.querySelector("[role=dialog]"); if (!box) return; const f = [...box.querySelectorAll("button, a, input, textarea")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
+  });
+  // Drawers follow a rightward swipe and close past 80px (as useSwipeClose on the site); otherwise spring back.
+  let sw = null;
+  document.addEventListener("touchstart", e => { const d = e.target.closest?.("[data-swipe]"); if (!d || !S.ov || S.reduce) return; const p = e.touches[0]; sw = { d, x: p.clientX, y: p.clientY, dx: 0, on: false }; }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (!sw) return; const p = e.touches[0], dx = p.clientX - sw.x, dy = p.clientY - sw.y;
+    if (!sw.on) { if (dx > 10 && dx > Math.abs(dy) * 1.4) sw.on = true; else if (Math.abs(dy) > 10 || dx < -10) { sw = null; return; } }
+    if (sw.on) { sw.dx = Math.max(0, dx); sw.d.style.transition = "none"; sw.d.style.transform = `translateX(${sw.dx}px)`; }
+  }, { passive: true });
+  document.addEventListener("touchend", () => {
+    if (!sw) return; const { d, dx, on } = sw; sw = null; if (!on) return;
+    if (dx > 80) { d.style.transition = ""; d.style.transform = ""; closeOv(); return; }
+    d.style.transition = "transform 240ms cubic-bezier(.2,.8,.2,1)"; d.style.transform = ""; setTimeout(() => { d.style.transition = ""; }, 260);
   });
   // Touches on the dimmed page are absorbed, so the page behind cannot scroll.
   document.addEventListener("touchmove", e => { if (S.ov && !e.target.closest(".sh-b, .zi, [data-drag]")) e.preventDefault(); }, { passive: false });
@@ -1395,6 +1772,46 @@ if (document.documentElement.classList.contains("app")) {
     el.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
 
+  /* ArrowSwap motion. Plays once, forward only, 620ms, cubic-bezier(.45,0,.2,1).
+     Never on leave or on load, and it cannot restart while it plays.
+     Mouse or pen: only a real move into the arrow's own area (arrow + 9px), held for 80ms.
+     Touch: once per tap on the tile (a touch that turns into a scroll does nothing).
+     Keyboard: once when the tile receives visible focus. Reduced motion: no movement. */
+  const SWAP = { ms: 620, ease: "cubic-bezier(.45,0,.2,1)", intent: 80 };
+  function playSwap(el) {
+    if (!el || !el.isConnected || el.dataset.playing || S.reduce) return;
+    const g = el.querySelector("g"); if (!g?.animate) return;
+    el.dataset.playing = "1";
+    (window.__swaps ||= []).push({ at: Math.round(performance.now()), label: el.closest("[data-swaphost]")?.textContent.trim() }); // read by tools/motion.mjs
+    const to = el.classList.contains("h") ? "translate(24px, 0px)" : "translate(24px, -24px)";
+    const a = g.animate([{ transform: "translate(0px, 0px)" }, { transform: to }], { duration: SWAP.ms, easing: SWAP.ease });
+    const done = () => { delete el.dataset.playing; el.dataset.plays = (+el.dataset.plays || 0) + 1; };
+    a.onfinish = done; a.oncancel = done;
+  }
+  let hoverSwap = null, hoverT = 0, tap = null;
+  document.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") {
+      if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) { clearTimeout(tap.t); tap = null; }
+      return;
+    }
+    // Content scrolling or re-rendering under a still pointer sends moves with no movement: not a hover.
+    if (!e.movementX && !e.movementY) return;
+    const hit = e.target.closest?.("[data-swap]") || null;
+    if (hit === hoverSwap) return;
+    clearTimeout(hoverT); hoverSwap = hit;
+    if (hit) hoverT = setTimeout(() => { if (hoverSwap === hit) playSwap(hit); }, SWAP.intent);
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { clearTimeout(hoverT); hoverSwap = null; });
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "touch") return;
+    const el = e.target.closest?.("[data-swaphost]")?.querySelector("[data-swap]"); if (!el) return;
+    tap = { el, x: e.clientX, y: e.clientY, played: false };
+    tap.t = setTimeout(() => { if (tap?.el === el) { tap.played = true; playSwap(el); } }, SWAP.intent);
+  }, { passive: true });
+  document.addEventListener("pointerup", e => { if (e.pointerType === "touch" && tap) { clearTimeout(tap.t); if (!tap.played) playSwap(tap.el); tap = null; } });
+  document.addEventListener("pointercancel", () => { if (tap) { clearTimeout(tap.t); tap = null; } });
+  document.addEventListener("focusin", e => { const host = e.target.closest?.("[data-swaphost]"); if (host && host.matches(":focus-visible")) playSwap(host.querySelector("[data-swap]")); });
+
   /* Header gets out of the way while browsing on phones; returns on the way up. */
   addEventListener("scroll", () => {
     const y = scrollY, dy = y - lastY; lastY = y;
@@ -1441,6 +1858,7 @@ if (document.documentElement.classList.contains("app")) {
     { id: "390x844", w: 390, h: 844, label: "iPhone", kind: "phone" },
     { id: "820x1180", w: 820, h: 1180, label: "Tablet", kind: "tablet" },
     { id: "1180x820", w: 1180, h: 820, label: "Tablet sideways", kind: "tablet" },
+    { id: "1440x900", w: 1440, h: 900, label: "Laptop", kind: "laptop" },
     { id: "320x568", w: 320, h: 568, label: "Small phone", kind: "phone", extra: true },
     { id: "430x932", w: 430, h: 932, label: "Large phone", kind: "phone", extra: true },
   ];
@@ -1451,13 +1869,13 @@ if (document.documentElement.classList.contains("app")) {
     ["After", [["track", "Track order"], ["contact", "Contact"]]],
   ];
   const NOTES = {
-    home: ["Real products with prices and Add buttons on the first screen. Today the first product card is 4.9 screens down.", "The approved blue showroom stays, compact; its three products open their pages.", "Curated Shelf next, then the picture categories from the 404 page, then Shop By Need as a swipeable row that never holds the scroll.", "Closing banner removed; the footer is the only dark band. 3.9 screens long instead of 7.9 (iPhone).", "Use “Home top section” to compare Version B: buy straight from the stand."],
-    shop: ["One card per product: 48 cards instead of 95. Sizes are inside the card; tap one and the photo, price and stock note change.", "About 2.5 rows visible while browsing: the header slides away, leaving the category row and the bottom bar (about 13% of the screen).", "No badge on every card: best sellers are a group at the top instead.", "Stock notes sit in a fixed slot, so every price and Add button lines up."],
+    home: ["New hero: the blue showroom wall continues above the stand, so the headline and the bright blue Shop All Products button never meet a bottle or the arch. No arrow circles: tap a bottle, or its small price tag on the pedestal.", "Curated Shelf next. Then the category tiles: no product photos, the Shop By Need line pattern behind each one, and the site's arrow, which plays once, slowly, when you hover the arrow itself (or tap the tile).", "Shop By Need is a swipeable row with the desktop line patterns behind the products.", "Closing banner removed; the footer is the only dark band. Prices are in TZS.", "Use “Home top section” to compare Version B: the same hero, with the stand's prices and Add buttons right under it."],
+    shop: ["Pages instead of “Show More”: “1–12 of 48” at the top (the numbers roll), a compact pager beside it and the full pager at the bottom. The cards slide in the direction you go and the page pill glides.", "Choose 12, 24 or 48 per page, and how many per row: 1, 2 or 3 on phones, 2-4 on tablets, 3-5 on the Laptop 1440×900. Both choices are remembered.", "Filtering, sorting or searching goes back to page 1.", "One card per product, sizes inside; names wrap instead of being cut off; prices and Add buttons line up."],
     filter: ["Category first, then sort, then brand (8 shown, then “Show All Brands”).", "One button says how many products match before you apply."],
     product: ["Large photo; swipe to see each size (each size has its own photo).", "Price shown once; sizes; quantity; one Add To Cart.", "The bottom bar appears only after the Add button scrolls away, and shows this product's price, never the basket total.", "Internal item code removed. Delivery, payment and returns in plain rows."],
-    search: ["Popular products with photos, prices and Add.", "Category picture tiles.", "Live results as you type, with “See All” to open them in the shop."],
-    menu: ["Categories first as picture tiles, with the approved up-right arrows.", "Then Track Order, Contact and Language. On phones the language switch lives only here and opens the centred language pop-up.", "No empty half: the menu is as tall as its content."],
-    drawer: ["Compact lines: photo, name, size and unit price; stepper and line total.", "One remove control (the bin replaces − at quantity 1).", "One Checkout button; the delivery-fee note under the subtotal."],
+    search: ["Popular products with photos, prices and Add.", "Category tiles with the line patterns and the arrow that plays once.", "Live results as you type, with “See All” to open them in the shop."],
+    menu: ["The desktop side drawer, from the right on every device: a blue panel, then green, then the menu, with its contents rising in turn. Closing slides it away.", "On phones a dimmed sliver of the page stays visible: tap it, or swipe the menu to the right, to close. The page behind never scrolls.", "Category tiles first (no photos, line patterns, the arrow that plays once), then Track Order, Contact and Language."],
+    drawer: ["The same side drawer as the menu, from the right, with the dimmed sliver on phones.", "Compact lines: photo, name, size and unit price; stepper and line total. On the smallest phone the stepper and total get their own row.", "One remove control (the bin replaces − at quantity 1). One Checkout button; prices in TZS."],
     cart: ["Same compact lines; one Checkout, in the bottom bar.", "Summary without repeated buttons; “Continue Shopping” as a quiet link."],
     checkout1: ["Slim header: no announcement, breadcrumbs or subtitle.", "One main button, in the bottom bar.", "The phone number is checked on this step, with the message under the field. Try Continue with an empty form."],
     checkout2: ["Delivery areas as large tap rows with their fee (local test areas, labelled sample).", "Directions, notes and preferred time in one column."],
@@ -1525,9 +1943,10 @@ if (document.documentElement.classList.contains("app")) {
     newEl.querySelector(".v-dev").className = `v-dev ${dev.kind}`;
     Object.assign(newEl.querySelector(".v-scr").style, { width: dev.w + "px", height: dev.h + "px" });
     if (!nowEl.hidden) {
-      const n = nowSource(st.s, st.d, st.l);
-      nowEl.style.width = dev.w + (dev.kind === "tablet" ? 32 : 24) + "px";
-      nowEl.innerHTML = `<b>Now <small>today's site</small></b><div class="v-dev ${dev.kind}"><div class="v-scr" style="width:${dev.w}px;height:${dev.h}px"><div class="v-now">${n ? `<img src="${n.src}" alt="Today's ${st.s} screen" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'v-miss',textContent:'No capture of this screen at this size.'}))">` : `<div class="v-miss">There is no capture of today's site for this screen. Choose another screen, or switch to New design.</div>`}</div></div></div>${n ? `<span class="v-cap ${n.warn ? "warn" : ""}">${n.note}</span>` : ""}`;
+      // Today's site was not captured at laptop size for this review: say so rather than show a stand-in.
+      const n = dev.kind === "laptop" ? null : nowSource(st.s, st.d, st.l);
+      nowEl.style.width = dev.w + (dev.kind === "tablet" ? 32 : dev.kind === "laptop" ? 28 : 24) + "px";
+      nowEl.innerHTML = `<b>Now <small>today's site</small></b><div class="v-dev ${dev.kind}"><div class="v-scr" style="width:${dev.w}px;height:${dev.h}px"><div class="v-now">${n ? `<img src="${n.src}" alt="Today's ${st.s} screen" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'v-miss',textContent:'No capture of this screen at this size.'}))">` : `<div class="v-miss">${dev.kind === "laptop" ? "Today's site was not captured at laptop size for this review. Switch to New design, or choose a phone or tablet to compare." : "There is no capture of today's site for this screen. Choose another screen, or switch to New design."}</div>`}</div></div></div>${n ? `<span class="v-cap ${n.warn ? "warn" : ""}">${n.note}</span>` : ""}`;
     }
     requestAnimationFrame(fit);
   }

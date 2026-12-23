@@ -1,12 +1,12 @@
 # New phone & tablet shop: design notes
 
-*22 December 2026 · Design Critic · mockup for the owner's approval. Nothing in `src` has changed.*
+*22 December 2026, revised 23 December after the owner's feedback · Design Critic · mockup for the owner's approval. Nothing in `src` has changed.*
 
 ## How to look at it
 
 Open `index.html` in this folder; it works offline, straight from disk. On the left you choose:
 
-- **Device:** phone 360×800, iPhone 390×844, tablet 820×1180 and tablet sideways 1180×820. A small phone (320×568) and a large phone (430×932) are there too.
+- **Device:** phone 360×800, iPhone 390×844, tablet 820×1180, tablet sideways 1180×820 and **laptop 1440×900** (to judge the shop's paging and grid controls on a PC). A small phone (320×568) and a large phone (430×932) are there too.
 - **Language:** English or Kiswahili.
 - **Show:** the new design, today's site ("Now"), or both side by side.
 - **Screen:** Home, Shop, Filter & Sort, Product page, Search, Menu, Cart drawer, Cart, the three Checkout steps, Order Received, Track Order and Contact.
@@ -15,22 +15,41 @@ Open `index.html` in this folder; it works offline, straight from disk. On the l
 
 Everything inside the frame works. You can tap between screens, swipe the rows, choose a size on a card and watch the price change, add to cart, open and close the menu, search and cart, and scroll normally. "Empty the cart" resets it.
 
-"Now" uses the 22 Dec audit screenshots. Where the audit has none (1180×820, and Kiswahili at 360 and 820), it uses captures of today's site taken the same way, labelled under the frame.
+"Now" uses the 22 Dec audit screenshots. Where the audit has none (1180×820, and Kiswahili at 360 and 820), it uses captures of today's site taken the same way, labelled under the frame. Today's site was not captured at laptop size, and "Now" says so.
+
+## Owner's feedback of 23 December, and what changed
+
+| The owner said | What the mockup does now |
+|---|---|
+| "The arrows in the category [tiles are] overlapping with the image, no need for the image … use the arrow animation … very smooth … the hover area needs to be toned down … a bit slower, for both pc and mobile." | **Every category tile** (Home, menu, search) has **no product photo**: number, name, and the site's **ArrowSwap** (one arrow leaves up-right as a second one arrives). Each part has its own grid cell, so nothing can overlap, at 320 or in Kiswahili. The arrow plays **once, forward only, 620 ms, cubic-bezier(.45,0,.2,1)**. It plays **never on leave, never on load, and never restarts while playing**. **Mouse:** only the arrow plus 9 px around it triggers it, after 80 ms of hover; content scrolling under a still pointer does not count. **Touch:** it plays once per tap, and a swipe that starts on a tile does nothing. **Keyboard:** it plays once on focus. **Reduced motion:** it doesn't move. |
+| "The hero page looks terrible, the massive arrows, it just doesn't work." | **The white arrow circles are gone.** The hero was redesigned for phones and tablets, in Versions A and B. I tried two compositions and compared screenshots (`review/hero-try1-showroom-wall.jpg`, `review/hero-try2-framed-stage.jpg`), then chose **"showroom wall"**: on phones the approved blue wall continues up behind the headline, and the whole stand (real cut-outs on their pedestals) stands below it. **The headline and button can never meet a bottle or the arch,** and the check measures an 8 px clearance at every size. **Shop All Products is now a solid Jojo-blue button.** **The bottles are the links.** In Version A each pedestal carries a small price tag (TZS 7,200 · 34,000 · 22,000) that also opens the product; Version B leaves them off because its strip below lists the prices with Add. **Tablets:** the full scene with the copy over the plain wall, lightly washed for contrast, and the whole stand now fits at 820. Final screens: `review/hero-final-A.jpg`, `review/hero-final-B.jpg`. |
+| "Add the background pattern that we made for pc to the categories." | The desktop **Shop By Need line drawings** from `src/components/home/NeedMotif.tsx` are behind the category tiles and the Shop By Need cards: laundry waves, kitchen citrus, washroom tiles, housekeeping ellipses and personal-care bubbles. **Vehicle Care** had none, so I drew one in the same linework (a tyre with tread, a rim with five spoke slots, speed lines and shine glints). On tiles the drawing sits on the right, about a third strength in the need's accent colour, and fades out towards the name, which keeps a faint shadow, so the white text stays high-contrast. |
+| "For the menu and cart drawer, please use the animation side drawer that we have on pc." | **Menu and cart are now the desktop side drawer, from the right, on every device** (copied from `SlideOver.tsx`, `StaggeredMenu.tsx` and `globals.css` `.slide-over…`). **Opening:** the blue panel (510 ms), the green one 95 ms later, then the drawer itself (630 ms, starting at 180 ms), all cubic-bezier(.22,.75,.24,1). The contents rise 26 px in a stagger, 80 ms apart from 370 ms, and the close icon turns in. **Closing:** the drawer leaves in 420 ms, accelerating. The backdrop is a 40% dim with a 4 px blur. **Phones** keep a dimmed sliver of the page (47 px at 390); tap it, swipe the drawer right, or press Escape to close. **Tablets and laptops** use the desktop's 464 px width. **The page behind never scrolls.** Reduced motion: a quick fade. |
+| "Show how many products on one page … 1-12/84 … choose how many to show on a page, different grid structure … page switcher too. All of this should be animated." | **"Show More" is replaced by pages:** <br>• **The range:** "1–12 of 48" (the real total; the next page reads 13–24). <br>• **Per page:** a "12 per page" picker (12 / 24 / 48), which keeps the first product you were looking at on screen. <br>• **Per row:** grid icons (phones 1, 2 or 3; tablets 2, 3 or 4; laptops 3, 4 or 5). <br>• **Pagers:** a compact one at the top (‹ 1 / 4 ›) and a full one at the bottom (Previous, numbers, Next). <br>**Animated:** <br>• The range numbers roll. <br>• The cards cross-slide in the direction of travel. <br>• A change of per-row reflows each card from where it was. <br>• The highlight on the chosen density and the current page glides. <br>• Reduced motion: quick fades. <br>**Every density is designed:** <br>• **3 per row on a phone** is its own compact card: the full name, the chosen size, the price, and a full-width Add. <br>• **1 per row** is a list row with the photo beside the details. <br>**Behaviour:** both choices are remembered; filtering, sorting and searching go back to page 1; the page is kept in the address. |
+| "Instead of TSh, use TZS." | Every price, total, price tag and "Place Order — TZS …" now reads **TZS**, and the checker fails any screen that shows "TSh". |
+| (Also asked) Laptop 1440×900 for the Shop | **New device in the viewer.** On laptops the content keeps a centred 1320 px width, and the header and titles line up with it. |
+
+Found while checking and fixed (not in the owner's list):
+- **Logo row:** with reduced motion, the brand-logo row had squeezed the logos into slivers.
+- **Cart drawer at 320:** the drawer is 280 px wide there, and the line totals ran past its edge. The stepper and total now get their own row in a narrow drawer.
+- **Product names:** they were cut off with "…" in places. They now wrap.
 
 ## What changed, and why
 
 The brief was my audit (`docs/qa/MOBILE-AUDIT-DEC22/1-design.md`) and Group 3 of `docs/plans/MOBILE-REDESIGN-PLAN.md`. Audit IDs are in brackets.
 
 **Home.**
-- **Products on the first screen.** At 390×844 the first product, with its price and Add button, ends 61px above the bottom bar. Today the first product card is 4.9 screens down. (D1, H1)
-- **The hero is shorter but keeps the approved scene.** The blue architectural backdrop stays, with the three real cut-outs standing on their pedestals, placed by the same percentages as the live site. Each cut-out and its round arrow button opens that product.
+- **Products and prices on the first screen.** Today the first product card is 4.9 screens down. (D1, H1)
+  - **Version A** shows the three stand products with their prices on the first screen. The first Add button is now just below it at 390×844, because the redesigned hero is taller; the shelf's photos show at the bottom of the screen.
+  - **Version B** puts a price and Add button on the first screen (ending at 704 px, above the bottom bar at 784 px).
+- **The hero keeps the approved scene** (redesigned on 23 Dec, see above). The blue architectural backdrop stays, with the three real cut-outs standing on their pedestals, placed by the same percentages as the live site. Each cut-out opens its product; there are no arrow circles.
 - **The order is now:** hero → the Curated Shelf (kept, with its own scrollbar) → the colourful category tiles from the 404 page (now including Vehicle Care, H7) → Shop By Need → logo loop (kept) → Surfex → How Ordering Works → footer.
 - **Shop By Need on phones and tablets is a swipeable row.** It never holds the scroll: one swipe moves one card, and vertical scrolling is always free. The pinned laptop version is unchanged. (D1, D16, H6, H8)
 - **"How Ordering Works" is a plain numbered list.** Nothing changes on its own, so every step can be read. (H9)
 - **The closing banner is removed.** It repeated the hero. (D19)
 - **The footer is the only dark band.** About two-thirds of today's home scroll is navy. (D9)
-- **Home is 3.9 screens long instead of 7.9** (390×844; 2.8 on the 820 tablet).
-- **Version B ("Shop the stand")** turns the three products on the stand into buyable items, each with a price and Add, right under the scene. The category tiles follow, then the shelf. It follows the plan's order (hero, picture categories, products) while still putting real products with Add buttons on the first screen.
+- **Home is 4.1 screens long instead of 7.9** (390×844; 2.8 on the 820 tablet). Version B is 4.3.
+- **Version B ("Shop the stand")** turns the three products on the stand into buyable items, each with a price and Add, right under the scene (same hero, without the pedestal price tags). The category tiles follow, then the shelf. It follows the plan's order (hero, categories, products) while still putting real products with Add buttons on the first screen.
 
 **One navigation system.** (D2, D18, S18)
 - **Phones:**
@@ -44,11 +63,12 @@ The brief was my audit (`docs/qa/MOBILE-AUDIT-DEC22/1-design.md`) and Group 3 of
 **Shop.** (D3, D4, D10, S9, S10, S11, S19, T3)
 - **One card per product:** 48 cards instead of 95.
 - **Packs fill the photo area:** photos are cropped to the pack, so it fills about 90% of the photo height.
-- **About 2.5 rows visible while browsing at 390×844.** The page title is one line with the product count. Categories are a swipe row beside one Filter button.
+- **Bars take 14% of the screen while browsing at 390×844.** The page title is one line with the product count. Categories are a swipe row beside one Filter button. Under them sit the range, the compact pager, the per-page picker and the per-row icons (two short rows on phones, one row on tablets and laptops).
 - **Best sellers are grouped, not badged.** In the default order they appear first under a "Best Sellers" heading, so no card carries a badge in that order.
 - **Every card has the same slot for its stock note** ("Only 3 left", "✓ 1 In Cart", "Sold Out"), so prices and Add buttons line up.
 - **Adding needs no pop-up over the card.** The card shows "✓ 1 In Cart" and the cart badge pulses.
-- **Columns by width:** 2 on phones, 3 on tablets, 4 sideways. Sideways, the header bar is the category navigation and the sidebar only refines (sort, brand), so categories are never shown three times.
+- **Products per row, by choice:** phones 1, 2 (default) or 3; tablets 2, 3 (default upright) or 4 (default sideways); laptops 3, 4 (default) or 5. Sideways and on laptops, the header bar is the category navigation and the sidebar only refines (sort, brand), so categories are never shown three times.
+- **12 products per page by default** (24 or 48 to choose). "1–12 of 48" at the top; pagers at the top and bottom.
 
 **Filter & Sort.** Category comes first, then sort, then brand (8 shown, then "Show All Brands"). One button shows how many products match. (S12)
 
@@ -61,9 +81,9 @@ The brief was my audit (`docs/qa/MOBILE-AUDIT-DEC22/1-design.md`) and Group 3 of
 
 **Search** shows popular products with photos, prices and Add, plus the category tiles. Results appear live as you type, and "See All" opens them in the shop under "Results For …". (D14, S20)
 
-**Menu** starts with the category tiles (with the approved up-right arrows), then Shop All, Track Order, Contact and Language. It is as tall as its content, with no empty half. (D13)
+**Menu** is the desktop side drawer (see above). It starts with the category tiles (no photos, the line patterns, the arrow that plays once), then Shop All, Track Order, Contact and Language. (D13)
 
-**Cart drawer and Cart.** (D15, S13, S24)
+**Cart drawer and Cart.** (D15, S13, S24) The drawer is the same side drawer as the menu.
 - **Compact lines:** photo, name, size and unit price, then the stepper and line total.
 - **One remove control:** the bin replaces "−" at quantity 1.
 - **One Checkout button.** "Continue Shopping" is a quiet link.
@@ -95,7 +115,7 @@ These are the rules the build would follow. Everything in the mockup obeys them,
 | 20px | Section headings, sheet titles |
 | 16px | Body text, buttons, form fields, list rows |
 | 14px | Secondary text, labels, size chips, product names on cards, bottom-bar labels |
-| 12px | Only the "TSh" before a price, small tags (Best Seller, Sample), stock notes on cards, copyright |
+| 12px | Only the "TZS" before a price, small tags (Best Seller, Sample), the hero eyebrow, stock notes on cards, copyright |
 
 - **Weights:** 400 (text), 600 (labels, names, buttons) and 800 (headings and prices). Nothing else.
 - **Fonts:** Archivo, the storefront display font, always at 800, for headings and prices. Manrope, the storefront text font, for everything else. No other font.
@@ -107,7 +127,8 @@ These are the rules the build would follow. Everything in the mockup obeys them,
 - **Muted `#52637F`:** secondary text. Its contrast on white is above 5:1.
 - **Light page `#F3F6FA`** with white cards. Tints: `#EAF1FD` for selected chips and soft panels; amber for "Only N left"; green for "In Cart" and "In Stock".
 - **The product colours (yellow Multix, orange Chap Chap, pink Bubbles…) carry the page.** Nothing competes with them.
-- **The category tiles keep the 404 page's gradients;** Vehicle Care gets a teal one. The Shop By Need cards keep each need's accent colour on a blue scene.
+- **The category tiles keep the 404 page's gradients;** Vehicle Care gets a teal one. Each carries its need's line drawing in that need's accent colour (Vehicle Care: mint). The Shop By Need cards keep each need's accent colour on a blue scene, with the same drawings behind the products.
+- **Money is written TZS** (owner, 23 Dec).
 
 **Spacing.**
 - A 4px grid: 4, 8, 12, 16, 24 and 32px.
@@ -119,24 +140,32 @@ These are the rules the build would follow. Everything in the mockup obeys them,
 
 | Kind | Look | Used for |
 |---|---|---|
-| Main | Solid Jojo blue, white text, fully rounded, 48–52px tall | Add To Cart, Checkout, Continue, Place Order, Show N Products |
-| Second | White with a blue outline | Copy, Clear, Show More |
+| Main | Solid Jojo blue, white text, fully rounded, 48–52px tall | Shop All Products (hero), Add To Cart, Checkout, Continue, Place Order, Show N Products |
+| Second | White with a blue outline | Copy, Clear |
 | Third | Blue text with an arrow | View All, Continue Shopping, Edit |
-| Round | 44px round "+" in Jojo blue | Add on cards and rows |
+| Round | 44px round "+" in Jojo blue | Add on cards and rows (full-width "+ Add" on the compact 3-per-row card) |
+| Choice | White pill; the chosen one has a light-blue glide (per row) or a solid blue glide (page number) | Products per row, page numbers |
 
 - No gradients, glows or sparkles.
 - Every tap target is at least 44×44px. Size chips look 32px tall but take taps across 44px.
 
 **Cards.** One product card is used everywhere: shop, shelf, "Goes Well With" and "You May Also Need". Top to bottom:
-- **Photo:** white, with the pack about 90% of the photo height.
-- **Name, two lines:** "Brand + variant" in bold (Multix Lemon Fresh), then the product type (Multipurpose Detergent).
+- **Photo:** white, with the pack about 90% of the photo height. Its height follows the card's own width, so every density looks designed.
+- **Name:** "Brand + variant" in bold (Multix Lemon Fresh), then the product type (Multipurpose Detergent). Names wrap; they are never cut off with "…".
 - **Size chips.**
-- **Price, stock note and the round Add button,** always in the same place.
+- **Price, stock note and the round Add button,** always at the bottom, so they line up across a row.
+
+**Two more layouts:**
+- **Compact (3 per row on a phone, cards under 132px):** the full name, the chosen size as a line (other sizes are on the product page), "TZS" above the price, and a full-width "+ Add". The product type line is left out here.
+- **List (1 per row on a phone):** the photo beside the details.
 
 The card has one soft shadow, 16px corners and no divider lines.
 
 **Motion.**
-- Quick and quiet: sheets and panels slide in about 0.24s, a page fades up 8px, and a changed price eases in.
+- Quick and quiet: sheets (filter, search) slide in about 0.24s, a page fades up 8px, and a changed price eases in.
+- **Menu and cart drawers** use the desktop side drawer's exact timings (see the table above).
+- **The ArrowSwap** plays once: 620 ms, cubic-bezier(.45,0,.2,1), from the arrow's own area only.
+- **Paging:** the numbers roll (460 ms) and the cards cross-slide (old out in 300 ms, new in over 520 ms with a 30 ms stagger). A change of per-row moves cards from where they were (480 ms). The glides take 380 ms. All use cubic-bezier(.22,.75,.24,1) unless stated.
 - The cart badge gives a small pop, and the logo loop keeps moving.
 - Nothing holds the scroll, and nothing moves on its own except the logo loop and the announcement line.
 - **Reduced motion** (the "Motion" switch, or the phone's own setting) turns every movement into a short fade. The logo loop becomes a still, swipeable row.
@@ -165,7 +194,7 @@ A "product" is a product family from the catalogue (for example Multix Multipurp
 All wording is the shop's own English and Kiswahili, except the few new phrases listed below.
 
 **Sample, and labelled "Sample" on screen:**
-- **Delivery areas and fees:** the local test areas, TSh 4,000 each.
+- **Delivery areas and fees:** the local test areas, TZS 4,000 each.
 - **Contact numbers:** none are set in Admin yet.
 - **The order number JU-10428** and the order's status timeline.
 - **The customer "Asha Juma, 0712 884 210",** used to pre-fill the later checkout steps.
@@ -185,47 +214,65 @@ There are **no product descriptions** in the local data. The product page says s
 | Play Video | Cheza Video |
 | Pack Type | Aina Ya Kifungashio |
 | Sample | Mfano |
+| 1–12 of 48 | 1–12 kati ya 48 |
+| 12 per page / Products Per Page | 12 kwa ukurasa / Bidhaa Kwa Ukurasa |
+| 3 per row / Products Per Row | 3 kwa mstari / Bidhaa Kwa Mstari |
+| Page 2 / Pages | Ukurasa 2 / Kurasa |
+| Previous / Next | Iliyotangulia / Inayofuata |
+| Previous page / Next page (screen readers) | Ukurasa uliotangulia / Ukurasa unaofuata |
 
 Also new: the missing-description line, the "enter your name" message, and the Kitchen blurb. The thank-you line now includes the phone number. All new lines are marked `// new` in `src/strings.js`.
 
 ## How it was checked
 
-**Screenshots and measurements.** Every screen was captured with touch emulation and measured by `tools/check.mjs`:
-- **Screens:** the 14 screens plus Home version B and the language pop-up.
-- **Sizes:** 320×568, 360×800, 390×844, 430×932, 820×1180 and 1180×820.
+**Screenshots and measurements (`tools/check.mjs`).** Every screen was captured and measured:
+- **Screens:** the 14 screens, plus Home version B, the language pop-up, and the Shop on page 2 and at the fewest and most products per row.
+- **Sizes:** 320×568, 360×800, 390×844, 430×932, 820×1180 and 1180×820 with touch emulation, plus the 1440×900 laptop as a desktop browser.
 - **Languages:** English and Kiswahili.
 
-That is 192 screenshots per run. I looked at them and refined the design three times; each round fixed things I saw, not only what the tool reported. For example: Add buttons lost their colour; cart lines broke apart; the price ran under the Add button on a 320 phone; the tablet menu was half empty; category tiles overlapped their pictures; categories appeared three times on the sideways tablet.
+That is 266 screenshots per run. I looked at the changed screens at 320, 390, 820 and 1180 (and the laptop for Shop) in both languages, using `tools/look.mjs` sheets that put every size side by side, and fixed what I saw. For example:
+- The 820 tablet hero cut off the right pedestal.
+- The compact pager collided with the range text at 320 in Kiswahili.
+- The cart drawer's line totals ran past the 280 px drawer on the 320 phone.
+- The shop's results column shrank to the toolbar's width on wide screens, making cards too narrow for their prices in Kiswahili.
+- The patterns ran under the menu tile names.
 
-**Final run:**
+The checker gained checks for most of these kinds of fault (panel overflow, things not whole inside a card, range text touching a control, hero clearance). Two of them were seen to catch a real fault: the panel-overflow check flags the old drawer layout (run with `--css` to put it back), and the in-card check is what found the narrow results column. The pattern under the tile names is judged by eye, not measured.
+
+**Final run (23 Dec):**
 
 | Check | Result |
 |---|---|
-| Sideways scroll | None, all 192 screens |
-| Anything running off the screen | None |
-| Clipped text | None |
-| Overlapping controls, or text running under a control | None |
+| Sideways scroll | None, all 266 screens |
+| Anything running off the screen or out of a panel | None |
+| Clipped text; any name, size, price, stock note or Add not whole inside its card | None |
+| Overlapping controls, text under a control, the range touching a pager button | None |
+| Hero copy within 8px of a bottle, price tag, the arch or the ribbed panel | Never, at any size, A or B, both languages |
+| "TSh" anywhere on screen | Never (all TZS) |
 | Tap targets under 44px | None. Controls half-scrolled out of a swipe row are measured at full size. |
 | Text sizes in use | Exactly 12, 14, 16, 20, 26 and 34px |
 | Weights in use | Exactly 400, 600 and 800 |
-| First price and Add on arrival, 390×844 | Home: ends at 723px, bottom bar starts at 784px. Shop: ends at 468px. Same in Kiswahili, and clear at 360, 430 and on tablets too. |
-| Bars while browsing | 14% on Shop and 7% on Home at 390×844 (target: about 15%). 14% and 8% at 360, 12% and 6% at 430. On the 320×568 small phone Shop reaches 20%, because the category row and bottom bar take a bigger share of a short screen. |
-| Card rows while browsing, 390×844 | About 2.4 (a row every 299px) |
-| Home length | 3.9 screens at 390×844 (today 7.9). 2.8 on the 820 tablet. |
+| First price and Add on arrival, 390×844 | Shop: ends at 604px, bottom bar at 784px. Home B: 704px. Home A: the stand's prices are on the first screen, and the first Add is just below it. Same in Kiswahili. |
+| Bars while browsing | 14% on Shop and 7% on Home at 390×844. 14% and 8% at 360, 12% and 6% at 430, 20% and 11% on the 320×568 small phone. |
+| Home length | 4.1 screens at 390×844 (today 7.9); B 4.3. 2.8 on the 820 tablet. |
 | Dark bands on Home | Only the footer |
 
-**Click-through tests (`tools/check-viewer.mjs`): 19 of 19 passed.** It drives the viewer as the owner would and the shop as a shopper would. It confirms that:
-- **Viewer controls reach the frame:** screen, language, device and Version B all change what the frame shows, and changing device does not reload the prototype.
+**Click-through tests (`tools/check-viewer.mjs`): 28 of 28 passed.** It drives the viewer as the owner would and the shop as a shopper would. It confirms that:
+- **Viewer controls reach the frame:** screen, language, device (including the laptop) and Version B all change what the frame shows, and changing device does not reload the prototype.
+- **The hero** has no arrow circles, does have the solid blue button, and shows the price tags in A only. **The tiles** have no photos and a pattern on each of the six.
+- **Shop paging:** it opens on 1–12 of 48, the next page reads 13–24, and 3 per row gives the compact card. **Prices read TZS.**
 - **Cards work:** choosing a size changes the price, Add updates the badge and the card, and a sold-out size disables Add.
-- **The page behind the menu does not move** when you scroll.
-- **Panels behave:** tapping outside closes the menu, the drawer lists what was added, and search shows live results that open in the shop.
-- **The product bar** appears once Add To Cart scrolls away.
-- **Checkout works end to end:** a bad phone number is caught on step 1, and checkout runs through to Order Received.
-- **No page errors** appear.
+- **The menu** is a side drawer with the dimmed sliver, the page behind does not move, and tapping the sliver closes it.
+- **Search, the product bar and checkout** work end to end. **No page errors** appear.
 
-**Motion.** The screenshot runs use the reduced-motion version and the click-through runs use normal motion, so both are exercised.
+**Motion checks (`tools/motion.mjs`): 49 of 49 passed.** A still image does not prove motion, so this tool freezes each animation at set moments and lays the frames side by side in `review/motion/`. It checks:
+- **ArrowSwap** (`arrow-frames.jpg`): 620 ms with the owner's easing; plays once; not from the tile body, not on leave, not on load, not under a still pointer while scrolling; no restart mid-play; once per tap, and not on a swipe.
+- **Drawers** (`drawer-menu-390.jpg`, `drawer-cart-820.jpg` and the others): the desktop timings measured on the running page, opening and closing frames, the 47 px sliver at 390, the 464 px width on tablets, and the page not scrolling behind.
+- **Paging** (`paging-next-*.jpg`, `paging-density-*.jpg`, phone in English and laptop in Kiswahili): the range values; the bottom pager returning to the top of the results; the pill on the current page; 24 per page keeping the first product; 3 and 5 columns; the choices remembered after a reload; filters going back to page 1; and reduced motion as 160 ms fades with no sliding.
 
-**Not checked:** a real iPhone or Android phone (the plan asks for that before the real build is finished), screen readers beyond basic labels and focus order, and slow-network behaviour.
+The screenshot runs use the reduced-motion version and the click-through and motion runs use normal motion, so both are exercised.
+
+**Not checked:** a real iPhone or Android phone (the plan asks for that before the real build is finished), screen readers beyond basic labels and focus order, and slow-network behaviour. The touch tests use emulated touch. In the mockup, tapping a tile changes the page at once, so the arrow's tap animation is easiest to see by hovering in the viewer or on tiles inside the menu as it closes. In the real build the arrow plays while the next page loads.
 
 ## Choices still open for the owner
 
@@ -239,6 +286,14 @@ That is 192 screenshots per run. I looked at them and refined the design three t
 6. **Title Case on long labels** ("Delivery Fee At Checkout"). It is kept as asked; sentence case remains an option.
 7. **The new Kiswahili wording** listed above needs a reviewer.
 8. **The closing banner** ("One Order. Whole House Sorted.") is removed from Home. Say if it should come back.
+
+New with the 23 December revision:
+
+9. **Price tags on the hero pedestals (Version A).** They put prices on the first screen and open the product; the hero also works without them (as in B).
+10. **Version A's first Add button** is now just below the first screen at 390×844, because the premium hero needs the height. Version B keeps Add on the first screen.
+11. **12 products per page by default.** It could be 24.
+12. **The compact 3-per-row card leaves out the product type line** ("Multipurpose Detergent") so names never need cutting. It shows at 1 and 2 per row and on the product page.
+13. **Per-page choice is a picker** ("12 per page ▾"), because a labelled three-way switch does not fit beside the per-row icons on a 320 phone. It opens the phone's own list.
 
 **Not decided here:**
 - how pack sizes are grouped in the data: the mockup uses the catalogue's own product families;
@@ -258,8 +313,12 @@ It is one file that works offline. Inside its frame it opens itself as `index.ht
 |---|---|
 | `tools/export-data.mjs` | Exports the local catalogue and prepares the images |
 | `tools/cutout.mjs` | Made the Vehicle Care cut-out |
-| `tools/check.mjs` and `tools/summarise.mjs` | Screenshot and measure every screen |
+| `tools/check.mjs` and `tools/summarise.mjs` | Screenshot and measure every screen (`--only=`, `--sizes=`, `--langs=`, `--css=`) |
 | `tools/check-viewer.mjs` | Clicks through the viewer and the shop like the owner and a shopper would |
+| `tools/motion.mjs` | Freezes the ArrowSwap, drawers and paging at set moments, writes frame strips and checks the motion rules (`--only=arrow,drawer,paging`) |
+| `tools/look.mjs` | Review sheets: one part of a screen at several sizes and both languages, side by side (`--shots=home@#categories`, `--dens=lo` or `hi`, `--top=b`) |
 | `tools/capture-now.mjs` | Took the extra "Now" captures |
+
+`review/` holds the two hero tries, the final hero (A and B) and the motion frame strips.
 
 The prototype is plain HTML, CSS and JavaScript, so its rules carry over to the real components easily. It is not production code.

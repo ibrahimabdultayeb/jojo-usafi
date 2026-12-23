@@ -5,6 +5,7 @@
     { id: "390x844", w: 390, h: 844, label: "iPhone", kind: "phone" },
     { id: "820x1180", w: 820, h: 1180, label: "Tablet", kind: "tablet" },
     { id: "1180x820", w: 1180, h: 820, label: "Tablet sideways", kind: "tablet" },
+    { id: "1440x900", w: 1440, h: 900, label: "Laptop", kind: "laptop" },
     { id: "320x568", w: 320, h: 568, label: "Small phone", kind: "phone", extra: true },
     { id: "430x932", w: 430, h: 932, label: "Large phone", kind: "phone", extra: true },
   ];
@@ -15,13 +16,13 @@
     ["After", [["track", "Track order"], ["contact", "Contact"]]],
   ];
   const NOTES = {
-    home: ["Real products with prices and Add buttons on the first screen. Today the first product card is 4.9 screens down.", "The approved blue showroom stays, compact; its three products open their pages.", "Curated Shelf next, then the picture categories from the 404 page, then Shop By Need as a swipeable row that never holds the scroll.", "Closing banner removed; the footer is the only dark band. 3.9 screens long instead of 7.9 (iPhone).", "Use “Home top section” to compare Version B: buy straight from the stand."],
-    shop: ["One card per product: 48 cards instead of 95. Sizes are inside the card; tap one and the photo, price and stock note change.", "About 2.5 rows visible while browsing: the header slides away, leaving the category row and the bottom bar (about 13% of the screen).", "No badge on every card: best sellers are a group at the top instead.", "Stock notes sit in a fixed slot, so every price and Add button lines up."],
+    home: ["New hero: the blue showroom wall continues above the stand, so the headline and the bright blue Shop All Products button never meet a bottle or the arch. No arrow circles: tap a bottle, or its small price tag on the pedestal.", "Curated Shelf next. Then the category tiles: no product photos, the Shop By Need line pattern behind each one, and the site's arrow, which plays once, slowly, when you hover the arrow itself (or tap the tile).", "Shop By Need is a swipeable row with the desktop line patterns behind the products.", "Closing banner removed; the footer is the only dark band. Prices are in TZS.", "Use “Home top section” to compare Version B: the same hero, with the stand's prices and Add buttons right under it."],
+    shop: ["Pages instead of “Show More”: “1–12 of 48” at the top (the numbers roll), a compact pager beside it and the full pager at the bottom. The cards slide in the direction you go and the page pill glides.", "Choose 12, 24 or 48 per page, and how many per row: 1, 2 or 3 on phones, 2-4 on tablets, 3-5 on the Laptop 1440×900. Both choices are remembered.", "Filtering, sorting or searching goes back to page 1.", "One card per product, sizes inside; names wrap instead of being cut off; prices and Add buttons line up."],
     filter: ["Category first, then sort, then brand (8 shown, then “Show All Brands”).", "One button says how many products match before you apply."],
     product: ["Large photo; swipe to see each size (each size has its own photo).", "Price shown once; sizes; quantity; one Add To Cart.", "The bottom bar appears only after the Add button scrolls away, and shows this product's price, never the basket total.", "Internal item code removed. Delivery, payment and returns in plain rows."],
-    search: ["Popular products with photos, prices and Add.", "Category picture tiles.", "Live results as you type, with “See All” to open them in the shop."],
-    menu: ["Categories first as picture tiles, with the approved up-right arrows.", "Then Track Order, Contact and Language. On phones the language switch lives only here and opens the centred language pop-up.", "No empty half: the menu is as tall as its content."],
-    drawer: ["Compact lines: photo, name, size and unit price; stepper and line total.", "One remove control (the bin replaces − at quantity 1).", "One Checkout button; the delivery-fee note under the subtotal."],
+    search: ["Popular products with photos, prices and Add.", "Category tiles with the line patterns and the arrow that plays once.", "Live results as you type, with “See All” to open them in the shop."],
+    menu: ["The desktop side drawer, from the right on every device: a blue panel, then green, then the menu, with its contents rising in turn. Closing slides it away.", "On phones a dimmed sliver of the page stays visible: tap it, or swipe the menu to the right, to close. The page behind never scrolls.", "Category tiles first (no photos, line patterns, the arrow that plays once), then Track Order, Contact and Language."],
+    drawer: ["The same side drawer as the menu, from the right, with the dimmed sliver on phones.", "Compact lines: photo, name, size and unit price; stepper and line total. On the smallest phone the stepper and total get their own row.", "One remove control (the bin replaces − at quantity 1). One Checkout button; prices in TZS."],
     cart: ["Same compact lines; one Checkout, in the bottom bar.", "Summary without repeated buttons; “Continue Shopping” as a quiet link."],
     checkout1: ["Slim header: no announcement, breadcrumbs or subtitle.", "One main button, in the bottom bar.", "The phone number is checked on this step, with the message under the field. Try Continue with an empty form."],
     checkout2: ["Delivery areas as large tap rows with their fee (local test areas, labelled sample).", "Directions, notes and preferred time in one column."],
@@ -89,9 +90,10 @@
     newEl.querySelector(".v-dev").className = `v-dev ${dev.kind}`;
     Object.assign(newEl.querySelector(".v-scr").style, { width: dev.w + "px", height: dev.h + "px" });
     if (!nowEl.hidden) {
-      const n = nowSource(st.s, st.d, st.l);
-      nowEl.style.width = dev.w + (dev.kind === "tablet" ? 32 : 24) + "px";
-      nowEl.innerHTML = `<b>Now <small>today's site</small></b><div class="v-dev ${dev.kind}"><div class="v-scr" style="width:${dev.w}px;height:${dev.h}px"><div class="v-now">${n ? `<img src="${n.src}" alt="Today's ${st.s} screen" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'v-miss',textContent:'No capture of this screen at this size.'}))">` : `<div class="v-miss">There is no capture of today's site for this screen. Choose another screen, or switch to New design.</div>`}</div></div></div>${n ? `<span class="v-cap ${n.warn ? "warn" : ""}">${n.note}</span>` : ""}`;
+      // Today's site was not captured at laptop size for this review: say so rather than show a stand-in.
+      const n = dev.kind === "laptop" ? null : nowSource(st.s, st.d, st.l);
+      nowEl.style.width = dev.w + (dev.kind === "tablet" ? 32 : dev.kind === "laptop" ? 28 : 24) + "px";
+      nowEl.innerHTML = `<b>Now <small>today's site</small></b><div class="v-dev ${dev.kind}"><div class="v-scr" style="width:${dev.w}px;height:${dev.h}px"><div class="v-now">${n ? `<img src="${n.src}" alt="Today's ${st.s} screen" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'v-miss',textContent:'No capture of this screen at this size.'}))">` : `<div class="v-miss">${dev.kind === "laptop" ? "Today's site was not captured at laptop size for this review. Switch to New design, or choose a phone or tablet to compare." : "There is no capture of today's site for this screen. Choose another screen, or switch to New design."}</div>`}</div></div></div>${n ? `<span class="v-cap ${n.warn ? "warn" : ""}">${n.note}</span>` : ""}`;
     }
     requestAnimationFrame(fit);
   }

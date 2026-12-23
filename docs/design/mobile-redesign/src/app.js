@@ -8,7 +8,7 @@
   FAMS.forEach(f => f.sizes.forEach(s => bySku.set(s.sku, { f, s })));
   const zones = D.zones.filter(z => !/qa/i.test(z.slug));
   const CAT_ORDER = ["laundry-care", "kitchen", "washroom-and-surface-care", "housekeeping", "personal-care", "vehicle-care"];
-  const TILE = { "laundry-care": ["laundry", "ozone-15l.webp"], kitchen: ["kitchen", "chap-chap-750ml.webp"], "washroom-and-surface-care": ["washroom", "quack-750ml.webp"], housekeeping: ["housekeeping", "multix-5l.webp"], "personal-care": ["personal", "softi-500ml.webp"], "vehicle-care": ["vehicle", "cut-vehicle.webp"] };
+  const TILE = { "laundry-care": "laundry", kitchen: "kitchen", "washroom-and-surface-care": "washroom", housekeeping: "housekeeping", "personal-care": "personal", "vehicle-care": "vehicle" };
   const TYPES = /^(Multipurpose Detergent|Dishwashing Liquid|Floor Disinfectant|Toilet Cleaner|Liquid Laundry Detergent|Fabric Softener|Bleach|Handwash|Shower Gel|Hand Sanitizer)\s+(.+)$/;
   const SAMPLE = { name: "Asha Juma", phone: "0712 884 210", order: "JU-10428", directions: "Mikocheni B, near the market" };
 
@@ -16,17 +16,21 @@
   const S = {
     lang: saved.lang || "en", cart: saved.cart || [], sel: {}, top: saved.top || "a", reduce: !!saved.reduce,
     route: { name: "home", id: null, q: {} }, ov: null, ovData: {},
-    shop: { cat: null, sort: "best", brands: [], q: "", limit: 24 }, draft: null,
+    shop: { cat: null, sort: "best", brands: [], q: "", page: 1 }, draft: null,
+    // Remembered: products per page, and products per row for each kind of screen.
+    view: { per: [12, 24, 48].includes(saved.view?.per) ? saved.view.per : 12, dens: { ...(saved.view?.dens || {}) } },
     co: { step: 1, name: "", phone: "", email: "", remember: true, zone: null, directions: "", notes: "", time: "any", pay: "cash", err: {} },
     order: null, track: { shown: false, no: "", phone: "" }, open: {}, search: "", allBrands: false, annIdx: 0,
   };
-  const persist = () => { try { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: S.lang, cart: S.cart, top: S.top, reduce: S.reduce })); } catch {} };
+  const persist = () => { try { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: S.lang, cart: S.cart, top: S.top, reduce: S.reduce, view: S.view })); } catch {} };
 
   /* ---------- helpers ---------- */
   const t = (k, v = {}) => { let s = STR[S.lang][k] ?? STR.en[k] ?? k; if (typeof s === "string") for (const [a, b] of Object.entries(v)) s = s.replaceAll(`{${a}}`, b); return s; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const fmt = n => Number(n).toLocaleString("en-US");
-  const P = (n, cls = "") => `<span class="price ${cls}"><span class="cur">TSh</span>${fmt(n)}</span>`;
+  // Money is written TZS (owner, 23 Dec 2026), never "TSh".
+  const CUR = "TZS";
+  const P = (n, cls = "") => `<span class="price ${cls}"><span class="cur">${CUR}</span>${fmt(n)}</span>`;
   const catName = slug => t("cats")[slug] ?? slug;
   const parts = f => { const m = TYPES.exec(f.name); return m ? { main: `${f.brandName} ${m[2]}`, sub: m[1] } : { main: f.brandName, sub: f.name }; };
   const full = f => `${f.brandName} ${f.name}`;
@@ -60,6 +64,13 @@
   const I = (n, c = "ic") => n === "whatsapp"
     ? `<svg class="${c}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01ZM12.05 20.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>`
     : `<svg class="${c}" viewBox="0 0 24 24" fill="${n === "play" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(PATHS[n] || []).map(d => `<path d="${d}"/>`).join("")}</svg>`;
+  /* The site's ArrowSwap (src/components/ui/ArrowSwap.tsx): two copies of the arrow in a clipped
+     box; the group travels one box, so the first arrow leaves as the second takes its place.
+     The span is the hover area: the arrow plus 9px on every side. */
+  const AS = (h = false) => {
+    const d = h ? "M3 12H21M14 5L21 12L14 19" : "M5 19 19 5M6 5h13v13";
+    return `<span class="aswap${h ? " h" : ""}" data-swap aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><g><path d="${d}"/><path transform="${h ? "translate(-24 0)" : "translate(-24 24)"}" d="${d}"/></g></svg></span>`;
+  };
 
   /* ---------- shared pieces ---------- */
   const logo = (light = false) => `<a class="logo" href="#/home" aria-label="${t("homeLabel")}"><img src="assets/s/jojo-usafi.webp" alt="" width="36" height="36"><span${light ? ' style="color:#fff"' : ""}>JOJO <i>USAFI</i></span></a>`;
@@ -120,10 +131,10 @@
     return `<article class="pc" data-card="${f.id}">
       <a class="pc-photo" href="#/p/${f.id}?s=${sku}" aria-label="${esc(full(f))}, ${s.size}">${tag}<img src="${s.image}" alt="" loading="lazy" style="aspect-ratio:${s.ratio}"></a>
       <div class="pc-body">
-        <a class="pc-name" href="#/p/${f.id}?s=${sku}"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span></a>
+        <a class="pc-name" href="#/p/${f.id}?s=${sku}"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span><i class="psz">${s.size}</i></a>
         <div class="sizes" role="group" aria-label="${t("chooseSize")}">${chips}</div>
         <div class="buy"><div class="pr">${P(s.price)}<span class="note ${nc}">${nt}</span></div>
-          <button class="ibtn ibtn-p" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus")}</button></div>
+          <button class="ibtn ibtn-p" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus")}<span class="addtx" aria-hidden="true">${t("add")}</span></button></div>
       </div></article>`;
   }
 
@@ -131,23 +142,47 @@
     return `<ul class="rail" data-rail data-drag aria-label="${esc(o.label || "")}">${fams.map(f => `<li>${card(f, o)}</li>`).join("")}</ul>${o.bar ? `<div class="sbar" data-sbar aria-hidden="true"><i></i></div>` : ""}`;
   }
 
-  function tiles(cls = "tiles", arrow = "arrowRight") {
-    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const [k, img] = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}"><span class="num">${String(i + 1).padStart(2, "0")}</span><img src="assets/s/${img}" alt="" loading="lazy"><span class="lbl">${catName(c)}${I(arrow)}</span></a>`; }).join("")}</div>`;
+  /* Shop By Need line patterns, ported from src/components/home/NeedMotif.tsx (640 × 640 drawing,
+     2px round-capped lines, light fills). Vehicle Care had none on the site: a new drawing in the
+     same linework (a tyre with tread, a rim with five spoke slots, speed lines and shine glints). */
+  const glint = (x, y, size) => `<path transform="translate(${x} ${y}) scale(${size / 20})" fill="currentColor" stroke="none" d="M0-20Q2-2 16 0Q2 2 0 20Q-2 2-16 0Q-2-2 0-20Z"/>`;
+  const citrus = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 100})"><circle r="100"/><circle r="92"/>${Array.from({ length: 9 }, (_, i) => `<path transform="rotate(${i * 40 + 8})" d="M-4-15Q0-6 4-15L26-76Q28-82 21-84A86 86 0 0 0-21-84Q-28-82-26-76Z" fill="currentColor" fill-opacity=".14"/>`).join("")}</g>`;
+  const MOTIF = {
+    laundry: Array.from({ length: 10 }, (_, i) => `<path transform="translate(0 ${i * 15})" d="M-30 ${140 + i * 9} C160 ${-30 + i * 6} 370 ${640 - i * 28} 685 ${192 - i * 4}"/>`).join("") + `<path d="M0 436Q130 555 320 458T665 485"/>`,
+    kitchen: citrus(147, 193, 125) + citrus(520, 422, 102) + `<circle cx="534" cy="210" r="14"/><circle cx="568" cy="174" r="6"/><circle cx="96" cy="373" r="8"/>`,
+    washroom: `<g transform="rotate(-12 320 320)">${Array.from({ length: 64 }, (_, i) => `<rect x="${i % 8 * 80}" y="${Math.floor(i / 8) * 80}" width="75" height="75" rx="10" fill="currentColor" fill-opacity="${i % 7 === 0 ? ".32" : ".04"}"/>`).join("")}</g>` + glint(103, 202, 23) + glint(537, 374, 17),
+    housekeeping: Array.from({ length: 5 }, (_, i) => `<ellipse cx="320" cy="278" rx="${328 - i * 15}" ry="${154 - i * 9}" transform="rotate(${-26 + i * 2} 320 278)"/>`).join("") + glint(139, 134, 34) + glint(181, 101, 13) + glint(583, 379, 24) + glint(567, 422, 10),
+    personal: [[88, 320, 60], [148, 176, 31], [78, 223, 13], [177, 426, 46], [525, 210, 78], [573, 334, 20], [507, 397, 36], [128, 477, 11], [501, 91, 11]].map(([x, y, r]) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="currentColor" fill-opacity=".12"/><path d="M${-r * .78} 0A${r * .78} ${r * .78} 0 0 1 0 ${-r * .78}" stroke-width="4"/></g>`).join(""),
+    vehicle: `<g transform="translate(430 372)"><circle r="176"/><circle r="160"/>${Array.from({ length: 30 }, (_, i) => `<path transform="rotate(${i * 12})" d="M0-162V-174"/>`).join("")}<circle r="108"/><circle r="26" fill="currentColor" fill-opacity=".14"/>${Array.from({ length: 5 }, (_, i) => `<path transform="rotate(${i * 72 + 18})" d="M-9-40Q0-44 9-40L20-84Q21-90 15-91A92 92 0 0 0-15-91Q-21-90-20-84Z" fill="currentColor" fill-opacity=".14"/>`).join("")}</g>`
+      + `<path d="M24 300H196"/><path d="M64 344H220"/><path d="M8 388H204"/><path d="M76 432H218"/><circle cx="96" cy="214" r="12"/><circle cx="128" cy="246" r="6"/>` + glint(150, 158, 28) + glint(214, 110, 12) + glint(604, 140, 16),
+  };
+  // The clip layer keeps the enlarged drawing from adding any overflow to its tile or card.
+  const motif = k => `<span class="mclip" aria-hidden="true"><svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">${MOTIF[k] || ""}</svg></span>`;
+
+  /* Category tiles: no product photo; the need's line pattern behind. Number, ArrowSwap and the
+     name each have their own grid cell. */
+  function tiles(cls = "tiles") {
+    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost>${motif(k)}<span class="num">${String(i + 1).padStart(2, "0")}</span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
   }
 
   /* ---------- Home ---------- */
+  /* Hero: the approved scene (panorama + separate cut-outs on its pedestals) with the copy kept
+     clear of every bottle and the arch. The cut-outs are the links; no arrow circles.
+     Price tags sit on the pedestal fronts (Version A only: Version B lists the prices below). */
   function hero(b) {
-    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 53.9, 55], ["multix", "EP01-A02", "multix-5l.webp", 66.6, 29.5], ["ozone", "EP05-A03", "ozone-15l.webp", 72.2, 42.5]];
+    // [key, sku, cut-out, pedestal-front centre x %, y % of the panorama]
+    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 52.1, 82.4], ["multix", "EP01-A02", "multix-5l.webp", 62.5, 75], ["ozone", "EP05-A03", "ozone-15l.webp", 74.9, 77.6]];
     return `<section class="hero ${b ? "hero-b" : ""}" aria-labelledby="hero-t">
-      <div class="hero-canvas" aria-hidden="false"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
-        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
-        ${stand.map(([k, sku, , x, y]) => { const { f } = bySku.get(sku); return `<a class="cue" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true">${I("arrowUpRight", "ic-s")}</a>`; }).join("")}
-      </div>
       <div class="hero-copy">
-        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]}<span>${t("heroLines")[1]}</span></h1>
+        <p class="eyebrow">${t("heroLabel")}</p>
+        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]} <span>${t("heroLines")[1]}</span></h1>
         <p class="hero-lede">${t("heroBody")}</p>
-        <div class="actions">${isPhone() ? `<a class="tlink" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a>` : `<a class="btn btn-p" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a>`}</div>
-      </div></section>`;
+        <div class="actions"><a class="btn btn-p btn-hero" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink hero-alt" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a></div>
+      </div>
+      <div class="hero-stage"><div class="hero-canvas"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
+        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size} · ${CUR} ${fmt(s.price)}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
+        ${b ? "" : stand.map(([k, sku, , x, y]) => { const { f, s } = bySku.get(sku); return `<a class="ptag ptag-${k}" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true"><span class="cur">${CUR}</span>${fmt(s.price)}</a>`; }).join("")}
+      </div></div></section>`;
   }
   function standStrip() {
     return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}<button class="btn btn-p" data-act="add" data-sku="${sku}" aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus", "ic-s")}${t("add")}</button></div></div>`; }).join("")}</section>`;
@@ -158,8 +193,8 @@
   function needsSec() {
     const cards = t("needCards");
     return `<section class="sec" aria-labelledby="need-t"><div class="wrap sec-h"><div><h2 class="h-sec" id="need-t">${t("needs")}</h2><p class="t14 muted">${t("needsTitle")}</p></div></div>
-      <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}">
-        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${I("arrowRight", "ic-s")}</span><img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></a></li>`).join("")}</ul>
+      <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}" data-swaphost>
+        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${AS(true)}</span><span class="pic">${motif(k)}<img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></span></a></li>`).join("")}</ul>
       <div class="dots" data-dotsfor="need">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></section>`;
   }
   function logosSec() {
@@ -194,17 +229,59 @@
     if (sh.sort === "az") list.sort((a, b) => full(a).localeCompare(full(b)));
     return list;
   }
+  /* ---------- Shop paging ----------
+     A range ("1–12 of 48"), products per page (12 / 24 / 48), products per row (phones 1-3,
+     tablets 2-4, laptops 3-5), a compact pager at the top and a full one at the bottom.
+     Remembered across visits; filtering, sorting and searching return to page 1. */
+  const PER = [12, 24, 48];
+  const DENS = { phone: [1, 2, 3], tablet: [2, 3, 4], laptop: [3, 4, 5] };
+  const devClass = () => innerWidth < 600 ? "phone" : innerWidth < 1280 ? "tablet" : "laptop";
+  const dens = () => { const c = devClass(), v = S.view.dens[c]; return DENS[c].includes(v) ? v : c === "phone" ? 2 : c === "laptop" ? 4 : innerWidth >= 1000 ? 4 : 3; };
+  function pageInfo(total) {
+    const per = S.view.per, pages = Math.max(1, Math.ceil(total / per));
+    const page = S.shop.page = Math.min(Math.max(1, S.shop.page || 1), pages);
+    return { per, total, pages, page, from: total ? (page - 1) * per + 1 : 0, to: Math.min(total, page * per) };
+  }
+  const pageNums = (page, pages) => {
+    if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+    const keep = [...new Set([1, 2, page - 1, page, page + 1, pages - 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+    return keep.flatMap((n, i) => i && n - keep[i - 1] > 1 ? ["…", n] : [n]);
+  };
+  /* Grid density icons: n columns of cells in two rows (1 = a list). */
+  const densIcon = n => { const g = 2, w = (20 - g * (n - 1)) / n; let r = ""; for (let row = 0; row < 2; row++) for (let c = 0; c < n; c++) r += `<rect x="${2 + c * (w + g)}" y="${3 + row * 10}" width="${w}" height="8" rx="1.6"/>`; return `<svg class="ic-s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${r}</svg>`; };
+  const rangeTxt = (pi, k) => t("rangeOf", { from: `<b data-roll="${k}from">${pi.from}</b>`, to: `<b data-roll="${k}to">${pi.to}</b>`, total: `<b>${pi.total}</b>` });
+  const stepBtn = (pi, d, cls = "ibtn ibtn-soft", label = false) => { const p = pi.page + d, off = p < 1 || p > pi.pages; return `<button class="${cls}" data-act="page" data-p="${p}" data-step="${d}" ${off ? "disabled" : ""} aria-label="${t(d < 0 ? "prevPageAria" : "nextPageAria")}">${d < 0 ? I("chevronLeft", "ic-s") : ""}${label ? `<span class="pg-txt">${t(d < 0 ? "prevPage" : "nextPage")}</span>` : ""}${d > 0 ? I("chevronRight", "ic-s") : ""}</button>`; };
+  function toolsHTML(pi) {
+    const d = dens(), c = devClass();
+    return `<div class="ptools" data-ptools>
+      <p class="range" tabindex="-1" aria-live="polite">${rangeTxt(pi, "t")}</p>
+      <label class="perpage">${I("chevronDown", "ic-s")}<select data-per aria-label="${t("perPage")}">${PER.map(n => `<option value="${n}" ${n === pi.per ? "selected" : ""}>${t("nPerPage", { n })}</option>`).join("")}</select></label>
+      <div class="seg" role="group" aria-label="${t("perRow")}" data-glide="dens"><span class="glide" aria-hidden="true"></span>${DENS[c].map(n => `<button data-act="dens" data-n="${n}" aria-pressed="${n === d}" aria-label="${t("nPerRow", { n })}">${densIcon(n)}</button>`).join("")}</div>
+      ${pi.pages > 1 ? `<div class="pmini" role="group" aria-label="${t("pages")}">${stepBtn(pi, -1)}<span class="pm-t" aria-label="${t("page", { n: pi.page })} / ${pi.pages}"><span class="pm-w" aria-hidden="true">${t("page", { n: "" }).trim()} </span><b data-roll="mpage" aria-hidden="true">${pi.page}</b><span aria-hidden="true"> / ${pi.pages}</span></span>${stepBtn(pi, 1)}</div>` : ""}
+    </div>`;
+  }
+  function pagerHTML(pi) {
+    if (pi.pages <= 1) return `<div data-pager></div>`;
+    return `<nav class="pager" data-pager aria-label="${t("pages")}">
+      ${stepBtn(pi, -1, "pg-step", true)}
+      <div class="pg-nums" data-glide="pages"><span class="glide" aria-hidden="true"></span>${pageNums(pi.page, pi.pages).map(n => n === "…" ? `<span class="pg-gap" aria-hidden="true">…</span>` : `<button data-act="page" data-p="${n}" ${n === pi.page ? 'aria-current="page"' : ""} aria-label="${t("page", { n })}">${n}</button>`).join("")}</div>
+      ${stepBtn(pi, 1, "pg-step", true)}
+      <p class="pg-sum">${rangeTxt(pi, "b")}</p></nav>`;
+  }
+  function cardsHTML(list, pi) {
+    const sh = S.shop, grouped = sh.sort === "best" && !sh.q, shown = list.slice(pi.from - 1, pi.to);
+    // Grouped order: every page opens with the name of the group it starts in.
+    return shown.map((f, i) => ((grouped && (i === 0 || shown[i - 1].bestSeller !== f.bestSeller)) ? `<p class="gsplit">${t(f.bestSeller ? "bestSellers" : "moreProducts")}</p>` : "") + card(f, { badge: !grouped })).join("");
+  }
+  const shopHash = () => { const q = new URLSearchParams(); const sh = S.shop; if (sh.cat) q.set("cat", sh.cat); if (sh.q) q.set("q", sh.q); if (sh.brands.length === 1) q.set("brand", sh.brands[0]); if (sh.page > 1) q.set("page", sh.page); const s = q.toString(); return `#/shop${s ? "?" + s : ""}`; };
+
   function shopScreen() {
-    const sh = S.shop, list = shopList(), shown = list.slice(0, sh.limit), nFilters = sh.brands.length + (sh.sort !== "best" ? 1 : 0);
+    const sh = S.shop, list = shopList(), nFilters = sh.brands.length + (sh.sort !== "best" ? 1 : 0);
     const title = sh.q ? t("resultsFor", { q: esc(sh.q) }) : sh.cat ? catName(sh.cat) : t("allProducts");
-    const grouped = sh.sort === "best" && !sh.q;
-    let cards = "";
-    if (!list.length) cards = `<div class="empty" style="grid-column:1/-1"><span class="ic-big">${I("search")}</span><h2 class="h-sec">${t("emptyTitle", { q: esc(sh.q) })}</h2><p class="muted">${t("emptyBody")}</p><a class="btn btn-p" href="#/shop" data-act="clearq">${t("emptyCta")}</a></div>`;
-    else shown.forEach((f, i) => {
-      if (grouped && i === 0 && f.bestSeller) cards += `<p class="gsplit">${t("bestSellers")}</p>`;
-      if (grouped && !f.bestSeller && i > 0 && shown[i - 1].bestSeller) cards += `<p class="gsplit">${t("moreProducts")}</p>`;
-      cards += card(f, { badge: !grouped });
-    });
+    const pi = pageInfo(list.length), d = dens();
+    const results = !list.length
+      ? `<div class="empty"><span class="ic-big">${I("search")}</span><h2 class="h-sec">${t("emptyTitle", { q: esc(sh.q) })}</h2><p class="muted">${t("emptyBody")}</p><a class="btn btn-p" href="#/shop" data-act="clearq">${t("emptyCta")}</a></div>`
+      : `${toolsHTML(pi)}<div class="grid d${d}" style="--cols:${d}" data-grid>${cardsHTML(list, pi)}</div>${pagerHTML(pi)}`;
     // Wide tablets: categories live in the header bar, so the sidebar only refines (sort, brand).
     const brandsHere = D.brands.filter(b => FAMS.some(f => f.brand === b.slug && inCat(f, sh.cat)));
     const side = `<aside class="side"><h3>${t("sortLabel")}</h3>${Object.entries(t("sorts")).map(([k, v]) => `<button data-act="sort" data-s="${k}" aria-pressed="${sh.sort === k}">${v}</button>`).join("")}
@@ -215,9 +292,110 @@
       <div class="stb wide-hide">${sh.q ? `<button class="qchip" data-act="clearq">${esc(sh.q)}${I("close", "ic-s")}<span class="vh">${t("clearSearch")}</span></button>` : ""}
         <div class="cats" data-drag role="group" aria-label="${t("category")}">${[null, ...CAT_ORDER].map(c => `<button class="pill" data-act="cat" data-c="${c || ""}" aria-pressed="${(sh.cat || null) === c}"><span>${c ? catName(c) : t("allProducts")}</span></button>`).join("")}</div>
         <button class="fbtn" data-act="open" data-ov="filter" aria-label="${t("filters")}">${I("sliders", "ic-s")}${t("filter")}${nFilters ? `<span class="badge">${nFilters}</span>` : ""}</button></div>
-      <div class="shop-layout">${side}<div class="wrap"><div class="grid">${cards}</div>
-      ${list.length > shown.length ? `<div class="more"><button class="btn btn-s" data-act="more">${t("more", { count: list.length - shown.length })}</button></div>` : ""}</div></div>
+      <div class="shop-layout">${side}<div class="wrap results" data-results>${results}</div></div>
       ${footer()}</main>`;
+  }
+
+  /* Paging and density changes update only the results, so they can move instead of popping:
+     the range numbers roll, the cards cross-slide in the direction of travel (page) or reflow
+     from where they were (density, per page), and the selection pills glide. */
+  const EASE = "cubic-bezier(.22,.75,.24,1)";
+  function updateResults(kind, dir = 1, from = null) {
+    const res = root.querySelector("[data-results]"), grid = res?.querySelector("[data-grid]");
+    if (!grid) return render(true);
+    const list = shopList(), pi = pageInfo(list.length), d = dens();
+    // Before: numbers, pill positions, card positions, and where focus was.
+    const rolls = new Map([...res.querySelectorAll("[data-roll]")].map(el => [el.dataset.roll, { v: el.textContent, w: el.getBoundingClientRect().width }]));
+    const pills = new Map([...res.querySelectorAll("[data-glide]")].map(c => [c.dataset.glide, c.querySelector(".glide")?._at]));
+    const rects = new Map([...grid.querySelectorAll("[data-card]")].map(el => [el.dataset.card, el.getBoundingClientRect()]));
+    const focus = document.activeElement?.closest?.("[data-results] [data-act], [data-per]");
+    const focusKey = focus && (focus.matches("[data-per]") ? "[data-per]" : focus.dataset.step ? `${focus.closest(".pager") ? ".pager" : ".pmini"} [data-step="${focus.dataset.step}"]` : `[data-act="${focus.dataset.act}"][data-n="${focus.dataset.n}"]`);
+    let ghost = null;
+    if (kind === "page" && !S.reduce) {
+      const gr = grid.getBoundingClientRect(), hr = res.getBoundingClientRect();
+      ghost = grid.cloneNode(true); ghost.removeAttribute("data-grid"); ghost.classList.add("ghost"); ghost.inert = true; ghost.setAttribute("aria-hidden", "true");
+      Object.assign(ghost.style, { position: "absolute", left: gr.left - hr.left + "px", top: gr.top - hr.top + "px", width: gr.width + "px", margin: 0 });
+    }
+    // Write the new state.
+    res.querySelector("[data-ptools]").outerHTML = toolsHTML(pi);
+    grid.className = `grid d${d}`; grid.style.setProperty("--cols", d);
+    if (kind !== "dens") grid.innerHTML = cardsHTML(list, pi);
+    res.querySelector("[data-pager]").outerHTML = pagerHTML(pi);
+    if (ghost) res.append(ghost);
+    history.replaceState(null, "", shopHash());
+    // Paging from below the fold: bring the top of the results into view (instantly, then animate).
+    const tools = res.querySelector("[data-ptools]");
+    if (kind === "page" && tools.getBoundingClientRect().top < stickyTop()) tools.scrollIntoView({ block: "start", behavior: "instant" });
+    // After: animate.
+    rollNumbers(res, rolls);
+    placePills(res, pills);
+    const cards = [...grid.children];
+    if (S.reduce) grid.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
+    else if (kind === "page") {
+      ghost.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-dir * 48}px)`, opacity: 0 }], { duration: 300, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }).onfinish = () => ghost.remove();
+      cards.forEach((c, i) => c.animate([{ transform: `translateX(${dir * 56}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, delay: 60 + Math.min(i, 8) * 30, easing: EASE, fill: "backwards" }));
+    } else reflow(cards, rects);
+    if (from === "bottom") res.querySelector(".range")?.focus({ preventScroll: true });
+    else if (focusKey) (res.querySelector(`${focusKey}:not([disabled])`) || res.querySelector('.pager [aria-current="page"]'))?.focus({ preventScroll: true });
+    tell();
+  }
+  /* Cards move from where they were to where they are (FLIP); new ones rise in. */
+  function reflow(cards, rects) {
+    const vh = innerHeight;
+    cards.forEach((el, i) => {
+      const b = rects.get(el.dataset.card), a = el.getBoundingClientRect();
+      if (!el.dataset.card) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" }); return; }
+      if (!b) { el.animate([{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, delay: Math.min(i, 10) * 24, easing: EASE, fill: "backwards" }); return; }
+      if ((a.bottom < 0 && b.bottom < 0) || (a.top > vh && b.top > vh)) return;
+      const dx = b.left - a.left, dy = b.top - a.top, sx = b.width / a.width, sy = b.height / a.height;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) return;
+      el.animate([{ transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }, { transformOrigin: "0 0", transform: "none" }], { duration: 480, easing: EASE });
+    });
+  }
+  /* A changed number rolls: the old one leaves upwards as the new one arrives from below (or the
+     other way when the number goes down). Reduced motion: a quick fade. */
+  function rollNumbers(scope, before) {
+    scope.querySelectorAll("[data-roll]").forEach(el => {
+      const old = before.get(el.dataset.roll), now = el.textContent;
+      if (!old || old.v === now) return;
+      if (S.reduce) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" }); return; }
+      const up = +now > +old.v ? 1 : -1, w = el.getBoundingClientRect().width;
+      el.classList.add("rolling");
+      el.innerHTML = `<span>${now}</span><span class="r-old" aria-hidden="true">${old.v}</span>`;
+      const [n, o] = el.children, opt = { duration: 460, easing: EASE };
+      el.animate([{ minWidth: old.w + "px" }, { minWidth: w + "px" }], opt);
+      o.animate([{ transform: "none", opacity: 1 }, { transform: `translateY(${-up * 100}%)`, opacity: 0 }], { ...opt, fill: "forwards" });
+      n.animate([{ transform: `translateY(${up * 100}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], opt).onfinish = () => { el.textContent = now; el.classList.remove("rolling"); };
+    });
+  }
+  /* The highlight pill under the chosen density and the current page glides to its new place. */
+  function placePills(scope, before) {
+    scope.querySelectorAll("[data-glide]").forEach(c => {
+      const p = c.querySelector(".glide"), on = c.querySelector('[aria-pressed="true"], [aria-current="page"]');
+      if (!p) return; if (!on) { p.hidden = true; return; }
+      const at = { x: on.offsetLeft, w: on.offsetWidth }, b = before?.get(c.dataset.glide);
+      p._at = at; p.hidden = false;
+      Object.assign(p.style, { transform: `translateX(${at.x}px)`, width: at.w + "px" });
+      if (b && !S.reduce && (b.x !== at.x || b.w !== at.w)) p.animate([{ transform: `translateX(${b.x}px)`, width: b.w + "px" }, { transform: `translateX(${at.x}px)`, width: at.w + "px" }], { duration: 380, easing: EASE });
+    });
+  }
+  /* Height of the bars stuck to the top of the screen, so scrolled-to content sits below them. */
+  const stickyTop = () => [...document.querySelectorAll(".hdr, .catnav, .stb")].reduce((m, el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return cs.display !== "none" && cs.position === "sticky" && r.bottom > 0 ? Math.max(m, r.bottom) : m; }, 0) + 8;
+  function goPage(p, el) {
+    const pi = pageInfo(shopList().length); p = Math.max(1, Math.min(pi.pages, p));
+    if (p === pi.page) return;
+    const dir = p > pi.page ? 1 : -1; S.shop.page = p;
+    updateResults("page", dir, el?.closest(".pager") ? "bottom" : "top");
+  }
+  function setPer(n) {
+    if (!PER.includes(n) || n === S.view.per) return;
+    const first = (S.shop.page - 1) * S.view.per + 1; // keep the first product on screen in view
+    S.view.per = n; S.shop.page = Math.ceil(first / n); persist();
+    updateResults("per");
+  }
+  function setDens(n) {
+    const c = devClass(); if (!DENS[c].includes(n) || n === dens()) return;
+    S.view.dens[c] = n; persist(); updateResults("dens");
   }
 
   /* ---------- Product page ---------- */
@@ -308,7 +486,7 @@
       <h2 class="h-sec" style="margin:20px 0 4px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
       <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${P(z?.fee || 0)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (z?.fee || 0))}</div></div></section>`;
     const fee = z ? z.fee : null;
-    const action = step === 1 ? t("toDelivery") : step === 2 ? t("toPayment") : t("placeOrder", { total: "TSh " + fmt(cartTotal() + (fee || 0)) });
+    const action = step === 1 ? t("toDelivery") : step === 2 ? t("toPayment") : t("placeOrder", { total: `${CUR} ${fmt(cartTotal() + (fee || 0))}` });
     const aside = `<aside class="co-aside panel" style="padding:16px"><h2 class="h-sec" style="margin-bottom:8px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><img src="${s.image}" alt="" style="width:40px;height:48px;object-fit:contain"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
       <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${fee == null ? `<span class="muted t14">${t("calculated")}</span>` : P(fee)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (fee || 0))}</div></div>
       <button class="btn btn-p btn-block" data-act="conext" style="margin-top:16px">${action}</button></aside>`;
@@ -377,19 +555,25 @@
         <div class="sh-b" data-sres>${q ? (res.length ? res.slice(0, 8).map(row).join("") + `<button class="btn btn-s btn-block" style="margin-top:14px" data-act="sall">${t(res.length === 1 ? "seeOne" : "seeAll", { count: res.length })}</button>` : `<div class="empty" style="padding:32px 8px"><h2 class="h-sec">${t("none", { q: esc(S.search) })}</h2><p class="muted">${t("emptyBody")}</p></div>`)
           : `<span class="sk">${t("popular")}</span>${popular.map(row).join("")}<span class="sk">${t("byCategory")}</span>${tiles("mtiles")}`}</div></div>`;
     }
-    if (o === "menu") return `<div class="scrim" data-act="close"></div><div class="sheet side-panel pop" role="dialog" aria-modal="true" aria-label="${t("menu")}"><div class="grab"></div>
-      <div class="sh-h">${logo()}<span style="flex:1"></span><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
-      <div class="sh-b"><button class="hsearch" style="width:100%;margin-bottom:14px" data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
-        <span class="sk">${t("byCategory")}</span>${tiles("mtiles", "arrowUpRight")}
-        <nav class="mlist" style="margin-top:12px"><a href="#/shop" data-act="close">${I("store")}${t("allProducts")}${I("chevronRight", "ic-s end")}</a><a href="#/track" data-act="close">${I("truck")}${t("trackOrder")}${I("chevronRight", "ic-s end")}</a><a href="#/contact" data-act="close">${I("message")}${t("contactUs")}${I("chevronRight", "ic-s end")}</a>
-        <button data-act="open" data-ov="lang">${I("globe")}${t("language")}<span class="end">${t("langName")}${I("chevronRight", "ic-s")}</span></button></nav>
-        <p class="mnote">${t("announcements")[1]}</p></div></div>`;
+    /* Menu and cart: the desktop side drawer (src/components/ui/SlideOver.tsx), from the right on
+       every device: blue then green colour panels, then the drawer, then its contents in a stagger.
+       [data-di] marks the staggered items; --i is their order, capped at 6 as on the site. */
+    const di = (() => { let n = 0; return () => `data-di style="--i:${Math.min(n++, 6)}"`; })();
+    const drawer = (label, inner) => `<div class="scrim dscrim" data-act="close"></div>${S.reduce ? "" : `<div class="dlayer dl-blue" aria-hidden="true"></div><div class="dlayer dl-green" aria-hidden="true"></div>`}<div class="drawer" role="dialog" aria-modal="true" aria-label="${label}" data-swipe>${inner}</div>`;
+    const closeBtn = `<button class="ibtn ibtn-soft dclose" data-act="close" aria-label="${t("close")}">${I("close")}</button>`;
+    if (o === "menu") return drawer(t("menu"), `
+      <div class="sh-h">${logo()}<span style="flex:1"></span>${closeBtn}</div>
+      <div class="sh-b"><button class="hsearch" ${di()} data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
+        <span class="sk" ${di()}>${t("byCategory")}</span><div ${di()}>${tiles("mtiles")}</div>
+        <nav class="mlist"><a href="#/shop" data-act="close" ${di()}>${I("store")}${t("allProducts")}${I("chevronRight", "ic-s end")}</a><a href="#/track" data-act="close" ${di()}>${I("truck")}${t("trackOrder")}${I("chevronRight", "ic-s end")}</a><a href="#/contact" data-act="close" ${di()}>${I("message")}${t("contactUs")}${I("chevronRight", "ic-s end")}</a>
+        <button data-act="open" data-ov="lang" ${di()}>${I("globe")}${t("language")}<span class="end">${t("langName")}${I("chevronRight", "ic-s")}</span></button></nav>
+        <p class="mnote" ${di()}>${t("announcements")[1]}</p></div>`);
     if (o === "cart") {
       const n = cartCount();
-      return `<div class="scrim" data-act="close"></div><div class="sheet side-panel" role="dialog" aria-modal="true" aria-label="${t("yourCart")}"><div class="grab"></div>
-        <div class="sh-h"><h2 class="h-sec">${t("yourCart")} <span class="t14 muted" style="font-family:var(--sans);font-weight:400">${t(n === 1 ? "itemsOne" : "itemsMany", { count: n })}</span></h2><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
-        <div class="sh-b" style="padding-top:0">${n ? S.cart.map(line).join("") : emptyCart()}</div>
-        ${n ? `<div class="sh-f" style="flex-direction:column;gap:6px"><div class="sum"><div><span class="w6">${t("subtotal")}</span>${P(cartTotal())}</div></div><p class="t14 muted">${t("feeNote")}</p><a class="btn btn-p btn-block" href="#/checkout/1" data-act="close">${t("checkout")}${I("arrowRight", "ic-s")}</a><a class="tlink" style="justify-content:center" href="#/cart" data-act="close">${t("viewFullCart")}</a></div>` : ""}</div>`;
+      return drawer(t("yourCart"), `
+        <div class="sh-h"><h2 class="h-sec">${t("yourCart")} <span class="t14 muted" style="font-family:var(--sans);font-weight:400">${t(n === 1 ? "itemsOne" : "itemsMany", { count: n })}</span></h2>${closeBtn}</div>
+        <div class="sh-b" style="padding-top:0">${n ? S.cart.map(l => line(l).replace('<div class="line"', `<div class="line" ${di()}`)).join("") : `<div ${di()}>${emptyCart()}</div>`}</div>
+        ${n ? `<div class="sh-f" style="flex-direction:column;gap:6px"><div class="cfoot" data-di style="--i:${Math.min(S.cart.length, 6)}"><div class="sum"><div><span class="w6">${t("subtotal")}</span>${P(cartTotal())}</div></div><p class="t14 muted">${t("feeNote")}</p><a class="btn btn-p btn-block" href="#/checkout/1" data-act="close">${t("checkout")}${I("arrowRight", "ic-s")}</a><a class="tlink" style="justify-content:center" href="#/cart" data-act="close">${t("viewFullCart")}</a></div></div>` : ""}`);
     }
     if (o === "filter") {
       const d = S.draft, n = shopList(d).length;
@@ -451,6 +635,7 @@
     const add = root.querySelector("[data-addrow]"), bar = root.querySelector("[data-pbar]");
     if (add && bar) { pbarObs = new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", !show); bar.querySelector("button").tabIndex = show ? 0 : -1; }); pbarObs.observe(add); }
     document.querySelectorAll("[data-drag]").forEach(dragScroll);
+    placePills(root);
   }
   function refreshPdp() { S.ovData.keepSel = true; render(true); S.ovData.keepSel = false; }
 
@@ -482,9 +667,11 @@
     if (name === "filter") { S.draft = JSON.parse(JSON.stringify(S.shop)); S.allBrands = false; }
     if (name === "search") S.search = S.shop.q && S.route.name === "shop" ? S.shop.q : "";
     opener = from || document.activeElement; S.ov = name; lock(true);
-    ovRoot.innerHTML = `<div class="ov">${ovHTML()}</div>`;
+    ovRoot.innerHTML = `<div class="ov${isDrawer(name) ? " ov-drawer" : ""}">${ovHTML()}</div>`;
     const ov = ovRoot.firstElementChild;
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add("open")));
+    // After the opening has played, updates (a quantity change in the cart) must not replay the stagger.
+    clearTimeout(ov._settle); ov._settle = setTimeout(() => ov.classList.add("settled"), S.reduce ? 200 : 1500);
     setTimeout(() => {
       const box = ov.querySelector("[role=dialog]");
       const target = ov.querySelector("[data-search]") || box;
@@ -499,12 +686,14 @@
     const body = ov.querySelector(".sh-b"), y = body?.scrollTop || 0;
     ov.innerHTML = ovHTML(); const b2 = ov.querySelector(".sh-b"); if (b2) b2.scrollTop = y;
   }
+  const isDrawer = name => name === "menu" || name === "cart";
   function closeOv(instant) {
     const ov = ovRoot.firstElementChild; const was = S.ov; S.ov = null;
     if (!ov) { lock(false); return; }
     ov.classList.remove("open");
-    const done = () => { if (!S.ov) { ovRoot.innerHTML = ""; lock(false); } };
-    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : 250);
+    const done = () => { if (!S.ov && ovRoot.firstElementChild === ov) { ovRoot.innerHTML = ""; lock(false); } };
+    // Drawer leave: 420ms accelerating (globals.css .slide-over-panel); other panels 240ms.
+    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : isDrawer(was) ? 440 : 250);
     if (!instant) { opener?.focus?.({ preventScroll: true }); tell(); }
     return was;
   }
@@ -523,7 +712,7 @@
     if (S.ov) closeOv(true), lock(false);
     const prev = S.route.name;
     S.route = r;
-    if (r.name === "shop") { const fresh = prev !== "shop"; S.shop.cat = r.q.cat || null; S.shop.brands = r.q.brand ? [r.q.brand] : []; S.shop.q = r.q.q || ""; S.shop.limit = 24; if (fresh) S.shop.sort = "best"; }
+    if (r.name === "shop") { const fresh = prev !== "shop"; S.shop.cat = r.q.cat || null; S.shop.brands = r.q.brand ? [r.q.brand] : []; S.shop.q = r.q.q || ""; S.shop.page = Math.max(1, parseInt(r.q.page, 10) || 1); if (fresh) S.shop.sort = "best"; }
     if (r.name === "checkout") { S.co.step = Math.min(3, Math.max(1, +r.id || 1)); if (!S.cart.length) seedCart(); }
     if (r.name === "p") S.pdpQty = 1;
     if (r.name === "track" && r.q.no) { S.track.no = r.q.no; S.track.shown = true; }
@@ -539,9 +728,10 @@
     const a = e.target.closest("a[href^='#']");
     const el = e.target.closest("[data-act]");
     if (a && a.getAttribute("href") === "#categories") { e.preventDefault(); document.getElementById("categories")?.scrollIntoView({ behavior: S.reduce ? "instant" : "smooth" }); return; }
-    if (!el) { if (a && S.ov) { closeOv(true); lock(false); } return; }
+    // A link inside a drawer: the drawer slides away while the page changes behind it.
+    if (!el) { if (a && S.ov) { if (isDrawer(S.ov)) closeOv(); else { closeOv(true); lock(false); } } return; }
     const act = el.dataset.act, d = el.dataset;
-    if (act === "close") { if (a) { closeOv(true); lock(false); return; } e.preventDefault(); closeOv(); return; }
+    if (act === "close") { if (a) { if (isDrawer(S.ov)) closeOv(); else { closeOv(true); lock(false); } return; } e.preventDefault(); closeOv(); return; }
     e.preventDefault();
     switch (act) {
       case "open": openOv(d.ov, el); break;
@@ -553,16 +743,17 @@
       case "lang": setLang(d.l); break;
       case "pick": { closeOv(true); lock(false); setLang(d.l); break; }
       case "cat": go(`#/shop${d.c ? `?cat=${d.c}` : ""}`); break;
-      case "sort": S.shop.sort = d.s; render(true); break;
-      case "sbrand": { const b = S.shop.brands; S.shop.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; S.shop.limit = 24; render(true); break; }
-      case "more": S.shop.limit += 24; render(true); break;
+      case "sort": S.shop.sort = d.s; S.shop.page = 1; render(true); break;
+      case "sbrand": { const b = S.shop.brands; S.shop.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; S.shop.page = 1; history.replaceState(null, "", shopHash()); render(true); break; }
+      case "page": goPage(+d.p, el); break;
+      case "dens": setDens(+d.n); break;
       case "clearq": go("#/shop"); break;
       case "dcat": S.draft.cat = d.c || null; S.draft.brands = []; refreshOv(); break;
       case "dsort": S.draft.sort = d.s; refreshOv(); break;
       case "dbrand": { const b = S.draft.brands; S.draft.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; refreshOv(); break; }
       case "allbrands": S.allBrands = true; refreshOv(); break;
       case "dclear": S.draft = { ...S.draft, cat: null, brands: [], sort: "best" }; refreshOv(); break;
-      case "dapply": { S.shop = { ...S.draft, limit: 24 }; closeOv(true); lock(false); history.replaceState(null, "", `#/shop${S.shop.cat ? `?cat=${S.shop.cat}` : ""}`); S.route = parse(); render(); break; }
+      case "dapply": { S.shop = { ...S.draft, page: 1 }; closeOv(true); lock(false); history.replaceState(null, "", shopHash()); S.route = parse(); render(); break; }
       case "sclear": S.search = ""; refreshOv(); document.querySelector("[data-search]")?.focus(); break;
       case "sall": { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); break; }
       case "acc": S.open[d.k] = !S.open[d.k]; { const btn = el, body = btn.nextElementSibling; btn.setAttribute("aria-expanded", S.open[d.k]); body.hidden = !S.open[d.k]; } break;
@@ -580,6 +771,7 @@
       case "report": S.reportSent = true; render(true); break;
     }
   });
+  document.addEventListener("change", e => { if (e.target.matches("[data-per]")) setPer(+e.target.value); });
   document.addEventListener("input", e => {
     const el = e.target;
     if (el.matches("[data-search]")) { S.search = el.value; const pos = el.selectionStart; refreshOv(); const n = document.querySelector("[data-search]"); n.focus(); n.setSelectionRange(pos, pos); }
@@ -590,6 +782,19 @@
     if (e.key === "Escape" && S.ov) { e.preventDefault(); closeOv(); }
     if (e.key === "Enter" && e.target.matches("[data-search]") && S.search.trim()) { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); }
     if (e.key === "Tab" && S.ov) { const box = ovRoot.querySelector("[role=dialog]"); if (!box) return; const f = [...box.querySelectorAll("button, a, input, textarea")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
+  });
+  // Drawers follow a rightward swipe and close past 80px (as useSwipeClose on the site); otherwise spring back.
+  let sw = null;
+  document.addEventListener("touchstart", e => { const d = e.target.closest?.("[data-swipe]"); if (!d || !S.ov || S.reduce) return; const p = e.touches[0]; sw = { d, x: p.clientX, y: p.clientY, dx: 0, on: false }; }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (!sw) return; const p = e.touches[0], dx = p.clientX - sw.x, dy = p.clientY - sw.y;
+    if (!sw.on) { if (dx > 10 && dx > Math.abs(dy) * 1.4) sw.on = true; else if (Math.abs(dy) > 10 || dx < -10) { sw = null; return; } }
+    if (sw.on) { sw.dx = Math.max(0, dx); sw.d.style.transition = "none"; sw.d.style.transform = `translateX(${sw.dx}px)`; }
+  }, { passive: true });
+  document.addEventListener("touchend", () => {
+    if (!sw) return; const { d, dx, on } = sw; sw = null; if (!on) return;
+    if (dx > 80) { d.style.transition = ""; d.style.transform = ""; closeOv(); return; }
+    d.style.transition = "transform 240ms cubic-bezier(.2,.8,.2,1)"; d.style.transform = ""; setTimeout(() => { d.style.transition = ""; }, 260);
   });
   // Touches on the dimmed page are absorbed, so the page behind cannot scroll.
   document.addEventListener("touchmove", e => { if (S.ov && !e.target.closest(".sh-b, .zi, [data-drag]")) e.preventDefault(); }, { passive: false });
@@ -637,6 +842,46 @@
     addEventListener("pointerup", () => { if (!down) return; down = false; el.style.scrollSnapType = ""; });
     el.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
+
+  /* ArrowSwap motion. Plays once, forward only, 620ms, cubic-bezier(.45,0,.2,1).
+     Never on leave or on load, and it cannot restart while it plays.
+     Mouse or pen: only a real move into the arrow's own area (arrow + 9px), held for 80ms.
+     Touch: once per tap on the tile (a touch that turns into a scroll does nothing).
+     Keyboard: once when the tile receives visible focus. Reduced motion: no movement. */
+  const SWAP = { ms: 620, ease: "cubic-bezier(.45,0,.2,1)", intent: 80 };
+  function playSwap(el) {
+    if (!el || !el.isConnected || el.dataset.playing || S.reduce) return;
+    const g = el.querySelector("g"); if (!g?.animate) return;
+    el.dataset.playing = "1";
+    (window.__swaps ||= []).push({ at: Math.round(performance.now()), label: el.closest("[data-swaphost]")?.textContent.trim() }); // read by tools/motion.mjs
+    const to = el.classList.contains("h") ? "translate(24px, 0px)" : "translate(24px, -24px)";
+    const a = g.animate([{ transform: "translate(0px, 0px)" }, { transform: to }], { duration: SWAP.ms, easing: SWAP.ease });
+    const done = () => { delete el.dataset.playing; el.dataset.plays = (+el.dataset.plays || 0) + 1; };
+    a.onfinish = done; a.oncancel = done;
+  }
+  let hoverSwap = null, hoverT = 0, tap = null;
+  document.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") {
+      if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) { clearTimeout(tap.t); tap = null; }
+      return;
+    }
+    // Content scrolling or re-rendering under a still pointer sends moves with no movement: not a hover.
+    if (!e.movementX && !e.movementY) return;
+    const hit = e.target.closest?.("[data-swap]") || null;
+    if (hit === hoverSwap) return;
+    clearTimeout(hoverT); hoverSwap = hit;
+    if (hit) hoverT = setTimeout(() => { if (hoverSwap === hit) playSwap(hit); }, SWAP.intent);
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { clearTimeout(hoverT); hoverSwap = null; });
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "touch") return;
+    const el = e.target.closest?.("[data-swaphost]")?.querySelector("[data-swap]"); if (!el) return;
+    tap = { el, x: e.clientX, y: e.clientY, played: false };
+    tap.t = setTimeout(() => { if (tap?.el === el) { tap.played = true; playSwap(el); } }, SWAP.intent);
+  }, { passive: true });
+  document.addEventListener("pointerup", e => { if (e.pointerType === "touch" && tap) { clearTimeout(tap.t); if (!tap.played) playSwap(tap.el); tap = null; } });
+  document.addEventListener("pointercancel", () => { if (tap) { clearTimeout(tap.t); tap = null; } });
+  document.addEventListener("focusin", e => { const host = e.target.closest?.("[data-swaphost]"); if (host && host.matches(":focus-visible")) playSwap(host.querySelector("[data-swap]")); });
 
   /* Header gets out of the way while browsing on phones; returns on the way up. */
   addEventListener("scroll", () => {
