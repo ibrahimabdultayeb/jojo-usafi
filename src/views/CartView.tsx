@@ -5,7 +5,7 @@ import { CheckoutBar } from "@/components/checkout/CheckoutBar";
 import { OrderPrice } from "@/components/checkout/OrderReceived";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { SectionLoader } from "@/components/ui/Loader";
+import { CartNotice } from "@/components/cart/CartNotice";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
@@ -58,7 +58,7 @@ export function CartView() {
       <p className="mt-2 text-sm font-medium text-slate-500 md:text-base max-lg:hidden">{t.cart.subtitle}</p>
 
       {!hydrated ? (
-        <SectionLoader label={t.cart.loading} />
+        <CartNotice />
       ) : items.length === 0 ? (
         <div className="mt-8 flex flex-col items-center gap-4 rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-400">

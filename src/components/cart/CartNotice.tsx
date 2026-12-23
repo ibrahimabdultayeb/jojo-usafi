@@ -1,16 +1,15 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useCart } from "@/lib/cart";
-import { stripLocale } from "@/lib/i18n/config";
+import { SectionLoader } from "@/components/ui/Loader";
 import { ShelfProgress } from "@/components/ui/ShelfProgress";
+import { useCart } from "@/lib/cart";
+import { useLocale } from "@/lib/i18n/client";
 
-// The two checkout routes own their inline loaders and order recovery.
-// Keep them mounted and surface a retry above either page on lookup failure.
+// Only the cart and the checkout summary need saved lines. A receipt
+// or a pending order has its own snapshot, independent of today's cart.
 export function CartNotice() {
-  const path = stripLocale(usePathname());
-  const { status, retry, hydrated } = useCart();
-  if (hydrated || (path !== "/cart" && path !== "/checkout") ||
-      status === "loading" || status === "slow") return null;
-  return <ShelfProgress status={status} retry={retry} />;
+  const { t } = useLocale();
+  const { status, retry } = useCart();
+  if (status === "ready" || status === "loading") return <SectionLoader label={t.cart.loading} />;
+  return <div className="section-loader"><ShelfProgress status={status} retry={retry} /></div>;
 }
