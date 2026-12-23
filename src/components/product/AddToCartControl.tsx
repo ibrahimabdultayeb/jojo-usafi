@@ -135,15 +135,17 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
         data-motion={motion ? "" : undefined}
       >
         <div className={styles.contents} inert={!open}>
-          <button type="button" ref={open ? element => feedback.focusControl(element) : undefined}
-            onClick={event => change(event, -1)}
-            aria-label={fill(quantity === 1 ? t.product.removeAria : t.product.reduceAria, { name })}>
-            <Icon name={quantity <= 1 ? "trash" : "minus"} className="size-4" />
-          </button>
-          <span className={styles.count}>
-            <span aria-hidden="true">{quantity || 1}</span>
-            <span className="sr-only">{fill(t.mobileNav.inCart, { count: quantity })}</span>
-          </span>
+          {(open || motion) && <>
+            <button type="button" ref={open ? element => feedback.focusControl(element) : undefined}
+              onClick={event => change(event, -1)}
+              aria-label={fill(quantity === 1 ? t.product.removeAria : t.product.reduceAria, { name })}>
+              <Icon name={quantity <= 1 ? "trash" : "minus"} className="size-4" />
+            </button>
+            <span className={styles.count}>
+              <span aria-hidden="true">{quantity || 1}</span>
+              <span className="sr-only">{fill(t.mobileNav.inCart, { count: quantity })}</span>
+            </span>
+          </>}
         </div>
         <button type="button" ref={element => {
           pendingAdd.current = element;
