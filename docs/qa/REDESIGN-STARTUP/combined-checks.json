@@ -1,0 +1,236 @@
+{
+  "setup": "413fa9fa56ba1eed2462d0b079e68fcac61c2189",
+  "app": "0bdf940ce16882c8d34859358e4b73c277546dcb",
+  "early": [
+    "PASS chromium en 0 shop EP01-A06",
+    "PASS chromium en 0 product EP05-B03",
+    "PASS chromium en 0 home EP01-A02",
+    "PASS chromium en 20 shop EP01-A06",
+    "PASS chromium en 20 product EP05-B03",
+    "PASS chromium en 20 home EP01-A02",
+    "PASS chromium sw 0 shop EP01-A06",
+    "PASS chromium sw 0 product EP05-B03",
+    "PASS chromium sw 0 home EP01-A02",
+    "PASS chromium sw 20 shop EP01-A06",
+    "PASS chromium sw 20 product EP05-B03",
+    "PASS chromium sw 20 home EP01-A02",
+    "PASS webkit en 0 shop EP01-A06",
+    "PASS webkit en 0 product EP05-B03",
+    "PASS webkit en 0 home EP01-A02",
+    "PASS webkit en 20 shop EP01-A06",
+    "PASS webkit en 20 product EP05-B03",
+    "PASS webkit en 20 home EP01-A02",
+    "PASS webkit sw 0 shop EP01-A06",
+    "PASS webkit sw 0 product EP05-B03",
+    "PASS webkit sw 0 home EP01-A02",
+    "PASS webkit sw 20 shop EP01-A06",
+    "PASS webkit sw 20 product EP05-B03",
+    "PASS webkit sw 20 home EP01-A02"
+  ],
+  "restore": [
+    "PASS chromium en 12 cards, no-JS sizes, saved, queued, ordinary, retry EP02-A06",
+    "PASS chromium sw 12 cards, no-JS sizes, saved, queued, ordinary, retry EP02-A06",
+    "PASS webkit en 12 cards, no-JS sizes, saved, queued, ordinary, retry EP02-A06",
+    "PASS webkit sw 12 cards, no-JS sizes, saved, queued, ordinary, retry EP02-A06"
+  ],
+  "scroll": [
+    "chromium en passed",
+    "chromium sw passed",
+    "webkit en passed",
+    "webkit sw passed"
+  ],
+  "back": [
+    "PASS chromium 320 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 320 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 320 en home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 320 sw home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 320 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 320 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 390 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 390 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 390 en home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 390 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 390 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 390 sw home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 844 en home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 844 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 844 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 844 sw home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 844 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 844 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 768 en home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 768 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 768 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 768 sw home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 768 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 768 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 1440 en home menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 en shop menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 en product menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 sw home menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 sw shop menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 sw product menu,cart [ 0, 0 ]",
+    "PASS webkit 320 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 320 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 320 en home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 320 sw home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 320 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 320 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 390 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 390 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 390 en home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 390 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 390 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 390 sw home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 844 en home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 844 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 844 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 844 sw home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 844 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 844 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 768 en home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 768 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 768 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 768 sw home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 768 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 768 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 1440 en home menu,cart [ 0, 35 ]",
+    "PASS webkit 1440 en shop menu,cart [ 0, 0 ]",
+    "PASS webkit 1440 en product menu,cart [ 0, 0 ]",
+    "PASS webkit 1440 sw shop menu,cart [ 0, 0 ]",
+    "PASS webkit 1440 sw product menu,cart [ 0, 0 ]",
+    "PASS webkit 1440 sw home menu,cart [ 0, 0 ]"
+  ],
+  "motion": [
+    "PASS chromium-en-320",
+    "PASS chromium-sw-320",
+    "PASS chromium-en-390",
+    "PASS chromium-sw-390",
+    "PASS chromium-en-768",
+    "PASS chromium-sw-768",
+    "PASS chromium-en-1440",
+    "PASS chromium-sw-1440",
+    "PASS webkit-en-320",
+    "PASS webkit-sw-320",
+    "PASS webkit-en-390",
+    "PASS webkit-sw-390",
+    "PASS webkit-en-768",
+    "PASS webkit-sw-768",
+    "PASS webkit-en-1440",
+    "PASS webkit-sw-1440"
+  ],
+  "samples": {
+    "chromium-en-320": {
+      "menu-in": 123,
+      "arrow": 38,
+      "menu-out": 29,
+      "cart-in": 94,
+      "cart-out": 29
+    },
+    "chromium-sw-320": {
+      "menu-in": 124,
+      "arrow": 38,
+      "menu-out": 29,
+      "cart-in": 121,
+      "cart-out": 30
+    },
+    "chromium-en-390": {
+      "menu-in": 122,
+      "arrow": 38,
+      "menu-out": 29,
+      "cart-in": 94,
+      "cart-out": 29
+    },
+    "chromium-sw-390": {
+      "menu-in": 124,
+      "arrow": 38,
+      "menu-out": 29,
+      "cart-in": 121,
+      "cart-out": 30
+    },
+    "chromium-en-768": {
+      "menu-in": 124,
+      "arrow": 38,
+      "menu-out": 29,
+      "cart-in": 123,
+      "cart-out": 29
+    },
+    "chromium-sw-768": {
+      "menu-in": 124,
+      "arrow": 38,
+      "menu-out": 29,
+      "cart-in": 122,
+      "cart-out": 30
+    },
+    "chromium-en-1440": {
+      "menu-in": 49,
+      "arrow": 13,
+      "menu-out": 17,
+      "cart-in": 47,
+      "cart-out": 19
+    },
+    "chromium-sw-1440": {
+      "menu-in": 61,
+      "arrow": 17,
+      "menu-out": 19,
+      "cart-in": 56,
+      "cart-out": 19
+    },
+    "webkit-en-320": {
+      "menu-in": 107,
+      "arrow": 24,
+      "menu-out": 23,
+      "cart-in": 128,
+      "cart-out": 31
+    },
+    "webkit-sw-320": {
+      "menu-in": 107,
+      "arrow": 27,
+      "menu-out": 22,
+      "cart-in": 126,
+      "cart-out": 30
+    },
+    "webkit-en-390": {
+      "menu-in": 104,
+      "arrow": 26,
+      "menu-out": 21,
+      "cart-in": 85,
+      "cart-out": 25
+    },
+    "webkit-sw-390": {
+      "menu-in": 101,
+      "arrow": 25,
+      "menu-out": 22,
+      "cart-in": 123,
+      "cart-out": 30
+    },
+    "webkit-en-768": {
+      "menu-in": 79,
+      "arrow": 12,
+      "menu-out": 15,
+      "cart-in": 98,
+      "cart-out": 20
+    },
+    "webkit-sw-768": {
+      "menu-in": 83,
+      "arrow": 20,
+      "menu-out": 15,
+      "cart-in": 96,
+      "cart-out": 17
+    },
+    "webkit-en-1440": {
+      "menu-in": 58,
+      "arrow": 18,
+      "menu-out": 12,
+      "cart-in": 43,
+      "cart-out": 12
+    },
+    "webkit-sw-1440": {
+      "menu-in": 45,
+      "arrow": 13,
+      "menu-out": 10,
+      "cart-in": 41,
+      "cart-out": 11
+    }
+  }
+}

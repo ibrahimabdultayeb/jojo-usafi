@@ -4,7 +4,8 @@ import { useProductVisit } from "@/lib/analytics/StorefrontEvents";
 
 import "./mobile-card.css";
 import styles from "./CardStepper.module.css";
-import { useCallback, useId, useRef, useState, type MouseEvent, type RefObject } from "react";
+import { useCallback, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from "react";
+import { takePendingAdds } from "./early-add";
 import { PdpAddBar } from "./PdpAddBar";
 
 
@@ -12,7 +13,7 @@ import { PendingContent } from "@/components/ui/Loader";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
 import { cartQuantityLimit } from "@/lib/cart-lines";
-import { useCart } from "@/lib/cart";
+import { useCartControls } from "@/lib/cart";
 import { fullProductNameWith } from "@/lib/catalogue/format";
 import { useBrand } from "@/lib/catalogue/CatalogueContext";
 import type { Product } from "@/lib/catalogue/types";
@@ -22,6 +23,9 @@ import { useLocale } from "@/lib/i18n/client";
 
 /** The most the product-page picker offers at once; the cart itself allows up to 99 (and never more than is in stock). */
 const PAGE_QUANTITY_CAP = 20;
+const subscribeToMount = () => () => {};
+const mounted = () => true;
+const serverMount = () => false;
 
 /** Event-owned feedback: no effects/subscriptions and no background-cart announcements. */
 function useControlFeedback(name: string, template: string, quantity: number) {
@@ -33,12 +37,22 @@ function useControlFeedback(name: string, template: string, quantity: number) {
       element.focus({ preventScroll: true });
     }
   }, []);
-  function change(event: MouseEvent<HTMLButtonElement>, next: number, update: () => void, atLimit = false) {
+  function change(event: Pick<MouseEvent<HTMLButtonElement>, "currentTarget">, next: number, update: () => void, atLimit = false) {
     restore.current = (quantity === 0 || next === 0 || atLimit) && document.activeElement === event.currentTarget;
     update();
     setAnnouncement(current => ({ name, text: fill(template, { name, count: next }), revision: current.revision + 1 }));
   }
   return { focusControl, change, status: <span className="sr-only left-0 top-0" role="status" aria-live="polite" aria-atomic="true"><span key={announcement.revision}>{announcement.name === name && announcement.text}</span></span> };
+}
+
+function usePendingAdd(hydrated: boolean, apply: (button: HTMLButtonElement, amount: number) => void) {
+  const button = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (!hydrated || !button.current) return;
+    const amount = takePendingAdds(button.current);
+    if (amount) apply(button.current, amount);
+  }, [hydrated, apply]);
+  return button;
 }
 
 /** Cards share one cart action and one live region. The product page keeps its own picker. */
@@ -71,12 +85,16 @@ export function AddToCartControl({ product }: { product: Product }) {
 export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   product: Product;
   name: string;
-  t: Dictionary;
+  t: Pick<Dictionary, "product" | "mobileNav">;
   className?: string;
   noteId?: string;
   onAdd?: () => void;
 }) {
-  const { quantityOf, add, setQuantity, hydrated } = useCart(product);
+  const { quantityOf, add, setQuantity, hydrated: cartReady } = useCartControls(product);
+  // A lower card can hydrate after the root has already restored the cart.
+  // Match that card's server snapshot until React finishes attaching it.
+  const attached = useSyncExternalStore(subscribeToMount, mounted, serverMount);
+  const hydrated = attached && cartReady;
   const { sku } = product;
   const quantity = hydrated ? quantityOf(sku) : 0;
   const limit = cartQuantityLimit(product);
@@ -86,6 +104,16 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   // Hydration, size changes and other instances of this SKU update silently.
   const [motion, setMotion] = useState<{ sku: string; open: boolean } | null>(null);
   if (motion && (motion.sku !== sku || motion.open !== open)) setMotion(null);
+
+  const pendingAdd = usePendingAdd(hydrated, (button, amount) => {
+    if (atLimit) return;
+    const next = Math.min(limit, quantity + amount);
+    if (!open) setMotion({ sku, open: true });
+    feedback.change({ currentTarget: button }, next, () => {
+      add(sku, next - quantity);
+      onAdd?.();
+    }, next === limit);
+  });
 
   function change(event: MouseEvent<HTMLButtonElement>, delta: -1 | 1) {
     if (!hydrated || (delta > 0 ? atLimit : !open)) return;
@@ -109,20 +137,25 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
         data-motion={motion ? "" : undefined}
       >
         <div className={styles.contents} inert={!open}>
-          <button type="button" ref={open ? element => feedback.focusControl(element) : undefined}
-            onClick={event => change(event, -1)}
-            aria-label={fill(quantity === 1 ? t.product.removeAria : t.product.reduceAria, { name })}>
-            <Icon name={quantity <= 1 ? "trash" : "minus"} className="size-4" />
-          </button>
-          <span className={styles.count}>
-            <span aria-hidden="true">{quantity || 1}</span>
-            <span className="sr-only">{fill(t.mobileNav.inCart, { count: quantity })}</span>
-          </span>
+          {(open || motion) && <>
+            <button type="button" ref={open ? element => feedback.focusControl(element) : undefined}
+              onClick={event => change(event, -1)}
+              aria-label={fill(quantity === 1 ? t.product.removeAria : t.product.reduceAria, { name })}>
+              <Icon name={quantity <= 1 ? "trash" : "minus"} className="size-4" />
+            </button>
+            <span className={styles.count}>
+              <span aria-hidden="true">{quantity || 1}</span>
+              <span className="sr-only">{fill(t.mobileNav.inCart, { count: quantity })}</span>
+            </span>
+          </>}
         </div>
-        <button type="button" ref={open ? undefined : feedback.focusControl}
+        <button type="button" ref={element => {
+          pendingAdd.current = element;
+          if (!open) feedback.focusControl(element);
+        }} data-pending-add={hydrated ? undefined : sku}
           className={styles.plus} onClick={event => change(event, 1)}
           aria-describedby={noteId}
-          disabled={!hydrated || atLimit} aria-busy={!hydrated}
+          disabled={atLimit} aria-busy={!hydrated}
           aria-label={fill(open ? t.product.increaseAria : t.product.addAria, { name })}>
           <span className={styles.plusIcon}>{!hydrated ? <Spinner /> : <Icon name="plus" className="size-5" />}</span>
         </button>
@@ -135,7 +168,7 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
 /** Full-width variant for the product detail page. */
 export function AddToCartButton({ product }: { product: Product }) {
   useProductVisit(product);
-  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart(product);
+  const { quantityOf, add, setQuantity, openCart, hydrated } = useCartControls(product);
   const { t } = useLocale();
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);
@@ -156,6 +189,10 @@ export function AddToCartButton({ product }: { product: Product }) {
   const brand = useBrand(product.brandId);
   const name = fullProductNameWith(product, brand);
   const feedback = useControlFeedback(name, t.product.quantityStatus, quantity);
+  const pendingAdd = usePendingAdd(hydrated, (button, amount) => {
+    const next = Math.min(limit, quantity + amount);
+    if (next > quantity) feedback.change({ currentTarget: button }, next, () => add(product.sku, next - quantity));
+  });
   const rowRef = useRef<HTMLElement | null>(null);
 
   if (!product.inStock) {
@@ -234,7 +271,7 @@ export function AddToCartButton({ product }: { product: Product }) {
           <Icon name="plus" className="h-4 w-4" />
         </button>
       </div>
-      <button id={addId}
+      <button id={addId} ref={pendingAdd} data-pending-add={hydrated ? undefined : product.sku}
         type="button"
         style={{ width: inCart ? "var(--pdp-btn, 8rem)" : "calc(100% - var(--pdp-stp, 9rem) - 0.75rem)" }}
         onClick={event => {
@@ -248,7 +285,7 @@ export function AddToCartButton({ product }: { product: Product }) {
             setRequested(1);
           });
         }}
-        disabled={!hydrated || (!inCart && quantity >= limit)} aria-busy={!hydrated}
+        disabled={!inCart && quantity >= limit} aria-busy={!hydrated}
         className={`instant-action relative h-14 shrink-0 overflow-hidden rounded-full bg-slate-900 font-display text-base font-bold whitespace-nowrap text-white shadow-lg transition-[width,background-color,scale]! duration-[380ms]! ease-[cubic-bezier(0.32,0.72,0,1)]! motion-reduce:transition-none! hover:bg-brand-600`}
       >
         <span aria-hidden={inCart} className={`${fade} gap-2 px-3 pdp-label ${inCart ? "opacity-0" : "opacity-100"}`}>

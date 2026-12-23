@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { useLocale } from "@/lib/i18n/client";
+import { useAdminLocaleValue as useLocale } from "@/components/admin/AdminLocale";
 import { AdminIcon, type AdminIconName } from "@/components/admin/kit/AdminIcon";
 import { SectionLoader } from "@/components/ui/Loader";
 

@@ -43,6 +43,8 @@ interface CartValue {
   clear: () => void;
 }
 
+type CartControls = Omit<CartValue, "isOpen">;
+const ControlsContext = createContext<CartControls | null>(null);
 const CartContext = createContext<CartValue | null>(null);
 
 function readStored(): CartLine[] {
@@ -135,7 +137,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((current) => current.filter((l) => l.sku !== sku));
   }, []);
 
-  const value = useMemo<CartValue>(() => {
+  const controls = useMemo<CartControls>(() => {
     const items: CartItem[] = lines.flatMap((line) => {
       const product = productsBySku.get(line.sku);
       if (!product) return [];
@@ -151,7 +153,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       storageReady,
       status: saved.status,
       retry: saved.retry,
-      isOpen,
       openCart: () => setIsOpen(true),
       closeCart: () => setIsOpen(false),
       quantityOf: (sku: string) => lines.find((l) => l.sku === sku)?.quantity ?? 0,
@@ -161,14 +162,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
       // Clearing after a successful order is not a shopper removing items.
       clear: () => { previous.current = null; setLines([]); },
     };
-  }, [lines, hydrated, storageReady, saved.status, saved.retry, isOpen, add, setQuantity, remove, productsBySku]);
+  }, [lines, hydrated, storageReady, saved.status, saved.retry, add, setQuantity, remove, productsBySku]);
+  const value = useMemo(() => ({ ...controls, isOpen }), [controls, isOpen]);
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return <CartContext.Provider value={value}>
+    <ControlsContext.Provider value={controls}>{children}</ControlsContext.Provider>
+  </CartContext.Provider>;
+}
+
+/** Product controls keep their subscription when only the drawer visibility changes. */
+export function useCartControls(visible?: Product): CartControls {
+  const controls = useContext(ControlsContext);
+  if (!controls) throw new Error("useCartControls must be used inside a CartProvider");
+  return bindProduct(controls, visible);
 }
 
 export function useCart(visible?: Product): CartValue {
   const ctx = useContext(CartContext);
   if (!ctx) throw new Error("useCart must be used inside a CartProvider");
+  return bindProduct(ctx, visible);
+}
+
+function bindProduct<T extends CartControls>(ctx: T, visible?: Product): T {
   if (!visible) return ctx;
-  return { ...ctx, hydrated: ctx.storageReady, add: (sku, quantity) => ctx.add(sku, quantity, visible) };
+  return { ...ctx, hydrated: ctx.storageReady, add: (sku: string, quantity?: number) => ctx.add(sku, quantity, visible) };
 }

@@ -1,3 +1,6 @@
+import type { StorefrontDictionary } from "@/lib/i18n/dictionaries/storefront-en";
+import { LocaleProvider } from "@/lib/i18n/client";
+import { earlyAddScript } from "@/components/product/early-add";
 import type { Metadata, Viewport } from "next";
 import { Fragment, type ReactNode } from "react";
 import "@/app/globals.css";
@@ -23,7 +26,6 @@ import { ContactProvider } from "@/lib/ContactContext";
 import { getContact } from "@/lib/contact";
 import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { getCatalogue } from "@/lib/catalogue/queries";
-import { LocaleProvider } from "@/lib/i18n/client";
 import { getDictionary, localeAlternates, localeTag, type Locale } from "@/lib/i18n";
 import { isStaging } from "@/lib/environment";
 import { getSiteContent } from "@/lib/site-content";
@@ -67,9 +69,11 @@ export function storefrontMetadata(locale: Locale): Metadata {
  */
 export async function StorefrontLayout({
   locale,
+  words,
   children,
 }: {
   locale: Locale;
+  words: StorefrontDictionary;
   children: ReactNode;
 }) {
   const t = getDictionary(locale);
@@ -85,7 +89,8 @@ export async function StorefrontLayout({
   return (
     <html lang={localeTag[locale]}>
       <body className="jojo-storefront min-h-screen antialiased selection:bg-brand-100">
-        <LocaleProvider locale={locale}>
+        <script dangerouslySetInnerHTML={{ __html: earlyAddScript }} />
+        <LocaleProvider locale={locale} words={words}>
         <ShowroomMotion>
           <CatalogueProvider catalogue={navigation}>
           <ContactProvider contact={contact}>

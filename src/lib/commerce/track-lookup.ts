@@ -1,4 +1,4 @@
-import { getDictionary } from "@/lib/i18n";
+import { sharedCopy } from "@/lib/i18n";
 import { emptyTrackState, type TrackState } from "./state";
 
 export type TrackLookup = (previous: TrackState, formData: FormData) => Promise<TrackState>;
@@ -21,7 +21,7 @@ export function withUnavailableFallback(lookup: TrackLookup): TrackLookup {
     try {
       return await lookup(previous, formData);
     } catch {
-      const t = getDictionary(formData.get("locale") === "sw" ? "sw" : "en");
+      const t = sharedCopy(formData.get("locale") === "sw" ? "sw" : "en");
       return { ...emptyTrackState, error: t.track.unavailable };
     }
   };

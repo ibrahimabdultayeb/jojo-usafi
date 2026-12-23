@@ -1,0 +1,203 @@
+{
+  "baseline": "ca777460",
+  "measured": "043c1833",
+  "productionPort": 3402,
+  "stopped": true,
+  "coldRuns": {
+    "before": 80,
+    "after": 80
+  },
+  "copy": [
+    "PASS en home",
+    "PASS sw home",
+    "PASS en shop",
+    "PASS sw shop",
+    "PASS en product",
+    "PASS sw product",
+    "PASS en cart",
+    "PASS sw cart",
+    "PASS en checkout",
+    "PASS sw checkout"
+  ],
+  "physicalEarlyTaps": [
+    "PASS chromium en 0 shop EP01-A02",
+    "PASS chromium en 0 product EP05-B03",
+    "PASS chromium en 0 home EP01-A02",
+    "PASS chromium en 20 shop EP01-A02",
+    "PASS chromium en 20 product EP05-B03",
+    "PASS chromium en 20 home EP01-A02",
+    "PASS chromium sw 0 shop EP01-A02",
+    "PASS chromium sw 0 product EP05-B03",
+    "PASS chromium sw 0 home EP01-A02",
+    "PASS chromium sw 20 shop EP01-A02",
+    "PASS chromium sw 20 product EP05-B03",
+    "PASS chromium sw 20 home EP01-A02",
+    "PASS webkit en 0 shop EP01-A02",
+    "PASS webkit en 0 product EP05-B03",
+    "PASS webkit en 0 home EP01-A02",
+    "PASS webkit en 20 shop EP01-A02",
+    "PASS webkit en 20 product EP05-B03",
+    "PASS webkit en 20 home EP01-A02",
+    "PASS webkit sw 0 shop EP01-A02",
+    "PASS webkit sw 0 product EP05-B03",
+    "PASS webkit sw 0 home EP01-A02",
+    "PASS webkit sw 20 shop EP01-A02",
+    "PASS webkit sw 20 product EP05-B03",
+    "PASS webkit sw 20 home EP01-A02"
+  ],
+  "back": [
+    "PASS chromium 320 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 320 en home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 320 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 320 sw home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 320 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 320 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 390 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 390 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 390 en home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 390 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 390 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 390 sw home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 844 en home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 844 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 844 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 844 sw home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 844 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 844 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 768 en home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 768 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 768 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 768 sw home menu,cart,search [ 0, 0 ]",
+    "PASS chromium 768 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS chromium 768 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS chromium 1440 en home menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 en shop menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 en product menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 sw home menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 sw product menu,cart [ 0, 0 ]",
+    "PASS chromium 1440 sw shop menu,cart [ 0, 0 ]",
+    "PASS webkit 320 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 320 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 320 en home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 320 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 320 sw home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 320 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 390 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 390 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 390 en home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 390 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 390 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 390 sw home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 844 en home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 844 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 844 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 844 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 844 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 844 sw home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 768 en product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 768 en shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 768 en home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 768 sw shop menu,cart,search,filter [ 0, 0 ]",
+    "PASS webkit 768 sw home menu,cart,search [ 0, 0 ]",
+    "PASS webkit 768 sw product menu,cart,search,photo [ 0, 0 ]",
+    "PASS webkit 1440 en shop menu,cart [ 0, 0 ]",
+    "PASS webkit 1440 en product menu,cart [ 0, 0 ]",
+    "PASS webkit 1440 en home menu,cart [ 0, 35 ]",
+    "PASS webkit 1440 sw shop menu,cart [ 0, 0 ]",
+    "PASS webkit 1440 sw product menu,cart [ 0, 0 ]",
+    "PASS webkit 1440 sw home menu,cart [ 35, -22 ]"
+  ],
+  "scroll": [
+    "chromium en passed",
+    "chromium sw passed",
+    "webkit en passed",
+    "webkit sw passed"
+  ],
+  "motion": [
+    {
+      "passed": [
+        "chromium-en-320",
+        "chromium-sw-320",
+        "chromium-en-390",
+        "chromium-sw-390",
+        "chromium-en-768",
+        "chromium-sw-768",
+        "chromium-en-1440",
+        "chromium-sw-1440",
+        "webkit-en-320",
+        "webkit-sw-320",
+        "webkit-en-390",
+        "webkit-sw-390",
+        "webkit-en-768",
+        "webkit-sw-768",
+        "webkit-en-1440"
+      ],
+      "incomplete": [
+        {
+          "name": "webkit-sw-1440",
+          "issue": "cart-out missing samples"
+        }
+      ]
+    },
+    {
+      "passed": [
+        "chromium-en-320",
+        "chromium-sw-320",
+        "chromium-en-390",
+        "chromium-sw-390",
+        "chromium-en-768",
+        "chromium-sw-768",
+        "chromium-en-1440",
+        "chromium-sw-1440",
+        "webkit-en-320",
+        "webkit-sw-320",
+        "webkit-en-390",
+        "webkit-sw-390",
+        "webkit-en-1440",
+        "webkit-sw-1440"
+      ],
+      "incomplete": [
+        {
+          "name": "webkit-en-768",
+          "issue": "cart-out missing samples"
+        },
+        {
+          "name": "webkit-sw-768",
+          "issue": "menu-out missing samples"
+        }
+      ]
+    }
+  ],
+  "isolatedMotion": [
+    "webkit-sw-1440 0",
+    "webkit-en-768 0",
+    "webkit-sw-768 0"
+  ],
+  "frameEvidence": [
+    "frames-webkit-en-768.csv",
+    "frames-webkit-sw-1440.csv",
+    "frames-webkit-sw-768.csv"
+  ],
+  "pace": [
+    "menu { fps: 57, medianMs: 16.7, longestMs: 66.7 }",
+    "cart { fps: 53, medianMs: 16.7, longestMs: 116.7 }",
+    "menu { fps: 60, medianMs: 16.7, longestMs: 16.8 }",
+    "cart { fps: 59, medianMs: 16.7, longestMs: 33.3 }",
+    "menu { fps: 60, medianMs: 16.7, longestMs: 16.8 }",
+    "cart { fps: 59, medianMs: 16.7, longestMs: 33.3 }"
+  ],
+  "drawerOpenings": "drawer-opens.json",
+  "gates": {
+    "typecheck": "pass",
+    "eslint": "0 errors; 17 warnings",
+    "translations": 2547,
+    "units": {
+      "passed": 1837,
+      "files": 169,
+      "maxWorkers": 2,
+      "timeoutMilliseconds": 5000,
+      "firstRunTimeouts": 3
+    },
+    "build": "pass"
+  }
+}

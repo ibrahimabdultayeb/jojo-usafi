@@ -1,0 +1,2 @@
+/* The layers and close target stay mounted while the first tween is prepared. */
+.slide-over-panel[data-waiting-drawer] [data-drawer-item] { opacity: 0; }

@@ -3,7 +3,8 @@
 import { useContext, useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SectionLoader } from "@/components/ui/Loader";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n/client";
 import { fitPageSize, shopHref, type PerPage, type ShopQuery } from "@/lib/catalogue/shop-address";
 import { bands, laptopQuery, remember, type Preferences } from "./preferences";
 import { PageSize, Pager, Range, RowPicker, type Position } from "./Controls";
@@ -20,7 +21,7 @@ export function ShopPaging({ locale, position, preferences, children }: {
   preferences: Preferences;
   children: ReactNode;
 }) {
-  const t = getDictionary(locale).shop.paging;
+  const t = useLocale(locale).t.shop.paging;
   const router = useRouter();
   const path = usePathname();
   const params = useSearchParams();

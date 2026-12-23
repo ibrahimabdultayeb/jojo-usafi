@@ -6,6 +6,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 import './LatticeLoader.css';
+import { latticeStepMs, orbitCells, orbitScale, orbitSteps } from './lattice-orbit';
 
 export type LatticeStatus = 'working' | 'done' | 'error';
 export type LatticePatternName =
@@ -61,7 +62,7 @@ const PATTERNS: Record<LatticePatternName, Partial<Record<LatticeGrid, ResolvedP
   ripple: { 3: { cells: [2, 1, 2, 1, 0, 1, 2, 1, 2], loop: 4.8, scale: 1.5 } },
   spiral: { 3: { cells: [0, 1, 2, 7, 8, 3, 6, 5, 4], loop: 9, scale: 1.2, lit: 0.35 } },
   orbit: {
-    3: { cells: [0, 1, 2, 7, null, 3, 6, 5, 4], loop: 8, scale: 1.2 },
+    3: { cells: orbitCells, loop: orbitSteps, scale: orbitScale },
     4: { cells: [0, 1, 2, 3, 11, null, null, 4, 10, null, null, 5, 9, 8, 7, 6], loop: 6, scale: 1.2, lit: 0.45 }
   },
   snake: {
@@ -110,7 +111,7 @@ const LatticeLoader: React.FC<LatticeLoaderProps> = ({
   cellSize = 6,
   gap = 2,
   fontSize = 14,
-  step = 90,
+  step = latticeStepMs,
   idleOpacity = 0.15,
   glow = false,
   glowColor = '',

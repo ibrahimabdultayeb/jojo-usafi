@@ -25,7 +25,7 @@ export function cardName(brand: string, product: Pick<Product, "family" | "varia
   return main ? { main, type } : { main: type, type: "" };
 }
 
-export function cardNote(product: Product, t: Dictionary) {
+export function cardNote(product: Product, t: Pick<Dictionary, "product">) {
   if (!cartQuantityLimit(product)) return { kind: "out", text: t.product.soldOut };
   if (product.lowStock ?? product.stockQty <= product.lowStockThreshold) {
     return { kind: "low", text: fill(t.product.onlyLeft, { count: product.stockQty }) };
