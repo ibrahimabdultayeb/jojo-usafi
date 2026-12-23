@@ -711,7 +711,6 @@
   .showroom-hero {
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
-    background: linear-gradient(#f4f8fc, #dde8f2 46%, #9db6ca);
   }
   .showroom-hero-overlay { order: -1; z-index: 3; }
   .showroom-hero-copy { padding-block: 20px 12px; width: 100%; overflow-wrap: anywhere; }
@@ -735,8 +734,6 @@
   .showroom-hero .shop-btn:first-child { min-height: 52px; padding-inline: 23px 21px; box-shadow: 0 8px 18px -8px rgb(10 27 61 / 40%); }
   .showroom-scene { position: relative; height: 72vw; }
   .showroom-canvas { width: 250cqw; left: -107.5cqw; top: -5.5cqw; bottom: auto; transform: none; }
-  /* Start the fade inside the crop, before the top slats reach full opacity. */
-  .showroom-backdrop { mask-image: linear-gradient(transparent 6.8%, black 16%); }
   .stand-price {
     position: absolute;
     top: 129%;
@@ -759,13 +756,38 @@
   .showroom-stand-ozone .stand-price { top: 123.3%; }
   .showroom-stand-softi .stand-price { top: 127.5%; }
 }
+@media (width < 600px) {
+  /* Anchor the wall lighting to the floor, independent of the amount of copy.
+     Let the feather cross the stage boundary without clipping the photo there. */
+  .showroom-hero {
+    background:
+      radial-gradient(ellipse 92vw 58vw at 90% calc(100% - 42vw), rgb(75 119 151 / 32%), transparent),
+      radial-gradient(ellipse 68vw 52vw at 12% calc(100% - 44vw), rgb(156 190 213 / 48%), transparent),
+      linear-gradient(to top, #a7bfd1, #e5eef6 83vw, #f4f8fc 125vw);
+  }
+  .showroom-scene { overflow: visible; }
+  .showroom-backdrop {
+    mask-image: linear-gradient(transparent 3%, rgb(0 0 0 / 3%) 5%, rgb(0 0 0 / 12%) 7%,
+      rgb(0 0 0 / 26%) 9%, rgb(0 0 0 / 44%) 11%, rgb(0 0 0 / 64%) 13%,
+      rgb(0 0 0 / 81%) 15%, rgb(0 0 0 / 93%) 17%, rgb(0 0 0 / 98%) 19%, black 21%);
+  }
+}
 @media (width < 360px) {
   .showroom-hero h1 { font-size: var(--shop-text-title); margin: 0; }
   .showroom-hero-copy .showroom-label { display: none; }
   .stand-price { padding-inline: 5px; }
 }
 @media (600px <= width < 1024px) {
-  .showroom-hero { min-height: 48vw; background: linear-gradient(#eef4f9, #a9c0d4); }
+  .showroom-hero {
+    min-height: 48vw;
+    background: radial-gradient(ellipse 76vw 52vw at 88% calc(100% - 24vw), #9db9ce, transparent),
+      linear-gradient(to top, #b0c6d7, #eef4f9 58vw);
+  }
+  .showroom-backdrop {
+    mask-image: linear-gradient(transparent, rgb(0 0 0 / 4%) 2%, rgb(0 0 0 / 16%) 4%,
+      rgb(0 0 0 / 37%) 6%, rgb(0 0 0 / 62%) 8%, rgb(0 0 0 / 84%) 10%,
+      rgb(0 0 0 / 96%) 12%, black 14%);
+  }
   .showroom-hero::before {
     content: "";
     position: absolute;
@@ -779,7 +801,6 @@
   .showroom-hero-lede:not([data-custom]) { display: block; }
   .showroom-scene { position: absolute; height: auto; }
   .showroom-canvas { width: 150cqw; left: -21.5cqw; top: auto; bottom: -2cqw; }
-  .showroom-backdrop { mask-image: linear-gradient(transparent, black 12%); }
 }
 @media (600px <= width < 1024px) and (height <= 520px) {
   .showroom-hero { min-height: min(36vw, 74svh); }
