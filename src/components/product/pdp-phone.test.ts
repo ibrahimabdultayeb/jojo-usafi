@@ -71,10 +71,22 @@ describe("product page on phones and tablets (redesign approved 23 Dec 2026)", (
     // Vertical scrolling always stays the browser's.
     expect(read("src/components/product/pdp-mobile.css")).toMatch(/\.pdp-gallery \{[^}]*touch-action: pan-y/);
     const variants = read("src/components/product/ProductVariants.tsx");
-    expect(variants).toContain("if (note.swiped) return () => clearTimeout(clear);");
+    expect(variants).toContain("if (!note.swiped) glideToProductArea();");
     // Read now, cleared a tick later: a doubled effect (strict mode) still glides once.
     expect(variants).toContain("const clear = window.setTimeout(takeVariantSwitch, 0);");
     expect(read("src/components/product/variant-switch.ts")).toContain("swiped: from !== undefined");
+  });
+
+  it("a tapped size: the gentle scroll starts at the tap and the cross-fade waits until the photo is in view", () => {
+    const variants = read("src/components/product/ProductVariants.tsx");
+    expect(variants).toContain("if (swipedTo === undefined) glideToProductArea();");
+    const glide = read("src/components/product/variant-switch.ts");
+    expect(glide).toContain("Math.min(700, Math.max(380, Math.abs(distance) * 0.45))"); // the approved speed
+    expect(glide).toContain('window.scrollTo({ top: target, behavior: "auto" })'); // reduced motion: instant
+    const hero = read("src/components/product/ProductHeroPhoto.tsx");
+    expect(hero).toContain("entry.intersectionRatio >= 0.5");
+    expect(hero).toContain("setTimeout(() => setRevealed(true), 900)"); // never stuck
+    expect(hero).toContain("motion-reduce:transition-none");
   });
 
   it("'Goes Well With' uses FamilyCard below 1024px (regular, swipe row); laptops keep today's cards", () => {
