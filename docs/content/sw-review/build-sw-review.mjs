@@ -12,7 +12,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { loadDictionaries } from "./dictionaries.mjs";
+import { loadDictionaries, loadHomeCopy } from "./dictionaries.mjs";
 import { AREAS, areaOf } from "./selection.mjs";
 import { FLAGGED, SUGGESTIONS, TOP_TEN, WRONG_MEANING, where } from "./notes.mjs";
 import { LEFT_OUT, REDESIGN, REDESIGN_TITLE } from "./redesign.mjs";
@@ -65,18 +65,26 @@ fs.readFileSync(path.join(ROOT, WORDS), "utf8").split(/\r?\n/).forEach((raw, ind
 });
 
 /* NEW 23 Dec: the storefront redesign's phrases (redesign.mjs), read live from the dictionaries
-   ("app") and from the approved mockup's strings.js ("mockup"). Customer-facing; its own section. */
+   ("app"), the Home page's copy ("home") and the approved mockup's strings.js ("mockup").
+   Customer-facing; its own section. */
 const mockup = loadMockupStrings(ROOT);
+const home = loadHomeCopy();
 const pick = (dict, key) => key.split(".").reduce((value, part) => value?.[part], dict);
+const wording = {
+  app: { en: key => en.get(key), sw: key => sw.get(key), label: key => key },
+  home: { en: key => home.en.get(key), sw: key => home.sw.get(key), label: key => `showroom-copy.ts ${key}` },
+  mockup: { en: key => pick(mockup.en, key), sw: key => pick(mockup.sw, key), label: key => `mockup ${key}` },
+};
 const redesignRows = REDESIGN.map((item, index) => {
-  const english = item.source === "app" ? en.get(item.key) : pick(mockup.en, item.key);
-  const current = item.source === "app" ? sw.get(item.key) : pick(mockup.sw, item.key);
+  const source = wording[item.source];
+  const english = source?.en(item.key);
+  const current = source?.sw(item.key);
   if (typeof english !== "string" || typeof current !== "string") throw new Error(`redesign.mjs: no wording for ${item.source} ${item.key}`);
   return {
     ...item, number: `R${index + 1}`, english,
     // A mockup phrase with decided wording shows the decision (the mockup file is not changed).
     swahili: item.decided ?? current,
-    keyLabel: item.source === "app" ? item.key : `mockup ${item.key}`,
+    keyLabel: source.label(item.key),
   };
 });
 // No duplicates: each key once, and no mockup row for a phrase the app already has.
@@ -87,7 +95,7 @@ const redesignRows = REDESIGN.map((item, index) => {
   const listedMockup = redesignRows.filter(row => row.source === "mockup").map(row => row.key);
   const clash = listedMockup.filter(key => key in LEFT_OUT);
   if (clash.length) throw new Error(`redesign.mjs: mockup phrases the app already has are listed: ${clash.join(", ")}`);
-  const appEnglish = new Set(redesignRows.filter(row => row.source === "app").map(row => row.english.trim().toLowerCase()));
+  const appEnglish = new Set(redesignRows.filter(row => row.source !== "mockup").map(row => row.english.trim().toLowerCase()));
   const sameText = redesignRows.filter(row => row.source === "mockup" && appEnglish.has(row.english.trim().toLowerCase()));
   if (sameText.length) throw new Error(`redesign.mjs: mockup rows repeat app wording: ${sameText.map(row => row.key).join(", ")}`);
 }
@@ -144,13 +152,16 @@ md.push("- The Activity Log, Store Settings and Reports are read less often; the
 
 md.push(`<a id="redesign-2026-12-23"></a>`, "", `## ${REDESIGN_TITLE} (${redesignRows.length})`, "");
 md.push("> **Clearly separate from the admin tables.** These are the phrases a shopper will read in the approved mobile redesign. " +
-  "**app** rows are in the app now: Track Order and Contact, the merged Shop paging and product cards, and the strings changed on 23 December " +
+  "**app** rows are in the app now: Track Order and Contact, the merged Shop paging and product cards, the product page and the Home video controls " +
+  "(keys marked `showroom-copy.ts` live in `src/components/home/showroom-copy.ts`), and the strings changed on 23 December " +
   "by the agreed fixes (Previous/Next agreeing with *ukurasa*, *msafirishaji* for the rider, *Kifungashio* for Pack Type). " +
   "**mockup** rows are new wording in the approved mockup (`docs/design/mobile-redesign/src/strings.js`) that is not in the app yet. " +
   "A phrase appears once: where the app now has a mockup phrase, only the app key is listed. " +
   "Each was checked against the glossary in `docs/qa/CONTENT-08/kiswahili-review.md` and the app's existing wording. " +
   "**Applied** means the decision is already in the app (or, for a mockup row, is the wording to use when it is built) — it still needs your ✓. " +
   "Please mark **OK?** as above.", "");
+md.push(`For a native speaker who is not technical, the same shopper phrases (without the ${redesignRows.filter(row => row.audience === "admin").length} admin rows) ` +
+  "are in a short sheet with pictures: [SW-REVIEW-SHOPPER.md](SW-REVIEW-SHOPPER.md), or the printable [SW-REVIEW-SHOPPER.html](SW-REVIEW-SHOPPER.html) that opens on a phone.", "");
 const groups = [...new Set(redesignRows.map(row => row.group))];
 for (const group of groups) {
   md.push(`**${group}**`, "");
@@ -214,4 +225,5 @@ for (const row of redesignRows) {
 fs.writeFileSync(OUT_CSV, "﻿" + csv.join("\r\n") + "\r\n");
 
 console.log(`SW-REVIEW: ${all.length} strings (${rows.length} admin, ${searchRows.length} search words), ${suggested} suggestions, ${areas.length} tables; ` +
-  `redesign section ${redesignRows.length} phrases (${redesignRows.filter(row => row.source === "app").length} app, ${redesignRows.filter(row => row.source === "mockup").length} mockup), ${redesignRows.filter(row => row.suggestion).length} suggestions.`);
+  `redesign section ${redesignRows.length} phrases (${redesignRows.filter(row => row.source !== "mockup").length} app incl. ${redesignRows.filter(row => row.source === "home").length} Home copy, ` +
+  `${redesignRows.filter(row => row.source === "mockup").length} mockup; ${redesignRows.filter(row => row.audience === "admin").length} admin-only), ${redesignRows.filter(row => row.suggestion).length} suggestions.`);

@@ -1,0 +1,58 @@
+{
+  "captured": "2026-12-23",
+  "viewport": "390x844, Kiswahili, local dev server",
+  "shots": {
+    "card-low": {
+      "file": "card-low.jpg",
+      "width": 374,
+      "height": 196,
+      "refs": {
+        "app:product.leftShort": "{count} tu"
+      }
+    },
+    "card-nophoto": {
+      "file": "card-nophoto.jpg",
+      "width": 138,
+      "height": 204,
+      "refs": {
+        "app:product.noPhoto": "Hakuna picha"
+      }
+    },
+    "shop-top": {
+      "file": "shop-top.jpg",
+      "width": 374,
+      "height": 60,
+      "refs": {
+        "app:shop.paging.of": "kati ya",
+        "app:shop.paging.page": "Ukurasa"
+      }
+    },
+    "shop-bottom": {
+      "file": "shop-bottom.jpg",
+      "width": 374,
+      "height": 116,
+      "refs": {
+        "app:shop.paging.previousPage": "Ukurasa uliotangulia",
+        "app:shop.paging.nextPage": "Ukurasa unaofuata"
+      }
+    },
+    "track-empty": {
+      "file": "track-empty.jpg",
+      "width": 374,
+      "height": 354,
+      "refs": {
+        "app:issue.orderRequired": "Weka namba ya agizo lako.",
+        "app:issue.phoneRequired": "Weka namba ya simu uliyotumia kuagiza."
+      }
+    },
+    "contact-empty": {
+      "file": "contact-empty.jpg",
+      "width": 342,
+      "height": 384,
+      "refs": {
+        "app:issue.kindRequired": "Chagua tatizo lililotokea.",
+        "app:issue.messageRequired": "Eleza tatizo kwa maneno machache."
+      }
+    }
+  }
+}
