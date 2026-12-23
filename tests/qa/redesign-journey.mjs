@@ -51,6 +51,13 @@ async function countOrders() {
   if (!r.ok && r.status !== 206) throw Error(`cannot count local orders (${r.status})`);
   return Number(r.headers.get("content-range")?.split("/")[1]);
 }
+/** Orders placed by this suite's own shoppers since `since` (other local workers do not count). */
+async function suiteOrders(since) {
+  const names = ["Journey Shopper", "Offline Shopper", "Refresh Shopper"].map(n => `"${n}"`).join(",");
+  const url = new URL(`/rest/v1/orders?select=order_number,customer_name,created_at&customer_name=in.(${names})&created_at=gte.${encodeURIComponent(since)}`, DB);
+  const r = await fetch(url, { headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}` }, redirect: "error" });
+  return r.ok ? r.json() : [];
+}
 async function gate() {
   const base = new URL(BASE);
   if (base.protocol !== "http:" || base.hostname !== "127.0.0.1") throw Error(`BASE must be http://127.0.0.1:<port>, got ${BASE}`);
@@ -277,6 +284,8 @@ async function openRun({ browser, size, lang = "en", scenario, reduce = false, f
     const where = msg.location()?.url ?? "";
     if (where && !where.startsWith(BASE) && !where.startsWith(DB)) return; // blocked outside requests
     if (/Failed to load resource/.test(msg.text()) && /net::ERR_FAILED|ERR_BLOCKED/.test(msg.text())) return;
+    // The test machine ran out of sockets (several browsers at once): not the site.
+    if (/ERR_NO_BUFFER_SPACE|ERR_INSUFFICIENT_RESOURCES/.test(msg.text())) return note(run, run.current, "test machine", msg.text().slice(0, 120), "warn");
     note(run, run.current, "console error", msg.text().slice(0, 200));
   });
   page.on("pageerror", e => note(run, run.current, "console error", `uncaught: ${e.message.slice(0, 200)}`));
@@ -381,7 +390,10 @@ async function closePanel(run) {
 }
 async function switchLanguage(run, to) {
   const { page } = run;
-  if (run.touch || (await page.locator('[data-qa-anchor="menu"]').filter({ visible: true }).count())) {
+  // Laptops: the EN/SW switch is in the header. Touch screens: Menu → Language → the pop-up.
+  const header = page.locator(`header [lang="${to}"]`).filter({ visible: true });
+  if (!run.touch && (await header.count())) await run.tap(header.first());
+  else if (run.touch || (await page.locator('[data-qa-anchor="menu"]').filter({ visible: true }).count())) {
     await openPanel(run, "menu");
     await run.tap(visible(run, "[data-choose-language]"));
     await run.tap(visible(run, `[role=dialog] button[lang="${to}"]`));
@@ -410,7 +422,9 @@ async function journey(run) {
   const { page } = run;
   await step(run, "home", async () => { await run.goto("/"); await run.screen("home", { shot: run.size === "390x844" }); });
   await step(run, "category tile", async () => {
-    const tile = visible(run, "[data-category-tile]");
+    // Phones and tablets: the category tiles. Laptop Home (unchanged by design) has category links instead.
+    const tiles = page.locator("[data-category-tile]").filter({ visible: true });
+    const tile = (await tiles.count()) ? tiles.first() : page.locator('main a[href*="/shop?category="], header a[href*="/shop?category="]').filter({ visible: true }).first();
     await run.tap(tile);
     await page.waitForURL(/\/shop/);
     await run.settle();
@@ -493,11 +507,22 @@ async function journey(run) {
     await input.fill("chap chap");
     await page.waitForTimeout(900);
     await run.screen("search results", { end: false });
-    await behindLocked(run, "search results");
-    const quick = page.locator(".quick-product").filter({ visible: true }).first();
-    await run.tap(quick.locator("button").first());
-    await page.waitForTimeout(600);
-    await closePanel(run);
+    // Phones and tablets: a search sheet (a pop-up) with Add on each result. Laptops: a list of
+    // suggestions under the header field (not a pop-up), each opening its product page.
+    const quick = page.locator(".quick-product").filter({ visible: true });
+    if (await quick.count()) {
+      await behindLocked(run, "search results");
+      await run.tap(quick.first().locator("button").first());
+      await page.waitForTimeout(600);
+      await closePanel(run);
+    } else {
+      await run.tap(page.locator('header a[href*="/product/"], [role=listbox] a[href*="/product/"], [role=option] a[href*="/product/"]').filter({ visible: true }).first());
+      await page.waitForURL(/\/product\//);
+      await run.settle();
+      if ((await page.locator(".pdp-add-row").getAttribute("data-in-cart")) !== "true") await run.tap(page.locator(".pdp-add-row > button"));
+      await page.waitForTimeout(600);
+      await run.screen("product from search", { end: false });
+    }
   });
   await step(run, "cart drawer", async () => {
     await openPanel(run, "cart");
@@ -520,8 +545,10 @@ async function journey(run) {
     if (!flagged) note(run, "checkout details", "mistake not caught", "a 4-digit phone number was accepted");
     await run.screen("checkout, phone mistake", { end: false, shot: run.size === "390x844" });
     await page.fill("#phone", PHONE);
-    await run.tap(await checkoutAction(run));
-    await page.waitForTimeout(600);
+    // Phones and tablets: three steps, one action in the bottom bar. Laptops: one page whose
+    // only action is Place Order, so it is not pressed until the "place order" step.
+    const stepped = (await page.locator("[data-checkout-bar] button").filter({ visible: true }).count()) > 0;
+    if (stepped) { await run.tap(await checkoutAction(run)); await page.waitForTimeout(600); }
     const options = page.locator("#zoneSlug-options [role=option]");
     if (!(await options.filter({ visible: true }).count())) await run.tap(page.locator("#zoneSlug"));
     await run.tap(options.filter({ visible: true }).first());
@@ -529,8 +556,7 @@ async function journey(run) {
     await page.locator("#address").blur();
     await page.waitForFunction(() => !document.querySelector("#zoneSlug")?.disabled);
     await run.screen("checkout, delivery", { end: false });
-    await run.tap(await checkoutAction(run));
-    await page.waitForTimeout(800);
+    if (stepped) { await run.tap(await checkoutAction(run)); await page.waitForTimeout(800); }
     await run.screen("checkout, payment", { end: false });
   });
   await step(run, "place order", async () => {
@@ -790,6 +816,7 @@ async function keyboardOnly(run) {
 
 // ---------------------------------------------------------------- main
 const started = Date.now();
+const startedIso = new Date(started - 1000).toISOString();
 const ordersBefore = await gate();
 console.log(`Local check passed: ${BASE} -> ${DB}. Local orders before: ${ordersBefore}.`);
 for (const name of BROWSERS) browsers[name] = await { chromium, webkit }[name].launch();
@@ -810,7 +837,9 @@ for (const browser of BROWSERS) {
   if (ONLY.includes("stock")) for (const size of [phone, laptop]) jobs.push({ browser, size, scenario: "stock", fn: stockStates });
   if (ONLY.includes("full-cart")) for (const size of [[320, 568], phone, laptop]) jobs.push({ browser, size, scenario: "full-cart", cart: "full", fn: fullCart });
   if (ONLY.includes("reduced")) for (const size of [phone, laptop]) jobs.push({ browser, size, scenario: "reduced", reduce: true, fn: reducedMotion });
-  if (ONLY.includes("keyboard")) jobs.push({ browser, size: laptop, scenario: "keyboard", fn: keyboardOnly });
+  // WebKit leaves links out of the Tab order unless the user turns on a preference, so the
+  // keyboard walk runs in Chromium (Edge/Chrome behave the same; Safari users rely on Option+Tab).
+  if (ONLY.includes("keyboard") && browser === "chromium") jobs.push({ browser, size: laptop, scenario: "keyboard", fn: keyboardOnly });
 }
 // A full cart: the 16 best-stocked sizes, 2 of each, from the local shelf.
 const shelf = await (await fetch(new URL("/rest/v1/product_shelf?select=sku,available,in_stock&in_stock=eq.true&order=available.desc&limit=16", DB), { headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}` } })).json();
@@ -832,17 +861,22 @@ await Promise.all(Array.from({ length: WORKERS }, worker));
 for (const b of Object.values(browsers)) await b.close();
 
 const ordersAfter = await countOrders();
+const ours = await suiteOrders(startedIso);
+const seen = new Set(placed.map(p => p.order));
+const unseen = ours.filter(o => !seen.has(o.order_number));
+for (const o of unseen) findings.push({ browser: "-", size: "-", lang: "-", scenario: "orders", screen: "order received", check: "order saved but not confirmed on screen", detail: `${o.order_number} (${o.customer_name}, ${o.created_at})`, severity: "fail" });
 const summary = {
   base: BASE, database: DB, minutes: +((Date.now() - started) / 60000).toFixed(1),
   runs: jobs.length, screens: stepLog.length,
-  orders: { before: ordersBefore, after: ordersAfter, placedBySuite: placed.length, created: ordersAfter - ordersBefore, numbers: placed },
+  orders: { before: ordersBefore, after: ordersAfter, placedBySuite: placed.length, createdBySuiteShoppers: ours.length, createdByAnyone: ordersAfter - ordersBefore, notConfirmed: unseen.map(o => o.order_number), numbers: placed },
   styles: { mainButtons: Object.fromEntries(styleSeen.buttons), prices: Object.fromEntries(styleSeen.prices) },
 };
 writeFileSync(path.join(OUT, "results.json"), JSON.stringify({ summary, findings }, null, 1));
 const byCheck = {};
 for (const f of findings) byCheck[`${f.severity} · ${f.check}`] = (byCheck[`${f.severity} · ${f.check}`] ?? 0) + 1;
 console.log(`\n${summary.runs} runs, ${summary.screens} screens in ${summary.minutes} min.`);
-console.log(`Local orders: ${ordersBefore} -> ${ordersAfter} (${placed.length} placed by this suite).`);
+console.log(`Local orders: ${ordersBefore} -> ${ordersAfter}; by this suite's shoppers: ${ours.length}; confirmed on screen: ${placed.length}.`);
 console.table(byCheck);
-if (ordersAfter - ordersBefore !== placed.length) console.log("WARNING: the order count changed by a different number than the suite placed (another process may be placing local orders).");
+if (unseen.length) console.log(`WARNING: ${unseen.length} order(s) were saved without the suite seeing Order Received: ${unseen.map(o => o.order_number).join(", ")}`);
+if (ordersAfter - ordersBefore !== ours.length) console.log(`Note: ${ordersAfter - ordersBefore - ours.length} other local order(s) appeared meanwhile (another worker on the shared local database).`);
 process.exitCode = findings.some(f => f.severity === "fail") ? 1 : 0;
