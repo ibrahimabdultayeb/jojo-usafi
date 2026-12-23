@@ -19,7 +19,11 @@ const viewport = { 320: 568, 360: 800, 390: 844, 430: 932, 820: 1180, 1180: 820,
 async function visit(width, lang, options = {}, query = "") {
   const p = await browser.newPage({ viewport: { width, height: viewport[width] }, ...options });
   p.setDefaultTimeout(8000);
-  p.on("pageerror", error => failures.push(error.message));
+  p.on("pageerror", error => {
+    const detail = [width,lang,p.url(),error.message,error.stack?.slice(0,500)];
+    console.error("Browser error",detail);
+    failures.push(detail);
+  });
   p.on("console", m => { if (m.type() === "error") failures.push(m.text().slice(0, 250)); });
   await p.route("**/*", route => {
     const host = new URL(route.request().url()).hostname;
