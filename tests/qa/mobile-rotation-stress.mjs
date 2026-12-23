@@ -46,8 +46,9 @@ function instrument({ locale, load }) {
   const stage = () => q(".need-stage");
   const active = () => q(".need-slide[data-active] a")?.getAttribute("href");
   const rect = el => el.getBoundingClientRect();
+  const grid = () => q("[data-shop-grid]:not([inert] *)");
   const getCard = target => target === "need" ? stage().children[1].querySelector("a")
-    : target === "shop" ? document.querySelectorAll(".product-tile")[10] : shelf().children[2];
+    : target === "shop" ? grid().querySelectorAll(":scope > [data-family]")[10] : shelf().children[2];
   const scroll = (el, y) => window.scrollBy({ top: rect(el).top - y, behavior: "instant" });
   const position = (el, n) => rect(el.children[n]).left - rect(el.children[0]).left;
   let item, identity, assets, target, log = [], turns = 0;
@@ -55,7 +56,7 @@ function instrument({ locale, load }) {
     const card = getCard(target);
     const { x, y, width, height } = rect(card);
     const id = target === "need" ? active() : target === "shop"
-      ? card.querySelector(".product-card-title-link").getAttribute("href") : card.querySelector("[data-family]").dataset.sku;
+      ? card.querySelector("a[aria-label]").getAttribute("href") : card.querySelector("[data-family]").dataset.sku;
     const visible = y + height > 130 && y < innerHeight - 70 && x < innerWidth - 30 && x + width > 30;
     const dot = target !== "need" || q(".need-bars").children[1].hasAttribute("aria-current");
     return { visible, dot, id, x: Math.round(x), y: Math.round(y), w: innerWidth, h: innerHeight,
@@ -144,12 +145,24 @@ function instrument({ locale, load }) {
       let same = start, previous = "", result, stableFrames = 0;
       do {
         await frame();
+        // A 12/24 transition can leave the outgoing grid stationary but
+        // hidden. Measure only the active server slice, regardless of SKU.
+        if (target === "shop") {
+          const current = grid();
+          const expected = matchMedia("(min-width: 1024px)").matches ? 24 : 12;
+          if (!current || current.childElementCount !== expected || getComputedStyle(current).visibility === "hidden") {
+            if (performance.now() - start > 30000) throw Error("Shop grid did not settle at " + expectedWidth);
+            stableFrames = 0;
+            previous = "";
+            continue;
+          }
+        }
         result = info();
         const key = JSON.stringify(result);
         stableFrames = key === previous ? stableFrames + 1 : 0;
         if (key !== previous) { same = performance.now(); previous = key; }
         if (performance.now() - start > 30000) throw Error("no stable geometry at " + expectedWidth + " " + previous);
-      } while (result.w !== expectedWidth || stableFrames < 3 || performance.now() - start < 260 || performance.now() - same < 110);
+      } while (result?.w !== expectedWidth || stableFrames < 3 || performance.now() - start < 260 || performance.now() - same < 110);
       if (!result.visible || result.id !== identity || !result.dot) return { result, log };
       return null;
     },
@@ -171,7 +184,7 @@ async function run(locale, motion, shop) {
   try {
     await page.goto(origin + path, { timeout: 60000 });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForFunction(shop => shop ? history.state?.shopEntry && document.querySelectorAll(".product-tile").length >= 11
+    await page.waitForFunction(shop => shop ? history.state?.shopEntry && document.querySelectorAll("[data-shop-grid]:not([inert] *) > [data-family]").length === 12
       : document.querySelector(".need-slide")?.getAttribute("aria-hidden") === "false" && document.querySelector(".surfex-player"), shop);
     await sleep(850);
     if (engine === "chromium") {
