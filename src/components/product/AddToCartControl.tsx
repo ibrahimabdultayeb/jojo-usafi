@@ -208,7 +208,7 @@ export function AddToCartButton({ product }: { product: Product }) {
             aria-describedby={stockLimited ? stockNoteId : undefined}
             inert={inCart}
             disabled={!hydrated || !maxQty}
-            value={draft ?? String(count)}
+            value={!hydrated || inCart ? "" : draft ?? String(count)}
             onChange={event => setDraft(event.target.value.replace(/\D/g, "").slice(0, 3))}
             onFocus={event => event.target.select()}
             onBlur={commitDraft}

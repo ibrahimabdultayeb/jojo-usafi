@@ -13,12 +13,28 @@ const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
 async function contract() {
   for (const q of ["mode=packs&sku=x", "mode=packs"+"&sku=AA".repeat(25), "mode=search&cost=1",
     "mode=shop&offset=-2", "mode=shop&q="+"x".repeat(2049)]) assert.equal((await shelf(q)).status,400);
+  // Exercise Next's actual method dispatch, including bodyless HEAD/OPTIONS.
+  const url = endpoint + "mode=search";
+  for (const [method, status] of [["POST",405],["PUT",405],["PATCH",405],["DELETE",405],
+    ["HEAD",200],["OPTIONS",204]]) {
+    const response = await fetch(url, { method, redirect: "error" });
+    assert.equal(response.status, status, method);
+    assert.equal(await response.text(), "", method);
+    if (method === "OPTIONS") assert.deepEqual(response.headers.get("allow").split(/, */).sort(), ["GET","HEAD","OPTIONS"]);
+  }
+  for (const q of ["mode=search&offset=1&offset=2","mode=search&mode=search",
+    "mode=packs&sku=AA&private=1","mode=suggestions" + "&sku=AA".repeat(500),
+    "mode=shop" + ("&brand=" + "a".repeat(80)).repeat(25)]) {
+    const bad = await shelf(q);
+    assert.equal(bad.status,400);
+    assert.equal(bad.headers.get("cache-control"),"no-store");
+  }
   const q="mode=packs&sku="+sample[0]+"&sku=ZZ-MISSING";
   const packs=await shelf(q);
   assert.equal(packs.status,200);
   const data=await packs.json();
   assert.deepEqual(data.products.map(p=>p.sku),sample.slice(0,1));
-  assert.match(packs.headers.get("cache-control"),/must-revalidate/);
+  assert.equal(packs.headers.get("cache-control"),"public, max-age=0, must-revalidate");
   const etag=packs.headers.get("etag");
   assert.ok(etag);
   assert.equal((await fetch(endpoint+q,{headers:{"if-none-match":etag},redirect:"error"})).status,304);
@@ -200,7 +216,10 @@ async function more(p,lang) {
   p.on("request",r=>{if(r.url().startsWith(endpoint)) requests.push(r.url())});
   await p.goto(path(lang,routes.shop+"?sort=price-asc"));
   const cards=p.locator("a.product-card-title-link");
-  await cards.nth(23).waitFor({state:"attached"});
+  // Count the single committed grid. The streaming shell and its replacement
+  // can both be attached briefly. Still require exactly 24 links and no fetch.
+  await p.waitForFunction(() => document.querySelectorAll(".shop-shell").length === 1 &&
+    document.querySelectorAll("a.product-card-title-link").length === 24);
   assert.equal(await cards.count(),24);
   // Scroll before the separate filter toolbar has necessarily hydrated.
   await p.evaluate(()=>scrollTo({top:document.body.scrollHeight-500,behavior:"instant"}));

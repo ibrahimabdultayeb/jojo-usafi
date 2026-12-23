@@ -18,7 +18,7 @@ const PICKER_CAP = 20;
  */
 export function PdpStockNote({ product }: { product: Product }) {
   const { t } = useLocale();
-  const { quantityOf, hydrated } = useCart();
+  const { quantityOf, hydrated } = useCart(product);
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   // The card's stock rule; "In Cart" is the page's own (the card shows it in its quantity control).
   const stock = cardNote(product, t);
@@ -29,5 +29,6 @@ export function PdpStockNote({ product }: { product: Product }) {
   const text = capped ? fill(t.product.onlyLeft, { count: limit })
     : note.kind === "empty" ? t.product.inStock
     : note.kind === "cart" ? `✓ ${note.text}` : note.text;
-  return <span data-pdp="note" data-kind={kind} className="pdp-note lg:hidden">{text}</span>;
+  return <span data-pdp="note" data-kind={kind} className="pdp-note lg:hidden"
+    aria-busy={!hydrated && kind !== "out"}>{hydrated || kind === "out" ? text : null}</span>;
 }
