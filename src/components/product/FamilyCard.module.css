@@ -86,7 +86,7 @@
   --amount-spacing: -.035em;
   display: flex;
   height: 44px;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 4px;
   font-size: 10.5px;
@@ -94,9 +94,9 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.amount { margin-left: auto; }
+.amount { margin-left: auto; line-height: 44px; }
 .swap { display: block; animation: swap 200ms cubic-bezier(.2,.8,.2,1); }
-.single { font-size: 12px; }
+.single { font-size: 12px; line-height: 44px; }
 .card .stepper { width: 100%; }
 .card .stepper button:focus-visible { outline-offset: -4px; border-radius: 999px; }
 
@@ -156,6 +156,7 @@
 .picker [role=combobox] > * { position: relative; }
 .picker [role=combobox] svg { width: 12px; color: inherit; }
 .picker :global(.glide-select__label) { text-align: center; }
+.picker :global(.glide-select__width) { overflow: visible; }
 
 /* Keep the choice stable for the widest amount in the family. */
 @container (min-width: 168px) {
@@ -181,28 +182,38 @@
   .tag { margin: 4px 0 0 3px; padding-inline: 3px; }
 }
 @container (width < 140px) {
-  .photo { height: 60px; }
-  .body { padding: 1px 4px 2px; }
-  .name { font-size: 12px; line-height: 14px; height: 28px; text-wrap: balance; }
-  .name strong {
+  .card[data-density=compact] .photo { height: 60px; }
+  .card[data-density=regular] .name { font-size: 12px; }
+  .card[data-density=compact] .body { padding: 1px 4px 2px; }
+  .card[data-density=compact] .name { font-size: 12px; line-height: 14px; height: 28px; text-wrap: balance; }
+  .card[data-density=compact] .name strong {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
   }
-  .name span:not([data-essential]) { display: none; }
-  .name span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card[data-density=compact] .name span:not([data-essential]) { display: none; }
+  .card[data-density=compact] .name span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .details { --price-size: 12px; gap: 2px; font-size: 10px; letter-spacing: -.03em; }
-  .details .picker { flex: 0 1 49px; }
+  .details .picker { flex: 0 0 46px; }
   .picker [role=combobox] { padding: 0 1px; gap: 0; }
   .picker [role=combobox] svg { width: 10px; }
   .single { font-size: 10px; }
 }
 @container (width < 124px) {
-  .details { --price-currency: 8.5px; }
+  .details { --price-currency: 9px; }
   .details[data-wide] { --price-size: 11px; --amount-spacing: -.05em; }
   .picker [role=combobox] { padding: 0; }
   .picker :global(.glide-select__label) { font-family: Arial, sans-serif; letter-spacing: -.045em; }
+}
+@container (width < 111px) {
+  .body { padding-inline: 3px; }
+  .details .picker { flex-basis: 44px; }
+  .details { --price-size: 11.5px; }
+  .picker [role=combobox] svg { width: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card * { transition-property: none !important; }
 }
 @keyframes swap { from { opacity: .2; transform: translateY(3px); } }
 @keyframes fade { from { opacity: .2; } }
