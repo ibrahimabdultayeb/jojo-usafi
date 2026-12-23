@@ -77,7 +77,9 @@ export default function GlideSelect({
   const [invalid, setInvalid] = useState(false);
   const drag = useRef<number | null>(null);
   const revealActive = useRef(false);
-  const [swapped, setSwapped] = useState(false);
+  // Server-backed choices such as page size may arrive after the close.
+  // Animate the new label once it renders, never the previous value.
+  const [swapValue, setSwapValue] = useState<string>();
   const selected = options.findIndex(option => option.value === value);
   const blocked = disabled || busy;
   const optionsKey = options.map(option => `${option.value}:${!!option.disabled}`).join("|");
@@ -107,7 +109,7 @@ export default function GlideSelect({
     setInvalid(false);
     close();
     trigger.current?.focus({ preventScroll: true });
-    if (option.value !== value) { restoreAfterBusy.current = true; setSwapped(true); onChange(option.value); }
+    if (option.value !== value) { restoreAfterBusy.current = true; setSwapValue(option.value); onChange(option.value); }
   }
 
   // Shop paging opens directly over the page. Keep the list scrollable
@@ -292,9 +294,9 @@ export default function GlideSelect({
       disabled={blocked} className="glide-select__trigger" onClick={() => phase === "open" ? close() : open()} onKeyDown={onKeyDown}>
       <span className="glide-select__width">
         <WidthReserver variants={options.map(textOf)}/>
-        <span className="glide-select__label" key={value} data-swap={swapped || undefined}
+        <span className="glide-select__label" key={value} data-swap={swapValue === value || undefined}
           data-empty={selected < 0 || (required && !value) || undefined}
-          onAnimationEnd={() => setSwapped(false)}>
+          onAnimationEnd={() => setSwapValue(undefined)}>
           {selected >= 0 ? options[selected].label : placeholder}
         </span>
       </span>

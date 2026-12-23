@@ -63,6 +63,10 @@ async function check(width, height, lang, reduced = false, above = false) {
   // Sample actual frames, including the interval before the menu unmounts.
   await page.evaluate(() => {
     window.samples = [];
+    window.swaps = [];
+    document.addEventListener("animationstart", event => {
+      if (event.animationName === "gs-swap") window.swaps.push(event.target.innerText);
+    });
     const sample = () => {
       const popup = document.querySelector(".glide-select__menu");
       if (popup) {
@@ -136,6 +140,9 @@ async function check(width, height, lang, reduced = false, above = false) {
   await page.waitForFunction(() => document.querySelector("[role=combobox]").ariaLabel.includes("48"));
   assert.equal(await page.locator("select").count(), 0);
   assert.equal(await loading.count(), 0);
+  if (!reduced) await page.waitForFunction(() => window.swaps.length > 0);
+  assert.deepEqual(await page.evaluate(() => window.swaps),
+    reduced ? [] : [await chip.locator(".glide-select__label").innerText()]);
   const frames = await page.evaluate(() => window.samples);
   if (reduced) assert(frames.every(f => f.scale === 1 && f.state === "open"));
   else {
