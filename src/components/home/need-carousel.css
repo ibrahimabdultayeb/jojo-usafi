@@ -271,7 +271,7 @@
     font-weight: 600;
   }
   .need-picture { aspect-ratio: 1440 / 847; position: relative; margin: auto 0 -10px -12%; width: 112%; }
-  .need-picture img { position: relative; width: 100%; height: auto; }
+  .need-picture img { position: absolute; inset: 0; width: 100%; height: auto; }
   .need-picture .need-motif {
     position: absolute;
     top: 50%;

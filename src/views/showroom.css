@@ -633,8 +633,10 @@
   }
   .showroom-brands-label .showroom-label::before { display: none; }
   .showroom-logo-strip { padding-block: 6px 14px; }
-  .showroom-logo-strip .logoloop__item { margin-right: clamp(22px, 6vw, 40px); }
-  .showroom-logo-strip .logoloop__content { min-height: 56px; }
+  /* Reserve a stable cell for each lazy logo, including its intrinsic width. */
+  .showroom-logo-strip .logoloop__item { display: flex; width: 112px; height: 56px; margin-right: clamp(22px, 6vw, 40px); }
+  .showroom-logo-strip .logoloop__content { width: 100%; min-height: 56px; }
+  .showroom-logo-strip .logoloop__content img { width: 100% !important; object-fit: contain; }
 }
 @media (max-width: 1023.98px) and (hover: none) {
   .showroom-logo-strip .logoloop__item:hover img { transform: none; }
@@ -819,6 +821,7 @@
     transition: none;
   }
   .showroom-shelf-card [data-family] { flex: 1; }
+  .showroom-shelf-bar[hidden] { display: block; visibility: hidden; }
   .showroom-shelf-thumb { top: 11px; bottom: 11px; background: var(--shop-blue); }
   .showroom-shelf-track { inset-block: 11px; background: var(--shop-line); }
 }
@@ -879,7 +882,8 @@
     font-weight: 800;
     overflow-wrap: anywhere;
   }
-  .surfex-buy img { flex: none; width: 44px; height: 56px; object-fit: contain; }
+  .surfex-buy > a:has(img) { position: relative; padding-left: 52px; min-height: 56px; }
+  .surfex-buy img { position: absolute; left: 0; width: 44px; height: 56px; object-fit: contain; }
   .surfex-buy small { display: block; color: var(--shop-muted); font-size: inherit; font-weight: 400; }
   .surfex-buy > div { display: flex; align-items: center; justify-content: end; flex-wrap: wrap; gap: 6px; max-width: 48%; }
   .surfex-buy [data-open="false"] { background: var(--shop-blue); }
