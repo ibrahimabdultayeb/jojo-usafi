@@ -1,5 +1,27 @@
 # Product cards · 23 December 2026
 
+## Compact names and types
+
+**Car Wash Shampoo now fits in full.** The three-column card stays 180px tall at 390px. The brand and long type share two lines within the existing 28px. Photos, prices, sizes and quantity bars kept their positions.
+
+| Kiswahili Shop at 360px | Before | After |
+|---|---|---|
+| Simba and Bubbles | ![Clipped Car Wash Shampoo](name-fit/before-chromium-360-9.png) | ![Full Car Wash Shampoo](name-fit/after-chromium-360-9.png) |
+| Krystal | [Clipped](name-fit/before-chromium-360-36.png) | [Window & Glass Cleaner](name-fit/after-chromium-360-36.png) |
+| Zero Stain | [Clipped](name-fit/before-chromium-360-39.png) | [Acidic Tile & Grout Cleaner](name-fit/after-chromium-360-39.png) |
+
+The other six essential types fit unchanged on Drainex, Soapy Soaker, Greez Off, Surfex, Zaptic and Lumira. Bubbles Limette & Aloevera now uses 28px instead of 30px. Pixel differences in 55 Shop screenshot pairs stayed within the name area.
+
+| More comparisons | Before | After |
+|---|---|---|
+| WebKit 360px | [Simba](name-fit/before-webkit-360-9.png) | [Simba](name-fit/after-webkit-360-9.png) |
+| WebKit 390px | [Zero Stain](name-fit/before-webkit-390-39.png) | [Zero Stain](name-fit/after-webkit-390-39.png) |
+| Chromium 1024px, five across | [Zero Stain](name-fit/before-chromium-1024-40.png) | [Zero Stain](name-fit/after-chromium-1024-40.png) |
+
+The old check skipped compact names and rounded heights. [alignment.mjs](alignment.mjs) now measures unclamped copies at the rendered width, checking fractional line widths, line limits and full heights. At `a2226e8c`, both `node docs/qa/REDESIGN-CARD/alignment.mjs chromium sw 360` and its WebKit equivalent exited 1 on the four cards above. Simba needed 96.92px in 94px.
+
+After setup `f082589b`, fix `3ad0237f` passed in both browsers and languages across all 48 families, 95 sizes and every density at 320, 360, 375, 390, 430, 768, 820, 844 × 390, 1024, 1180, 1440 and 1920px. Local Playwright checks covered 35 Shop layouts, Home, Goes Well With and [search](name-fit/search-webkit.png). TypeScript, ESLint on src, 2,560 translation keys, 1,948 unit tests and the 228-page build passed. Local Supabase only.
+
 ## Size labels in Shop and related cards
 
 **All seven affected families now show 1500ML in full.** At 12px, the label needs 42.1875 CSS pixels. The old button left 42px. The new one provides 46.1875px in the same card. It keeps the price at the right edge as the selected size changes.
