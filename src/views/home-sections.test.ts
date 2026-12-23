@@ -1,3 +1,6 @@
+import { countMatches } from "@/lib/catalogue/shop-facets";
+import { shopPage } from "@/lib/catalogue/shop-page";
+import { shopHref } from "@/lib/catalogue/shop-address";
 import { groupFamilies } from "@/lib/catalogue/families";
 import { shopCategories } from "@/components/shop/shop-categories";
 import { orderCategories } from "@/lib/catalogue/category-order";
@@ -198,7 +201,11 @@ describe.each(["en", "sw"] as const)("hero stands %s (audit H15)", locale => {
 describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
     return loadSource("src/components/shop/ShopControls.tsx", {
-      "./ShopSheet": { ShopSheet: () => null },
+      "./ShopSheet": { ShopSheet: () => null, toggleBrand: () => [] },
+      "./paging/layout": { OfflineAction: React.createContext(null) },
+      "./ShopPlaceholder": { ShopPlaceholder: () => null },
+      "@/lib/catalogue/shop-facets": { countMatches },
+      "@/lib/catalogue/shop-address": { shopHref },
       "./ShopReturn": { useShopPosition: () => {} },
       "@/lib/a11y/scroll-lock": { afterPageUnlock: (run: () => void) => run() },
       "./shop.css": {},
@@ -245,7 +252,17 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
         "@/lib/analytics/search": { searchLabel: () => null },
         "@/lib/site-content": { getSiteContent: async () => resolveContent(null, locale) },
         ...common,
-        "@/components/shop/ShopGrid": { ShopGrid: () => React.createElement("div", { "data-testid": "products" }) },
+        "@/components/shop/shop-categories": { shopCategories },
+        "@/lib/catalogue/families": { groupFamilies },
+        "@/lib/catalogue/shop-indexing": {},
+        "@/lib/environment": {},
+        "@/lib/catalogue/shop-page": { shopPage },
+        "@/components/shop/paging/request": { shopRequest: async () => ({
+          query: { need: "kitchen", brand: [], sort: "featured", search: "" },
+        }) },
+        "@/components/shop/paging/ShopPaging": { ShopPaging: ({ children }: { children: React.ReactNode }) => children },
+        "@/components/shop/ShopGrid": { ShopGrid: ({ families }: { families: unknown[] }) =>
+          families.length ? React.createElement("div", { "data-testid": "products" }) : getDictionary(locale).shop.emptyTitle },
         "@/components/shop/ShopControls": controls(),
         "@/components/shop/ShopReturn": { ShopResults: leaf("div") },
         "@/components/ui/Breadcrumbs": loadSource("src/components/ui/Breadcrumbs.tsx", {
