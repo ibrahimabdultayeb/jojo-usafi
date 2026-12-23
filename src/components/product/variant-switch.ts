@@ -68,7 +68,9 @@ export function glideToProductArea() {
     if (!glide) return;
     const p = Math.min(1, (now - start) / duration);
     const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-    window.scrollTo(0, from + distance * eased);
+    // Each step lands at once: the page's `scroll-behavior: smooth` would otherwise restart
+    // the browser's own smooth scroll every frame and hold the page still.
+    window.scrollTo({ top: from + distance * eased, behavior: "instant" });
     if (p < 1) glide.frame = requestAnimationFrame(step); else stop();
   };
   glide = { frame: requestAnimationFrame(step), stop };

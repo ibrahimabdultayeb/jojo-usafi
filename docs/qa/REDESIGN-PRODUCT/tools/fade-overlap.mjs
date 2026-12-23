@@ -7,12 +7,15 @@ import { writeFileSync } from "node:fs";
 const base = process.env.BASE ?? "http://127.0.0.1:3403";
 if (!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(base)) throw Error("local server only");
 const SLUG = "multix-multipurpose-detergent-lemon-fresh";
+// Every tap is on a chip that is fully on screen (a shopper cannot tap one they cannot see;
+// the robot would otherwise scroll to it first and fake a jump).
 const cases = [
   { name: "phone 390, tapped far below", width: 390, height: 844, touch: true, scroll: 420 },
   { name: "phone 320, tapped far below", width: 320, height: 568, touch: true, scroll: 520 },
-  { name: "tablet 820, tapped far below", width: 820, height: 1180, touch: true, scroll: 520 },
+  { name: "phone 430, tapped far below", width: 430, height: 932, touch: true, scroll: 440 },
+  { name: "tablet 820, scrolled (photo is sticky)", width: 820, height: 1180, touch: true, scroll: 220 },
   { name: "laptop 1440, photo in view (today's case)", width: 1440, height: 900, touch: false, scroll: 0 },
-  { name: "laptop 1440, scrolled down", width: 1440, height: 900, touch: false, scroll: 700 },
+  { name: "laptop 1440, scrolled to the chips", width: 1440, height: 900, touch: false, scroll: 380 },
   { name: "phone 390, reduced motion", width: 390, height: 844, touch: true, scroll: 420, reduce: true },
 ];
 const browser = await chromium.launch();
@@ -41,7 +44,11 @@ try {
       };
       requestAnimationFrame(tick);
     });
-    await page.locator(".pdp-chip", { hasText: "5LT" }).click();
+    const chip = page.locator(".pdp-chip", { hasText: "5LT" });
+    const box = await chip.boundingBox();
+    const head = await page.evaluate(() => document.querySelector("header")?.getBoundingClientRect().bottom ?? 0);
+    if (!box || box.y < head || box.y + box.height > c.height) throw Error(`${c.name}: the chip is not on screen (y ${box?.y}); pick another scroll position`);
+    await chip.click();
     await page.waitForTimeout(1700);
     const f = await page.evaluate(() => window.__f);
     const fading = f.filter(x => x.top !== null && x.top > 0.02 && x.top < 0.98);
