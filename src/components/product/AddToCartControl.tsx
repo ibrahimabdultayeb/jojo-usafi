@@ -14,7 +14,7 @@ import { useCart } from "@/lib/cart";
 import { fullProductNameWith } from "@/lib/catalogue/format";
 import { useBrand } from "@/lib/catalogue/CatalogueContext";
 import type { Product } from "@/lib/catalogue/types";
-import { fill } from "@/lib/i18n";
+import { fill, type Dictionary } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 
 
@@ -63,8 +63,8 @@ export function AddToCartControl({ product }: { product: Product }) {
   const { t } = useLocale();
   const brand = useBrand(product.brandId);
   const name = fullProductNameWith(product, brand);
-  const { quantity, limit, atLimit, hydrated, feedback, addOne, setQuantity, openCart } =
-    useCardCart(product, name, t.product.quantityStatus);
+  const cart = useCardCart(product, name, t.product.quantityStatus);
+  const { limit, feedback, addOne, openCart } = cart;
 
   const [toast, setToast] = useState(false);
   useEffect(() => {
@@ -91,57 +91,7 @@ export function AddToCartControl({ product }: { product: Product }) {
     );
   }
 
-  /*
-   * One pill that never unmounts: the round "+" grows sideways into [ - qty + ]
-   * with a springy width curve and shrinks back at zero. The hidden half is
-   * `inert` so it cannot be tabbed to or read out. Under reduced motion the site
-   * rule (and motion-reduce) makes the change instant.
-   */
-  const open = quantity > 0;
-  const control = (
-    <div
-      data-open={open}
-      className={`ml-auto relative h-11 max-lg:max-w-full max-lg:border-0 shrink-0 overflow-hidden rounded-full border motion-safe:transition-[width,background-color,border-color] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
-        open ? "w-[7.5rem] border-brand-200 bg-brand-100" : "w-11 border-slate-900 bg-slate-900 shadow-sm"
-      }`}
-    >
-      <button ref={open ? undefined : feedback.focusControl}
-        type="button"
-        inert={open}
-        onClick={firstAdd}
-        disabled={!hydrated || atLimit} aria-busy={!hydrated}
-        aria-label={fill(t.product.addAria, { name })}
-        className={`instant-action absolute inset-y-0 left-0 flex w-11 items-center justify-center text-white transition-[opacity,background-color]! duration-200! hover:bg-brand-600 motion-reduce:transition-none! ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
-      >
-        {!hydrated ? <Spinner /> : <Icon name="plus" className="h-4 w-4" />}
-      </button>
-      <div
-        inert={!open}
-        className={`absolute inset-0 flex items-center transition-opacity duration-200 motion-reduce:transition-none ${open ? "opacity-100 delay-100" : "pointer-events-none opacity-0"}`}
-      >
-        <button ref={open ? feedback.focusControl : undefined}
-          type="button"
-          onClick={event => feedback.change(event, quantity - 1, () => setQuantity(product.sku, quantity - 1))}
-          aria-label={fill(t.product.reduceAria, { name })}
-          className="instant-action flex h-full w-11 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <Icon name={quantity === 1 ? "trash" : "minus"} className="h-3.5 w-3.5" />
-        </button>
-        <span className="flex-1 text-center text-sm font-black text-brand-900">
-          {quantity}
-        </span>
-        <button
-          type="button"
-          onClick={addOne}
-          disabled={!hydrated || atLimit} aria-busy={!hydrated}
-          aria-label={fill(t.product.increaseAria, { name })}
-          className="instant-action flex h-full w-11 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <Icon name="plus" className="h-3.5 w-3.5" />
-        </button>
-      </div>
-    </div>
-  );
+  const control = <CardStepper product={product} name={name} t={t} cart={cart} firstAdd={firstAdd} />;
   return <>
     {limit > 0 && limit < PAGE_QUANTITY_CAP && (
       <span className="hidden max-lg:block max-lg:order-first max-lg:w-full text-sm font-bold text-amber-800">
@@ -157,6 +107,71 @@ export function AddToCartControl({ product }: { product: Product }) {
 
     {feedback.status}
   </>;
+}
+
+export function CardStepper({ product, name, t, cart, firstAdd, className, noteId }: {
+  product: Product;
+  name: string;
+  t: Dictionary;
+  cart: ReturnType<typeof useCardCart>;
+  firstAdd?: (event: MouseEvent<HTMLButtonElement>) => void;
+  className?: string;
+  noteId?: string;
+}) {
+  const { quantity, atLimit, hydrated, feedback, addOne, setQuantity } = cart;
+  /*
+   * One pill that never unmounts: the round "+" grows sideways into [ - qty + ]
+   * with a springy width curve and shrinks back at zero. The hidden half is
+   * `inert` so it cannot be tabbed to or read out. Under reduced motion the site
+   * rule (and motion-reduce) makes the change instant.
+   */
+  const open = quantity > 0;
+  return (
+    <div
+      data-open={open}
+      className={className ?? `ml-auto relative h-11 max-lg:max-w-full max-lg:border-0 shrink-0 overflow-hidden rounded-full border motion-safe:transition-[width,background-color,border-color] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
+        open ? "w-[7.5rem] border-brand-200 bg-brand-100" : "w-11 border-slate-900 bg-slate-900 shadow-sm"
+      }`}
+    >
+      <button ref={open ? undefined : feedback.focusControl}
+        type="button"
+        inert={open}
+        onClick={firstAdd ?? addOne}
+        aria-describedby={noteId}
+        disabled={!hydrated || atLimit} aria-busy={!hydrated}
+        aria-label={fill(t.product.addAria, { name })}
+        className={`instant-action absolute inset-y-0 left-0 flex w-11 items-center justify-center text-white transition-[opacity,background-color]! duration-200! hover:bg-brand-600 motion-reduce:transition-none! ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      >
+        {!hydrated ? <Spinner /> : <Icon name="plus" className="h-4 w-4" />}
+      </button>
+      <div
+        inert={!open}
+        className={`absolute inset-0 flex items-center transition-opacity duration-200 motion-reduce:transition-none ${open ? "opacity-100 delay-100" : "pointer-events-none opacity-0"}`}
+      >
+        <button ref={open ? feedback.focusControl : undefined}
+          type="button"
+          onClick={event => feedback.change(event, quantity - 1, () => setQuantity(product.sku, quantity - 1))}
+          aria-label={fill(quantity === 1 ? t.product.removeAria : t.product.reduceAria, { name })}
+          className="instant-action flex h-full w-11 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <Icon name={quantity === 1 ? "trash" : "minus"} className="h-3.5 w-3.5" />
+        </button>
+        <span className="flex-1 text-center text-sm font-black text-brand-900">
+          <span aria-hidden="true">{quantity}</span>
+          <span className="sr-only">{fill(t.mobileNav.inCart, { count: quantity })}</span>
+        </span>
+        <button
+          type="button"
+          onClick={addOne}
+          disabled={!hydrated || atLimit} aria-busy={!hydrated}
+          aria-label={fill(t.product.increaseAria, { name })}
+          className="instant-action flex h-full w-11 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <Icon name="plus" className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 /** Full-width variant for the product detail page. */

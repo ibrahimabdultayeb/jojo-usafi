@@ -57,12 +57,19 @@ export function packFrame({ image, sku }: Pick<Product, "image" | "sku">) {
  * browsers estimate the padded original, including the measured enlargement. */
 export function cardImageSizes(density: CardDensity, scale: number, priority: boolean) {
   const ratio = (scale * .9).toFixed(3);
-  const height = density === "list" ? "164px" : density === "compact" ? "92px" : undefined;
-  const sizes = height ? `calc(${height} * ${ratio})` : [
-    `(min-width: 1280px) calc(188px * ${ratio})`,
-    `(min-width: 1000px) calc(clamp(112px, (min(100vw, 1180px) - 352px) * .267, 240px) * ${ratio})`,
-    `(min-width: 600px) calc(clamp(112px, (100vw - 80px) * .267, 240px) * ${ratio})`,
-    `calc(clamp(112px, (100vw - 42px) * .4, 240px) * ${ratio})`,
+  const size = (height: string) => `calc(${height} * ${ratio})`;
+  const sizes = density === "list" ? size("140px") : density === "compact" ? [
+    // The square frame has 4px above and 32px below the measured pack.
+    `(min-width: 1280px) ${size("((min(100vw, 1320px) - 400px) / 5 - 36px)")}`,
+    `(min-width: 1000px) ${size("((min(100vw, 1180px) - 352px) / 4 - 36px)")}`,
+    `(min-width: 600px) ${size("((100vw - 96px) / 4 - 36px)")}`,
+    `(min-width: 360px) ${size("((100vw - 48px) / 3 - 36px)")}`,
+    size("((100vw - 40px) / 2 - 36px)"),
+  ].join(", ") : [
+    `(min-width: 1280px) ${size("165px")}`,
+    `(min-width: 1000px) ${size("clamp(100px, (min(100vw, 1180px) - 336px) * .234, 208px)")}`,
+    `(min-width: 600px) ${size("clamp(100px, (100vw - 80px) * .234, 208px)")}`,
+    size("clamp(100px, (100vw - 42px) * .35, 208px)"),
   ].join(", ");
   return priority ? sizes : `auto, ${sizes}`;
 }

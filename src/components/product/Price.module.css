@@ -1,16 +1,16 @@
 .price {
   display: inline-block;
   color: var(--shop-ink);
-  font: 800 var(--shop-text-body)/1 var(--font-display, Archivo), sans-serif;
+  font: 800 var(--price-size, var(--shop-text-body))/1 var(--font-display, Archivo), sans-serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.01em;
   white-space: nowrap;
 }
 
 .currency {
-  display: var(--price-currency-display, inline);
+  display: inline;
   margin-block-end: 2px;
-  color: var(--shop-muted);
+  color: var(--price-label, var(--shop-muted));
   font: 600 var(--shop-text-tag)/1 var(--font-inter, Manrope), sans-serif;
   letter-spacing: normal;
 }
