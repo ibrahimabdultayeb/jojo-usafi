@@ -255,9 +255,10 @@
   .need-card h3 {
     clear: both;
     margin-block: 10px 4px;
+    text-wrap: balance;
     font: 800 var(--shop-text-section)/1.2 var(--font-display), sans-serif;
   }
-  .need-copy p { color: #c9d6ea; }
+  .need-copy p { color: #d6e4f7; }
   .need-cta {
     display: inline-flex;
     align-items: center;
@@ -270,20 +271,46 @@
     color: var(--shop-ink);
     font-weight: 600;
   }
-  .need-picture { aspect-ratio: 1440 / 847; position: relative; margin: auto 0 -10px -12%; width: 112%; }
-  .need-picture img { position: absolute; inset: 0; width: 100%; height: auto; }
+  .need-picture {
+    position: relative;
+    margin: auto 0 -10px -12%;
+    width: 112%;
+    aspect-ratio: 1440 / 847;
+    isolation: isolate;
+    clip-path: inset(0 -12% -12%);
+  }
+  /* Keep the drawing within the art row, with a feather just below the CTA. */
+  .need-picture::before {
+    content: "";
+    position: absolute;
+    inset: 0 -10% -24% -2%;
+    background:
+      radial-gradient(ellipse closest-side, color-mix(in srgb, var(--accent) 39%, transparent), color-mix(in srgb, var(--accent) 18%, transparent) 55%, transparent),
+      radial-gradient(ellipse closest-side, rgb(140 192 255 / 46%), transparent);
+  }
   .need-picture .need-motif {
     position: absolute;
-    top: 50%;
-    left: 71%;
-    width: 74%;
-    height: auto;
+    top: 52%;
+    left: 54%;
     transform: translate(-50%, -50%);
+    width: 87%;
+    height: auto;
     color: var(--accent);
-    opacity: .48;
-    mask-image: radial-gradient(closest-side, black 62%, transparent 100%);
+    opacity: .96;
+    stroke-width: 1.55;
+    mask-image: radial-gradient(ellipse 52% 39%, black 68%, transparent);
   }
+  /* Keep the citrus wheel and the two stars clear of the packs. */
+  .need-kitchen .need-motif, .need-housekeeping .need-motif {
+    mask-image: radial-gradient(ellipse 53% 43% at 48% 48%, black 78%, transparent);
+  }
+  .need-kitchen .need-motif { left: 58%; top: 55%; width: 75%; }
+  .need-housekeeping .need-motif { left: 57%; top: 60%; width: 77%; }
+  .need-washroom .need-motif { left: 62%; width: 76%; }
+  .need-personal .need-motif { left: 60%; width: 82%; }
+  .need-picture .need-motif :is(path, circle, ellipse, rect) { vector-effect: non-scaling-stroke; }
   .need-picture .need-motif [stroke-width] { stroke-width: 3; }
+  .need-picture img { position: absolute; inset: 0; width: 100%; height: auto; }
   .need-controls > button { display: none; }
   .need-bars { display: flex; justify-content: center; }
   .need-bars button { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }

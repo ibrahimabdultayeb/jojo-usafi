@@ -1,25 +1,30 @@
 # Home on phones and tablets
 
-Version A now runs below 1024px. The hero keeps the owner’s heading, description, button label and destination. Phones show a custom description when set. Tablets also show the default description when space permits.
+[Overview](overview.jpg) · [Full page](sections.jpg) · [320px Kiswahili](small-sw.jpg) · [820px Kiswahili](tablet-sw.jpg) · [Landscape](landscape.jpg) · [Desktop](desktop.jpg) · [Version A beside Home](version-a.jpg)
 
-The shelf opens on the six curated sizes. Categories and needs follow the saved category order and share the category switch. The featured switch controls both the shelf and Surfex. Brands and the five ordering steps keep their own switches. Website settings have no separate control for reordering whole Home sections.
+The announcement in these screenshots is local test content.
 
-## Screenshots
+## What changed below 1024px
 
-[Overview](overview.jpg) · [All sections](sections.jpg) · [320px Kiswahili](small-sw.jpg) · [820px Kiswahili](tablet-sw.jpg) · [Landscape](landscape.jpg) · [Desktop](desktop.jpg)
+- **[Hero wall at 4×](wall.png)** — Before above, after below. Lighting follows the floor, so extra lines of owner copy leave the blend in place. The photo fades in gradually across the full width. At 390px the largest average channel change over the first four rows fell from 3.33 to 0.85 levels out of 255.
+- **[Shop by Need](needs.png)** — Before above, after below. Each drawing has stronger strokes, its own placement and a brighter glow behind the products. The art stops below the text. The lowest measured contrast across 80 cards was **7.16:1**.
+- **[Surfex](player.png)** — Before on the left. The centred button starts a muted player. Controls fade during playback and remain visible for keyboard focus. The supplied clip has no audio or captions, so the sound control reads “No audio” or “Bila sauti”. No video downloaded before Play, including with data saving on. Touch, keyboard, pause and replay passed. The shorter [retry message](retry.png) stayed clear of Play in 20 interrupted downloads.
+- **[Spacing and quantities](controls.png)** — Reduced the gap above the shelf by 8px. Balanced headings and improved wrapping in product names, descriptions and ordering steps. Reserved 120px for the Surfex quantity control. Across 6,250 frame samples, no quantity control covered a price or name. Shelf heights and row positions differed by **0px**.
 
-[Version A on the left and local Home on the right](version-a.jpg). The first comparison led to a stronger tablet headline, a better landscape crop and fewer image requests. The second tightened the ordering list and kept the copy clear throughout loading. The announcement shown is saved local test content.
+## Measurements
 
-## Loading and interaction checks
+[Wall samples](wall-samples.csv) cover 192 combinations of 16 viewports, EN and SW, default and long copy, and 1× to 3× density. With copy hidden but its space preserved, I measured adjacent pixel rows with and without the photo. The photo added **at most 1/255** to any channel across 181,728 columns. In 42 cases the crop put the edge outside the visible wall.
 
-Home measured **4.23 screens in both languages** at 390×844, including the footer. All three prices were visible. The eight initial image requests covered only visible content.
+At 390×844 Home fills 4.24 screens in EN and 4.25 in SW, including the footer. All three prices are visible immediately. Median hero decode was **1.03s EN and 1.02s SW**, with zero measured layout shift over three cold runs per language at 2× density, 4 Mbps down, 1 Mbps up, 150ms latency and 4× CPU slowdown.
 
-Three cold Chromium runs per language at 2× density, 4 Mbps down, 1 Mbps up, 150 ms latency and 4× CPU slowdown gave median hero decode times of **1.13 s EN and 1.06 s SW**. Home had zero measured layout shift. The shared search trigger registered 0.00029 in two runs. I left that component alone. The page height stayed fixed during slow scrolls at 320, 390 and 820px.
+## Local verification
 
-All 32 touch-emulation cases passed in EN and SW, with normal and reduced motion, at 320×568, 360×800, 390×844, 430×932, 844×390, 768×1024, 820×1180 and 1023×900. Checks included flicks, swipes, rotation, Back and video. Separate checks covered long copy, price links, size selection, keyboard navigation and Surfex quantities. No physical devices were used.
+Chromium touch emulation passed 32/32 Home cases at 320×568, 360×800, 390×844, 430×932, 844×390, 768×1024, 820×1180 and 1023×900, both languages and motion settings. Checks covered scrolling, swipes, rotation, Back, price links and size selection. The unchanged rotation suite passed 28/28 in isolation. One 744px shelf check failed earlier during parallel runs.
 
-## Desktop and automated tests
+Settled desktop captures matched setup `57c93feb` pixel for pixel at 1024, 1440 and 1920px in both languages. The logo row and native video controls varied between captures. The final 1920px SW comparison used a separate repeat. Slides and logos animated, with desktop video scrubbing enabled.
 
-Compared with setup `2660a1f2` at 1024, 1440 and 1920px in both languages. Home matched at rest, and the desktop slides animated. Logo timing and the local support button varied across captures. At 1920px I checked the settled logo row against a second original build and the rest against the initial capture. Both regions matched pixel for pixel.
+Typecheck, ESLint (17 existing warnings), 2,553 translation keys and production build passed. All 1,841 unit tests passed on their own. Two source scans timed out during a concurrent build. Local Supabase only. Port 3406 stopped. Testing used emulation only. Nothing was deployed.
 
-The rotation suite passed 28/28. Its only change was the active-card selector. Typecheck, ESLint (17 existing warnings), 2,547 translations, 1,837 unit tests and the production build passed. Local Supabase only. Port 3406 stopped.
+## Website settings
+
+Hero copy and links remain editable. The shelf and Surfex share the featured switch. Categories and needs share the category switch and saved category order. Brands and ordering have separate switches. Settings do not support reordering whole sections.
