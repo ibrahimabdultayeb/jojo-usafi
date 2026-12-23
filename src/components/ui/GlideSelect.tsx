@@ -237,7 +237,7 @@ export default function GlideSelect({
       event.preventDefault();
       event.stopPropagation();
       trigger.current?.focus({ preventScroll: true });
-      restoreAfterEscape.current = document.activeElement;
+      if (document.activeElement !== trigger.current) restoreAfterEscape.current = document.activeElement;
       close();
     }
     document.addEventListener("keydown", escape, true);
@@ -258,14 +258,17 @@ export default function GlideSelect({
     return () => { document.removeEventListener("pointerdown", outside, true); document.removeEventListener("focusin", blur); };
   }, [phase, close]);
   useLayoutEffect(() => {
-    // Unlocking the page can restore a trigger hidden at a scrollbar breakpoint.
-    if (phase === "closed" && restoreAfterEscape.current) {
-      const previous = restoreAfterEscape.current;
-      restoreAfterEscape.current = null;
-      if (document.activeElement === previous || document.activeElement === document.body) {
-        trigger.current?.focus({ preventScroll: true });
-      }
-    }
+    // Scroll unlock runs after the closing commit. At a scrollbar breakpoint
+    // the trigger can stay hidden until the next frame. Don't override Tab.
+    const previous = restoreAfterEscape.current;
+    if (phase !== "closed" || !previous) return;
+    restoreAfterEscape.current = null;
+    const frame = requestAnimationFrame(() => {
+      if (document.activeElement === previous) trigger.current?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [phase]);
+  useLayoutEffect(() => {
     if (blocked || !restoreAfterBusy.current) return;
     restoreAfterBusy.current = false;
     // Native disabled controls blur while a quote/navigation is pending.
