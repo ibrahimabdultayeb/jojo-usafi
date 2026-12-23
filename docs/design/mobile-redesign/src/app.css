@@ -92,13 +92,13 @@ html[data-head="hidden"] .hdr { transform: translateY(-100%); }
   .hsearch { max-width: 420px; margin: 0 auto 0 12px; }
 }
 @media (min-width: 1000px) {
-  .catnav { display: flex; gap: 4px; position: sticky; top: var(--head); z-index: 39; height: 48px; align-items: center; padding: 0 calc(var(--pad) - 12px); background: #fff; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-  .catnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font: 600 14px/1 var(--sans); color: var(--text); white-space: nowrap; }
-  .catnav a[aria-current="page"] { background: var(--tint); color: var(--blue); }
+  /* The category bar is the shop's category filter here: a Rubber Segment (brain/ANIMATIONS.md). */
+  .catnav { display: flex; position: sticky; top: var(--head); z-index: 39; height: 60px; align-items: center; padding: 0 var(--pad); background: #fff; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .catnav > .rs { flex: none; min-width: max-content; }
   .hlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; font: 600 14px/1 var(--sans); color: var(--text); }
 }
 @media (max-width: 999px) { .hlink { display: none; } }
-@media (min-width: 1280px) { html.app :is(.hdr, .ptitle, .blurb, .prog) { padding-inline: var(--gutter); } html.app .catnav { padding-inline: calc(var(--gutter) - 12px); } html.app .back { padding-left: var(--gutter); } }
+@media (min-width: 1280px) { html.app :is(.hdr, .ptitle, .blurb, .prog) { padding-inline: var(--gutter); } html.app .catnav { padding-inline: var(--gutter); } html.app .back { padding-left: var(--gutter); } }
 
 /* ---------- Dock (phones only) ---------- */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--dock); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgb(10 27 61 / 6%); }
@@ -467,6 +467,38 @@ html[data-head="hidden"] .stb { top: 0; }
   .ptools .r-slash { display: inline; color: var(--muted); }
 }
 .range:focus { outline: 0; }
+/* ---------- Rubber Segment (src/components/ui/RubberSegment.css; React Bits Rubber Segment) ----------
+   The shop's "lg" size: a 50px track with a 3px inset and 10px corners; the thumb is a clipped
+   copy of the labels, light on Jojo blue. */
+.rs { --rs-in: 3px; --rs-h: 50px; position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: auto; vertical-align: middle; padding: var(--rs-in); border-radius: 10px; border: 1px solid var(--line); background: var(--wash); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.rs-i { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: calc(var(--rs-h) - var(--rs-in) * 2); min-width: 48px; padding: 0 18px; border-radius: 7px; font: 600 14px/1 var(--sans); color: var(--text); white-space: nowrap; cursor: pointer; transition: opacity 160ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.rs-i[aria-checked="true"], .rs-i[aria-current] { cursor: default; }
+.rs-i:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.rs-i:active:not([aria-checked="true"]) { transform: scale(.96); }
+.rs-thumb { position: absolute; inset: var(--rs-in); display: grid; grid-auto-flow: column; grid-auto-columns: auto; background: var(--blue); color: #fff; pointer-events: none; clip-path: inset(0 100% 0 0); }
+.rs-copy { cursor: default; }
+.rs-i[data-pending] > .rs-l { opacity: 0; }
+html.reduce .rs-i { transition: none; }
+/* EN / SW in the tablet and laptop header: a round two-item track, 44px items. */
+.rs-lang { --rs-h: 50px; border-radius: 999px; }
+.rs-lang .rs-i { min-width: 48px; padding: 0 10px; border-radius: 999px; }
+/* The shop's category strip scrolls sideways inside the sticky bar; its edge fades. */
+.stb .cats > .rs { min-width: max-content; }
+
+/* ---------- Lattice Loader (src/components/ui/LatticeLoader.css, InlineLoader) ---------- */
+.latt { --c: 4px; --g: 2px; display: inline-grid; grid-template-columns: repeat(3, var(--c)); gap: var(--g); vertical-align: middle; }
+.latt-l { --c: 9px; --g: 4px; }
+.latt i { width: var(--c); height: var(--c); border-radius: max(1px, calc(var(--c) * .25)); background: currentColor; opacity: .15; animation: latt 864ms cubic-bezier(.77, 0, .175, 1) infinite; }
+.latt i[data-hole] { animation: none; opacity: .07; }
+@keyframes latt { 0%, 100% { opacity: .15; } 18%, 42% { opacity: 1; } 62% { opacity: .15; } }
+html.reduce .latt i:not([data-hole]) { animation: none; opacity: .65; }
+/* PendingContent: the label keeps its place, invisible, under the loader; nothing changes size. */
+[data-pending] { color: transparent !important; }
+[data-pending] > :not(.pend) { opacity: 0; }
+.pend { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.rs-i > .pend { color: var(--text); }
+.rs-copy > .pend { color: #fff; }
+
 /* ---------- Glide Select (src/components/ui/GlideSelect.css; React Bits Glide Select) ----------
    The shop's pill trigger (paging.module.css .select): 44px, fully round, a fine outline. */
 .gsel, .gsel-menu { --gs-surface: #fff; --gs-highlight: var(--tint); --gs-text: var(--ink); --gs-muted: var(--muted); --gs-accent: var(--blue); --gs-border: var(--line-2); --gs-ease: cubic-bezier(.23, 1, .32, 1); }
@@ -483,6 +515,9 @@ html[data-head="hidden"] .stb { top: 0; }
 .gsel-l[data-swap] { animation: gs-swap 160ms ease; }
 .gsel-c { width: 15px; height: 15px; flex: none; color: var(--gs-muted); transition: transform 200ms var(--gs-ease); }
 .gsel-t[aria-expanded="true"] .gsel-c { transform: rotate(180deg); }
+/* Busy (results loading after a choice): the loader takes the chevron's place. */
+.gsel-b { display: grid; place-items: center; width: 15px; height: 15px; flex: none; color: var(--gs-muted); }
+.side .gsel { display: block; width: 100%; }
 /* Phones: the number only, centred, in a 54px pill (paging.module.css). */
 @media (max-width: 599px) {
   .ptools .gsel { width: 54px; }

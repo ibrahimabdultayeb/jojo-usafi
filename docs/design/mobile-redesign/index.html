@@ -100,13 +100,13 @@ html[data-head="hidden"] .hdr { transform: translateY(-100%); }
   .hsearch { max-width: 420px; margin: 0 auto 0 12px; }
 }
 @media (min-width: 1000px) {
-  .catnav { display: flex; gap: 4px; position: sticky; top: var(--head); z-index: 39; height: 48px; align-items: center; padding: 0 calc(var(--pad) - 12px); background: #fff; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-  .catnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font: 600 14px/1 var(--sans); color: var(--text); white-space: nowrap; }
-  .catnav a[aria-current="page"] { background: var(--tint); color: var(--blue); }
+  /* The category bar is the shop's category filter here: a Rubber Segment (brain/ANIMATIONS.md). */
+  .catnav { display: flex; position: sticky; top: var(--head); z-index: 39; height: 60px; align-items: center; padding: 0 var(--pad); background: #fff; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+  .catnav > .rs { flex: none; min-width: max-content; }
   .hlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; font: 600 14px/1 var(--sans); color: var(--text); }
 }
 @media (max-width: 999px) { .hlink { display: none; } }
-@media (min-width: 1280px) { html.app :is(.hdr, .ptitle, .blurb, .prog) { padding-inline: var(--gutter); } html.app .catnav { padding-inline: calc(var(--gutter) - 12px); } html.app .back { padding-left: var(--gutter); } }
+@media (min-width: 1280px) { html.app :is(.hdr, .ptitle, .blurb, .prog) { padding-inline: var(--gutter); } html.app .catnav { padding-inline: var(--gutter); } html.app .back { padding-left: var(--gutter); } }
 
 /* ---------- Dock (phones only) ---------- */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--dock); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgb(10 27 61 / 6%); }
@@ -475,6 +475,38 @@ html[data-head="hidden"] .stb { top: 0; }
   .ptools .r-slash { display: inline; color: var(--muted); }
 }
 .range:focus { outline: 0; }
+/* ---------- Rubber Segment (src/components/ui/RubberSegment.css; React Bits Rubber Segment) ----------
+   The shop's "lg" size: a 50px track with a 3px inset and 10px corners; the thumb is a clipped
+   copy of the labels, light on Jojo blue. */
+.rs { --rs-in: 3px; --rs-h: 50px; position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: auto; vertical-align: middle; padding: var(--rs-in); border-radius: 10px; border: 1px solid var(--line); background: var(--wash); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.rs-i { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: calc(var(--rs-h) - var(--rs-in) * 2); min-width: 48px; padding: 0 18px; border-radius: 7px; font: 600 14px/1 var(--sans); color: var(--text); white-space: nowrap; cursor: pointer; transition: opacity 160ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.rs-i[aria-checked="true"], .rs-i[aria-current] { cursor: default; }
+.rs-i:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.rs-i:active:not([aria-checked="true"]) { transform: scale(.96); }
+.rs-thumb { position: absolute; inset: var(--rs-in); display: grid; grid-auto-flow: column; grid-auto-columns: auto; background: var(--blue); color: #fff; pointer-events: none; clip-path: inset(0 100% 0 0); }
+.rs-copy { cursor: default; }
+.rs-i[data-pending] > .rs-l { opacity: 0; }
+html.reduce .rs-i { transition: none; }
+/* EN / SW in the tablet and laptop header: a round two-item track, 44px items. */
+.rs-lang { --rs-h: 50px; border-radius: 999px; }
+.rs-lang .rs-i { min-width: 48px; padding: 0 10px; border-radius: 999px; }
+/* The shop's category strip scrolls sideways inside the sticky bar; its edge fades. */
+.stb .cats > .rs { min-width: max-content; }
+
+/* ---------- Lattice Loader (src/components/ui/LatticeLoader.css, InlineLoader) ---------- */
+.latt { --c: 4px; --g: 2px; display: inline-grid; grid-template-columns: repeat(3, var(--c)); gap: var(--g); vertical-align: middle; }
+.latt-l { --c: 9px; --g: 4px; }
+.latt i { width: var(--c); height: var(--c); border-radius: max(1px, calc(var(--c) * .25)); background: currentColor; opacity: .15; animation: latt 864ms cubic-bezier(.77, 0, .175, 1) infinite; }
+.latt i[data-hole] { animation: none; opacity: .07; }
+@keyframes latt { 0%, 100% { opacity: .15; } 18%, 42% { opacity: 1; } 62% { opacity: .15; } }
+html.reduce .latt i:not([data-hole]) { animation: none; opacity: .65; }
+/* PendingContent: the label keeps its place, invisible, under the loader; nothing changes size. */
+[data-pending] { color: transparent !important; }
+[data-pending] > :not(.pend) { opacity: 0; }
+.pend { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.rs-i > .pend { color: var(--text); }
+.rs-copy > .pend { color: #fff; }
+
 /* ---------- Glide Select (src/components/ui/GlideSelect.css; React Bits Glide Select) ----------
    The shop's pill trigger (paging.module.css .select): 44px, fully round, a fine outline. */
 .gsel, .gsel-menu { --gs-surface: #fff; --gs-highlight: var(--tint); --gs-text: var(--ink); --gs-muted: var(--muted); --gs-accent: var(--blue); --gs-border: var(--line-2); --gs-ease: cubic-bezier(.23, 1, .32, 1); }
@@ -491,6 +523,9 @@ html[data-head="hidden"] .stb { top: 0; }
 .gsel-l[data-swap] { animation: gs-swap 160ms ease; }
 .gsel-c { width: 15px; height: 15px; flex: none; color: var(--gs-muted); transition: transform 200ms var(--gs-ease); }
 .gsel-t[aria-expanded="true"] .gsel-c { transform: rotate(180deg); }
+/* Busy (results loading after a choice): the loader takes the chevron's place. */
+.gsel-b { display: grid; place-items: center; width: 15px; height: 15px; flex: none; color: var(--gs-muted); }
+.side .gsel { display: block; width: 100%; }
 /* Phones: the number only, centred, in a 54px pill (paging.module.css). */
 @media (max-width: 599px) {
   .ptools .gsel { width: 54px; }
@@ -1139,12 +1174,12 @@ if (document.documentElement.classList.contains("app")) {
       ${logo()}
       <button class="hsearch" data-act="open" data-ov="search" aria-label="${t("searchLabel")}">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
       <div class="hact">
-        <div class="lang" role="group" aria-label="${t("language")}"><button data-act="lang" data-l="en" aria-pressed="${S.lang === "en"}">EN</button><button data-act="lang" data-l="sw" aria-pressed="${S.lang === "sw"}">SW</button></div>
+        ${rsegHTML({ key: "lang", label: t("language"), act: "lang", cls: "rs-lang", value: S.lang, items: [["en", "EN", "English"], ["sw", "SW", "Kiswahili"]].map(([v, l, n]) => ({ v, label: l, attrs: ` data-l="${v}" lang="${v}" aria-label="${n}"` })) })}
         <a class="hlink" href="#/track">${I("truck", "ic-s")}${t("trackOrder")}</a>
         <button class="ibtn ibtn-soft cartbtn" data-act="open" data-ov="cart" aria-label="${t("yourCart")}">${I("bag")}${badge()}</button>
         <button class="ibtn ibtn-soft" data-act="open" data-ov="menu" aria-label="${t("menu")}">${I("menu")}</button>
       </div></header>
-      <nav class="catnav" aria-label="${t("byCategory")}"><a href="#/shop" ${route === "shop" && !S.shop.cat ? 'aria-current="page"' : ""}>${t("allProducts")}</a>${CAT_ORDER.map(c => `<a href="#/shop?cat=${c}" ${route === "shop" && S.shop.cat === c ? 'aria-current="page"' : ""}>${catName(c)}</a>`).join("")}</nav>`;
+      <nav class="catnav" aria-label="${t("byCategory")}">${rsegHTML({ key: "catnav", nav: true, value: route === "shop" && !S.shop.q ? S.shop.cat || "" : "-", items: [null, ...CAT_ORDER].map(c => ({ v: c || "", label: c ? catName(c) : t("allProducts"), href: `#/shop${c ? `?cat=${c}` : ""}`, attrs: ` data-c="${c || ""}"` })) })}</nav>`;
   }
 
   function dock() {
@@ -1346,6 +1381,106 @@ if (document.documentElement.classList.contains("app")) {
     return `${lead.replace("{from}", `<b data-roll="${k}from">${pi.from}</b>`)}<b data-roll="${k}to">${pi.to}</b><span class="r-of">${word}</span><span class="r-slash" aria-hidden="true">/</span><b>${pi.total}</b>${tail}`;
   };
   const stepBtn = (pi, d, cls = "ibtn ibtn-soft", label = false) => { const p = pi.page + d, off = p < 1 || p > pi.pages; return `<button class="${cls}" data-act="page" data-p="${p}" data-step="${d}" ${off ? "disabled" : ""} aria-label="${t(d < 0 ? "prevPageAria" : "nextPageAria")}">${d < 0 ? I("chevronLeft", "ic-s") : ""}${label ? `<span class="pg-txt">${t(d < 0 ? "prevPage" : "nextPage")}</span>` : ""}${d > 0 ? I("chevronRight", "ic-s") : ""}</button>`; };
+  /* ---------- Lattice Loader: page and button loading (brain/ANIMATIONS.md) ----------
+     = src/components/ui/LatticeLoader.tsx via Loader.tsx InlineLoader: the 3×3 "orbit" (square
+     cells; centre empty), each cell lighting in turn on an 864ms loop. Centred over the label it
+     replaces, so a button never changes size. Reduced motion: still, at 65%. */
+  const LATT = [0, 1, 2, 7, null, 3, 6, 5, 4];
+  const latt = (size = "s") => `<span class="latt latt-${size}" aria-hidden="true">${LATT.map(u => u === null ? "<i data-hole></i>" : `<i style="animation-delay:${u * 108}ms"></i>`).join("")}</span>`;
+  /* PendingContent: the label stays in place (invisible) while the loader sits over it. */
+  function pending(el, ms, then) {
+    if (!el || el.dataset.pending) return;
+    const c = getComputedStyle(el).color;
+    el.dataset.pending = ""; el.setAttribute("aria-busy", "true");
+    el.insertAdjacentHTML("beforeend", `<span class="pend" style="color:${c}">${latt()}</span>`);
+    setTimeout(() => { delete el.dataset.pending; el.removeAttribute("aria-busy"); el.querySelector(":scope > .pend")?.remove(); then?.(); }, ms);
+  }
+
+  /* ---------- Rubber Segment: filters and either/or choices (brain/ANIMATIONS.md) ----------
+     = src/components/ui/RubberSegment.tsx (adapted from React Bits Rubber Segment), as the shop's
+     category tabs use it (FilterTabs, size "lg": a 50px track, 3px inset, 10px corners). The choice
+     is a solid thumb drawn over the row (a clipped copy of the labels, light on blue). Choosing
+     another stretches the thumb across both (190ms, cubic-bezier(.23,1,.32,1)); 150ms in, the
+     leading edge springs onto the new item (300ms) while the trailing edge squashes 3px past it
+     and settles (160ms). Arrow keys move the choice. Reduced motion: it jumps. */
+  const bezier = (x1, y1, x2, y2) => { const B = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3; return p => { let lo = 0, hi = 1, t = p; for (let i = 0; i < 22; i++) { t = (lo + hi) / 2; if (B(t, x1, x2) < p) lo = t; else hi = t; } return B(t, y1, y2); }; };
+  const EASE_OUT = bezier(.23, 1, .32, 1);
+  // A critically damped spring that settles in `ms` (motion's { type: "spring", bounce: 0 }).
+  const spring = ms => { const w = 2 * Math.PI / (ms / 1000), f = p => { const t = p * ms / 1000; return 1 - (1 + w * t) * Math.exp(-w * t); }, end = f(1); return p => f(p) / end; };
+  function rsegHTML({ key, items, value, label, act, nav = false, cls = "" }) {
+    const at = items.findIndex(i => i.v === value);
+    const open = (it, i) => nav ? `<a class="rs-i" href="${it.href}" data-rs-i="${i}"${i === at ? ' aria-current="page"' : ""}${it.attrs || ""}>`
+      : `<button class="rs-i" type="button" role="radio" aria-checked="${i === at}" tabindex="${i === at || (at < 0 && !i) ? 0 : -1}" data-act="${act}" data-rs-i="${i}"${it.attrs || ""}>`;
+    return `<div class="rs ${cls}"${nav ? "" : ` role="radiogroup" aria-label="${esc(label)}"`} data-rs="${key}" data-at="${at}">${items.map((it, i) => `${open(it, i)}<span class="rs-l">${it.label}</span></${nav ? "a" : "button"}>`).join("")}<span class="rs-thumb" aria-hidden="true">${items.map(it => `<span class="rs-i rs-copy"><span class="rs-l">${it.label}</span></span>`).join("")}</span></div>`;
+  }
+  function rsMeasure(seg) {
+    const st = seg._rs ||= { L: 0, R: 0, anim: {}, gen: 0, raf: 0 };
+    const box = seg.getBoundingClientRect(), inset = parseFloat(getComputedStyle(seg).paddingLeft) || 0, border = seg.clientLeft;
+    st.inset = inset; st.w = seg.clientWidth - inset * 2; st.rad = Math.max(0, Math.min(999, parseFloat(getComputedStyle(seg).borderTopLeftRadius) || 10) - inset);
+    st.slots = [...seg.querySelectorAll(":scope > .rs-i")].map(el => { const r = el.getBoundingClientRect(); return { l: r.left - box.left - border - inset, r: r.right - box.left - border - inset }; });
+    const s = st.slots[+seg.dataset.at];
+    st.gen++; st.anim = {};
+    if (s) { st.L = s.l; st.R = s.r; } else { st.L = st.R = 0; }
+    rsClip(seg);
+  }
+  function rsClip(seg) {
+    const st = seg._rs, th = seg.querySelector(".rs-thumb"); if (!th) return;
+    th.style.clipPath = st.R - st.L < 1 ? "inset(0 100% 0 0)" : `inset(0 ${Math.max(0, st.w - st.R).toFixed(2)}px 0 ${Math.max(0, st.L).toFixed(2)}px round ${st.rad}px)`;
+  }
+  function rsEdge(seg, k, to, ms, ease, gen, done) {
+    const st = seg._rs;
+    st.anim[k] = { from: st[k], to, t0: performance.now(), ms, ease, gen, done };
+    if (st.raf) return;
+    const step = now => {
+      st.raf = 0;
+      for (const e of ["L", "R"]) {
+        const a = st.anim[e]; if (!a) continue;
+        if (a.gen !== st.gen) { st.anim[e] = null; continue; }
+        const p = Math.min(1, (now - a.t0) / a.ms); st[e] = a.from + (a.to - a.from) * a.ease(p);
+        if (p >= 1) { st.anim[e] = null; a.done?.(); }
+      }
+      rsClip(seg);
+      if (st.anim.L || st.anim.R) st.raf = requestAnimationFrame(step);
+    };
+    st.raf = requestAnimationFrame(step);
+  }
+  /* Move the choice to item `to` (and update its radios or links). */
+  function rsTravel(seg, to) {
+    if (!seg._rs) rsMeasure(seg);
+    const st = seg._rs, from = +seg.dataset.at, a = st.slots[from], b = st.slots[to];
+    seg.dataset.at = to;
+    seg.querySelectorAll(":scope > .rs-i").forEach((el, i) => { if (el.matches("[role=radio]")) { el.setAttribute("aria-checked", i === to); el.tabIndex = i === to ? 0 : -1; } else if (i === to) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); });
+    rsReveal(seg);
+    if (!b) return;
+    const gen = ++st.gen;
+    if (S.reduce || !a || from === to) { st.anim = {}; st.L = b.l; st.R = b.r; rsClip(seg); return; }
+    const dir = Math.sign((b.l + b.r) / 2 - (a.l + a.r) / 2) || 1;
+    rsEdge(seg, "L", Math.min(a.l, b.l), 190, EASE_OUT, gen);
+    rsEdge(seg, "R", Math.max(a.r, b.r), 190, EASE_OUT, gen);
+    setTimeout(() => {
+      if (st.gen !== gen) return;
+      const [lead, leadTo, trail, trailTo] = dir > 0 ? ["R", b.r, "L", b.l] : ["L", b.l, "R", b.r];
+      rsEdge(seg, lead, leadTo, 300, spring(300), gen);
+      rsEdge(seg, trail, trailTo + dir * 3, 300, spring(300), gen, () => rsEdge(seg, trail, trailTo, 160, spring(160), gen));
+    }, 150);
+  }
+  /* A strip that scrolls sideways keeps the choice in view (FilterTabs), never scrolling the page. */
+  function rsReveal(seg) {
+    const strip = seg.parentElement; if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    const item = seg.querySelectorAll(":scope > .rs-i")[+seg.dataset.at]; if (!item) return;
+    const b = strip.getBoundingClientRect(), r = item.getBoundingClientRect(), inset = 8;
+    if (r.left < b.left + inset) strip.scrollLeft += Math.floor(r.left - b.left - inset);
+    else if (r.right > b.right - inset) strip.scrollLeft += Math.ceil(r.right - b.right + inset);
+  }
+  /* The loader over the chosen item (and its copy in the thumb) while its results load. */
+  function rsPending(seg, i, ms, then) {
+    const items = [seg.querySelectorAll(":scope > .rs-i")[i], seg.querySelectorAll(".rs-copy")[i]].filter(Boolean);
+    items.forEach(el => { el.dataset.pending = ""; el.insertAdjacentHTML("beforeend", `<span class="pend">${latt()}</span>`); });
+    seg.setAttribute("aria-busy", "true");
+    setTimeout(() => { items.forEach(el => { delete el.dataset.pending; el.querySelector(":scope > .pend")?.remove(); }); seg.removeAttribute("aria-busy"); then?.(); }, ms);
+  }
+  addEventListener("resize", () => document.querySelectorAll("[data-rs]").forEach(rsMeasure));
+
   /* ---------- Glide Select: every dropdown (brain/ANIMATIONS.md) ----------
      = src/components/ui/GlideSelect.tsx + GlideSelect.css (adapted from React Bits Glide Select),
      as the shop uses it (size "shop"): a 44px pill trigger and 44px rows. The menu opens from its
@@ -1489,13 +1624,16 @@ if (document.documentElement.classList.contains("app")) {
       : `${toolsHTML(pi)}<div class="grid d${d}" style="--cols:${d}" data-grid>${cardsHTML(list, pi)}</div>${pagerHTML(pi)}`;
     // Wide tablets: categories live in the header bar, so the sidebar only refines (sort, brand).
     const brandsHere = D.brands.filter(b => FAMS.some(f => f.brand === b.slug && inCat(f, sh.cat)));
-    const side = `<aside class="side"><h3>${t("sortLabel")}</h3>${Object.entries(t("sorts")).map(([k, v]) => `<button data-act="sort" data-s="${k}" aria-pressed="${sh.sort === k}">${v}</button>`).join("")}
+    // Sort is a dropdown, so it is a Glide Select (as the site's shop bar); picking one shows the
+    // loader in place of the chevron while the results change.
+    const sortSel = gselHTML("sort", Object.entries(t("sorts")).map(([k, v]) => ({ v: k, text: v })), sh.sort, t("sortLabel"), v => setSort(v));
+    const side = `<aside class="side"><h3>${t("sortLabel")}</h3>${sortSel}
       <h3>${t("brand")}</h3>${brandsHere.map(b => `<button data-act="sbrand" data-b="${b.slug}" aria-pressed="${sh.brands.includes(b.slug)}">${esc(b.name)}<span>${FAMS.filter(f => f.brand === b.slug && inCat(f, sh.cat)).length}</span></button>`).join("")}</aside>`;
     return `${header()}<main class="page enter" id="main">
       <div class="ptitle"><h1 class="h-page">${title}</h1><span class="muted">${t(list.length === 1 ? "countOne" : "countMany", { count: list.length })}</span>${sh.q ? `<button class="tlink wide-only" data-act="clearq">${t("clearSearch")}${I("close", "ic-s")}</button>` : ""}</div>
       ${sh.cat && !sh.q ? `<p class="blurb">${t("blurbs")[sh.cat] || ""}</p>` : ""}
       <div class="stb wide-hide">${sh.q ? `<button class="qchip" data-act="clearq">${esc(sh.q)}${I("close", "ic-s")}<span class="vh">${t("clearSearch")}</span></button>` : ""}
-        <div class="cats" data-drag role="group" aria-label="${t("category")}">${[null, ...CAT_ORDER].map(c => `<button class="pill" data-act="cat" data-c="${c || ""}" aria-pressed="${(sh.cat || null) === c}"><span>${c ? catName(c) : t("allProducts")}</span></button>`).join("")}</div>
+        <div class="cats" data-drag>${rsegHTML({ key: "cats", label: t("category"), act: "cat", value: sh.q ? "-" : sh.cat || "", items: [null, ...CAT_ORDER].map(c => ({ v: c || "", label: c ? catName(c) : t("allProducts"), attrs: ` data-c="${c || ""}"` })) })}</div>
         <button class="fbtn" data-act="open" data-ov="filter" aria-label="${t("filters")}">${I("sliders", "ic-s")}${t("filter")}${nFilters ? `<span class="badge">${nFilters}</span>` : ""}</button></div>
       <div class="shop-layout">${side}<div class="wrap results" data-results>${results}</div></div>
       ${footer()}</main>`;
@@ -1550,7 +1688,8 @@ if (document.documentElement.classList.contains("app")) {
     cards.forEach((el, i) => {
       const b = rects.get(el.dataset.card), a = el.getBoundingClientRect();
       if (!el.dataset.card) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" }); return; }
-      if (!b) { el.animate([{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, delay: Math.min(i, 10) * 24, easing: EASE, fill: "backwards" }); return; }
+      // A card that was not on the page before fades in (160ms), as on the site.
+      if (!b) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out", fill: "backwards" }); return; }
       if ((a.bottom < 0 && b.bottom < 0) || (a.top > vh && b.top > vh)) return;
       const dx = b.left - a.left, dy = b.top - a.top, sx = b.width / a.width, sy = b.height / a.height;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) return;
@@ -1592,6 +1731,51 @@ if (document.documentElement.classList.contains("app")) {
     const dir = p > pi.page ? 1 : -1; S.shop.page = p;
     updateResults("page", dir, el?.closest(".pager") ? "bottom" : "top");
   }
+  /* Filtered results (category, sort, brand, search, the filter sheet): only the results change,
+     with a 160ms fade (brain/ANIMATIONS.md, shop paging). The category controls stay in place, so
+     their thumb can travel; the title, blurb, sidebar and bar badges are swapped in. */
+  function shopSoft() {
+    gselClose(true);
+    const main = root.querySelector("main"), tmp = document.createElement("div");
+    tmp.innerHTML = shopScreen();
+    const next = tmp.querySelector("main");
+    if (!main || !next || !main.querySelector("[data-results]")) return render(true);
+    const focusSort = document.activeElement?.matches?.("[data-sort]");
+    main.querySelector(".ptitle").replaceWith(next.querySelector(".ptitle"));
+    main.querySelector(".blurb")?.remove();
+    const nb = next.querySelector(".blurb"); if (nb) main.querySelector(".ptitle").after(nb);
+    const stb = main.querySelector(".stb"), nstb = next.querySelector(".stb");
+    stb.querySelector(".qchip")?.remove();
+    const nq = nstb.querySelector(".qchip"); if (nq) stb.prepend(nq);
+    stb.querySelector(".fbtn").replaceWith(nstb.querySelector(".fbtn"));
+    main.querySelector(".side").replaceWith(next.querySelector(".side"));
+    main.querySelector("[data-results]").replaceWith(next.querySelector("[data-results]"));
+    const at = S.shop.q ? -1 : [null, ...CAT_ORDER].indexOf(S.shop.cat || null);
+    document.querySelectorAll('[data-rs="cats"], [data-rs="catnav"]').forEach(s => { if (+s.dataset.at !== at) { if (at < 0) { s.dataset.at = -1; rsMeasure(s); s.querySelectorAll(":scope > .rs-i").forEach(i => { i.setAttribute("aria-checked", "false"); i.removeAttribute("aria-current"); }); } else rsTravel(s, at); } });
+    const res = main.querySelector("[data-results]");
+    res.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
+    const tools = res.querySelector("[data-ptools]") || res;
+    if (tools.getBoundingClientRect().top < stickyTop()) scrollBy({ top: tools.getBoundingClientRect().top - stickyTop(), behavior: "instant" });
+    placePills(res);
+    if (focusSort) document.querySelector("[data-sort]")?.focus({ preventScroll: true });
+    tell();
+  }
+  /* A category: the thumb travels at once; the loader shows in it while the results load. */
+  function catPick(el) {
+    const c = el.dataset.c || null, seg = el.closest("[data-rs]"), i = +el.dataset.rsI, to = `#/shop${c ? `?cat=${c}` : ""}`;
+    if (S.route.name !== "shop" || !seg) return go(to);
+    if ((S.shop.cat || null) === c && !S.shop.q) return;
+    document.querySelectorAll('[data-rs="cats"], [data-rs="catnav"]').forEach(s => rsTravel(s, i));
+    rsPending(seg, i, S.reduce ? 200 : 380, () => go(to));
+  }
+  function setSort(v) {
+    S.shop.sort = v; S.shop.page = 1;
+    const tr = document.querySelector("[data-sort]");
+    tr?.setAttribute("aria-busy", "true");
+    tr?.querySelector(".gsel-c")?.replaceWith(Object.assign(document.createElement("span"), { className: "gsel-b", innerHTML: latt() }));
+    setTimeout(shopSoft, S.reduce ? 200 : 380);
+  }
+
   function setPer(n) {
     if (!PER.includes(n) || n === S.view.per) return;
     const first = (S.shop.page - 1) * S.view.per + 1; // keep the first product on screen in view
@@ -1827,6 +2011,8 @@ if (document.documentElement.classList.contains("app")) {
   }
   function after() {
     document.querySelectorAll("[data-rail]").forEach(railBehaviour);
+    document.querySelectorAll("[data-rs]").forEach(s => { rsMeasure(s); rsReveal(s); });
+    document.fonts?.ready.then(() => document.querySelectorAll("[data-rs]").forEach(rsMeasure));
     const gal = root.querySelector("[data-gal]");
     if (gal) {
       const f = byId.get(gal.dataset.gal), i = f.sizes.findIndex(z => z.sku === selSku(f));
@@ -1916,9 +2102,9 @@ if (document.documentElement.classList.contains("app")) {
     const r = parse();
     if (r.name === "categories") return;
     if (S.ov) closeOv(true), lock(false);
-    const prev = S.route.name;
-    S.route = r;
-    if (r.name === "shop") { const fresh = prev !== "shop"; S.shop.cat = r.q.cat || null; S.shop.brands = r.q.brand ? [r.q.brand] : []; S.shop.q = r.q.q || ""; S.shop.page = Math.max(1, parseInt(r.q.page, 10) || 1); if (fresh) S.shop.sort = "best"; }
+    const prev = S.route.name, hard = S.hard;
+    S.route = r; S.hard = false;
+    if (r.name === "shop") { const fresh = prev !== "shop" || hard; S.shop.cat = r.q.cat || null; S.shop.brands = r.q.brand ? [r.q.brand] : []; S.shop.q = r.q.q || ""; S.shop.page = Math.max(1, parseInt(r.q.page, 10) || 1); if (fresh) S.shop.sort = "best"; else if (root.querySelector("[data-results]")) return shopSoft(); }
     if (r.name === "checkout") { S.co.step = Math.min(3, Math.max(1, +r.id || 1)); if (!S.cart.length) seedCart(); }
     if (r.name === "p") S.pdpQty = 1;
     if (r.name === "track" && r.q.no) { S.track.no = r.q.no; S.track.shown = true; }
@@ -1934,6 +2120,9 @@ if (document.documentElement.classList.contains("app")) {
     const a = e.target.closest("a[href^='#']");
     const el = e.target.closest("[data-act]");
     if (a && a.getAttribute("href") === "#categories") { e.preventDefault(); document.getElementById("categories")?.scrollIntoView({ behavior: S.reduce ? "instant" : "smooth" }); return; }
+    // On the shop, the wide category bar filters in place: its thumb travels, then the results fade.
+    const cn = e.target.closest(".catnav .rs-i");
+    if (cn && S.route.name === "shop") { e.preventDefault(); catPick(cn); return; }
     // A link inside a drawer: the drawer slides away while the page changes behind it.
     if (!el) { if (a && S.ov) { if (isDrawer(S.ov)) closeOv(); else { closeOv(true); lock(false); } } return; }
     const act = el.dataset.act, d = el.dataset;
@@ -1948,11 +2137,10 @@ if (document.documentElement.classList.contains("app")) {
       case "addq": { addToCart(d.sku, S.pdpQty || 1); S.pdpQty = 1; refreshPdp(); break; }
       case "pq": { const s = bySku.get(selSku(byId.get(S.route.id))).s; S.pdpQty = Math.max(1, Math.min(s.available, (S.pdpQty || 1) + +d.d)); refreshPdp(); break; }
       case "qty": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty += +d.d; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); if (S.ov) refreshOv(); if (["cart", "checkout"].includes(S.route.name) || (S.route.name !== "p" && !S.ov)) render(true); else syncQty(d.sku); break; }
-      case "lang": setLang(d.l); break;
+      case "lang": { if (d.l === S.lang) break; const seg = el.closest("[data-rs]"); if (!seg) { setLang(d.l); break; } rsTravel(seg, +d.rsI); rsPending(seg, +d.rsI, S.reduce ? 200 : 420, () => setLang(d.l)); break; }
       case "pick": { closeOv(true); lock(false); setLang(d.l); break; }
-      case "cat": go(`#/shop${d.c ? `?cat=${d.c}` : ""}`); break;
-      case "sort": S.shop.sort = d.s; S.shop.page = 1; render(true); break;
-      case "sbrand": { const b = S.shop.brands; S.shop.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; S.shop.page = 1; history.replaceState(null, "", shopHash()); render(true); break; }
+      case "cat": catPick(el); break;
+      case "sbrand": { const b = S.shop.brands; S.shop.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; S.shop.page = 1; history.replaceState(null, "", shopHash()); shopSoft(); break; }
       case "page": goPage(+d.p, el); break;
       case "dens": setDens(+d.n); break;
       case "gsel": if (gsKeyOpen) break; if (gs && gs.trigger === el) gselClose(); else gselOpen(el); break;
@@ -1963,7 +2151,8 @@ if (document.documentElement.classList.contains("app")) {
       case "dbrand": { const b = S.draft.brands; S.draft.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; refreshOv(); break; }
       case "allbrands": S.allBrands = true; refreshOv(); break;
       case "dclear": S.draft = { ...S.draft, cat: null, brands: [], sort: "best" }; refreshOv(); break;
-      case "dapply": { S.shop = { ...S.draft, page: 1 }; closeOv(true); lock(false); history.replaceState(null, "", shopHash()); S.route = parse(); render(); break; }
+      // The sheet leaves first; then only the results change (160ms fade), as on the site.
+      case "dapply": { S.shop = { ...S.draft, page: 1 }; closeOv(); history.replaceState(null, "", shopHash()); S.route = parse(); setTimeout(shopSoft, S.reduce ? 170 : 290); break; }
       case "sclear": S.search = ""; refreshOv(); document.querySelector("[data-search]")?.focus(); break;
       case "sall": { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); break; }
       case "acc": S.open[d.k] = !S.open[d.k]; { const btn = el, body = btn.nextElementSibling; btn.setAttribute("aria-expanded", S.open[d.k]); body.hidden = !S.open[d.k]; } break;
@@ -1989,6 +2178,15 @@ if (document.documentElement.classList.contains("app")) {
   });
   document.addEventListener("keydown", e => {
     if (gselKey(e)) return;
+    // Rubber Segment radios: arrow keys, Home and End move the choice (and focus) along the row.
+    const ri = e.target.closest?.('.rs[role="radiogroup"] > .rs-i');
+    if (ri && ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
+      e.preventDefault();
+      const items = [...ri.parentElement.querySelectorAll(":scope > .rs-i")], i = items.indexOf(ri);
+      const n = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : Math.max(0, Math.min(items.length - 1, i + (["ArrowRight", "ArrowDown"].includes(e.key) ? 1 : -1)));
+      if (n !== i) { items[n].focus(); items[n].click(); }
+      return;
+    }
     if (e.key === "Escape" && S.ov) { e.preventDefault(); closeOv(); }
     if (e.key === "Enter" && e.target.matches("[data-search]") && S.search.trim()) { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); }
     if (e.key === "Tab" && S.ov) { const box = ovRoot.querySelector("[role=dialog]"); if (!box) return; const f = [...box.querySelectorAll("button, a, input, textarea")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
@@ -2119,6 +2317,7 @@ if (document.documentElement.classList.contains("app")) {
     if (k === "checkout2" || k === "checkout3") { Object.assign(S.co, { name: S.co.name || SAMPLE.name, phone: S.co.phone || SAMPLE.phone, directions: S.co.directions || SAMPLE.directions, zone: S.co.zone || (k === "checkout3" ? zones[0]?.slug : S.co.zone), err: {} }); }
     const map = { home: "#/home", search: "#/home", menu: "#/home", shop: "#/shop", filter: "#/shop", product: "#/p/ep01-a?s=EP01-A02", drawer: "#/p/ep01-a?s=EP01-A02", cart: "#/cart", checkout1: "#/checkout/1", checkout2: "#/checkout/2", checkout3: "#/checkout/3", order: "#/order", track: "#/track", contact: "#/contact" };
     if (S.ov) { closeOv(true); lock(false); }
+    S.hard = true; // a screen chosen in the viewer always starts fresh, at the top
     go(map[k] || "#/home");
     const ov = { search: "search", menu: "menu", filter: "filter", drawer: "cart" }[k];
     if (ov) setTimeout(() => openOv(ov), 30);
