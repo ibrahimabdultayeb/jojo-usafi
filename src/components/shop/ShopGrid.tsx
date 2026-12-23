@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { startTransition, useCallback, useState } from "react";
 import { FamilyCard, type FamilyCardProps } from "@/components/product/FamilyCard";
 import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/LoadingLink";
@@ -39,7 +39,14 @@ function ShopCard(props: FamilyCardProps) {
     const enable = () => setActive(true);
     observer ??= new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting) waiting.get(entry.target)?.();
+        if (!entry.isIntersecting) continue;
+        const activate = waiting.get(entry.target);
+        if (!activate) continue;
+        // A nearby row can yield to a tap. Bring on-screen controls and
+        // explicitly focused cards online at normal priority.
+        if (entry.boundingClientRect.top >= innerHeight || entry.boundingClientRect.bottom <= 0) {
+          startTransition(activate);
+        } else activate();
       }
     }, { rootMargin: "144px 0px" });
     waiting.set(element, enable);
