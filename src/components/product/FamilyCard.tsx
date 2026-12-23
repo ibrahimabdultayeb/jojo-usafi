@@ -1,5 +1,7 @@
 "use client";
 
+import GlideSelect from "@/components/ui/GlideSelect";
+import { shopViewport } from "@/components/shop/paging/viewport";
 import Image from "next/image";
 import { useId, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -75,56 +77,64 @@ export function FamilyCard({
   const href = localePath(language, `/product/${product.slug}`);
   const badge = bestSellerTag && family.bestSeller && !note.text;
 
+  const options = family.sizes.map(size => ({
+    value: size.sku,
+    label: size.packSize,
+    tag: cartQuantityLimit(size) ? undefined : t.product.soldOut,
+  }));
+  const choose = (next: string) => {
+    setSku(next);
+    onSkuChange?.(next);
+  };
+  const chooseLabel = `${t.product.chooseSize} · ${main}`;
+  const paired = options.length === 2 && options.every(o => o.label.length <= 5);
+  const widePrice = family.sizes.some(p => p.price >= 100000);
   return (
     <article className={styles.card} data-density={density} data-family={family.id} data-sku={product.sku}>
       <Link href={href} prefetch={false} className={styles.photo} tabIndex={-1} aria-hidden="true">
+        <span className={styles.tag} data-note={note.kind} id={noteId}>
+          {badge ? BADGE_LABELS[language].bestSeller : tag}
+        </span>
         <span className={styles.frame}>
           <PackPhoto key={product.image?.src ?? product.sku} product={product} priority={priority}
             density={density} missing={t.product.noPhoto} />
         </span>
       </Link>
-      <span className={styles.tag} data-note={note.kind} id={noteId}>
-        {badge ? BADGE_LABELS[language].bestSeller : tag}
-      </span>
       <div className={styles.body}>
-        <Link href={href} prefetch={false} className={styles.name} aria-label={name} title={compact ? name : undefined}>
+        <Link href={href} prefetch={false} className={styles.name} aria-label={name}
+          aria-describedby={tag ? noteId : undefined} title={compact ? name : undefined}>
           <strong>{main}</strong>
-          <span>{compact ? product.packSize : type}</span>
+          <span data-essential={main === brandName || undefined}>{type}</span>
         </Link>
-        {!compact && (
-          <div className={styles.sizes} role="group" data-count={family.sizes.length} aria-label={`${t.product.chooseSize} · ${main}`}>
-            {family.sizes.map(size => {
-              const out = cartQuantityLimit(size) === 0;
-              const label = out ? `${size.packSize} · ${t.product.soldOut}` : size.packSize;
-              const chip = <span className={styles.chip} data-out={out || undefined}>{size.packSize}</span>;
-              if (family.sizes.length === 1) return <span key={size.sku}>{chip}</span>;
-              // Before hydration every size is a usable deep link.
-              if (!hydrated) {
-                return <a key={size.sku} aria-label={label} aria-current={size.sku === product.sku}
-                  href={localePath(language, `/product/${size.slug}`)}>{chip}</a>;
-              }
-              return (
-                <button type="button" key={size.sku} aria-label={label} aria-pressed={size.sku === product.sku}
-                  aria-describedby={size.sku === product.sku && note.text ? noteId : undefined}
-                  onClick={() => {
-                    setSku(size.sku);
-                    onSkuChange?.(size.sku);
-                  }}>
-                  {chip}
-                </button>
-              );
-            })}
-          </div>
-        )}
-        <div className={styles.buy}>
-          <span aria-live="polite" aria-atomic="true">
-            <span key={product.sku} className={styles.swap}>
-              <Price amount={product.price} />
-            </span>
+        <div className={styles.details} data-pair={paired || undefined} data-wide={widePrice || undefined}>
+          {options.length === 1 ? <span className={styles.single}>{product.packSize}</span> : (
+            <>
+              {(paired || !hydrated) && (
+                <div className={styles.sizes} role="group" data-count={options.length} aria-label={chooseLabel}>
+                  {options.map(({ value, label, tag: unavailable }, index) => {
+                    const title = unavailable ? `${label} · ${unavailable}` : label;
+                    const chip = <span className={styles.chip} data-out={unavailable ? "" : undefined}>{label}</span>;
+                    return hydrated ? (
+                      <button type="button" key={value} aria-label={title} aria-pressed={value === product.sku}
+                        onClick={() => choose(value)}>{chip}</button>
+                    ) : (
+                      <a key={value} aria-label={title} aria-current={value === product.sku}
+                        href={localePath(language, `/product/${family.sizes[index].slug}`)}>{chip}</a>
+                    );
+                  })}
+                </div>
+              )}
+              {hydrated && <GlideSelect className={styles.picker} size="shop" animateOptions menuBounds={shopViewport}
+                menuWidth={186} options={options} value={product.sku} onChange={choose}
+                ariaLabel={`${chooseLabel} · ${product.packSize}`} aria-describedby={tag ? noteId : undefined} />}
+            </>
+          )}
+          <span aria-live="polite" aria-atomic="true" className={styles.amount}>
+            <span key={product.sku} className={styles.swap}><Price amount={product.price} /></span>
           </span>
-          <CardStepper className={styles.stepper} product={product} t={t} name={name}
-            noteId={note.text ? noteId : undefined} />
         </div>
+        <CardStepper className={styles.stepper} product={product} t={t} name={name}
+          noteId={note.text ? noteId : undefined} />
       </div>
     </article>
   );

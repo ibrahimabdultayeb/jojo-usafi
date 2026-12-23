@@ -3,7 +3,7 @@
   color: var(--shop-ink);
   font: 800 var(--price-size, var(--shop-text-body))/1 var(--font-display, Archivo), sans-serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.01em;
+  letter-spacing: var(--amount-spacing, -.01em);
   white-space: nowrap;
 }
 
@@ -11,8 +11,9 @@
   display: inline;
   margin-block-end: 2px;
   color: var(--price-label, var(--shop-muted));
-  font: 600 var(--shop-text-tag)/1 var(--font-inter, Manrope), sans-serif;
+  font: 600 var(--price-currency, var(--shop-text-tag))/1 var(--font-inter, Manrope), sans-serif;
   letter-spacing: normal;
+  word-spacing: var(--currency-spacing, normal);
 }
 
 .price[data-size="medium"] { font-size: var(--shop-text-section); }

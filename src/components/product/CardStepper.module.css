@@ -1,5 +1,3 @@
-/* A rectangular slot also shields the underlying photo link at rounded
-   corners and during reversals. The rightmost button stays put at all times. */
 .slot {
   position: relative;
   flex: none;
@@ -10,81 +8,95 @@
   touch-action: manipulation;
 }
 
-.pill, .contents { transition-property: none; }
-
 .pill {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 44px;
-  border-radius: 999px;
+  position: relative;
+  height: 100%;
   color: var(--shop-blue);
+  --spring: 300ms cubic-bezier(.34, 1.45, .64, 1);
 }
 
+/* Keep the hit area 44px tall, with a 36px painted bar inside it. */
 .pill::before {
   content: "";
   position: absolute;
-  inset: var(--pill-inset, 0px);
-  border-radius: inherit;
+  inset: 5px 0;
+  border-radius: 12px;
   background: var(--shop-blue);
 }
 
-.pill[data-open="true"] { width: 100%; }
-.pill[data-open="true"]::before { background: var(--shop-tint); }
-.pill[data-open="false"]:has(.plus:disabled)::before { background: var(--shop-line); }
-.pill[data-open="false"] .plus { color: var(--shop-card); }
-.pill[data-open="false"] .plus:disabled { color: var(--shop-muted); }
-.pill[data-open="true"] .plus:disabled { opacity: .45; }
+.pill[data-open=true]::before { background: var(--shop-tint); }
+.pill[data-open=false]:has(.plus:disabled)::before { background: var(--shop-line); }
+.pill[data-open=false] .plus { color: var(--shop-card); }
+.pill[data-open=false] .plus:disabled { color: var(--shop-muted); }
+.pill[data-open=true] .plus:disabled { opacity: .45; }
 
 .contents {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  pointer-events: none;
 }
 
-.contents[inert] { opacity: 0; pointer-events: none; }
+.contents[inert] :is(svg, .count) { opacity: 0; }
+.contents:not([inert]) button { pointer-events: auto; }
 
 .pill button {
   position: absolute;
   top: 0;
-  left: 0;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 999px;
   color: inherit;
   touch-action: manipulation;
 }
 
-.pill .plus { left: auto; right: 0; }
+.contents button { left: 0; }
 .pill button:active { scale: 1 !important; }
 .pill button:disabled { cursor: not-allowed; }
 .pill button:focus-visible { outline: 3px solid var(--shop-ink); outline-offset: -4px; }
+
+/* Animate the artwork only. The opening tap point remains part of Add,
+   including between frames and while reversing. The left 44px becomes Remove. */
+.pill .plus { right: 0; width: calc(100% - 44px); }
+.pill[data-open=false] .plus { width: 100%; }
+.pill[data-open=false] .plusIcon { left: 44px; }
+.plusIcon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: translateX(-22px);
+}
+.pill[data-open=true] .plusIcon { transform: translateX(calc(50% - 22px)); }
 
 .count {
   display: grid;
   place-items: center;
   height: 100%;
-  pointer-events: none;
   color: var(--shop-ink);
-  font: 800 var(--shop-text-small)/1 var(--font-display, Archivo), sans-serif;
+  font: 800 14px/1 var(--font-display, Archivo), sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
 @media (hover: hover) {
-  .pill[data-open="false"]:has(.plus:enabled:hover)::before { background: var(--shop-blue-press); }
-  .pill[data-open="true"] button:enabled:hover { color: var(--shop-blue-press); }
+  .pill[data-open=false]:has(.plus:enabled:hover)::before { background: var(--shop-blue-press); }
+  .pill[data-open=true] button:enabled:hover { color: var(--shop-blue-press); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(html:not([data-showroom-reduced])) .pill[data-motion] {
-    transition: width 300ms cubic-bezier(.34, 1.45, .64, 1);
+  :global(html:not([data-showroom-reduced])) .pill[data-motion]::before {
+    transition: background-color 300ms ease;
   }
-  :global(html:not([data-showroom-reduced])) .pill[data-motion] .contents {
-    /* Clear the count before the shrinking pill reaches the plus. */
-    transition: opacity 50ms ease-out;
+  :global(html:not([data-showroom-reduced])) .pill[data-motion] .plusIcon {
+    transition: transform var(--spring), color 300ms ease;
   }
-  :global(html:not([data-showroom-reduced])) .pill[data-motion][data-open="true"] .contents {
-    transition: opacity 200ms 100ms;
+  :global(html:not([data-showroom-reduced])) .pill[data-motion] .contents :is(svg, .count) {
+    transition: opacity 100ms ease-out, transform 160ms ease-out;
   }
+  :global(html:not([data-showroom-reduced])) .pill[data-motion][data-open=true] .contents :is(svg, .count) {
+    transition: opacity 200ms 100ms, transform 200ms cubic-bezier(.34,1.45,.64,1) 100ms;
+  }
+  .contents[inert] :is(svg, .count) { opacity: 0; transform: translateX(-9px); }
 }

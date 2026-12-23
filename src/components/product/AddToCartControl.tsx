@@ -66,8 +66,8 @@ export function AddToCartControl({ product }: { product: Product }) {
   </>;
 }
 
-/** Reserve the open width even when closed. Only the pill inside the slot moves.
- * Consumers can position the slot without knowing the quantity or cart state. */
+/** The same full-width bar stays mounted. Only its contents move.
+ * The two touch targets never cross, even during a quick reversal. */
 export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   product: Product;
   name: string;
@@ -124,7 +124,7 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
           aria-describedby={noteId}
           disabled={!hydrated || atLimit} aria-busy={!hydrated}
           aria-label={fill(open ? t.product.increaseAria : t.product.addAria, { name })}>
-          {!hydrated ? <Spinner /> : <Icon name="plus" className="size-5" />}
+          <span className={styles.plusIcon}>{!hydrated ? <Spinner /> : <Icon name="plus" className="size-5" />}</span>
         </button>
       </div>
       {feedback.status}
