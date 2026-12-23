@@ -193,9 +193,11 @@ async function checkResultsBack(page, locale) {
   const results = origin + prefix + "/shop?q=" + encodeURIComponent(query);
   const response = await page.goto(results, { waitUntil: "domcontentloaded" });
   assert.equal(response.status(), 200);
-  await page.locator("header .cart-count-feedback").waitFor({ state: "attached" });
   const card = page.locator("[data-shop-grid]:not([inert] *) > [data-family]").first();
   await card.waitFor();
+  // Wait for one hydrated header on the new document before reading its field.
+  await page.waitForFunction(() => document.querySelector("header .cart-count-feedback") &&
+    document.querySelectorAll("form[data-qa-anchor=search] input").length === 1);
   await checkHeaderSearch(page, query);
 
   // Discard the same draft over a non-empty query as well as on unsearched pages.
