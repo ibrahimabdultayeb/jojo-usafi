@@ -36,6 +36,10 @@ html.app #viewer { display: none; }
 .v-dev.tablet { border-radius: 30px; padding: 16px; }
 .v-scr { position: relative; overflow: hidden; border-radius: 32px; background: #fff; }
 .v-dev.tablet .v-scr { border-radius: 16px; }
+/* Laptop: a thin screen bezel on a slim base. */
+.v-dev.laptop { position: relative; padding: 14px 14px 30px; border-radius: 18px 18px 8px 8px; }
+.v-dev.laptop .v-scr { border-radius: 6px; }
+.v-dev.laptop::after { content: ""; position: absolute; left: 50%; bottom: 11px; width: 72px; height: 6px; margin-left: -36px; border-radius: 3px; background: #2b313b; }
 .v-scr iframe { display: block; border: 0; width: 100%; height: 100%; }
 .v-now { width: 100%; height: 100%; overflow-y: auto; background: #f2f4f7; scrollbar-width: thin; }
 .v-now img { display: block; width: 100%; height: auto; }
