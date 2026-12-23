@@ -15,6 +15,7 @@ import { Header } from "@/components/layout/Header";
 import { LanguageGate } from "@/components/layout/LanguageGate";
 import { SupportButton } from "@/components/layout/SupportButton";
 import { ShowroomMotion } from "@/components/layout/ShowroomMotion";
+import { CartNotice } from "@/components/cart/CartNotice";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { StorefrontEvents } from "@/lib/analytics/StorefrontEvents";
 import { CartProvider } from "@/lib/cart";
@@ -102,6 +103,7 @@ export async function StorefrontLayout({
             {content.showAnnouncement && <AnnouncementBar override={content.announcement} />}
             <Header categoryOrder={content.categoryOrder} logo={logo} />
             <main id="main" tabIndex={-1} className="relative z-0 flex min-h-[calc(100svh-var(--showroom-nav-height))] w-full flex-col bg-white">
+              <CartNotice />
               {/* Keep streamed children in their own fiber: an unkeyed fragment is flattened.
                   Retrying a suspended child must not reclaim the already hydrated main. */}
               <Fragment key="route-content">{children}</Fragment>

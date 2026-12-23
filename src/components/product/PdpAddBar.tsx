@@ -1,5 +1,7 @@
 "use client";
 
+import { InlineLoader } from "@/components/ui/Loader";
+
 import { useEffect, useState, type CSSProperties, type MouseEvent, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { useBottomBarSlot } from "@/components/layout/bottom-bar";
@@ -37,7 +39,7 @@ export function PdpAddBar({ target, price, packSize, quantity, count, inCart, so
   onView: () => void;
 }) {
   const { t } = useLocale();
-  const { count: cartCount, subtotal } = useCart();
+  const { count: cartCount, subtotal, hydrated: totalsReady } = useCart();
   const [phone, setPhone] = useState(false);
   const [rowInView, setRowInView] = useState(() => (peekVariantSwitch() ? !lastShown : true));
   const [mounted, setMounted] = useState(false);
@@ -83,7 +85,7 @@ export function PdpAddBar({ target, price, packSize, quantity, count, inCart, so
       <div className="shell flex items-center gap-3" style={{ height: BAR_HEIGHT }}>
         <div className="min-w-0 flex-1 leading-tight" aria-live="polite">
           {/* 16px under 360px: "TZS 1,730,000" then fits beside the 9.5rem button at 320. */}
-          <p className="truncate font-display text-lg font-black text-slate-950 max-[359.98px]:text-base">{line1}</p>
+          <p className="truncate font-display text-lg font-black text-slate-950 max-[359.98px]:text-base">{inCart && !totalsReady ? <InlineLoader /> : line1}</p>
           <p className="truncate text-sm font-bold text-slate-600">{line2}</p>
         </div>
         <button

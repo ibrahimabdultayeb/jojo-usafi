@@ -1,5 +1,7 @@
 "use client";
 
+import { useProductVisit } from "@/lib/analytics/StorefrontEvents";
+
 import "./mobile-card.css";
 import { createPortal } from "react-dom";
 import { useEffect, useCallback, useId, useRef, useState, type MouseEvent, type RefObject } from "react";
@@ -42,7 +44,7 @@ function useControlFeedback(name: string, template: string, quantity: number) {
 /** Both shelf layouts add through CartProvider, which owns clamping and analytics.
  * Keep the event-owned announcement here. Each layout owns its visual feedback. */
 export function useCardCart(product: Product, name: string, template: string) {
-  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
+  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart(product);
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const limit = cartQuantityLimit(product);
   const feedback = useControlFeedback(name, template, quantity);
@@ -161,7 +163,8 @@ export function AddToCartControl({ product }: { product: Product }) {
 
 /** Full-width variant for the product detail page. */
 export function AddToCartButton({ product }: { product: Product }) {
-  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
+  useProductVisit(product);
+  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart(product);
   const { t } = useLocale();
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);

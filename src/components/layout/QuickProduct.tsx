@@ -20,7 +20,7 @@ export function QuickProduct({ product, visit, added }: {
 }) {
   const { path, t } = useLocale();
   const { brandsById } = useCatalogue();
-  const { add, quantityOf } = useCart();
+  const { add, quantityOf } = useCart(product);
   const brand = brandsById.get(product.brandId);
   const name = fullProductNameWith(product, brand);
   const parts = product.variant ? null : typeAndScent.exec(product.family);
