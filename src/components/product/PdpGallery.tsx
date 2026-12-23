@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { fill } from "@/lib/i18n";
 import { PhotoZoom } from "./PhotoZoom";
@@ -58,6 +58,11 @@ export function PdpGallery({ slides, activeSku, label, photoOf, soldOutLabel, mi
   // never shows an empty slide. Laptops never show them, so they never download them.
   useEffect(() => { if (slides.length > 1 && matchMedia(PHONE_TABLET).matches) setNear(true); }, [slides.length]);
   useEffect(() => () => clearTimeout(pending.current), []);
+
+  const currentSku = slides[activeIndex]?.sku;
+  const markCurrentBroken = useCallback(() => {
+    if (currentSku) setBroken(prev => (prev.has(currentSku) ? prev : new Set(prev).add(currentSku)));
+  }, [currentSku]);
 
   const swipeable = slides.length > 1;
   const last = slides.length - 1;
@@ -116,6 +121,8 @@ export function PdpGallery({ slides, activeSku, label, photoOf, soldOutLabel, mi
   }
 
   const visible = slides[index] ?? slides[activeIndex];
+  // Nothing to enlarge when the photo is missing or failed to load.
+  const zoomImage = broken.has(visible.sku) ? null : visible.image;
   const trackStyle = { "--i": index, "--dx": `${dx}px` } as CSSProperties;
 
   return (
@@ -133,7 +140,7 @@ export function PdpGallery({ slides, activeSku, label, photoOf, soldOutLabel, mi
               className={`pdp-slide relative h-full ${current ? "" : "lg:hidden"}`}>
               {current ? (
                 <ProductHeroPhoto image={slide.image} alt={slide.alt} fit={slide.fit} soldOutLabel={soldOutLabel}
-                  missingLabel={missingLabel} className={heroClassName} />
+                  missingLabel={missingLabel} onFail={markCurrentBroken} className={heroClassName} />
               ) : (
                 <div data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${heroClassName}`}>
                   {slide.image && !broken.has(slide.sku) ? (
@@ -154,7 +161,7 @@ export function PdpGallery({ slides, activeSku, label, photoOf, soldOutLabel, mi
           );
         })}
       </div>
-      <PhotoZoom image={visible.image} alt={visible.alt} />
+      <PhotoZoom image={zoomImage} alt={visible.alt} />
       {swipeable && (
         <div aria-hidden className="pdp-dots lg:hidden">
           {slides.map((slide, i) => <i key={slide.sku} data-on={i === index} />)}

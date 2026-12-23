@@ -1,6 +1,5 @@
 // Shopper-style checks of the phone/tablet product page. Local server only (127.0.0.1:3403).
 // Writes nothing to the database: analytics posts are intercepted and answered locally.
-import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
 const base = process.env.BASE ?? "http://127.0.0.1:3403";
@@ -200,6 +199,7 @@ try {
     await page.waitForTimeout(500);
     const missing = page.locator("[data-pdp=slide][data-current=true] [data-pdp=missing]");
     ok("missing photo: a clear 'No photo' panel", await missing.isVisible() && (await missing.innerText()).includes("No photo"));
+    ok("missing photo: no zoom offered", (await page.locator("[data-pdp=frame] [data-pdp=zoom]").count()) === 0);
     await ctx.close();
   }
 

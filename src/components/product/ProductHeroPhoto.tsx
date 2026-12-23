@@ -24,12 +24,14 @@ export const packFitStyle = (fit?: HeroPic["fit"]) =>
  * decode gap). If the new photo takes more than ~150 ms the loader is shown,
  * centred, over the old photo. A photo that fails to load says so in words.
  */
-export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, className = "" }: {
+export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, onFail, className = "" }: {
   image: { src: string; width: number; height: number } | null;
   alt: string;
   fit?: HeroPic["fit"];
   soldOutLabel?: string;
   missingLabel?: string;
+  /** Told when the current photo could not load (the gallery then offers no zoom). */
+  onFail?: () => void;
   className?: string;
 }) {
   const target: HeroPic | null = image ? { ...image, alt, fit } : null;
@@ -75,6 +77,8 @@ export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, 
   const layer = "pdp-pack absolute inset-0 h-full w-full object-contain p-6 md:p-10";
   const sizes = "(min-width: 1024px) 560px, (min-width: 640px) 46vw, 100vw";
   const missing = !target || (!!newest && failed.has(newest.src));
+  const hasImage = !!target;
+  useEffect(() => { if (missing && hasImage) onFail?.(); }, [missing, hasImage, onFail]);
   return (
     <div data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
       {stack.length === 0 && <div aria-hidden className="absolute inset-0 bg-slate-100" />}

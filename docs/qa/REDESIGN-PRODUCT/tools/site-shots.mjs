@@ -26,6 +26,8 @@ try {
     });
     // Skip the first-visit language pop-up; keep the chosen language.
     await ctx.addInitScript(l => { try { localStorage.setItem("jojo-usafi.locale.v1", l); sessionStorage.setItem("jojo-usafi.locale.applied.v1", "1"); } catch {} }, lang);
+    // BLOCK=<text in a photo address>: that photo fails to load (the missing-photo state).
+    if (process.env.BLOCK) await ctx.route(url => url.href.includes(process.env.BLOCK), route => route.abort());
     const page = await ctx.newPage();
     page.on("pageerror", e => errors.push(`${slug} ${width}: ${e.message}`));
     await page.goto(`${base}${lang === "sw" ? "/sw" : ""}/product/${slug}`, { waitUntil: "networkidle" });
