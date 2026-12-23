@@ -16,6 +16,9 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
     const defaultSize = root.dataset.default;
     const cards = () => Array.from(root.querySelectorAll<HTMLElement>("[data-shop-grid]:not([inert] *) > [data-family]"));
     function read() {
+      // A second turn can land between the incoming grid's mount and its
+      // first placement. Keep the original family until placement or input.
+      if (anchor.current) return anchor.current;
       if (!scrollY) return null;
       const items = cards();
       const mid = innerHeight / 2;
@@ -28,10 +31,12 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
     function place(saved: Anchor) {
       const item = cards().find(el => el.dataset.family === saved.id);
       if (!item || !item.offsetWidth || anchor.current?.id !== saved.id) return;
-      // React may run its resize callback before the previous grid becomes
-      // hidden. Do not spend the reading position on that outgoing page.
-      if (defaultSize && defaultSize !== (matchMedia(laptopQuery).matches ? "24" : "12")) return;
-      if (getComputedStyle(item).visibility === "hidden") return;
+      // Use the active slice for automatic paging. With reduced motion WebKit
+      // can still report the old hidden visibility for several frames after
+      // the new 12/24 grid has its final geometry (and vice versa).
+      if (defaultSize) {
+        if (defaultSize !== (matchMedia(laptopQuery).matches ? "24" : "12")) return;
+      } else if (getComputedStyle(item).visibility === "hidden") return;
       const { top, height } = item.getBoundingClientRect();
       const y = Math.max(shopViewport().top + 8, (innerHeight - height) / 2);
       window.scrollBy({ top: top - y, behavior: "instant" });

@@ -9,10 +9,15 @@ vi.mock("./scroll-lock", () => ({
   },
 }));
 
-function setup(touch = true) {
-  const window = new EventTarget();
+function setup({ touch = true, width = 744, height = 1133, gutter = 0, legacy = false } = {}) {
+  const axis = (w: number, h: number) => w > h ? "landscape-primary" : "portrait-primary";
+  const orientation = Object.assign(new EventTarget(), { type: axis(width, height) });
+  const screen = { width, height, orientation: legacy ? undefined : orientation };
+  const window = Object.assign(new EventTarget(), {
+    innerWidth: width, innerHeight: height, screen, orientation: legacy ? 0 : undefined,
+  });
   const rail = new EventTarget() as HTMLElement;
-  const root = { clientWidth: 744, style: { overflow: "" } };
+  const root = { clientWidth: width - gutter, style: { overflow: "" } };
   const body = { offsetHeight: 3400 };
   const queue = new Map<number, () => void>();
   let sequence = 0;
@@ -42,12 +47,18 @@ function setup(touch = true) {
   const prepare = vi.fn();
   const stop = keepOnRotation(read, place, prepare, [rail]);
   const dispatch = (type: string) => window.dispatchEvent(new Event(type));
-  const resize = (w: number) => {
-    root.clientWidth = w;
+  const layout = (w: number, h: number) => {
+    Object.assign(screen, { width: w, height: h });
+    orientation.type = axis(w, h);
+    window.innerWidth = root.clientWidth = w;
+    window.innerHeight = h;
+  };
+  const resize = (w: number, h = w === width ? height : width) => {
+    layout(w, h);
     dispatch("resize");
   };
   return {
-    rail, root, read, place, prepare, stop, resize, dispatch, paint,
+    window, orientation, layout, rail, root, read, place, prepare, stop, resize, dispatch, paint,
     settle() { paint(); paint(); },
     reflow() { body.offsetHeight += 90; observer?.(); },
   };
@@ -60,6 +71,82 @@ afterEach(() => {
 });
 
 describe("tablet rotation", () => {
+  it("never queues the old Home position when a classic scrollbar disappears and returns", () => {
+    const p = setup({ width: 1440, height: 900, gutter: 8 });
+    unlock.locked = true;
+    p.root.style.overflow = "hidden";
+    p.root.clientWidth = 1440;
+    p.dispatch("resize");
+    p.rail.dispatchEvent(new Event("scroll"));
+    p.read.mockReturnValue("Translated shelf");
+    vi.stubGlobal("scrollY", 3907);
+    p.dispatch("scroll");
+    p.root.clientWidth = 1432;
+    p.root.style.overflow = "";
+    unlock.locked = false;
+    unlock.queue.forEach(fn => fn());
+    p.dispatch("resize");
+    p.settle();
+    expect(p.prepare).not.toHaveBeenCalled();
+    expect(p.place).not.toHaveBeenCalled();
+    p.stop?.();
+  });
+
+  it("ignores zoom, browser chrome, keyboards and window resizes even across a breakpoint", () => {
+    const p = setup();
+    for (const [width, height] of [[372, 566], [744, 1133], [744, 1070], [744, 520], [1133, 744]]) {
+      // The visible window can even swap its dimensions on a stationary screen.
+      p.window.innerWidth = width;
+      p.window.innerHeight = height;
+      p.root.clientWidth = width;
+      p.dispatch("resize");
+      p.dispatch("scroll");
+      p.rail.dispatchEvent(new Event("scroll"));
+      p.settle();
+    }
+    expect(p.prepare).not.toHaveBeenCalled();
+    expect(p.place).not.toHaveBeenCalled();
+    p.stop?.();
+  });
+
+  it("keeps a narrow split view through a screen turn behind a locked panel", () => {
+    const p = setup();
+    const { orientation } = p;
+    p.window.innerWidth = p.root.clientWidth = 390;
+    p.dispatch("resize");
+    expect(p.prepare).not.toHaveBeenCalled();
+    unlock.locked = true;
+    p.root.style.overflow = "hidden";
+    p.window.innerHeight = 744;
+    orientation.type = "landscape-primary";
+    orientation.dispatchEvent(new Event("change"));
+    p.dispatch("resize");
+    p.dispatch("pointerdown");
+    p.settle();
+    expect(p.prepare.mock.calls).toEqual([["Laundry"]]);
+    expect(p.place).not.toHaveBeenCalled();
+    p.root.style.overflow = "";
+    unlock.locked = false;
+    unlock.queue.forEach(fn => fn());
+    p.settle();
+    expect(p.place.mock.calls).toEqual([["Laundry"]]);
+    p.stop?.();
+    orientation.type = "portrait-primary";
+    orientation.dispatchEvent(new Event("change"));
+    p.settle();
+    expect(p.prepare).toHaveBeenCalledTimes(1);
+  });
+
+  it("handles older Safari with fixed portrait screen dimensions", () => {
+    const p = setup({ width: 390, height: 844, legacy: true });
+    p.window.orientation = 90;
+    p.dispatch("orientationchange");
+    p.dispatch("resize");
+    p.settle();
+    expect(p.place.mock.calls).toEqual([["Laundry"]]);
+    p.stop?.();
+  });
+
   it("keeps the last scroll sample through snap events, reflow and a rapid return", () => {
     const p = setup();
     p.read.mockReturnValue("Kitchen");
@@ -80,9 +167,21 @@ describe("tablet rotation", () => {
     p.stop?.();
   });
 
+  it("keeps the shelf when the screen starts turning before the orientation label flips", () => {
+    const p = setup({ width: 1024, height: 768 });
+    p.read.mockReturnValue("Wrong section");
+    p.resize(1016, 1004); // Already across the grid breakpoint, still landscape.
+    p.rail.dispatchEvent(new Event("scroll"));
+    p.resize(786, 1014);
+    p.resize(768, 1024);
+    p.settle();
+    expect(p.place.mock.calls).toEqual([["Laundry"]]);
+    p.stop?.();
+  });
+
   it("handles a quick round trip with only the final resize event", () => {
     const p = setup();
-    p.root.clientWidth = 1133;
+    p.layout(1133, 744);
     p.read.mockReturnValue("Wrong section");
     p.rail.dispatchEvent(new Event("scroll"));
     p.resize(744);
@@ -133,7 +232,7 @@ describe("tablet rotation", () => {
 
   it("respects input even when the new width precedes the resize event", () => {
     const p = setup();
-    p.root.clientWidth = 1133;
+    p.layout(1133, 744);
     p.dispatch("touchmove");
     p.resize(1133);
     p.settle();
@@ -163,13 +262,8 @@ describe("tablet rotation", () => {
     expect(p.place).toHaveBeenCalledTimes(1);
   });
 
-  it("ignores height-only and non-touch desktop resize", () => {
-    const p = setup();
-    p.resize(744);
-    p.settle();
-    expect(p.place).not.toHaveBeenCalled();
-    p.stop?.();
-    const desktop = setup(false);
+  it("ignores non-touch desktop resize", () => {
+    const desktop = setup({ touch: false });
     desktop.resize(1440);
     desktop.settle();
     expect(desktop.place).not.toHaveBeenCalled();

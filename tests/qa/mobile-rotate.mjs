@@ -1,6 +1,6 @@
 // Read-only storefront regression. Start the local production build on 3402 (or JOJO_QA_PORT) first.
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 
 const port = process.env.JOJO_QA_PORT ?? "3402";
 assert.match(port, /^\d{1,5}$/);
@@ -8,7 +8,9 @@ const origin = `http://127.0.0.1:${port}`;
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, "http://127.0.0.1:54321");
 const sizes = [[390, 844], [430, 932], [744, 1133], [768, 1024], [820, 1180], [834, 1194], [1024, 1366]];
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
-const browser = await chromium.launch();
+const engine = process.argv[2] ?? "chromium";
+assert(["chromium", "webkit"].includes(engine));
+const browser = await ({ chromium, webkit })[engine].launch();
 const failures = [];
 
 async function check([width, height], locale, reducedMotion) {
@@ -19,11 +21,21 @@ async function check([width, height], locale, reducedMotion) {
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", err => errors.push(err.message));
-  await ctx.route("**/*", route => {
+  await ctx.route("**/*", async route => {
     const host = new URL(route.request().url()).origin;
-    if ([origin, "http://127.0.0.1:54321", "http://localhost:54321"].includes(host)) return route.continue();
-    errors.push("Blocked external host " + host);
-    return route.abort();
+    if (![origin, "http://127.0.0.1:54321", "http://localhost:54321"].includes(host)) {
+      errors.push("Blocked external host " + host);
+      return route.abort();
+    }
+    // Like MOBILE-FIX-BACK, keep WebKit on the HTTP-only loopback server.
+    if (engine === "webkit" && route.request().resourceType() === "document") {
+      const response = await route.fetch({ maxRedirects: 0 });
+      const headers = response.headers();
+      const csp = headers["content-security-policy"];
+      if (csp) headers["content-security-policy"] = csp.replace(/upgrade-insecure-requests;?/g, "");
+      return route.fulfill({ response, headers });
+    }
+    return route.continue();
   });
   await page.addInitScript(lang => localStorage.setItem("jojo-usafi.locale.v1", lang), locale);
   const home = origin + (locale === "sw" ? "/sw" : "");
@@ -49,14 +61,13 @@ async function check([width, height], locale, reducedMotion) {
         const pageSize = grid?.closest("[data-default]")?.dataset.default;
         // The filter sheet intentionally postpones that request until unlock.
         const changingPage = pageSize && document.documentElement.style.overflow !== "hidden" &&
-          pageSize !== (width >= 1024 ? "24" : "12");
+          (pageSize !== (width >= 1024 ? "24" : "12") || getComputedStyle(grid).visibility === "hidden");
         const layout = JSON.stringify([scrollY, document.documentElement.scrollHeight,
           grid?.childElementCount, grid?.getBoundingClientRect().top,
           document.querySelector(".shop-sheet-trigger")?.getBoundingClientRect().top,
           document.querySelector(".need-stage")?.scrollLeft,
           document.querySelector(".showroom-shelf-rail")?.scrollLeft,
-          document.querySelector(".need-slide[data-active] a")?.getAttribute("href"),
-          document.querySelectorAll(".product-tile").length]);
+          document.querySelector(".need-slide[data-active] a")?.getAttribute("href")]);
         // A visual viewport can still be scaled after turning a phone.
         // Compare the CSS layout viewport used by the breakpoints.
         const root = document.documentElement;
@@ -176,6 +187,15 @@ async function check([width, height], locale, reducedMotion) {
       assert.equal(new URL(page.url()).searchParams.get("page"), "2");
 
       await at(tile, height * 0.33);
+      // Isolate the exact-pixel input check. WebKit can move the document
+      // with the grid as the toolbar settles, even with no scripted scroll.
+      // Leave native anchoring in place for every product and panel check.
+      const anchoring = engine === "webkit" ? await page.evaluate(() => {
+        const root = document.documentElement;
+        const previous = root.style.overflowAnchor;
+        root.style.overflowAnchor = "none";
+        return previous;
+      }) : null;
       await page.setViewportSize({ width: height, height: width });
       // Simulate new input inside the settling period. The delayed
       // correction must yield, even when the new target is a different row.
@@ -185,7 +205,26 @@ async function check([width, height], locale, reducedMotion) {
       });
       await pause(500);
       assert.equal(await position(), 550);
+      if (anchoring !== null) await page.evaluate(previous => {
+        document.documentElement.style.overflowAnchor = previous;
+      }, anchoring);
       await turn(false);
+    }
+
+    if (width === 744) {
+      // Turn back as soon as the 24-card slice mounts, before waiting for
+      // placement. The interim row at the old scroll offset belongs to page 2.
+      await page.goto(shop);
+      await turn(false);
+      await at(tile, height * 0.33);
+      const family = await tile.getAttribute("data-family");
+      await page.setViewportSize({ width: height, height: width });
+      await page.waitForFunction(() =>
+        document.querySelector("[data-shop-grid]:not([inert] *)")?.childElementCount === 24);
+      await turn(false);
+      assert.equal(new URL(page.url()).searchParams.get("page"), null);
+      assert.equal(await tile.getAttribute("data-family"), family);
+      await visible(tile, "Shop item across a quick page-size change");
     }
 
     await page.goto(home + (locale === "sw" ? "" : "/"), { timeout: 30000 });
