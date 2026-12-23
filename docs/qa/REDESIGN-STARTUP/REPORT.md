@@ -130,6 +130,21 @@ Two actual touchscreen taps were sent to a busy Add while all external scripts w
 
 Both full dictionaries deep-equal the baseline wording. For all ten route/language combinations, the active customer copy appeared in the document and the opposite dictionary and staff-catalogue markers were absent from the document and all observed and manifest scripts. Small bilingual display labels remain intentional. [Bundle verification](bundles.mjs)
 
+## Verification and local shutdown
+
+| Check | Result |
+|---|---|
+| Cold navigations | 80 before and 80 after, eight per page and engine in each build. [Before runs](before.jsonl) · [After runs](after.jsonl) · [Before spread and route chunks](before-summary.json) · [After spread and route chunks](after-summary.json) |
+| Back and scroll lock | 60/60 Back cases and 4/4 scroll-lock cases passed. Tests covered the appropriate menu, cart, search, filters, photo viewer, locale and history behavior across phone, landscape, tablet and desktop. |
+| Approved motion | All 16 browser/language/width combinations passed at least once. The two complete runs passed 15/16 and 14/16. Three WebKit exit checks collected fewer than five frames. All three passed separately with the original assertions. Reduced motion, ordered layers, item stagger, horizontal travel, arrow timing, focus and control sizes were checked. |
+| TypeScript and ESLint | Typecheck passed. ESLint reported zero errors and 17 warnings. The final test-runner edits also passed a targeted lint check. |
+| Translations and unit tests | 2,547 keys matched. All 1,837 unit tests in 169 files passed with two workers and the original five-second timeout. The first default-concurrency run timed out in three file-scanning tests. |
+| Production build and isolation | The production build passed after loading the loopback Supabase configuration. Browser requests were limited to the local application and database. Port 3402 was stopped and its listener was checked. All commits are local. |
+
+[Case results and frame-file index](checks.json) · [First drawer openings](drawer-opens.json) · [WebKit 1440 SW frames](frames-webkit-sw-1440.csv) · [WebKit 768 EN frames](frames-webkit-en-768.csv) · [WebKit 768 SW frames](frames-webkit-sw-768.csv)
+
+To reproduce, load `scripts/dev/Use-LocalSupabase.ps1`, build the selected revision and start it on loopback port 3402. Run the saved cold measurement and summary scripts against the matching production manifest. The regression adapter runs the existing Back, scroll and motion tests at that port. The benchmark seed lives in each isolated browser context. The checkout check stops at an enabled action.
+
 ## Handoff to the route owners
 
 | Owner | Recommended next change | What to verify |
@@ -141,4 +156,17 @@ Both full dictionaries deep-equal the baseline wording. For all ten route/langua
 | Content, Track Order and Contact | Keep route copy and form HTML on the server. Load secondary interactive states on demand. Neither route was part of the five-page timing matrix. | Submission, recovery and language switching. |
 | Cart and Checkout owners | Reserve a consistent initial body and bottom-bar slot for empty and restored carts. Defer the delivery TimeWheel, receipt and recovery UI until the relevant step. The time picker imports Motion. | 20-line restore, quote/update errors, first enabled action, step history and the approved entrance effects. |
 
-Frontend's payload revision `42e75be4` was reviewed separately. Its cart API can accept a visible product during restore. During integration, preserve that argument in both queued and ordinary Add paths and replay the early-input tests. The measured setup predates that merge. Move newer customer strings from `dictionaries/en.ts` and `sw.ts` into the respective `storefront-*.ts` files when resolving concurrent copy edits, including Track Order stage and issue-report wording. All timings here apply to the fixed local setup and this branch.
+The baseline report was committed in `3539c166` before the first application change. The final measured application revision is `043c1833`. The comparison holds setup at `ca777460` for both builds. Frontend's payload revision `42e75be4` was reviewed separately. Its cart API can accept a visible product during restore. During integration, preserve that argument in both queued and ordinary Add paths and replay the early-input tests. The measured setup predates that merge. Move newer customer strings from `dictionaries/en.ts` and `sw.ts` into the respective `storefront-*.ts` files when resolving concurrent copy edits, including Track Order stage and issue-report wording. All timings here apply to the fixed local setup and this branch.
+
+### Integration after the measurements
+
+Setup advanced to `3a05d883` while the checks ran, including Frontend's payload merge. A local merge-tree check found six content conflicts. The timed branch still uses the initial setup. Its measurements do not estimate the combined release.
+
+| Shared files | Behavior to preserve when integrating |
+|---|---|
+| `src/lib/cart.tsx` | Combine the stable quantity-control subscription with the new visible-product Add, storage-ready flag, asynchronous SKU-detail status and retry. |
+| `src/components/product/AddToCartControl.tsx` and `FamilyCard.tsx` | Bind the displayed product in both ordinary and queued Adds. Retain the server snapshot for delayed steppers and the no-JavaScript size links. |
+| `src/components/cart/CartDrawer.tsx` | Keep the shell and history eager. Move the newer saved-line loading/error/retry states into the lazy body alongside empty and populated states. Keep module retry separate from catalogue retry. |
+| `src/lib/i18n/dictionaries/en.ts` and `sw.ts` | Transfer new customer wording to the corresponding storefront module. Retain staff-only wording in the complete dictionaries and run the parity check against the integrated setup. |
+
+The combined branch needs its own saved-Add and delayed-restore checks, including a visible product that has not yet been fetched for the saved cart.
