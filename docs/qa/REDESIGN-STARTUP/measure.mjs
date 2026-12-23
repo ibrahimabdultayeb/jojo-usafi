@@ -6,12 +6,13 @@ const origin = "http://127.0.0.1:3402";
 const database = "http://127.0.0.1:54321";
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, database);
 const phase = process.argv[2];
-assert.ok(["before", "after"].includes(phase));
+assert.ok(["before", "after", "main", "combined"].includes(phase));
+const integrated = phase === "main" || phase === "combined";
 const routes = { shop: "/shop", product: "/product/ozone-liquid-laundry-detergent-white-breeze-1500ml", home: "/", cart: "/cart", checkout: "/checkout" };
 const skus = "EP20-A09 EP01-B02 EP01-B06 EP01-C02 EP04-D02 EP05-A02 EP05-B02 EP10-A02 EP10-A05 EP10-B02 EP10-B05 EP10-C02 EP10-C05 EP10-D02 EP10-D05 EP16-A02 EP01-C06 EP01-D02 EP01-D06 EP02-A02".split(" ");
 const key = "jojo-usafi.cart.v1";
 const controls = {
-  shop: '.product-tile [data-open=false] > button[aria-busy=false]:enabled',
+  shop: (integrated ? '[data-shop-grid]:not([inert] *) > [data-family]' : '.product-tile') + ' [data-open=false] > button[aria-busy=false]:enabled',
   home: '.showroom-shelf-card [data-open=false] > button[aria-busy=false]:enabled',
   product: '.pdp-add-row > button[aria-busy=false]:enabled',
   cart: '[data-checkout-bar] a[href$="/checkout"]',
@@ -99,11 +100,12 @@ async function measure(browser, engine, name, lang, lines) {
 
 const log = new URL(phase + ".jsonl", import.meta.url);
 const done = fs.existsSync(log) ? fs.readFileSync(log, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse) : [];
-for (const [engine, driver] of Object.entries({ chromium, webkit })) {
+for (const [engine, driver] of Object.entries(integrated ? { chromium } : { chromium, webkit })) {
   const browser = await driver.launch();
   try {
     for (let round = 0; round < 2; round++) for (const lines of [0,20]) for (const lang of ["en","sw"]) {
-      for (const name of Object.keys(routes)) {
+      for (const name of integrated ? ["shop","product","home"] : Object.keys(routes)) {
+        if (process.argv[3] && round !== Number(process.argv[3])) continue;
         if (done.some(r => r.engine === engine && r.name === name && r.lang === lang && r.lines === lines && r.round === round)) continue;
         console.log(engine, round, lines, lang, name);
         const result = await measure(browser, engine, name, lang, lines);

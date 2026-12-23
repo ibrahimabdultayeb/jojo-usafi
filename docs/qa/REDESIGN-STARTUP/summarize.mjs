@@ -3,12 +3,23 @@ import fs from "node:fs";
 import { gzipSync } from "node:zlib";
 
 const phase = process.argv[2];
-assert.ok(["before","after"].includes(phase));
+assert.ok(["before","after","main","combined"].includes(phase));
 const root = new URL("./",import.meta.url);
 const data = fs.readFileSync(new URL(phase+".jsonl",root),"utf8").trim().split("\n").map(JSON.parse);
 const saved = process.argv.includes("--saved-routes") ? JSON.parse(fs.readFileSync(new URL(phase+"-summary.json",root))).routes : null;
 const manifest = saved ? {} : JSON.parse(fs.readFileSync(".next/app-build-manifest.json","utf8")).pages;
 const routes = {home:"(browse)/page",shop:"(browse)/shop/page",product:"product/[slug]/page",cart:"(browse)/cart/page",checkout:"(browse)/checkout/page"};
+if (phase === "main" || phase === "combined") {
+  assert.equal(data.length, 24, "Expected two complete rounds");
+  for (const name of ["home","shop","product"]) for (const lang of ["en","sw"]) {
+    for (const lines of [0,20]) for (const round of [0,1]) {
+      const matches = data.filter(r => r.name === name && r.lang === lang && r.lines === lines && r.round === round && r.engine === "chromium");
+      assert.equal(matches.length, 1, [name,lang,lines,round].join(" "));
+    }
+  }
+  routes.shop = "shop/page";
+  routes.track = "(browse)/track-order/page";
+}
 function stats(values) {
   const ordered = values.toSorted((a,b)=>a-b);
   const mid = ordered.length >> 1;

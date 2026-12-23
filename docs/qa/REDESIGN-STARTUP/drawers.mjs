@@ -5,12 +5,17 @@ import { chromium } from "playwright";
 const origin = "http://127.0.0.1:3402", db = "http://127.0.0.1:54321";
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, db);
 const seeds = "EP20-A09 EP01-B02 EP01-B06 EP01-C02 EP04-D02 EP05-A02 EP05-B02 EP10-A02 EP10-A05 EP10-B02 EP10-B05 EP10-C02 EP10-C05 EP10-D02 EP10-D05 EP16-A02 EP01-C06 EP01-D02 EP01-D06 EP02-A02".split(" ");
-const filename = fs.readdirSync(".next/static/chunks").find(file => file.endsWith(".js") && fs.readFileSync(".next/static/chunks/" + file, "utf8").includes("cart-drawer-items min-h-0"));
-assert.ok(filename);
+const phase = process.argv[2] ?? "matrix";
+assert.ok(["main", "combined", "retry", "matrix"].includes(phase));
+const compare = phase === "main" || phase === "combined";
+const filename = !compare && fs.readdirSync(".next/static/chunks").find(file => file.endsWith(".js") && fs.readFileSync(".next/static/chunks/" + file, "utf8").includes("cart-drawer-items min-h-0"));
+if (!compare) assert.ok(filename);
 const results = [];
 const browser = await chromium.launch();
 try {
-  for (const lang of ["en", "sw"]) for (const lines of [0,20]) for (const id of ["menu","cart","retry"]) {
+  const rounds = compare ? [0, 1, 2] : [0];
+  const panels = compare ? ["cart"] : phase === "retry" ? ["retry"] : ["menu","cart","retry"];
+  for (const round of rounds) for (const lang of ["en", "sw"]) for (const lines of compare ? [20] : [0,20]) for (const id of panels) {
     const page = await browser.newPage({viewport:{width:360,height:640},hasTouch:true,isMobile:true,deviceScaleFactor:2, serviceWorkers:"block"});
     let resume;
     const hold = new Promise(resolve => { resume = resolve; });
@@ -34,7 +39,7 @@ try {
         localStorage.setItem("jojo-usafi.cart.v1",JSON.stringify(seed.map(sku=>({sku,quantity:1}))));
       },{lang,seed:seeds.slice(0,lines)});
       await page.goto(origin+(lang==="sw"?"/sw":"")+"/shop");
-      await page.waitForSelector(".product-tile button[aria-busy=false]:enabled");
+      await page.waitForSelector("[data-shop-grid]:not([inert] *) > [data-family] button[aria-busy=false]:enabled");
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForTimeout(700);
       const trigger=page.locator('[data-qa-anchor="'+(id==="menu"?"menu":"cart")+'"]:visible').first();
@@ -88,7 +93,7 @@ try {
       const gaps=ticks.map((time,i)=>time-(i?ticks[i-1]:openedAt));
       const fps=1000*ticks.length/(ticks.at(-1)-openedAt);
       const transitionFps=transition.length>1?+(1000*(transition.length-1)/(transition.at(-1)-transition[0])).toFixed(1):null;
-      const result={lang,lines,id,shellMs:Math.round(shellMs),fps:+fps.toFixed(1),transitionFps,longestFrameMs:+Math.max(...gaps).toFixed(1)};
+      const result={round,lang,lines,id,shellMs:Math.round(shellMs),fps:+fps.toFixed(1),transitionFps,longestFrameMs:+Math.max(...gaps).toFixed(1)};
       console.log(result);
       results.push(result);
       await page.goBack({waitUntil:"commit"});
@@ -96,4 +101,4 @@ try {
       assert.notEqual(await page.evaluate(()=>document.documentElement.style.overflowY),"hidden");
     } finally {resume();await page.close();}
   }
-} finally {await browser.close();fs.writeFileSync(new URL("drawer-opens.json",import.meta.url),JSON.stringify(results,null,2)+"\n");}
+} finally {await browser.close();fs.writeFileSync(new URL(phase+"-drawer-opens.json",import.meta.url),JSON.stringify(results,null,2)+"\n");}

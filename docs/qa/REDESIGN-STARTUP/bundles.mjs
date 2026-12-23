@@ -6,9 +6,9 @@ import { execFileSync } from "node:child_process";
 import ts from "typescript";
 
 const root = new URL("./",import.meta.url);
-const report = JSON.parse(fs.readFileSync(new URL("after-summary.json",root)));
-const observed = fs.readFileSync(new URL("after.jsonl", root), "utf8").trim().split("\n").map(JSON.parse);
-const before = "ca777460";
+const combined = process.argv[2] === "combined";
+const phase = combined ? "combined" : "after";
+const before = combined ? "413fa9fa56ba1eed2462d0b079e68fcac61c2189" : "ca777460";
 const directory = "src/lib/i18n/dictionaries";
 const load = createRequire(import.meta.url);
 function dictionary(file, original) {
@@ -24,8 +24,19 @@ for(const lang of ["en","sw"]) {
   original[lang]=dictionary(lang,true)[lang];
   current[lang]=dictionary(lang,false)[lang];
   assert.deepEqual(current[lang],original[lang],lang+" words changed");
+  const { words } = dictionary("storefront-"+lang,false);
+  for (const [key,value] of Object.entries(words)) {
+    if (key === "adminCatalogue") {
+      assert.deepEqual(Object.keys(value).sort(), ["reload", "slow"]);
+      for (const [k,v] of Object.entries(value)) assert.equal(v,original[lang][key][k]);
+    } else assert.deepEqual(value,original[lang][key],lang+" "+key);
+  }
 }
-const pages = { home: "/", shop: "/shop", product: "/product/ozone-liquid-laundry-detergent-white-breeze-1500ml", cart: "/cart", checkout: "/checkout" };
+console.log("Full EN and SW dictionaries match", before);
+if (process.argv.includes("--words-only")) process.exit(0);
+const report = JSON.parse(fs.readFileSync(new URL(phase+"-summary.json",root)));
+const observed = fs.readFileSync(new URL(phase+".jsonl", root), "utf8").trim().split("\n").map(JSON.parse);
+const pages = { home: "/", shop: "/shop", product: "/product/ozone-liquid-laundry-detergent-white-breeze-1500ml", cart: "/cart", checkout: "/checkout", track: "/track-order" };
 for(const [route, {required}] of Object.entries(report.routes)) {
   const lang=route.split(" ")[0],other=lang==="en"?"sw":"en";
   const name = route.split(" ")[1];

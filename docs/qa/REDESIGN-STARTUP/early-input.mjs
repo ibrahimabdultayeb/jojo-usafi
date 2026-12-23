@@ -36,7 +36,7 @@ for (const engine of [chromium, webkit]) {
         },{lang,key,seed:seeds.slice(0,lines)});
         const pathname = {shop:"/shop",product:"/product/ozone-liquid-laundry-detergent-white-breeze-1500ml",home:lang==="sw"?"":"/"}[name];
         await p.goto(origin+(lang==="sw"?"/sw":"")+pathname,{waitUntil:"commit"});
-        const scope={shop:".product-tile",product:".pdp-add-row",home:".showroom-shelf-card"}[name];
+        const scope={shop:"[data-shop-grid]:not([inert] *) > [data-family]",product:".pdp-add-row",home:".showroom-shelf-card"}[name];
         const button=p.locator(scope+" [data-pending-add]").first();
         await button.waitFor({state:"attached"});
         const sku=await button.getAttribute("data-pending-add");

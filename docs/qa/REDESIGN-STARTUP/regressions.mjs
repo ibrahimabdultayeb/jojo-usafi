@@ -11,9 +11,10 @@ assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, "http://127.0.0.1:54321");
 if (singleCase) assert.ok(mode === "motion" && /^(chromium|webkit)-(en|sw)-(320|390|768|1440)$/.test(singleCase));
 
 const original = fs.readFileSync("docs/qa/" + suites[mode] + "/check.mjs", "utf8");
-assert.ok(original.includes("http://127.0.0.1:3405"));
+process.env.JOJO_QA_PORT = "3402";
+assert.ok(original.includes(mode === "motion" ? "http://127.0.0.1:3405" : "process.env.JOJO_QA_PORT"));
 let code = original.replace("http://127.0.0.1:3405", "http://127.0.0.1:3402")
-  .replace('new URL("../REDESIGN-NAV/" + name', 'new URL("../../docs/qa/REDESIGN-STARTUP/" + name');
+  .replace('new URL("../REDESIGN-NAV/compact-" + name', 'new URL("../../tmp/combined-" + name');
 if (singleCase) {
   const anchor = 'const name = [engine.name(), locale, width].join("-");';
   assert.ok(code.includes(anchor));
