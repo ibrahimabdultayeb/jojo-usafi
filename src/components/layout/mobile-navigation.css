@@ -384,6 +384,10 @@
   .showroom-header[data-compact] .showroom-language button { min-width: 46px; font-weight: 600; }
   .showroom-header[data-compact] .showroom-header-row .showroom-logo > span,
   .slide-over-panel .showroom-logo > span { display: block; font-size: var(--shop-text-body); letter-spacing: -.01em; }
+  /* The compact Archivo wordmark has different tracking from the laptop logo. */
+  @media (width >= 360px) {
+    .showroom-header[data-compact] .showroom-logo > span { min-inline-size: 6.167em; }
+  }
   .showroom-header[data-compact] .showroom-logo > img:not([data-shop-logo]),
   .slide-over-panel .showroom-logo > img:not([data-shop-logo]) { width: 36px; height: 36px; }
   .showroom-header[data-compact] .showroom-logo img[data-shop-logo] { max-width: min(34vw, 160px) !important; }

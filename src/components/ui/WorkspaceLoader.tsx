@@ -1,11 +1,16 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocale } from "@/lib/i18n/client";
+import { stripLocale } from "@/lib/i18n/config";
 import { SectionLoader } from "./Loader";
 
 /** Use the actual visible workspace, including responsive chrome and scroll. */
 export function WorkspaceLoader({ label, overlay = false }: { label: string; overlay?: boolean }) {
   const { t } = useLocale();
+  // The destination is known before its page or streamed metadata is available.
+  const path = stripLocale(usePathname());
+  const purchaseRoute = !overlay && (path === "/cart" || path === "/checkout") ? path : undefined;
   const [slow, setSlow] = useState(false);
   useEffect(() => {
     const timer = window.setTimeout(() => setSlow(true), 12000);
@@ -29,7 +34,7 @@ export function WorkspaceLoader({ label, overlay = false }: { label: string; ove
     window.addEventListener("scroll", measure, { passive: true });
     return () => { observer.disconnect(); window.removeEventListener("resize", measure); window.removeEventListener("scroll", measure); };
   }, [overlay]);
-  return <div ref={marker} className={overlay ? "workspace-loader-overlay" : "workspace-loader-route"}
+  return <div ref={marker} data-purchase-route={purchaseRoute} className={overlay ? "workspace-loader-overlay" : "workspace-loader-route"}
     style={overlay ? { top: bounds.top, bottom: bounds.bottom } : { minHeight: `calc(100dvh - ${bounds.top + bounds.bottom}px)` }}>
     <SectionLoader label={label} />
     {slow && <div className="workspace-loader-recovery">

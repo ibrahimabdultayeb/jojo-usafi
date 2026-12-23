@@ -171,12 +171,9 @@
 
 @media (500px <= height) and (width < 1024px), (height >= 660px) {
   /* Lattice can pass from the outgoing link overlay to the browse fallback,
-     page loader and saved-cart loader. Use a single viewport centre throughout.
-     Before the page mounts, Checkout's header can precede its canonical link. */
+     page loader and saved-cart loader. Use a single viewport centre throughout. */
   .jojo-storefront:has(#main :is(.cart-page, .checkout-page)) .workspace-loader-overlay > .section-loader,
-  html:has(link[rel="canonical"]:is([href$="/cart"], [href$="/checkout"])) #main > .workspace-loader-route,
-  .jojo-storefront:has(.showroom-header:not([data-compact])) #main > .workspace-loader-route,
-  .purchase-page > .workspace-loader-route,
+  #main .workspace-loader-route[data-purchase-route],
   .cart-page > .section-loader {
     position: fixed;
     /* Reserve the same slim header and total bar in both directions. */
@@ -192,11 +189,10 @@
   .jojo-storefront:has(.showroom-utility) { --purchase-announcement: 38px; }
 }
 
-/* Only Checkout omits data-compact. The parent route loader can paint before
-   the local loading boundary arrives. Keep the same header geometry throughout
-   that interval, but restore the site header for receipts and recovery. */
+/* Match the slim header even when the parent loader paints first.
+   Receipts and recovery keep the normal site header. */
 @media (width < 1024px) {
-  .jojo-storefront:is(:has(.checkout-header), :has(.showroom-header:not([data-compact])):has(#main .workspace-loader-route)) {
+  .jojo-storefront:has(.checkout-header, #main [data-purchase-route="/checkout"]) {
     --checkout-head: 56px;
     & #main:has(.workspace-loader-route, .checkout-empty) { min-height: 100svh; }
     & .showroom-utility { display: none; }
@@ -227,8 +223,11 @@
   }
   .checkout-empty .storefront-breadcrumbs { display: none; }
   .checkout-header > :is(h1, span) {
-    text-align: center;
-    font: 600 var(--shop-text-body)/1.2 var(--font-inter);
+    /* Centre the loaded Manrope title in the grid from the first paint.
+       Keep the text's starting edge fixed while the fallback is narrower. */
+    min-inline-size: 4.672em;
+    &:lang(sw) { min-inline-size: 7.43em; }
+    font: 600 var(--shop-text-body)/1.2 var(--font-inter), "Segoe UI", system-ui, sans-serif;
     letter-spacing: normal;
   }
   .checkout-header :is(a, button) {

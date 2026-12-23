@@ -35,13 +35,31 @@ try {
     page.on("console", message => {
       if (/hydrat|Minified React error/i.test(message.text())) problems.push(message.text());
     });
+    // A shared Shop fallback must never borrow the Cart/Checkout geometry,
+    // even in the interval before the route chunk arrives.
+    await page.addInitScript(() => {
+      window.purchaseLoaderOnShop = false;
+      new MutationObserver(() => {
+        if (document.querySelector(".workspace-loader-route[data-purchase-route]")) {
+          window.purchaseLoaderOnShop = true;
+        }
+      }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-purchase-route"] });
+    });
     const response = await page.goto(origin + (lang === "en" ? "/shop" : "/sw/shop"));
     assert.equal(response.status(), 200);
     const group = page.locator(".shop-filter-tabs .rubber-segment");
     assert.ok(delayed, "Expected a storefront layout chunk");
-    await group.waitFor({ state: "attached" });
     await page.waitForFunction(() => document.documentElement.hasAttribute("data-showroom-reduced"));
     assert.deepEqual(problems, []);
+    assert.equal(await page.evaluate(() => window.purchaseLoaderOnShop), false);
+    if (width >= 1024) {
+      // Desktop starts with category links. Shop imports the draggable tabs
+      // only when the viewport becomes narrow, including after hydration.
+      await page.locator('.shop-bar nav a[aria-current="page"]').waitFor({ state: "visible" });
+      assert.equal(await group.count(), 0);
+      await page.setViewportSize({ width: 820, height: 844 });
+    }
+    await group.waitFor({ state: "attached" });
     await page.waitForFunction(() =>
       document.querySelector(".shop-filter-tabs .rubber-segment")?.dataset.reduced === "true", null, { timeout: 5000 });
     // IDs can look internally consistent even when the server and React disagree.
@@ -57,7 +75,7 @@ try {
     await page.waitForFunction(() => !document.documentElement.hasAttribute("data-showroom-reduced"));
     assert.equal(await group.getAttribute("data-reduced"), null);
     assert.deepEqual(problems, []);
-    console.log(`${lang} ${width}px Shop hydration and motion change passed`);
+    console.log(`${lang} ${width}px Shop hydration and ${page.viewportSize().width}px motion change passed`);
     await context.close();
   }
 } finally {

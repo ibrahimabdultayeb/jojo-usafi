@@ -1,5 +1,5 @@
 // Local only. Start the production build on 3406 with Use-LocalSupabase.ps1.
-// node tests/qa/cart-checkout-loading.mjs <new output.jsonl> [repeats] [workers]
+// node tests/qa/cart-checkout-loading.mjs <new output.jsonl> [repeats] [workers] [--back-to-cart]
 import { chromium, webkit } from "playwright";
 import { appendFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -68,6 +68,7 @@ function trace({ cart, lang }) {
       steps: at(".checkout-progress"), field: at("#fullName"), heading: at(".cart-heading"),
       note: at(".checkout-summary > p:last-child"),
       loader: at("#main .section-loader"), lattice: !!$("#main .lattice-loader"),
+      mark: $(".workspace-loader-route")?.dataset.purchaseRoute, meta: !!$('link[rel="canonical"]'),
       route: !!at(".workspace-loader-route"), overlay: at(".workspace-loader-overlay .section-loader"),
       bottom: round(bar?.height || dock?.height || 0),
       reserve: document.documentElement.style.getPropertyValue("--bottom-bar-h"),
@@ -116,6 +117,9 @@ async function visit(job) {
         errors.push("Stylesheet failed: " + req.failure()?.errorText);
       }
     });
+    page.on("console", msg => {
+      if (/hydrat|Minified React error|did not match/i.test(msg.text())) errors.push(msg.text().slice(0, 160));
+    });
     page.on("pageerror", e => errors.push(e.message.slice(0, 160)));
     if (engine === "chromium" && slow) {
       const session = await context.newCDPSession(page);
@@ -159,6 +163,7 @@ function verify(result) {
   for (const name of ["cart", "checkout"]) {
     const current = frames.filter(f => f.path === name && (f.route || f.page === name));
     const ready = current.at(-1);
+    assert(current.every(f => !f.route || f.mark === "/" + name), name + " loader missing its destination");
     assert(ready && !ready.route && !ready.loader && ready.lines === lines, name + " did not settle");
     assert(current.every(f => Math.abs(f.main[0] - ready.main[0]) < 1), name + " moved while loading");
     const centers = current.filter(f => f.loader && (f.route || name === "cart")).map(f => f.loader[0] + f.loader[1] / 2);
@@ -191,10 +196,15 @@ function verify(result) {
 
 const browsers = { chromium: await chromium.launch(), webkit: await webkit.launch() };
 const jobs = [];
-for (let rep = 1; rep <= repeats; rep++) for (const width of Object.keys(sizes).map(Number))
-  for (const lang of ["en", "sw"]) for (const first of ["cart", "checkout"])
-    for (const lines of [20, 1]) for (const slow of [true, false]) for (const engine of Object.keys(browsers))
-      jobs.push({ rep, width, lang, first, lines, slow, engine });
+if (process.argv.includes("--back-to-cart")) {
+  for (let rep = 1; rep <= repeats; rep++) for (const width of [320, 768, 820])
+    jobs.push({ rep, width, engine: "chromium", lang: "en", first: "checkout", lines: 1, slow: true });
+} else {
+  for (let rep = 1; rep <= repeats; rep++) for (const width of Object.keys(sizes).map(Number))
+    for (const lang of ["en", "sw"]) for (const first of ["cart", "checkout"])
+      for (const lines of [20, 1]) for (const slow of [true, false]) for (const engine of Object.keys(browsers))
+        jobs.push({ rep, width, lang, first, lines, slow, engine });
+}
 let completed = 0;
 const total = jobs.length;
 async function worker() {
