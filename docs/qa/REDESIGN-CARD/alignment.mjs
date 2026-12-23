@@ -9,7 +9,7 @@ assert.equal(products.length, 95);
 const families = Object.groupBy(products.map(({ familyId, sku, packSize, price }) =>
   ({ familyId, sku, packSize, price })), p => p.familyId || p.sku);
 assert.equal(Object.keys(families).length, 48);
-const widths = [320, 360, 390, 430, 768, 820, 844, 1024, 1180, 1440, 1920];
+const widths = [320, 360, 375, 390, 430, 768, 820, 844, 1024, 1180, 1440, 1920];
 if (process.argv[4]) assert.ok(widths.includes(Number(process.argv[4])));
 
 // Change packs once per pass, then resize the same rendered cards. Opening
@@ -118,6 +118,59 @@ function checkPacks({ selector, families, stress, pass, reference }) {
   return { errors, spare, skus, positions };
 }
 
+// A clamped element (or an ellipsized WebKit range) can report only its
+// visible portion. Reflow a copy at the same fractional width, keeping the
+// original wrapping rules, then measure each full line and the whole stack.
+function checkNames(selector) {
+  const box = el => el.getBoundingClientRect();
+  const errors = [];
+  const tests = [...document.querySelectorAll(selector)].map(card => {
+    const name = card.querySelector("a[aria-label]");
+    const bounds = box(name);
+    const copy = name.cloneNode(true);
+    copy.style.cssText = "position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;" +
+      "margin:0;height:auto;max-height:none;overflow:visible;width:" + bounds.width + "px";
+    const parts = [...name.children].map((part, i) => {
+      const probe = copy.children[i];
+      const style = getComputedStyle(part);
+      const clamp = parseInt(style.webkitLineClamp, 10);
+      const inline = style.display === "inline";
+      const optional = card.dataset.density === "compact" && box(card).width < 140 &&
+        part.matches("span:not([data-essential])");
+      if (!part.textContent || (optional && style.display === "none")) return null;
+      probe.style.cssText = "height:auto;max-height:none;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset";
+      if (clamp) probe.style.display = "block";
+      return { part, probe, clamp, inline };
+    }).filter(Boolean);
+    return { card, name, bounds, copy, parts };
+  });
+  for (const { name, copy } of tests) name.after(copy);
+  for (const { card, name, bounds, copy, parts } of tests) {
+    const fail = (reason, text, needed, available) =>
+      errors.push([card.dataset.sku, reason, text, needed, available]);
+    const natural = box(copy);
+    if (natural.height > bounds.height) fail("stack height", name.innerText, natural.height, bounds.height);
+    for (const { part, probe, clamp, inline } of parts) {
+      const visible = box(part);
+      const range = document.createRange();
+      range.selectNodeContents(probe);
+      const lines = [...range.getClientRects()].filter(rect => rect.width);
+      const text = part.textContent;
+      if (!visible.width || !visible.height || !lines.length) fail("hidden", text);
+      if (clamp && new Set(lines.map(r => r.top)).size > clamp) fail("line clamp", text, lines.length, clamp);
+      if (box(probe).height > visible.height) fail("part height", text, box(probe).height, visible.height);
+      for (const line of lines) {
+        const available = inline ? bounds.width : visible.width;
+        if (line.width > available || line.left < natural.left || line.right > natural.right) {
+          fail("line width", text, line.width, available);
+        }
+      }
+    }
+  }
+  for (const { copy } of tests) copy.remove();
+  return errors;
+}
+
 function measure({ columns, stress }) {
   const box = el => el.getBoundingClientRect();
   const root = document.querySelector("main");
@@ -185,7 +238,9 @@ function measure({ columns, stress }) {
       if (box(photo).bottom > box(pill).top + .5 && box(photo).right > box(pill).left + .5) fail("photo overlap");
       if (box(tag).width && box(tag).bottom > box(q('[class*="frame"]')).top + .5 && box(tag).right > box(q('[class*="frame"]')).left + .5) fail("tag overlap");
       if (box(tag).width && tag.scrollWidth > tag.clientWidth + 1) fail("tag text", tag.textContent);
-      if (density !== "compact" && name.scrollHeight > name.clientHeight + 1) fail("name", name.innerText);
+      if (density !== "list" && (box(name).top < box(photo).bottom ||
+          box(name).bottom > box(name.nextElementSibling).top)) fail("name outside its row", name.innerText);
+      if (density === "compact" && rect.width < 140 && rect.height > 180) fail("compact height", rect.height);
       if (box(amount).right > rect.right + .5) fail("price outside", box(amount).right - rect.right);
       const last = multi.at(-1) ?? size;
       if (box(last).right > box(amount).left + .5) fail("size and price overlap");
@@ -251,6 +306,8 @@ for (const engine of [chromium, webkit]) {
             const {problems, stats, gaps, info} = result;
             for (const density of Object.keys(columns)) {
               const selector = "[data-grid=" + density + "] > [data-family]";
+              const names = await p.evaluate(checkNames, selector);
+              if (names.length) problems[density + " names"] = names;
               const key = [width, density, columns[density]].join("/");
               if (!runs.has(key)) runs.set(key, { skus: new Set() });
               const run = runs.get(key);
