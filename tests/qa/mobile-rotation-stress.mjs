@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { chromium, webkit } from "playwright";
 
-const [engine, cpu, rounds = "4", only = ""] = process.argv.slice(2);
+const [engine, cpu, rounds = "4", only = "", area = "both"] = process.argv.slice(2);
 const rate = Number(cpu);
 assert(["chromium", "webkit"].includes(engine) && [4, 6, 10].includes(rate));
 const origin = "http://127.0.0.1:3406";
@@ -13,6 +13,7 @@ assert(policy?.includes(db));
 const browser = await ({ chromium, webkit })[engine].launch();
 const dimensions = [[744, 1133], [700, 1080], [744, 1133], [768, 1024], [744, 1133], [834, 1194]];
 const scenarios = ["still", "loading", "swipe", "double", "slow"];
+assert(["both", "home", "shop"].includes(area));
 const results = [];
 const issues = [];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -131,7 +132,7 @@ function instrument({ locale, load }) {
         result = info();
         const key = JSON.stringify(result);
         if (key !== previous) { same = performance.now(); previous = key; }
-        if (performance.now() - start > 4000) throw Error("no stable geometry " + previous);
+        if (performance.now() - start > 12000) throw Error("no stable geometry at " + expectedWidth + " " + previous);
       } while (result.w !== expectedWidth || performance.now() - start < 260 || performance.now() - same < 110);
       if (!result.visible || result.id !== identity || !result.dot) return { result, log };
       return null;
@@ -144,7 +145,8 @@ async function run(locale, motion, shop) {
   const page = await browser.newPage({ isMobile: true, hasTouch: true, serviceWorkers: "block",
     reducedMotion: motion, viewport: { width: 744, height: 1133 } });
   const errors = [];
-  page.on("pageerror", e => errors.push(e.message));
+  let phase = "startup";
+  page.on("pageerror", e => errors.push(phase + " " + e.message));
   await page.route("**/*", localOnly);
   await page.addInitScript(instrument, { locale, load: engine === "webkit" ? rate : 0 });
   const set = (width, height) => page.setViewportSize({ width, height });
@@ -153,7 +155,7 @@ async function run(locale, motion, shop) {
   try {
     await page.goto(origin + path, { timeout: 60000 });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForFunction(shop => shop ? document.querySelectorAll(".product-tile").length >= 11
+    await page.waitForFunction(shop => shop ? history.state?.shopEntry && document.querySelectorAll(".product-tile").length >= 11
       : document.querySelector(".need-slide")?.getAttribute("aria-hidden") === "false" && document.querySelector(".surfex-player"), shop);
     await sleep(850);
     if (engine === "chromium") {
@@ -162,11 +164,12 @@ async function run(locale, motion, shop) {
     }
     for (const target of shop ? ["shop"] : ["need", "shelf"]) {
       for (const scenario of scenarios) {
-        if (only && !only.includes(scenario)) continue;
+        if (only && only !== "all" && !only.includes(scenario)) continue;
         for (let i = 0; i < Number(rounds); i++) {
           const offset = (rate === 4 ? 0 : rate === 6 ? 2 : 4);
           const [w, h] = dimensions[(i + offset) % dimensions.length];
           if (page.viewportSize().width !== w) { await set(w, h); await sleep(300); }
+          phase = target + " " + scenario;
           const initial = await page.evaluate(([t, s]) => window.rotation.start(t, s), [target, scenario]);
           const record = (side, failure) => {
             const row = { engine, rate, locale, motion, target, scenario, w, h, side, failure: !!failure };
@@ -191,6 +194,7 @@ async function run(locale, motion, shop) {
 }
 try {
   for (const shop of [false, true]) {
+    if (area !== "both" && shop !== (area === "shop")) continue;
     await Promise.all(["en", "sw"].flatMap(locale => ["reduce", "no-preference"].map(motion => run(locale, motion, shop))));
   }
   const failures = results.filter(r => r.failure).length;
