@@ -68,6 +68,8 @@ export default function GlideSelect({
   const root = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const restoreAfterBusy = useRef(false);
+  const restoreAfterEscape = useRef(false);
+  const [portal, setPortal] = useState<HTMLElement | null>(null);
   const menu = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -97,9 +99,8 @@ export default function GlideSelect({
   }, [phase, size]);
   function open(last = false) {
     if (blocked || !options.length) return;
-    // Safari doesn't focus clicked buttons. Keep keyboard events on the
-    // combobox so Escape is handled here before it reaches a parent dialog.
-    trigger.current?.focus({ preventScroll: true });
+    // A native modal makes everything outside it inert, including a body portal.
+    setPortal(trigger.current?.closest<HTMLDialogElement>("dialog[open]") ?? document.body);
     clearTimeout(closeTimer.current);
     const enabled = options.map((option, index) => option.disabled ? -1 : index).filter(index => index >= 0);
     revealActive.current = true;
@@ -226,6 +227,23 @@ export default function GlideSelect({
     return () => { stop(); observer.disconnect(); };
   }, [active, phase, optionsKey, menuBounds]);
 
+  // Safari can leave focus on the page after a click. Capture only while
+  // open, before a parent sheet or native dialog can consume the same Escape.
+  useLayoutEffect(() => {
+    if (phase !== "open") return;
+    restoreAfterEscape.current = false;
+    function escape(event: globalThis.KeyboardEvent) {
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      restoreAfterEscape.current = true;
+      trigger.current?.focus({ preventScroll: true });
+      close();
+    }
+    document.addEventListener("keydown", escape, true);
+    return () => document.removeEventListener("keydown", escape, true);
+  }, [phase, close]);
+
   useEffect(() => {
     if (phase === "closed") return;
     function outside(event: PointerEvent) {
@@ -240,6 +258,11 @@ export default function GlideSelect({
     return () => { document.removeEventListener("pointerdown", outside, true); document.removeEventListener("focusin", blur); };
   }, [phase, close]);
   useLayoutEffect(() => {
+    // Unlocking the page can restore a trigger hidden at a scrollbar breakpoint.
+    if (phase === "closed" && restoreAfterEscape.current) {
+      restoreAfterEscape.current = false;
+      if (document.activeElement === document.body) trigger.current?.focus({ preventScroll: true });
+    }
     if (blocked || !restoreAfterBusy.current) return;
     restoreAfterBusy.current = false;
     // Native disabled controls blur while a quote/navigation is pending.
@@ -254,7 +277,6 @@ export default function GlideSelect({
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     const key = event.key;
     if (blocked) return;
-    if (key === "Escape" && phase === "open") { event.preventDefault(); event.stopPropagation(); close(); return; }
     if (key === "Escape" && phase === "closing") { close(true); return; }
     if (key === "Tab") { close(); return; }
     if (phase !== "open" && ["Enter", " ", "ArrowDown", "ArrowUp"].includes(key)) {
@@ -314,7 +336,7 @@ export default function GlideSelect({
       {!options.some(option => option.value === "") && <option value=""/>}
       {options.map(option => <option key={option.value} value={option.value} disabled={option.disabled}>{textOf(option)}</option>)}
     </select>}
-    {phase !== "closed" && typeof document !== "undefined" && createPortal(
+    {phase !== "closed" && portal && createPortal(
       <div ref={menu} className="glide-select__menu" data-size={size} data-state={phase} data-align={align} style={dimensions}
         aria-hidden={phase === "closing" || undefined}
         onMouseDown={event => event.preventDefault()}>
@@ -341,6 +363,6 @@ export default function GlideSelect({
           <span className="glide-select__pill" data-rest={active === selected || undefined} aria-hidden="true"/>
           {animateOptions ? <AnimatedList fade="parent">{rows}</AnimatedList> : rows}
         </div>
-      </div>, document.body)}
+      </div>, portal)}
   </span>;
 }
