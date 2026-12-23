@@ -9,6 +9,7 @@
  * drawer - menu and cart side drawers: layered colour panels, panel, stagger (opening and closing).
  * paging - shop range roll, cards cross-sliding, the page pill gliding, and the grid reflow.
  * qty    - the card quantity pill opening and closing (AddToCartControl's timing), 360/390/820/1440.
+ * gsel   - Glide Select (products per page): corner opening, gliding highlight, closing, placement.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -217,7 +218,10 @@ if (want("paging")) {
     ok(`${w}: the bottom pager goes to 37–48 and brings the top of the results into view`, (await range(page)) === `37–48 ${of} 48` && top > 0 && top < 260, `${await range(page)}, toolbar at ${Math.round(top)}px`);
     ok(`${w}: the page pill sits on page 4`, await page.evaluate(() => { const g = document.querySelector(".pg-nums .glide"), on = document.querySelector('.pg-nums [aria-current="page"]'); return on?.textContent === "4" && Math.abs(g.getBoundingClientRect().left - on.getBoundingClientRect().left) < 1; }));
     // Per page 24 keeps the first product in view: from 37–48 to 25–48.
-    await page.selectOption("[data-per]", "24"); await page.waitForTimeout(700);
+    // Products per page is a Glide Select: open it, then choose "24 per page".
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await page.waitForTimeout(150);
+    await clickAt(page, "[data-per]"); await page.waitForTimeout(450);
+    await clickAt(page, '.gsel-menu .gsel-o[data-i="1"]'); await page.waitForTimeout(700);
     ok(`${w}: 24 per page keeps the first product (25–48 ${of} 48)`, (await range(page)) === `25–48 ${of} 48`, await range(page));
     // Density: frames of the reflow.
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await page.waitForTimeout(200);
@@ -232,7 +236,7 @@ if (want("paging")) {
     ok(`${w}: the most-per-row choice gives ${w < 600 ? 3 : 5} columns`, cols === (w < 600 ? 3 : 5), `${cols} columns`);
     // Remembered after a reload.
     await page.reload(); await page.waitForTimeout(700);
-    const kept = await page.evaluate(() => ({ per: document.querySelector("[data-per]").value, cols: getComputedStyle(document.querySelector("[data-grid]")).gridTemplateColumns.split(" ").length }));
+    const kept = await page.evaluate(() => ({ per: document.querySelector("[data-per] .gsel-l").textContent.match(/\d+/)[0], cols: getComputedStyle(document.querySelector("[data-grid]")).gridTemplateColumns.split(" ").length }));
     ok(`${w}: per page and per row are remembered after a reload`, kept.per === "24" && kept.cols === (w < 600 ? 3 : 5), JSON.stringify(kept));
     // Filtering returns to page 1.
     await nextPage(page, w); await page.waitForTimeout(700);
@@ -300,6 +304,76 @@ if (want("qty")) {
       await press(".qs-add");
       const rm = await page.evaluate(() => ({ running: window.__q.getAnimations({ subtree: true }).length, w: Math.round(window.__q.getBoundingClientRect().width), open: window.__q.dataset.open }));
       ok(`${tag}: reduced motion opens it instantly`, rm.running === 0 && rm.open === "true" && rm.w > 44, JSON.stringify(rm));
+      ok(`${tag}: no page errors`, errors.length === 0, errors.join("; "));
+      await ctx.close();
+    }
+  }
+}
+
+if (want("gsel")) {
+  // Products per page = Glide Select (brain/ANIMATIONS.md): 180ms corner opening, 120ms close,
+  // 220ms gliding highlight, tick on the chosen row, chevron turns in 200ms, label settles in 160ms,
+  // rows rise in over 380ms 22ms apart. Clear of the bars; above the trigger when below is short.
+  for (const [w, h] of [[390, 844], [820, 1180], [1440, 900]]) {
+    for (const lang of ["en", "sw"]) {
+      const touch = w < 1280;
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, ...(touch ? { isMobile: true, hasTouch: true, userAgent: devices[w < 600 ? "iPhone 14 Pro" : "iPad Pro 11"].userAgent } : {}) });
+      await ctx.addInitScript(l => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: "a", reduce: false, view: { per: 12, dens: {} } })); sessionStorage.setItem("seeded", "1"); } }, lang);
+      const page = await ctx.newPage();
+      const errors = []; page.on("pageerror", e => errors.push(String(e)));
+      await page.goto(url + "#/shop"); await page.waitForTimeout(800);
+      const tag = `${w} ${lang.toUpperCase()}`;
+      const press = async sel => { const b = await page.locator(sel).first().boundingBox(); if (touch) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
+      const clip = await page.evaluate(() => { const r = document.querySelector("[data-per]").getBoundingClientRect(); const x = Math.max(0, Math.min(r.left - 24, innerWidth - 260)); return { x, y: Math.max(0, r.top - 16), width: Math.min(260, innerWidth - x), height: 230 }; });
+      // A CSS animation's curve is on its keyframes; a transition's and a script's on its timing.
+      const timing = (sel, sub = false) => page.evaluate(([s, sub]) => [...document.querySelectorAll(s)].flatMap(el => el.getAnimations({ subtree: sub })).map(a => { const t = a.effect.getComputedTiming(), css = a instanceof CSSAnimation; return { name: css ? a.animationName : a instanceof CSSTransition ? a.transitionProperty : "script", duration: t.duration, delay: t.delay, easing: css ? a.effect.getKeyframes()[0].easing : t.easing }; }), [sel, sub]);
+      const frames = [];
+      // Open.
+      await press("[data-per]");
+      await freeze(page, ".gsel-menu, .gsel");
+      const open = await timing(".gsel-menu"), rows = (await timing(".gsel-o")).filter(a => a.name === "script"), chev = await timing(".gsel-c");
+      for (const ms of [0, 45, 90, 135, 180, 260, 400]) { await seek(page, ms); frames.push({ label: `open ${ms} ms`, buf: await page.screenshot({ scale: "css", clip }) }); }
+      await finish(page); await page.waitForTimeout(60);
+      const m = await page.evaluate(() => {
+        const t = document.querySelector("[data-per]").getBoundingClientRect(), mm = document.querySelector(".gsel-menu"), r = mm.getBoundingClientRect(), dock = document.querySelector(".dock"), dr = dock && getComputedStyle(dock).display !== "none" ? dock.getBoundingClientRect().top : innerHeight;
+        return { below: r.top >= t.bottom + 5, inside: r.left >= 11.5 && r.right <= innerWidth - 11.5 && r.bottom <= dr - 7.5, origin: getComputedStyle(mm).transformOrigin, rows: [...mm.querySelectorAll(".gsel-o")].map(o => Math.round(o.getBoundingClientRect().height)), tick: mm.querySelector('[aria-selected="true"] .gsel-k:not(.off)') ? mm.querySelector('[aria-selected="true"]').textContent.trim() : null, expanded: document.querySelector("[data-per]").getAttribute("aria-expanded"), still: document.documentElement.classList.contains("locked") };
+      });
+      ok(`${tag}: opens from its corner in 180ms (scale .95 → 1, cubic-bezier(.23,1,.32,1)); rows rise in over 380ms, 22ms apart; chevron turns in 200ms`,
+        open.some(a => a.name === "gs-open" && a.duration === 180 && /0\.23, 1, 0\.32, 1/.test(a.easing)) && rows.length === 3 && rows.every(a => a.duration === 380) && rows.map(a => a.delay).join() === "0,22,44" && chev.some(a => a.duration === 200), JSON.stringify({ open, rows: rows.map(a => a.delay), chev }));
+      ok(`${tag}: below the trigger, from its top corner; inside the screen and clear of the bottom bar; 44px rows; tick on "12"; the page held still`, m.below && m.inside && /^0px 0px/.test(m.origin) && m.rows.every(x => x === 44) && /12/.test(m.tick) && m.expanded === "true" && m.still, JSON.stringify(m));
+      // The highlight glides down a row (keyboard, which also works on touch devices).
+      await page.keyboard.press("ArrowDown");
+      await freeze(page, ".gsel-menu");
+      const glide = await timing(".gsel-pill");
+      for (const ms of [0, 55, 110, 165, 220]) { await seek(page, ms); frames.push({ label: `glide ${ms} ms`, buf: await page.screenshot({ scale: "css", clip }) }); }
+      await finish(page);
+      ok(`${tag}: the highlight glides between rows in 220ms`, glide.some(a => a.name === "transform" && a.duration === 220 && /0\.23, 1, 0\.32, 1/.test(a.easing)), JSON.stringify(glide));
+      // Choose "24 per page": closes in 120ms and the label settles in 160ms.
+      await page.keyboard.press("Enter");
+      await freeze(page, ".gsel-menu, .gsel");
+      const close = await timing(".gsel-menu"), swap = await timing(".gsel-l");
+      for (const ms of [0, 40, 80, 120]) { await seek(page, ms); frames.push({ label: `close ${ms} ms`, buf: await page.screenshot({ scale: "css", clip }) }); }
+      await finish(page); await page.waitForTimeout(400);
+      const after = await page.evaluate(() => ({ label: document.querySelector("[data-per] .gsel-l").textContent.trim(), range: document.querySelector(".ptools .range").textContent.replace(/\s+/g, " ").trim(), menus: document.querySelectorAll(".gsel-menu").length, focus: document.activeElement?.matches("[data-per]"), locked: document.documentElement.classList.contains("locked") }));
+      ok(`${tag}: choosing closes it in 120ms; the label settles in 160ms; 24 per page; focus stays on the trigger`, close.some(a => a.name === "gs-close" && a.duration === 120) && swap.some(a => a.name === "gs-swap" && a.duration === 160) && /24/.test(after.label) && /^1\s*–\s*24/.test(after.range) && after.menus === 0 && after.focus && !after.locked, JSON.stringify({ close, swap, after }));
+      await strip(frames, `gsel-${w}-${lang}.jpg`, `Glide Select (products per page) at ${w}x${h} (${lang.toUpperCase()}): opens from its corner, the highlight glides a row down, then choosing closes it`, 200);
+      // Short of room below: the per-page picker sits near the top of the shop, so a spacer pushes it
+      // down to 70px above the bottom bar (or the screen's edge). It must open above, clear of the bars.
+      await page.evaluate(() => { const r = document.querySelector("[data-per]").getBoundingClientRect(), dock = document.querySelector(".dock"), floor = dock && getComputedStyle(dock).display !== "none" ? dock.getBoundingClientRect().top : innerHeight; document.querySelector("[data-ptools]").style.marginTop = floor - 70 - r.bottom + "px"; });
+      await page.waitForTimeout(200);
+      await press("[data-per]"); await page.waitForTimeout(400);
+      const flip = await page.evaluate(() => { const t = document.querySelector("[data-per]").getBoundingClientRect(), mm = document.querySelector(".gsel-menu"), r = mm.getBoundingClientRect(); const bars = [...document.querySelectorAll(".hdr, .stb, .catnav")].filter(b => getComputedStyle(b).display !== "none" && b.getBoundingClientRect().bottom > 0 && b.getBoundingClientRect().top < innerHeight / 2).map(b => b.getBoundingClientRect().bottom); return { side: mm.dataset.side, above: r.bottom <= t.top - 5, clear: r.top >= Math.max(0, ...bars) + 7.5, origin: getComputedStyle(mm).transformOrigin }; });
+      ok(`${tag}: near the bottom it opens above the trigger, from its bottom corner, clear of the top bars`, flip.side === "top" && flip.above && flip.clear && /^0px \d+(\.\d+)?px/.test(flip.origin) && !/^0px 0px/.test(flip.origin), JSON.stringify(flip));
+      await page.evaluate(() => { document.querySelector("[data-ptools]").style.marginTop = ""; });
+      // Escape closes it (keyboard), focus stays.
+      await page.locator("[data-per]").focus(); await page.keyboard.press("Escape"); await page.waitForTimeout(250);
+      ok(`${tag}: Escape closes it`, await page.evaluate(() => !document.querySelector('.gsel-menu:not([data-state="closing"])') && document.activeElement?.matches("[data-per]")));
+      // Reduced motion: no movement at all.
+      await page.evaluate(() => window.postMessage({ jojo: "cmd", reduce: true }, "*")); await page.waitForTimeout(400);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await page.waitForTimeout(200);
+      await press("[data-per]");
+      const rm = await page.evaluate(() => ({ anims: [...document.querySelectorAll(".gsel-menu, .gsel")].flatMap(el => el.getAnimations({ subtree: true })).length, open: !!document.querySelector(".gsel-menu") }));
+      ok(`${tag}: reduced motion opens it with no movement`, rm.open && rm.anims === 0, JSON.stringify(rm));
       ok(`${tag}: no page errors`, errors.length === 0, errors.join("; "));
       await ctx.close();
     }

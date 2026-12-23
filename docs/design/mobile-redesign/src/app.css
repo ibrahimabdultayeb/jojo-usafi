@@ -467,10 +467,44 @@ html[data-head="hidden"] .stb { top: 0; }
   .ptools .r-slash { display: inline; color: var(--muted); }
 }
 .range:focus { outline: 0; }
-.perpage { position: relative; display: inline-flex; align-items: center; }
-.perpage select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 36px 0 14px; border-radius: 999px; border: 0; box-shadow: inset 0 0 0 1px var(--line-2); background: #fff; font: 600 14px/1 var(--sans); color: var(--ink); cursor: pointer; }
-.perpage select:focus-visible { outline: 3px solid #8fb2f0; outline-offset: 2px; }
-.perpage .ic-s { position: absolute; right: 12px; z-index: 1; color: var(--muted); pointer-events: none; }
+/* ---------- Glide Select (src/components/ui/GlideSelect.css; React Bits Glide Select) ----------
+   The shop's pill trigger (paging.module.css .select): 44px, fully round, a fine outline. */
+.gsel, .gsel-menu { --gs-surface: #fff; --gs-highlight: var(--tint); --gs-text: var(--ink); --gs-muted: var(--muted); --gs-accent: var(--blue); --gs-border: var(--line-2); --gs-ease: cubic-bezier(.23, 1, .32, 1); }
+.gsel { position: relative; display: inline-block; flex: none; min-width: 0; max-width: 100%; vertical-align: middle; }
+.gsel-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 44px; padding: 0 12px 0 14px; border-radius: 999px; background: var(--gs-surface); color: var(--gs-text); box-shadow: inset 0 0 0 1px var(--gs-border); font: 600 14px/1 var(--sans); text-align: left; cursor: pointer; user-select: none; touch-action: manipulation; transition: background-color 100ms ease, transform 160ms var(--gs-ease); }
+@media (hover: hover) and (pointer: fine) { .gsel-t:hover { background: color-mix(in srgb, var(--gs-highlight) 60%, var(--gs-surface)); } }
+.gsel-t[aria-expanded="true"] { background: color-mix(in srgb, var(--gs-highlight) 60%, var(--gs-surface)); }
+.gsel-t:focus-visible { outline: 2px solid var(--gs-accent); outline-offset: 3px; }
+.gsel-t:active { transform: scale(.97); }
+.gsel-w { display: grid; flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+.gsel-w > * { grid-area: 1 / 1; min-width: 0; white-space: nowrap; line-height: 1.5; }
+.gsel-r { visibility: hidden; }
+.gsel-l { overflow: hidden; text-overflow: ellipsis; }
+.gsel-l[data-swap] { animation: gs-swap 160ms ease; }
+.gsel-c { width: 15px; height: 15px; flex: none; color: var(--gs-muted); transition: transform 200ms var(--gs-ease); }
+.gsel-t[aria-expanded="true"] .gsel-c { transform: rotate(180deg); }
+/* Phones: the number only, centred, in a 54px pill (paging.module.css). */
+@media (max-width: 599px) {
+  .ptools .gsel { width: 54px; }
+  .ptools .gsel-t { gap: 3px; padding: 0 7px; }
+  .ptools .gsel-w > * { text-align: center; }
+}
+.gsel-menu { position: fixed; z-index: 80; display: flex; flex-direction: column; padding: 4px; border-radius: 12px; background: var(--gs-surface); color: var(--gs-text); box-shadow: inset 0 0 0 1px var(--line), 0 2px 4px rgb(0 0 0 / 6%), 0 8px 24px -6px rgb(0 0 0 / 19%); animation: gs-open 180ms var(--gs-ease) both; }
+.gsel-menu[data-state="closing"] { animation: gs-close 120ms var(--gs-ease) both; pointer-events: none; }
+.gsel-list { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.gsel-pill { position: absolute; inset: 0 0 auto; height: 44px; border-radius: 8px; background: var(--gs-highlight); pointer-events: none; opacity: 0; transition: transform 220ms var(--gs-ease), opacity 150ms ease; }
+.gsel-o { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 3px 8px 3px 10px; border-radius: 8px; font: 600 14px/1.3 var(--sans); cursor: pointer; user-select: none; transition: background-color 150ms ease; }
+.gsel-o + .gsel-o { margin-top: 1px; }
+.gsel-pill[data-rest], .gsel-list:not([data-live]) .gsel-o[aria-selected="true"] { background: color-mix(in srgb, var(--gs-highlight) 60%, transparent); }
+.gsel-n { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gsel-k { width: 15px; height: 15px; flex: none; color: var(--gs-accent); }
+.gsel-k.off { visibility: hidden; }
+@keyframes gs-open { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes gs-close { to { opacity: 0; transform: scale(.95); } }
+@keyframes gs-swap { from { opacity: .6; filter: blur(2px); } }
+html.reduce .gsel-menu, html.reduce .gsel-l[data-swap] { animation: none; }
+html.reduce .gsel-pill, html.reduce .gsel-c, html.reduce .gsel-t, html.reduce .gsel-o { transition: none; }
+html.reduce .gsel-t:active { transform: none; }
 /* Segmented choice with a gliding highlight (also used for the page numbers). */
 .seg { position: relative; display: inline-flex; padding: 0 4px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
 .seg button { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #5d6c85; transition: color 200ms; }

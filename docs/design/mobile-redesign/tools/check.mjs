@@ -142,8 +142,9 @@ for (const size of sizes) {
         const offCentre = [];
         const shownText = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === "none" || cs.visibility === "hidden" || n.matches(".vh, .badge, [data-badge]")) return false; } return true; };
         for (const el of scope.querySelectorAll("button, a.ibtn, a.btn, a.pg-step, .dock a")) {
-          // List rows are laid out left to right on purpose (sidebar, menu list, radios, folds).
-          if (el.matches(".side button, .mlist > *, .radio, .opt, .check, .acc > button, .lchoice, .hsearch, .srow *, .scrim, .dscrim")) continue;
+          // List rows are laid out left to right on purpose (sidebar, menu list, radios, folds), as
+          // is a dropdown's label beside its chevron.
+          if (el.matches(".side button, .mlist > *, .radio, .opt, .check, .acc > button, .lchoice, .hsearch, .srow *, .scrim, .dscrim, .gsel-t")) continue;
           // Every rendered button on the page counts, above or below the fold (centring does not
           // depend on scrolling); only those cut off sideways in a swipe row are skipped.
           const r0 = el.getBoundingClientRect(), cs0 = getComputedStyle(el);
@@ -253,6 +254,13 @@ for (const size of sizes) {
           }
         }
         overlaps.push(...new Set(heroHits));
+        // No plain browser dropdown, ever (brain/ANIMATIONS.md: every dropdown is Glide Select). A
+        // native select that is visible on screen, or in the page below the fold, is a fault; a
+        // visually hidden one (1px, for a form) is not.
+        for (const s of document.querySelectorAll("select")) {
+          const r = s.getBoundingClientRect(), cs = getComputedStyle(s);
+          if (r.width > 1 && r.height > 1 && cs.display !== "none" && cs.visibility !== "hidden" && +cs.opacity > 0) clipped.push(`native select on screen ("${(s.getAttribute("aria-label") || s.name || "").slice(0, 24)}"): use Glide Select`);
+        }
         // Money is written TZS everywhere (owner, 23 Dec); "TSh" anywhere on screen is a fault.
         if (/TSh/.test(document.body.innerText + [...document.querySelectorAll("[aria-label]")].map(e => e.getAttribute("aria-label")).join(" "))) clipped.push('"TSh" on screen (should be TZS)');
         const fontset = {};

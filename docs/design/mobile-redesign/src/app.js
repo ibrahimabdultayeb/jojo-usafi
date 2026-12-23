@@ -293,11 +293,122 @@
     return `${lead.replace("{from}", `<b data-roll="${k}from">${pi.from}</b>`)}<b data-roll="${k}to">${pi.to}</b><span class="r-of">${word}</span><span class="r-slash" aria-hidden="true">/</span><b>${pi.total}</b>${tail}`;
   };
   const stepBtn = (pi, d, cls = "ibtn ibtn-soft", label = false) => { const p = pi.page + d, off = p < 1 || p > pi.pages; return `<button class="${cls}" data-act="page" data-p="${p}" data-step="${d}" ${off ? "disabled" : ""} aria-label="${t(d < 0 ? "prevPageAria" : "nextPageAria")}">${d < 0 ? I("chevronLeft", "ic-s") : ""}${label ? `<span class="pg-txt">${t(d < 0 ? "prevPage" : "nextPage")}</span>` : ""}${d > 0 ? I("chevronRight", "ic-s") : ""}</button>`; };
+  /* ---------- Glide Select: every dropdown (brain/ANIMATIONS.md) ----------
+     = src/components/ui/GlideSelect.tsx + GlideSelect.css (adapted from React Bits Glide Select),
+     as the shop uses it (size "shop"): a 44px pill trigger and 44px rows. The menu opens from its
+     corner in 180ms and closes in 120ms; the highlight glides between rows in 220ms; a tick marks
+     the chosen row; the chevron turns (200ms); a changed label settles in 160ms; rows rise in over
+     380ms, 22ms apart (AnimatedList). The menu is fixed to the screen, flips above the trigger when
+     there is more room there, keeps clear of the header, the sticky bars and the bottom bar, and the
+     page behind stays still while it is open. Keyboard: Enter, Space, arrows, Home, End, Escape,
+     Tab and typing. Reduced motion: no movement. */
+  const GSEL = {};        // key -> { opts: [{ v, text, short }], value, label, onPick }
+  let gs = null;          // the open one
+  let gsKeyOpen = false;  // a key opened it: ignore the click the same key produces
+  const LIST_SPRING = "linear(0, 0.0603, 0.2033, 0.3821, 0.5633, 0.7258, 0.8584, 0.9574, 1.0242, 1.0634, 1.0809, 1.0828, 1.0747, 1.0613, 1.046, 1.0313, 1.0186, 1.0085, 1.0012, 0.9965, 0.994, 0.9931, 0.9933, 0.9941, 0.9953, 0.9966, 0.9978, 0.9988, 1)";
+  function gselHTML(key, opts, value, label, onPick) {
+    GSEL[key] = { opts, value, label, onPick };
+    const cur = opts.find(o => o.v === value) || opts[0], swap = S.gsSwap === key;
+    if (swap) S.gsSwap = null;
+    const shown = o => esc(o.short ?? o.text);
+    // The hidden copies of every label hold the trigger at its widest, so it never changes width.
+    return `<span class="gsel" data-gsel="${key}"><button class="gsel-t" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(label)}, ${esc(cur.text)}" data-act="gsel" data-key="${key}" data-${key}>
+      <span class="gsel-w">${opts.map(o => `<span class="gsel-r" aria-hidden="true">${shown(o)}</span>`).join("")}<span class="gsel-l"${swap ? " data-swap" : ""}>${shown(cur)}</span></span>${I("chevronDown", "gsel-c")}</button></span>`;
+  }
+  function gselOpen(trigger, last = false) {
+    const cfg = GSEL[trigger.dataset.key]; if (!cfg) return;
+    gselClose(true);
+    const sel = cfg.opts.findIndex(o => o.v === cfg.value), id = `gsl-${trigger.dataset.key}`;
+    const menu = document.createElement("div");
+    menu.className = "gsel-menu"; menu.dataset.state = "open";
+    menu.innerHTML = `<div class="gsel-list" role="listbox" id="${id}" aria-label="${esc(cfg.label)}"><span class="gsel-pill" aria-hidden="true"></span>${cfg.opts.map((o, i) => `<div class="gsel-o" role="option" id="${id}-${i}" data-act="gpick" data-i="${i}" aria-selected="${i === sel}"><span class="gsel-n">${esc(o.text)}</span>${I("check", `gsel-k${i === sel ? "" : " off"}`)}</div>`).join("")}</div>`;
+    document.body.append(menu);
+    // Keep focus on the trigger (the list is driven by aria-activedescendant).
+    menu.addEventListener("mousedown", e => e.preventDefault());
+    menu.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; const o = e.target.closest(".gsel-o"); if (o && gs && +o.dataset.i !== gs.active) gselActive(+o.dataset.i); });
+    gs = { key: trigger.dataset.key, trigger, menu, list: menu.firstElementChild, cfg, sel, active: sel >= 0 ? sel : last ? cfg.opts.length - 1 : 0 };
+    trigger.setAttribute("aria-expanded", "true"); trigger.setAttribute("aria-controls", id);
+    lock(true);
+    gselPlace(); gselActive(gs.active, true);
+    if (!S.reduce) [...gs.list.querySelectorAll(".gsel-o")].forEach((r, i) => r.animate([{ opacity: 0, transform: "translate3d(0, 14px, 0) scale(.99)" }, { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" }], { duration: 380, delay: Math.min(i, 6) * 22, easing: LIST_SPRING, fill: "backwards" }));
+  }
+  /* Below the trigger, or above it when there is more room there; never under a bar. */
+  function gselPlace() {
+    if (!gs) return;
+    const { trigger, menu, list } = gs, r = trigger.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = innerHeight;
+    let ceiling = 0, floor = vh;
+    document.querySelectorAll(".hdr, .catnav, .stb, .dock, .pbar.show, .abar").forEach(b => {
+      const cs = getComputedStyle(b), br = b.getBoundingClientRect();
+      if (cs.display === "none" || cs.visibility === "hidden" || !["fixed", "sticky"].includes(cs.position) || !br.height || br.bottom <= 0 || br.top >= vh) return;
+      if (br.top < vh / 2) ceiling = Math.max(ceiling, br.bottom); else floor = Math.min(floor, br.top);
+    });
+    const below = floor - r.bottom - 14, above = r.top - ceiling - 14;
+    const width = Math.min(Math.max(r.width, 176), vw - 24);
+    menu.style.width = width + "px";
+    const desired = Math.min(320, list.scrollHeight + 8);
+    const onTop = below < desired && above > below;
+    const height = Math.min(desired, Math.max(0, Math.min(52, floor - ceiling - 16), onTop ? above : below));
+    menu.dataset.side = onTop ? "top" : "bottom";
+    menu.style.transformOrigin = `${onTop ? "bottom" : "top"} left`;
+    menu.style.left = Math.max(12, Math.min(r.left, vw - width - 12)) + "px";
+    const y = onTop ? r.top - height - 6 : r.bottom + 6;
+    menu.style.top = Math.max(ceiling + 8, Math.min(y, floor - height - 8)) + "px";
+    menu.style.maxHeight = height + "px";
+  }
+  /* The highlight glides to row i (220ms); the first placement does not slide. */
+  function gselActive(i, first = false) {
+    if (!gs) return; gs.active = i;
+    const o = gs.list.querySelector(`[data-i="${i}"]`), pill = gs.list.querySelector(".gsel-pill");
+    gs.list.toggleAttribute("data-live", !!o);
+    if (o) gs.trigger.setAttribute("aria-activedescendant", o.id); else gs.trigger.removeAttribute("aria-activedescendant");
+    if (!o) { pill.style.opacity = "0"; return; }
+    pill.style.transitionDuration = first || pill.style.opacity !== "1" ? "0ms, 150ms" : "";
+    pill.style.transform = `translateY(${o.offsetTop}px)`; pill.style.height = o.offsetHeight + "px"; pill.style.opacity = "1";
+    pill.toggleAttribute("data-rest", i === gs.sel);
+    const l = gs.list;
+    if (o.offsetTop < l.scrollTop) l.scrollTop = o.offsetTop; else if (o.offsetTop + o.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTop = o.offsetTop + o.offsetHeight - l.clientHeight;
+  }
+  function gselClose(instant = false) {
+    if (!gs) return; const g = gs; gs = null;
+    g.trigger.setAttribute("aria-expanded", "false"); g.trigger.removeAttribute("aria-activedescendant"); g.trigger.removeAttribute("aria-controls");
+    const done = () => { g.menu.remove(); if (!S.ov && !gs) lock(false); };
+    if (instant || S.reduce) return done();
+    // The page stays still through the closing frames too.
+    g.menu.dataset.state = "closing"; g.menu.setAttribute("aria-hidden", "true");
+    setTimeout(done, 140);
+  }
+  function gselPick(i) {
+    if (!gs || gs.menu.dataset.state !== "open") return;
+    const g = gs, o = g.cfg.opts[i]; if (!o) return;
+    gselClose(); g.trigger.focus({ preventScroll: true });
+    if (o.v !== g.cfg.value) { S.gsSwap = g.key; g.cfg.onPick(o.v); }
+  }
+  function gselKey(e) {
+    const tr = e.target.closest?.(".gsel-t"); if (!tr) return false;
+    const k = e.key, open = !!gs && gs.trigger === tr;
+    if (k === "Escape" && open) { e.preventDefault(); e.stopPropagation(); gselClose(); return true; }
+    if (k === "Tab") { if (open) gselClose(); return false; }
+    if (!open && ["Enter", " ", "ArrowDown", "ArrowUp"].includes(k)) { e.preventDefault(); gsKeyOpen = true; gselOpen(tr, k === "ArrowUp"); return true; }
+    if (!open) return false;
+    const n = gs.cfg.opts.length;
+    if (k === "Enter" || k === " ") { e.preventDefault(); gsKeyOpen = true; gselPick(gs.active < 0 ? gs.sel : gs.active); return true; }
+    if (["ArrowDown", "ArrowUp", "Home", "End"].includes(k)) { e.preventDefault(); gselActive(k === "Home" ? 0 : k === "End" ? n - 1 : Math.max(0, Math.min(n - 1, gs.active + (k === "ArrowDown" ? 1 : -1)))); return true; }
+    if (k.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) { const m = gs.cfg.opts.findIndex(o => o.text.toLowerCase().startsWith(k.toLowerCase())); if (m >= 0) { e.preventDefault(); gselActive(m); } return true; }
+    return false;
+  }
+  document.addEventListener("keyup", () => { if (gsKeyOpen) setTimeout(() => { gsKeyOpen = false; }); });
+  // A press anywhere else, or focus moving elsewhere, closes it.
+  document.addEventListener("pointerdown", e => { if (gs && !gs.trigger.contains(e.target) && !gs.menu.contains(e.target)) gselClose(); }, true);
+  document.addEventListener("focusin", e => { if (gs && !gs.trigger.contains(e.target) && !gs.menu.contains(e.target)) gselClose(); });
+  addEventListener("resize", () => gselPlace());
+
   function toolsHTML(pi) {
     const d = dens(), c = devClass();
+    // Products per page: Glide Select (never a plain browser dropdown). Phones show the number only.
+    const per = gselHTML("per", PER.map(n => ({ v: String(n), text: t("nPerPage", { n }), short: c === "phone" ? String(n) : null })), String(pi.per), t("perPage"), v => setPer(+v));
     return `<div class="ptools" data-ptools>
       <p class="range" tabindex="-1" aria-live="polite">${rangeTxt(pi, "t")}</p>
-      <label class="perpage">${I("chevronDown", "ic-s")}<select data-per aria-label="${t("perPage")}">${PER.map(n => `<option value="${n}" ${n === pi.per ? "selected" : ""}>${c === "phone" ? n : t("nPerPage", { n })}</option>`).join("")}</select></label>
+      ${per}
       <div class="seg" role="group" aria-label="${t("perRow")}" data-glide="dens"><span class="glide" aria-hidden="true"></span>${rowChoices().map(n => `<button data-act="dens" data-n="${n}" aria-pressed="${n === d}" aria-label="${t("nPerRow", { n })}">${densIcon(n)}</button>`).join("")}</div>
       ${pi.pages > 1 ? `<div class="pmini" role="group" aria-label="${t("pages")}">${stepBtn(pi, -1)}<span class="pm-t" aria-label="${t("page", { n: pi.page })} / ${pi.pages}"><span class="pm-w" aria-hidden="true">${t("page", { n: "" }).trim()} </span><b data-roll="mpage" aria-hidden="true">${pi.page}</b><span aria-hidden="true"> / ${pi.pages}</span></span>${stepBtn(pi, 1)}</div>` : ""}
     </div>`;
@@ -648,6 +759,7 @@
   const tell = () => { try { parent.postMessage({ jojo: "route", screen: screenKey(), lang: S.lang }, "*"); } catch {} };
 
   function render(keepScroll) {
+    gselClose(true);
     const r = S.route.name;
     const dockOn = ["home", "shop", "track", "contact", "order"].includes(r);
     document.documentElement.classList.toggle("has-dock", dockOn);
@@ -790,6 +902,8 @@
       case "sbrand": { const b = S.shop.brands; S.shop.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; S.shop.page = 1; history.replaceState(null, "", shopHash()); render(true); break; }
       case "page": goPage(+d.p, el); break;
       case "dens": setDens(+d.n); break;
+      case "gsel": if (gsKeyOpen) break; if (gs && gs.trigger === el) gselClose(); else gselOpen(el); break;
+      case "gpick": gselPick(+d.i); break;
       case "clearq": go("#/shop"); break;
       case "dcat": S.draft.cat = d.c || null; S.draft.brands = []; refreshOv(); break;
       case "dsort": S.draft.sort = d.s; refreshOv(); break;
@@ -814,7 +928,6 @@
       case "report": S.reportSent = true; render(true); break;
     }
   });
-  document.addEventListener("change", e => { if (e.target.matches("[data-per]")) setPer(+e.target.value); });
   document.addEventListener("input", e => {
     const el = e.target;
     if (el.matches("[data-search]")) { S.search = el.value; const pos = el.selectionStart; refreshOv(); const n = document.querySelector("[data-search]"); n.focus(); n.setSelectionRange(pos, pos); }
@@ -822,6 +935,7 @@
     if (el.dataset.tr) { S.track[el.dataset.tr] = el.value; }
   });
   document.addEventListener("keydown", e => {
+    if (gselKey(e)) return;
     if (e.key === "Escape" && S.ov) { e.preventDefault(); closeOv(); }
     if (e.key === "Enter" && e.target.matches("[data-search]") && S.search.trim()) { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); }
     if (e.key === "Tab" && S.ov) { const box = ovRoot.querySelector("[role=dialog]"); if (!box) return; const f = [...box.querySelectorAll("button, a, input, textarea")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
