@@ -1,0 +1,409 @@
+{
+  "at": "2026-12-23",
+  "build": "9eb3e171",
+  "target": "127.0.0.1:54321",
+  "browser": "Chromium",
+  "widths": [
+    390,
+    820,
+    1440
+  ],
+  "languages": [
+    "en",
+    "sw"
+  ],
+  "note": "Each role and route has six browser checks. Repeated checks after concurrent orders replace stale comparisons. Counts cover distinct configurations. Page totals vary as new orders arrive.",
+  "pages": 198,
+  "restricted": 18,
+  "listJourneys": 126,
+  "pageTwo": 96,
+  "recordAndBack": 108,
+  "consoleOrPageErrors": 0,
+  "untranslatedKeys": 0,
+  "byRoute": {
+    "/admin/orders": {
+      "owner": {
+        "loaded": 6,
+        "totalsSeen": [
+          425,
+          430
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "manager": {
+        "loaded": 6,
+        "totalsSeen": [
+          427,
+          430
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "order_staff": {
+        "loaded": 6,
+        "totalsSeen": [
+          427,
+          430
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      }
+    },
+    "/admin/order-issues": {
+      "owner": {
+        "loaded": 6,
+        "totalsSeen": [
+          3
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 0,
+        "recordAndBack": 6,
+        "boardTotal": 9
+      },
+      "manager": {
+        "loaded": 6,
+        "totalsSeen": [
+          3
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 0,
+        "recordAndBack": 6,
+        "boardTotal": 9
+      },
+      "order_staff": {
+        "loaded": 6,
+        "totalsSeen": [
+          3
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 0,
+        "recordAndBack": 6,
+        "boardTotal": 9
+      }
+    },
+    "/admin/products": {
+      "owner": {
+        "loaded": 6,
+        "totalsSeen": [
+          201
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "manager": {
+        "loaded": 6,
+        "totalsSeen": [
+          201
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "order_staff": {
+        "restricted": 6
+      }
+    },
+    "/admin/inventory": {
+      "owner": {
+        "loaded": 6,
+        "totalsSeen": [
+          201
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "manager": {
+        "loaded": 6,
+        "totalsSeen": [
+          201
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "order_staff": {
+        "restricted": 6
+      }
+    },
+    "/admin/customers": {
+      "owner": {
+        "loaded": 6,
+        "totalsSeen": [
+          95
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "manager": {
+        "loaded": 6,
+        "totalsSeen": [
+          95
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "order_staff": {
+        "loaded": 6,
+        "totalsSeen": [
+          95
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      }
+    },
+    "/admin/more/activity": {
+      "owner": {
+        "loaded": 6,
+        "totalsSeen": [
+          4464,
+          4484
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "manager": {
+        "loaded": 6,
+        "totalsSeen": [
+          4472,
+          4484
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "order_staff": {
+        "loaded": 6,
+        "totalsSeen": [
+          2144,
+          2150
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      }
+    },
+    "/admin/more/analytics/regular-customers": {
+      "owner": {
+        "loaded": 6,
+        "totalsSeen": [
+          0
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 0,
+        "recordAndBack": 0
+      },
+      "manager": {
+        "loaded": 6,
+        "totalsSeen": [
+          0
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 0,
+        "recordAndBack": 0
+      },
+      "order_staff": {
+        "restricted": 6
+      }
+    },
+    "/admin/more/analytics/reorder": {
+      "owner": {
+        "loaded": 6,
+        "totalsSeen": [
+          201
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "manager": {
+        "loaded": 6,
+        "totalsSeen": [
+          201
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 6
+      },
+      "order_staff": {
+        "loaded": 6,
+        "totalsSeen": [
+          201
+        ],
+        "searchFilterSortEmptyAndFade": 6,
+        "pageTwo": 6,
+        "recordAndBack": 0
+      }
+    },
+    "/admin/more/analytics/progress": {
+      "owner": {
+        "loaded": 6
+      },
+      "manager": {
+        "loaded": 6
+      },
+      "order_staff": {
+        "loaded": 6
+      }
+    },
+    "/admin/more/analytics/website-journey": {
+      "owner": {
+        "loaded": 6,
+        "opportunities": 8
+      },
+      "manager": {
+        "loaded": 6,
+        "opportunities": 8
+      },
+      "order_staff": {
+        "loaded": 6,
+        "opportunities": 8
+      }
+    },
+    "/admin/more/settings": {
+      "owner": {
+        "loaded": 6
+      },
+      "manager": {
+        "loaded": 6
+      },
+      "order_staff": {
+        "loaded": 6
+      }
+    }
+  },
+  "motion390Sw": {
+    "orders": {
+      "normal": {
+        "frames": 57,
+        "overlap": 10,
+        "blank": 0,
+        "heightAnimation": 14
+      },
+      "reduced": {
+        "frames": 56,
+        "overlap": 6,
+        "blank": 0,
+        "heightAnimation": 0
+      }
+    },
+    "issues": {
+      "normal": {
+        "frames": 48,
+        "overlap": 10,
+        "blank": 0,
+        "heightAnimation": 13
+      },
+      "reduced": {
+        "frames": 47,
+        "overlap": 6,
+        "blank": 0,
+        "heightAnimation": 0
+      }
+    },
+    "products": {
+      "normal": {
+        "frames": 48,
+        "overlap": 10,
+        "blank": 0,
+        "heightAnimation": 13
+      },
+      "reduced": {
+        "frames": 44,
+        "overlap": 6,
+        "blank": 0,
+        "heightAnimation": 0
+      }
+    },
+    "stock": {
+      "normal": {
+        "frames": 49,
+        "overlap": 10,
+        "blank": 0,
+        "heightAnimation": 13
+      },
+      "reduced": {
+        "frames": 44,
+        "overlap": 6,
+        "blank": 0,
+        "heightAnimation": 0
+      }
+    },
+    "customers": {
+      "normal": {
+        "frames": 47,
+        "overlap": 10,
+        "blank": 0,
+        "heightAnimation": 12
+      },
+      "reduced": {
+        "frames": 46,
+        "overlap": 5,
+        "blank": 0,
+        "heightAnimation": 0
+      }
+    },
+    "activity": {
+      "normal": {
+        "frames": 49,
+        "overlap": 10,
+        "blank": 0,
+        "heightAnimation": 12
+      },
+      "reduced": {
+        "frames": 47,
+        "overlap": 5,
+        "blank": 0,
+        "heightAnimation": 0
+      }
+    },
+    "regular": {
+      "normal": {
+        "frames": 46,
+        "overlap": 10,
+        "blank": 0,
+        "heightAnimation": 0
+      },
+      "reduced": {
+        "frames": 49,
+        "overlap": 5,
+        "blank": 0,
+        "heightAnimation": 0
+      }
+    },
+    "reorder": {
+      "normal": {
+        "frames": 55,
+        "overlap": 10,
+        "blank": 0,
+        "heightAnimation": 13
+      },
+      "reduced": {
+        "frames": 50,
+        "overlap": 6,
+        "blank": 0,
+        "heightAnimation": 0
+      }
+    }
+  },
+  "lastPageProbe": {
+    "orders": 430,
+    "issues": 3,
+    "products": 201,
+    "stock": 201,
+    "reorder": 201,
+    "customers": 95,
+    "activity": 4484,
+    "staff": 2150,
+    "regular": 0
+  }
+}
