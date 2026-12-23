@@ -116,6 +116,8 @@ const nextConfig: NextConfig = {
   experimental: { optimizePackageImports: ["@/lib/i18n"] },
   webpack(config, { dev, isServer }) {
     if (!dev && !isServer) {
+      // A lookup imported only by a server or staff export has no client-side initialization.
+      config.module.rules.push({ test: /[\\/]lib[\\/]i18n[\\/](dictionary|dictionaries[\\/][a-z-]+)\.ts$/, sideEffects: false });
       config.module.rules.push({
         test: /[\\/]next[\\/]dist[\\/]compiled[\\/]react-dom[\\/]cjs[\\/]react-dom-client\.production\.js$/,
         enforce: "pre",
