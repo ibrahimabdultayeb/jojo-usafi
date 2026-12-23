@@ -30,6 +30,7 @@ async function crawl(lang, url) {
     assert.equal(canonical.pathname,new URL(url).pathname);
     assert.ok(await page.locator(cards).first().isVisible(),"cards visible without scripts");
     assert.ok(await page.locator(cards+" a[aria-label]").first().isVisible(),"links visible without scripts");
+    assert.equal(await page.locator(cards+" img").count(),await page.locator(cards).count(),"all photos retained without scripts");
     const links=await page.locator(cards+" a").evaluateAll(els=>els.map(el=>el.pathname));
     for (const link of links) seen.add(link);
     for (const id of await page.locator(cards).evaluateAll(els=>els.map(el=>el.dataset.family))) {
@@ -87,6 +88,7 @@ async function check(lang,url) {
   await page.locator(".shop-sheet-trigger").tap();
   const sheet=page.locator("dialog[open].bottom-sheet");
   const brand=sheet.locator("input[type=checkbox]");
+  await brand.first().waitFor({state:"attached"});
   assert.equal(await brand.count(),8);
   await sheet.locator(".shop-choices button").click();
   assert.ok(await brand.count()>8);

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { SectionLoader } from "@/components/ui/Loader";
+import { useRef, useState } from "react";
 import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { countMatches, type ShopFacets } from "@/lib/catalogue/shop-facets";
@@ -28,9 +29,21 @@ export function ShopSheet({ facets, value, categories, brands, options, apply }:
   const [draft, setDraft] = useState(value);
   const [all, setAll] = useState(false);
   usePanelHistory("filter", open, setOpen);
-  const { active, sort, selected } = draft;
-  const matches = countMatches(facets, active, selected);
-  const visible = brands.filter(b => selected.includes(b.value) || countMatches(facets, active, [b.value]));
+  // Keep the dialog, focus, draft and panel history available immediately.
+  // Load the choices on intent, with a fresh attempt after a network error.
+  const [Fields, setFields] = useState<typeof import("./ShopFields").ShopFields>();
+  const [failed, setFailed] = useState(false);
+  const loading = useRef(false);
+  function prepare() {
+    if (Fields || loading.current) return;
+    loading.current = true;
+    setFailed(false);
+    import("./ShopFields").then(
+      module => setFields(() => module.ShopFields),
+      () => setFailed(true),
+    ).finally(() => { loading.current = false; });
+  }
+  const matches = Fields ? countMatches(facets, draft.active, draft.selected) : 0;
   const badge = value.selected.length + Number(value.sort !== "featured");
 
   function submit() {
@@ -40,7 +53,9 @@ export function ShopSheet({ facets, value, categories, brands, options, apply }:
 
   return <>
     <button type="button" className="shop-sheet-trigger" aria-haspopup="dialog" aria-expanded={open}
+      onFocus={prepare} onPointerEnter={prepare} onPointerDown={prepare}
       aria-label={t.shop.filters} onClick={event => {
+        prepare();
         event.currentTarget.focus({ preventScroll: true });
         setDraft(value);
         setAll(false);
@@ -53,7 +68,7 @@ export function ShopSheet({ facets, value, categories, brands, options, apply }:
       {!!badge && <span>{badge}</span>}
     </button>
     <BottomSheet open={open} title={t.shop.filters} closeLabel={t.shop.closeFilters} onClose={() => setOpen(false)}
-      footer={<>
+      footer={Fields ? <>
         <button className="shop-btn shop-btn-second" type="button" onClick={() => {
           setDraft({ active: "all", sort: "featured", selected: [] });
           setAll(false);
@@ -61,36 +76,13 @@ export function ShopSheet({ facets, value, categories, brands, options, apply }:
         <button type="button" className="shop-btn flex-1" onClick={submit}>
           <span aria-live="polite">{fill(matches === 1 ? t.shop.showOne : t.shop.showMany, { count: matches })}</span>
         </button>
-      </>}>
-      <fieldset className="shop-choices">
-        <legend>{t.shop.category}</legend>
-        {categories.map(item => <label key={item.value}>
-          <input className="sr-only" type="radio" name="shop-category" checked={item.value === active}
-            onChange={() => {
-              setDraft({ ...draft, active: item.value, selected: [] });
-              setAll(false);
-            }} />
-          <span>{item.label} · {countMatches(facets, item.value, [])}</span>
-        </label>)}
-      </fieldset>
-      <fieldset className="shop-orders">
-        <legend>{t.shop.sortLabel}</legend>
-        {options.map(item => <label key={item.value}>
-          <input type="radio" name="shop-sort" checked={sort === item.value}
-            onChange={() => setDraft({ ...draft, sort: item.value })} />{item.label}
-        </label>)}
-      </fieldset>
-      <fieldset className="shop-choices">
-        <legend>{t.shop.brand}</legend>
-        {visible.filter((b, i) => all || i < 8 || selected.includes(b.value)).map(b =>
-          <label key={b.value}>
-            <input className="sr-only" type="checkbox" checked={selected.includes(b.value)}
-              onChange={() => setDraft({ ...draft, selected: toggleBrand(selected, b.value) })} />
-            <span>{b.label}</span>
-          </label>)}
-        {!all && visible.length > 8 && <button className="shop-btn shop-btn-third" type="button"
-          onClick={() => setAll(true)}>{t.shop.allBrands}</button>}
-      </fieldset>
+      </> : null}>
+      {Fields ? <Fields draft={draft} setDraft={setDraft} all={all} setAll={setAll}
+        categories={categories} brands={brands} options={options} facets={facets} />
+        : <div className="flex h-[70svh] items-center justify-center">
+          {failed ? <button className="shop-btn" type="button" onClick={prepare}>{t.shop.retry}</button>
+            : <SectionLoader label={t.common.loading} />}
+        </div>}
     </BottomSheet>
   </>;
 }
