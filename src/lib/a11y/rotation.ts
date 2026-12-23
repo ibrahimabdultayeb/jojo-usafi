@@ -1,5 +1,15 @@
 import { afterPageUnlock } from "./scroll-lock";
 
+// The screen can turn even when a split view stays narrow. The window can
+// also resize (zoom, keyboard, browser chrome) without the screen turning.
+function landscape() {
+  const { screen } = window;
+  if (screen.orientation?.type) return screen.orientation.type.startsWith("landscape");
+  // Older iOS Safari can report portrait screen dimensions in both positions.
+  if (typeof window.orientation === "number") return Math.abs(window.orientation) === 90;
+  return screen.width > screen.height;
+}
+
 /**
  * Keep the pre-turn item across intermediate layouts and an immediate return
  * through a wider row. Only touch layouts need this, including WebKit where
@@ -13,7 +23,8 @@ export function keepOnRotation<T>(
 ) {
   if (!navigator.maxTouchPoints && !matchMedia("(any-pointer: coarse)").matches) return;
   const viewport = document.documentElement;
-  let width = viewport.clientWidth;
+  let wide = landscape();
+  let screenWidth = window.screen.width;
   let anchor = read();
   let frame = 0;
   let pending = false;
@@ -25,6 +36,13 @@ export function keepOnRotation<T>(
     if (restoredY !== undefined && document.body.offsetHeight !== layoutHeight) schedule();
   });
 
+  function changed() {
+    // A staged turn can cross Shop's page-size breakpoint after the first
+    // resize. Follow those steps only while protecting an actual turn.
+    return wide !== landscape() ||
+      ((pending || restoredY !== undefined) && screenWidth !== window.screen.width);
+  }
+
   function release() {
     cancelAnimationFrame(frame);
     frame = 0;
@@ -35,8 +53,8 @@ export function keepOnRotation<T>(
 
   function remember() {
     // WebKit can deliver a rail scroll in landscape and coalesce two
-    // resizes into a single portrait event. Observe both width changes.
-    if (width !== viewport.clientWidth) return rotate();
+    // resizes into a single portrait event. Observe both turns.
+    if (changed()) return rotate();
     if (pending) return;
     if (restoredY !== undefined) {
       // Ignore snap events from the rails and scroll anchoring from reflow.
@@ -51,7 +69,7 @@ export function keepOnRotation<T>(
   function onRailScroll() {
     // Native snap can finish later than the resize and move another card
     // into view. The first input releases this protection before a new drag.
-    if (width !== viewport.clientWidth) return rotate();
+    if (changed()) return rotate();
     if (restoredY === scrollY && rails.some((rail, i) => rail?.scrollLeft !== restoredLeft[i])) {
       schedule();
     } else {
@@ -62,9 +80,10 @@ export function keepOnRotation<T>(
   function resume() {
     if (viewport.style.overflow === "hidden") return;
     // Input can arrive after layout changed but before resize was dispatched.
-    if (width !== viewport.clientWidth || pending || restoredY !== undefined) {
+    if (changed() || pending || restoredY !== undefined) {
       release();
-      width = viewport.clientWidth;
+      wide = landscape();
+      screenWidth = window.screen.width;
       anchor = read();
     }
   }
@@ -76,7 +95,7 @@ export function keepOnRotation<T>(
     frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         frame = 0;
-        if (width !== viewport.clientWidth) return rotate();
+        if (changed()) return rotate();
         if (viewport.style.overflow === "hidden") return afterPageUnlock(align);
         if (anchor === null) return;
         place(anchor);
@@ -96,8 +115,9 @@ export function keepOnRotation<T>(
   }
 
   function rotate() {
-    if (width === viewport.clientWidth) return;
-    width = viewport.clientWidth;
+    if (!changed()) return;
+    wide = landscape();
+    screenWidth = window.screen.width;
     release();
     if (anchor === null) return;
     prepare?.(anchor);
@@ -107,6 +127,8 @@ export function keepOnRotation<T>(
   window.addEventListener("scroll", remember, { passive: true });
   rails.forEach(rail => rail?.addEventListener("scroll", onRailScroll, { passive: true }));
   window.addEventListener("resize", rotate);
+  window.screen.orientation?.addEventListener("change", rotate);
+  window.addEventListener("orientationchange", rotate);
   const inputs = ["pointerdown", "wheel", "keydown", "touchstart", "touchmove"];
   inputs.forEach(type => window.addEventListener(type, resume, { capture: true, passive: true }));
   return () => {
@@ -114,6 +136,8 @@ export function keepOnRotation<T>(
     window.removeEventListener("scroll", remember);
     rails.forEach(rail => rail?.removeEventListener("scroll", onRailScroll));
     window.removeEventListener("resize", rotate);
+    window.screen.orientation?.removeEventListener("change", rotate);
+    window.removeEventListener("orientationchange", rotate);
     inputs.forEach(type => window.removeEventListener(type, resume, true));
   };
 }
