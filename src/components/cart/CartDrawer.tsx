@@ -24,7 +24,7 @@ function loadContents() {
 }
 
 export function CartDrawer() {
-  const { isOpen, openCart, closeCart, count } = useCart();
+  const { isOpen, openCart, closeCart, count, hydrated, items } = useCart();
   const { t, path } = useLocale();
   const mobile = useMobileNavigation();
   const [Contents, setContents] = useState<Contents | undefined>(() => cached);
@@ -34,6 +34,16 @@ export function CartDrawer() {
     void loadContents().then(component => setContents(() => component), () => setFailed(true));
   }, []);
   usePanelHistory("cart", isOpen, open => open ? openCart() : closeCart());
+
+  // Once a restored list extends past the stagger limit, prepare both modules
+  // together. Mount its rows with the dialog, before the panel starts moving.
+  // Slow or failed downloads still use the normal shell and retry path.
+  const largeCart = hydrated && items.length > 6;
+  useEffect(() => {
+    if (!largeCart || Contents || isOpen || failed) return;
+    void loadDrawerReveal().catch(() => {});
+    load();
+  }, [largeCart, Contents, isOpen, failed, load]);
 
   useEffect(() => {
     function intent(event: Event) {
