@@ -1,0 +1,1566 @@
+{
+  "summary": [
+    {
+      "engine": "chromium",
+      "name": "home",
+      "runs": 8,
+      "actionMs": {
+        "median": 4719.5,
+        "min": 4283,
+        "max": 5517
+      },
+      "earlyBytes": {
+        "median": 336893,
+        "min": 336889,
+        "max": 336897
+      },
+      "scriptBytes": {
+        "median": 385803,
+        "min": 385799,
+        "max": 385807
+      },
+      "routeBytes": {
+        "median": 336775.5,
+        "min": 336654,
+        "max": 336897
+      },
+      "outsideRouteBytes": {
+        "median": 49027.5,
+        "min": 48910,
+        "max": 49145
+      },
+      "earlyRouteBytes": {
+        "median": 336775.5,
+        "min": 336654,
+        "max": 336897
+      },
+      "earlyOutsideBytes": {
+        "median": 117.5,
+        "min": 0,
+        "max": 235
+      },
+      "rscRequests": {
+        "median": 5,
+        "min": 5,
+        "max": 5
+      },
+      "blockingMs": {
+        "median": 802,
+        "min": 393,
+        "max": 1287
+      },
+      "longestMs": {
+        "median": 486.5,
+        "min": 267,
+        "max": 674
+      },
+      "cls": {
+        "median": 0.10516336928473578,
+        "min": 0.006842374907599556,
+        "max": 0.203484363661872
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "shop",
+      "runs": 8,
+      "actionMs": {
+        "median": 5925,
+        "min": 5532,
+        "max": 6305
+      },
+      "earlyBytes": {
+        "median": 363680.5,
+        "min": 363677,
+        "max": 365112
+      },
+      "scriptBytes": {
+        "median": 397625.5,
+        "min": 397622,
+        "max": 397629
+      },
+      "routeBytes": {
+        "median": 347596.5,
+        "min": 347476,
+        "max": 347717
+      },
+      "outsideRouteBytes": {
+        "median": 50029,
+        "min": 49912,
+        "max": 50146
+      },
+      "earlyRouteBytes": {
+        "median": 347596.5,
+        "min": 347476,
+        "max": 347717
+      },
+      "earlyOutsideBytes": {
+        "median": 16201,
+        "min": 15967,
+        "max": 17395
+      },
+      "rscRequests": {
+        "median": 2,
+        "min": 2,
+        "max": 2
+      },
+      "blockingMs": {
+        "median": 492.5,
+        "min": 278,
+        "max": 1581
+      },
+      "longestMs": {
+        "median": 319,
+        "min": 215,
+        "max": 892
+      },
+      "cls": {
+        "median": 0.0050534693400065105,
+        "min": 0.003277917650010851,
+        "max": 0.006525218539767794
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "product",
+      "runs": 8,
+      "actionMs": {
+        "median": 4200.5,
+        "min": 3887,
+        "max": 4420
+      },
+      "earlyBytes": {
+        "median": 346342,
+        "min": 346338,
+        "max": 346346
+      },
+      "scriptBytes": {
+        "median": 385803,
+        "min": 385799,
+        "max": 385807
+      },
+      "routeBytes": {
+        "median": 330258,
+        "min": 330137,
+        "max": 330379
+      },
+      "outsideRouteBytes": {
+        "median": 55545,
+        "min": 55428,
+        "max": 55662
+      },
+      "earlyRouteBytes": {
+        "median": 330258,
+        "min": 330137,
+        "max": 330379
+      },
+      "earlyOutsideBytes": {
+        "median": 16084,
+        "min": 15967,
+        "max": 16201
+      },
+      "rscRequests": {
+        "median": 4,
+        "min": 4,
+        "max": 4
+      },
+      "blockingMs": {
+        "median": 259,
+        "min": 188,
+        "max": 398
+      },
+      "longestMs": {
+        "median": 153.5,
+        "min": 134,
+        "max": 231
+      },
+      "cls": {
+        "median": 0.0005657848782009548,
+        "min": 0.0005570237901475694,
+        "max": 0.0005745459662543402
+      }
+    }
+  ],
+  "routes": {
+    "en home": {
+      "entries": [
+        "/global-error",
+        "/(en)/layout",
+        "/(en)/error",
+        "/(en)/not-found",
+        "/(en)/(browse)/loading",
+        "/(en)/(browse)/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(en)/layout-f28501400af27912.js",
+          185
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(en)/error-4cf8cf135f922218.js",
+          282
+        ],
+        [
+          "app/(en)/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "app/(en)/(browse)/loading-30758c5e60bbda3c.js",
+          1428
+        ],
+        [
+          "1631-ff715c228ea3a15e.js",
+          4003
+        ],
+        [
+          "9998-6d34bd16b9287b1e.js",
+          15772
+        ],
+        [
+          "app/(en)/(browse)/page-45d07ebf93df4fef.js",
+          163
+        ]
+      ]
+    },
+    "sw home": {
+      "entries": [
+        "/global-error",
+        "/(sw)/layout",
+        "/(sw)/sw/error",
+        "/(sw)/sw/not-found",
+        "/(sw)/sw/(browse)/loading",
+        "/(sw)/sw/(browse)/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(sw)/layout-047bfed70dcb8059.js",
+          186
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(sw)/sw/error-0c7e0aa963d5c0da.js",
+          288
+        ],
+        [
+          "app/(sw)/sw/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "app/(sw)/sw/(browse)/loading-30758c5e60bbda3c.js",
+          1428
+        ],
+        [
+          "1631-ff715c228ea3a15e.js",
+          4003
+        ],
+        [
+          "9998-6d34bd16b9287b1e.js",
+          15772
+        ],
+        [
+          "app/(sw)/sw/(browse)/page-dc8252f25a7e15ea.js",
+          164
+        ]
+      ]
+    },
+    "en shop": {
+      "entries": [
+        "/global-error",
+        "/(en)/layout",
+        "/(en)/error",
+        "/(en)/not-found",
+        "/(en)/shop/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(en)/layout-f28501400af27912.js",
+          185
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(en)/error-4cf8cf135f922218.js",
+          282
+        ],
+        [
+          "app/(en)/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "3768-43243f115b3502a5.js",
+          7850
+        ],
+        [
+          "1878-f992ecc3028f6d0a.js",
+          5516
+        ],
+        [
+          "1631-ff715c228ea3a15e.js",
+          4003
+        ],
+        [
+          "3903-442b48970fefb429.js",
+          7086
+        ],
+        [
+          "4528-6a1573d0bbbf06e0.js",
+          7544
+        ],
+        [
+          "app/(en)/shop/page-0f23c68486b3ae19.js",
+          175
+        ]
+      ]
+    },
+    "sw shop": {
+      "entries": [
+        "/global-error",
+        "/(sw)/layout",
+        "/(sw)/sw/error",
+        "/(sw)/sw/not-found",
+        "/(sw)/sw/shop/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(sw)/layout-047bfed70dcb8059.js",
+          186
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(sw)/sw/error-0c7e0aa963d5c0da.js",
+          288
+        ],
+        [
+          "app/(sw)/sw/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "3768-43243f115b3502a5.js",
+          7850
+        ],
+        [
+          "1878-f992ecc3028f6d0a.js",
+          5516
+        ],
+        [
+          "1631-ff715c228ea3a15e.js",
+          4003
+        ],
+        [
+          "3903-442b48970fefb429.js",
+          7086
+        ],
+        [
+          "4528-6a1573d0bbbf06e0.js",
+          7544
+        ],
+        [
+          "app/(sw)/sw/shop/page-b4302c32c02718c7.js",
+          174
+        ]
+      ]
+    },
+    "en product": {
+      "entries": [
+        "/global-error",
+        "/(en)/layout",
+        "/(en)/error",
+        "/(en)/not-found",
+        "/(en)/product/[slug]/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(en)/layout-f28501400af27912.js",
+          185
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(en)/error-4cf8cf135f922218.js",
+          282
+        ],
+        [
+          "app/(en)/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "1631-ff715c228ea3a15e.js",
+          4003
+        ],
+        [
+          "3255-251eb85ffa9965ca.js",
+          10687
+        ],
+        [
+          "app/(en)/product/[slug]/page-14048a8daa4ca09a.js",
+          163
+        ]
+      ]
+    },
+    "sw product": {
+      "entries": [
+        "/global-error",
+        "/(sw)/layout",
+        "/(sw)/sw/error",
+        "/(sw)/sw/not-found",
+        "/(sw)/sw/product/[slug]/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(sw)/layout-047bfed70dcb8059.js",
+          186
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(sw)/sw/error-0c7e0aa963d5c0da.js",
+          288
+        ],
+        [
+          "app/(sw)/sw/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "1631-ff715c228ea3a15e.js",
+          4003
+        ],
+        [
+          "3255-251eb85ffa9965ca.js",
+          10687
+        ],
+        [
+          "app/(sw)/sw/product/[slug]/page-e12afac13649a05f.js",
+          162
+        ]
+      ]
+    },
+    "en cart": {
+      "entries": [
+        "/global-error",
+        "/(en)/layout",
+        "/(en)/error",
+        "/(en)/not-found",
+        "/(en)/(browse)/loading",
+        "/(en)/(browse)/cart/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(en)/layout-f28501400af27912.js",
+          185
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(en)/error-4cf8cf135f922218.js",
+          282
+        ],
+        [
+          "app/(en)/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "app/(en)/(browse)/loading-30758c5e60bbda3c.js",
+          1428
+        ],
+        [
+          "4132-0005a3f2d39e8d65.js",
+          6058
+        ],
+        [
+          "2452-09df645e53745017.js",
+          4387
+        ],
+        [
+          "app/(en)/(browse)/cart/page-398e016a6bc668e2.js",
+          158
+        ]
+      ]
+    },
+    "sw cart": {
+      "entries": [
+        "/global-error",
+        "/(sw)/layout",
+        "/(sw)/sw/error",
+        "/(sw)/sw/not-found",
+        "/(sw)/sw/(browse)/loading",
+        "/(sw)/sw/(browse)/cart/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(sw)/layout-047bfed70dcb8059.js",
+          186
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(sw)/sw/error-0c7e0aa963d5c0da.js",
+          288
+        ],
+        [
+          "app/(sw)/sw/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "app/(sw)/sw/(browse)/loading-30758c5e60bbda3c.js",
+          1428
+        ],
+        [
+          "4132-0005a3f2d39e8d65.js",
+          6058
+        ],
+        [
+          "2452-09df645e53745017.js",
+          4387
+        ],
+        [
+          "app/(sw)/sw/(browse)/cart/page-2e3499b7f4ee1076.js",
+          158
+        ]
+      ]
+    },
+    "en checkout": {
+      "entries": [
+        "/global-error",
+        "/(en)/layout",
+        "/(en)/error",
+        "/(en)/not-found",
+        "/(en)/(browse)/loading",
+        "/(en)/(browse)/checkout/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(en)/layout-f28501400af27912.js",
+          185
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(en)/error-4cf8cf135f922218.js",
+          282
+        ],
+        [
+          "app/(en)/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "app/(en)/(browse)/loading-30758c5e60bbda3c.js",
+          1428
+        ],
+        [
+          "3768-43243f115b3502a5.js",
+          7850
+        ],
+        [
+          "3847-65c4603f68cae76d.js",
+          25838
+        ],
+        [
+          "1878-f992ecc3028f6d0a.js",
+          5516
+        ],
+        [
+          "4132-0005a3f2d39e8d65.js",
+          6058
+        ],
+        [
+          "1522-3e327fb1e23eb548.js",
+          18119
+        ],
+        [
+          "app/(en)/(browse)/checkout/page-fae927599186c01f.js",
+          169
+        ]
+      ]
+    },
+    "sw checkout": {
+      "entries": [
+        "/global-error",
+        "/(sw)/layout",
+        "/(sw)/sw/error",
+        "/(sw)/sw/not-found",
+        "/(sw)/sw/(browse)/loading",
+        "/(sw)/sw/(browse)/checkout/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(sw)/layout-047bfed70dcb8059.js",
+          186
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(sw)/sw/error-0c7e0aa963d5c0da.js",
+          288
+        ],
+        [
+          "app/(sw)/sw/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "app/(sw)/sw/(browse)/loading-30758c5e60bbda3c.js",
+          1428
+        ],
+        [
+          "3768-43243f115b3502a5.js",
+          7850
+        ],
+        [
+          "3847-65c4603f68cae76d.js",
+          25838
+        ],
+        [
+          "1878-f992ecc3028f6d0a.js",
+          5516
+        ],
+        [
+          "4132-0005a3f2d39e8d65.js",
+          6058
+        ],
+        [
+          "1522-3e327fb1e23eb548.js",
+          18119
+        ],
+        [
+          "app/(sw)/sw/(browse)/checkout/page-73dcc1eed0fb2b4b.js",
+          168
+        ]
+      ]
+    },
+    "en track": {
+      "entries": [
+        "/global-error",
+        "/(en)/layout",
+        "/(en)/error",
+        "/(en)/not-found",
+        "/(en)/(browse)/loading",
+        "/(en)/(browse)/track-order/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(en)/layout-f28501400af27912.js",
+          185
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(en)/error-4cf8cf135f922218.js",
+          282
+        ],
+        [
+          "app/(en)/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "app/(en)/(browse)/loading-30758c5e60bbda3c.js",
+          1428
+        ],
+        [
+          "3847-65c4603f68cae76d.js",
+          25838
+        ],
+        [
+          "4382-58d6be691bcb65a3.js",
+          3806
+        ],
+        [
+          "8620-4a8ea82a4734e856.js",
+          8680
+        ],
+        [
+          "app/(en)/(browse)/track-order/page-f8b016c4a6666633.js",
+          152
+        ]
+      ]
+    },
+    "sw track": {
+      "entries": [
+        "/global-error",
+        "/(sw)/layout",
+        "/(sw)/sw/error",
+        "/(sw)/sw/not-found",
+        "/(sw)/sw/(browse)/loading",
+        "/(sw)/sw/(browse)/track-order/page"
+      ],
+      "required": [
+        [
+          "webpack-4e4c3e83fcd9b627.js",
+          2123
+        ],
+        [
+          "c7879cf7-4dbc8c3d51f88dd3.js",
+          54391
+        ],
+        [
+          "3131-ed59f43080ec826c.js",
+          46691
+        ],
+        [
+          "main-app-ec170c55a2647b57.js",
+          228
+        ],
+        [
+          "8197-e2fcb43f38a2b4a7.js",
+          3404
+        ],
+        [
+          "3722-5863dc0e3ba0af2d.js",
+          72908
+        ],
+        [
+          "6149-0c25f6f47c7f1c8e.js",
+          5891
+        ],
+        [
+          "app/global-error-5ecc121c783d75d9.js",
+          2299
+        ],
+        [
+          "a15d6827-885ed772f03ed6de.js",
+          19786
+        ],
+        [
+          "8133-8d7503704b007c01.js",
+          51988
+        ],
+        [
+          "4234-73b250ac30e4ba82.js",
+          5272
+        ],
+        [
+          "2863-4cf812a14454cd6b.js",
+          8446
+        ],
+        [
+          "7046-9b292bf7f4b90696.js",
+          4762
+        ],
+        [
+          "7085-71a1292e715e6468.js",
+          3834
+        ],
+        [
+          "1174-8a00a368aec04cd8.js",
+          5721
+        ],
+        [
+          "8210-c2f4ab33d4f7dbec.js",
+          4889
+        ],
+        [
+          "1224-517c1b83438137ae.js",
+          18449
+        ],
+        [
+          "app/(sw)/layout-047bfed70dcb8059.js",
+          186
+        ],
+        [
+          "722-f172476645c49f43.js",
+          2219
+        ],
+        [
+          "app/(sw)/sw/error-0c7e0aa963d5c0da.js",
+          288
+        ],
+        [
+          "app/(sw)/sw/not-found-619beb33ebe98489.js",
+          1289
+        ],
+        [
+          "app/(sw)/sw/(browse)/loading-30758c5e60bbda3c.js",
+          1428
+        ],
+        [
+          "3847-65c4603f68cae76d.js",
+          25838
+        ],
+        [
+          "4382-58d6be691bcb65a3.js",
+          3806
+        ],
+        [
+          "8620-4a8ea82a4734e856.js",
+          8680
+        ],
+        [
+          "app/(sw)/sw/(browse)/track-order/page-741915faf5a9c104.js",
+          153
+        ]
+      ]
+    }
+  }
+}

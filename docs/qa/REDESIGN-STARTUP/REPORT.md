@@ -1,5 +1,92 @@
 # Storefront start-up JavaScript
 
+## Combined with main
+
+**Adds saved sooner on all three pages.** Shop saved 0.72 s sooner and used 34.2% less JavaScript by Add. Blocking increased on Shop and Product. The corrected 20-line drawer opened about a second sooner with frame rates comparable to main.
+
+### What changed on 23 December 2026
+
+I merged setup `413fa9fa56ba1eed2462d0b079e68fcac61c2189` into `4a16f560` and committed `e92a70fe` after typecheck. The final application revision is `0bdf940c`. The earlier comparison with `ca777460` below is historical.
+
+| Conflicts | Resolution |
+|---|---|
+| `src/lib/cart.tsx` | Opening or closing the drawer leaves the quantity controls subscribed to the same cart value. A displayed product can be added as soon as storage is ready. The saved lines still have asynchronous SKU lookup, status and retry. |
+| `AddToCartControl.tsx`, `FamilyCard.tsx` | Both normal and queued Adds use the displayed pack. A delayed stepper first uses its server snapshot. The saved count can then appear while other packs load. Size choices start as deep links. The merge kept the product visit event and main’s quantity input handling. No card styling changes. |
+| `CartDrawer.tsx` | The shell, close button and history are eager. The lazy `CartContents.tsx` holds saved-line progress, failure, retry, empty and populated states. It withholds partial totals. Retrying the script download and retrying the product lookup are separate actions. |
+| `en.ts`, `sw.ts` | Customer wording from setup went into `storefront-en.ts` and `storefront-sw.ts`. Staff changes stayed in the full dictionaries. Shop paging, the Home shelf and Product suggestions now read the active locale. The existing bilingual offline lookup message uses shared labels so Track Order can recover without either full dictionary. |
+
+The 12-family phone page, product size data, menu and search tiles and `/api/shelf` merged automatically. No product decision was needed. The card redesign in progress elsewhere was excluded.
+
+### First opening with 20 saved lines
+
+Main rendered the list before showing the dialog. The first merge often showed the shell sooner and mounted the list during the entrance. This made the moving drawer less smooth. In `d02b52ab`, once more than six lines have resolved, the cart requests the two lazy modules together. Six is the existing item stagger cap. When the modules are ready, the rows mount with the dialog. A slow download can still show the loader. This trades some background downloading for fewer stalls during motion. The list, styles, layers and animation timings are unchanged.
+
+I measured six fresh Shop sessions per language on main and six on the final build, in two sets of three. I reversed the build order for the second set. The interim merge had three sessions per language. Each used the same touch, seed, throttling, font wait and 700 ms pause as the earlier first-open test. The updated selector targets the active family grid. Each run checked all 20 lines, Back and scroll unlock. FPS covers the full window of at least 800 ms **after** the dialog opens. Tap delay is separate. These are browser animation-frame samples on a shared machine.
+
+| Build | Language | Full window fps, median (range) | Transition fps, median | Tap to dialog, ms, median (range) | Longest frame, median ms |
+|---|---|---:|---:|---:|---:|
+| Main | EN | 58.85 (49.5–60.0) | 59.35 | 1,360.5 (920–2,925) | 33.3 |
+| Merge before fix | EN | 49.9 (36.1–52.4) | 48.5 | 181 (171–184) | 133.3 |
+| Combined | EN | 58.5 (52.4–59.6) | 60 | 312 (219–723) | 33.4 |
+| Main | SW | 57.8 (54.8–60.2) | 58.7 | 1,417 (998–1,811) | 41.65 |
+| Merge before fix | SW | 48.3 (47.4–51.0) | 47.2 | 201 (133–223) | 133.3 |
+| Combined | SW | 59.9 (54.7–61.0) | 60 | 296 (189–667) | 18.45 |
+
+The initial merge was worse in both languages. After the fix, the full-window median was 0.35 fps lower in EN and 2.1 fps higher in SW than main. The ranges overlap in both languages, so I would call the frame rates comparable. The dialog appeared about a second sooner in both languages. The older 22.4 and 14.9 fps readings came from the previous Shop and a single run per language. The comparison here uses the current Shop on both sides.
+
+[Main](main-drawer-opens.json) · [Main repeat](main-repeat-drawer-opens.json) · [Before fix](merged-before-fix-drawer-opens.json) · [Combined](combined-drawer-opens.json) · [Combined repeat](combined-repeat-drawer-opens.json) · [Frame sampler](drawers.mjs)
+
+### Cold Add saved on Home, Shop and Product
+
+I built plain setup from a local Git archive inside the worktree. It used the same installed dependencies, production build command and loopback Supabase as the combined branch. Both ran alone on 127.0.0.1 port 3402. No external browser requests were allowed in the test contexts. Measurements alternated in blocks of 12 navigations, main then combined in round one, combined then main in round two. Each block covers all three pages in EN and SW with empty and 20-line carts. Every navigation used a fresh Chromium context at 360 × 640, DPR 2, 150 ms latency, 200,000 bytes/s down, 94,000 up and 4× CPU slowdown.
+
+The clock starts at navigation and stops after clicking an enabled Add and observing exactly one more unit in local storage. Blocking sums the duration above 50 ms for each long task starting before that observation. JS counts compressed script bodies that finished by then. Each timing column shows the median and full range across eight runs. Figures are rounded after computing medians.
+
+| Page | Main, seconds | Combined, seconds | Earlier, seconds | Main JS, KiB | Combined JS, KiB | JS reduction |
+|---|---:|---:|---:|---:|---:|---:|
+| Home | 4.72 (4.28–5.52) | 3.60 (3.50–3.74) | 1.12 | 329 (329–329) | 182 (182–182) | 44.6% |
+| Shop | 5.93 (5.53–6.31) | 5.21 (4.99–5.88) | 0.72 | 355 (355–357) | 234 (234–234) | 34.2% |
+| Product | 4.20 (3.89–4.42) | 3.39 (3.24–3.60) | 0.82 | 338 (338–338) | 192 (192–192) | 43.1% |
+
+| Page | Main blocking, ms | Combined blocking, ms | Change, ms | Main longest task, ms | Combined longest task, ms |
+|---|---:|---:|---:|---:|---:|
+| Home | 802 (393–1,287) | 621 (515–1,008) | −181 | 486.5 (267–674) | 382 (325–465) |
+| Shop | 492.5 (278–1,581) | 649.5 (393–1,031) | +157 | 319 (215–892) | 312.5 (262–527) |
+| Product | 259 (188–398) | 476.5 (402–615) | +217.5 | 153.5 (134–231) | 268 (214–321) |
+
+**Blocking still increased on Shop and Product.** The Product ranges did not overlap. Shop’s blocking varied widely and even its saved-Add ranges overlapped. Both rounds showed earlier median Adds on each page, but this shared computer was noisy. The exact gains may vary. On Shop the median improvement was 0.78 s short of the earlier 1.5 s goal. The CPU follow-up should start with Product and use a trace to attribute the long tasks. The long-task observer alone cannot identify a particular component.
+
+[Main runs](main.jsonl) · [Combined runs](combined.jsonl) · [Main summary](main-summary.json) · [Combined summary](combined-summary.json) · [Measurement](measure.mjs) · [Summary and coverage checks](summarize.mjs) · [Dictionary comparison](bundles.mjs)
+
+### Verification
+
+| Check | Result on the combined code |
+|---|---|
+| Local production build | `npm run build` completed all 228 static pages. Dynamic Shop and the local shelf API also ran in the browser checks. |
+| Offline checks | `npm run typecheck`, ESLint on `src` and the changed diagnostics, and `npm run i18n:check` passed. The translation check covered 2,560 keys. `npm test -- --maxWorkers=2` passed all 1,927 tests across 179 files. |
+| Copy | `node docs/qa/REDESIGN-STARTUP/bundles.mjs combined --words-only` deep-compared both complete dictionaries against the exact setup commit and checked the customer subtrees. Zero differences. The combined bundle check passed all 12 route/language pairs for Home, Shop, Product, Cart, Checkout and Track Order. The active-language marker appeared in the HTML, and staff and opposite-language markers were absent from the HTML and manifest scripts. For the three timed routes it also checked the scripts observed during navigation. |
+| Early input | 24/24 across Chromium and WebKit, both languages, three pages and empty or 20-line carts. Two touchscreen taps in the emulated browser queued with scripts held, then exactly two units added to the intended SKU and overall cart. |
+| Saved product off the current page | 4/4 across both engines and languages. On page one the test followed a size link without JavaScript and verified 12 cards. It seeded a visible line and page-two SKU `EP02-A06`, held the lookup, checked the visible quantity, queued an Add and made an ordinary Add. A slow response and simulated 503 showed neither a false empty state nor a partial total. Catalogue retry restored all four lines and the correct off-page link. Back unlocked scrolling. |
+| Delayed and failed cart body | 4/4 in Chromium, EN and SW, empty and 20 lines. A held download showed the loader. Aborting it showed the full-cart link and the module retry. Retry restored the right row count. Back closed the drawer and released the lock. |
+| Back | 60/60. Home, Shop and Product in both languages and browsers at 320, 390, 844 landscape, 768 and 1440 px. Checks included history traversal, panel swaps, focus return, scroll position, locale changes and cart contents. |
+| Scroll lock | 4/4 across Chromium and WebKit, EN and SW, including wheel, keyboard, drag and Escape. |
+| Approved motion | 16/16 in one run across Chromium and WebKit, EN and SW, at 320, 390, 768 and 1440 px. The suite recorded 4,217 frame samples for the drawers and arrows. The suite checked layer order, horizontal entry and exit, stagger, touch and keyboard operation, target sizes, focus and reduced motion. |
+
+[Browser cases and frame counts](combined-checks.json) · [Module failures](retry-drawer-opens.json) · [Saved-line test](saved-restore.mjs) · [Early taps](early-input.mjs) · [Back, scroll and motion adapter](regressions.mjs)
+
+The route move initially left stale Next-generated types. I regenerated them and ran the final typecheck after the build finished. Two isolated component fixtures now supply the locale hook. The tests still log a React warning about the test link’s `prefetch` prop and a Vite configuration advisory. The archived main build used this worktree’s dependencies. Next reported the nested lockfile and selected the worktree root for tracing. Browser checks ran signed out with local data and test-only network faults. WebKit used the existing loopback HTTP exception for the upgrade directive. No new screenshot audit, authenticated workflow, order creation, hosted database, push or deployment. Port 3402 was stopped after testing.
+
+### Reproducing the comparison
+
+Dot-source `scripts/dev/Use-LocalSupabase.ps1` in the local PowerShell session. Check the loopback URL before building or serving either revision. Use the scripts here with the working directory of the matching build, one server at a time. For a fresh run copy the measurement scripts into an empty directory within this project because `measure.mjs` resumes existing JSONL rows. Resolve each script path from the selected build directory. The commands below use the phase name `main` or `combined`.
+
+- `node drawers.mjs <phase>` and `node drawers.mjs <phase> --repeat` record separate sets. `node drawers.mjs retry` holds and aborts the cart-body script.
+- On combined, run `node early-input.mjs`, `node saved-restore.mjs` and `node regressions.mjs <suite>` with `back`, `scroll` and `motion`.
+- `node measure.mjs <phase> <round>` takes round 0 or 1. Run `node summarize.mjs <phase>` with that build’s manifest, or add `--saved-routes` to recheck the saved data. `node bundles.mjs combined` checks dictionary equality and the combined build’s language markers.
+
+
+The sections below preserve the earlier experiment and its integration notes for comparison.
+
 ## Outcome
 
 Shop used 232 KiB before a saved Add, down 34.1% from 353 KiB. Its median was 6.32 s, 0.58 s sooner than 6.90 s. A 1.5 s gain would require 5.40 s. Home and Product cleared the script target, and their saved Adds improved by 0.96 s and 0.79 s. Checkout reduced script by 24.2%. Shop's median blocking before Add went from 797 to 987 ms.
