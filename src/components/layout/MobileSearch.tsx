@@ -40,7 +40,7 @@ export function MobileSearch({ query, search, categories, choose, close }: {
   if (search.status !== "ready") return (
     <div className="mobile-results">
       <ShelfProgress status={search.status} retry={search.retry} />
-      {!query && <NavCategories links={categories} close={close} />}
+      {!query && <NavCategories links={categories} />}
     </div>
   );
   const families = groupFamilies(query ? searchProducts([...products], query, brandsById, all) : [...products]);
@@ -62,7 +62,7 @@ export function MobileSearch({ query, search, categories, choose, close }: {
           {fill(families.length === 1 ? words.one : words.all, { count: families.length })}
         </button>
       ) : <h2 role="status" className="nav-section break-words">{fill(words.none, { query })}</h2>)}
-      {(!query || !rows.length) && <NavCategories links={categories} close={close} />}
+      {(!query || !rows.length) && <NavCategories links={categories} />}
       {query && !rows.length && <Link href={path("/contact")} onClick={close}
         className="shop-btn mt-4 w-full">{t.nav.contact}</Link>}
       {!query && !!recent.length && <>

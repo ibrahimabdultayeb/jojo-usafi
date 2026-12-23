@@ -92,7 +92,7 @@ export function StaggeredMenu({ mobile, onSearch, onLanguage, open, onClose, cat
             onClick={() => { onClose(); onSearch(); }}>
             <Icon name="search" className="size-5" /><span>{t.header.searchPlaceholder}</span>
           </button>
-          <NavCategories close={onClose} links={orderCategories(links, link => link.key, categoryOrder)
+          <NavCategories links={orderCategories(links, link => link.key, categoryOrder)
             .map(item => ({ ...item, href: path("/shop") + "?" + item.query }))} />
           <div className="nav-destinations">
             <Link data-drawer-item href={path("/shop")} onClick={onClose}>
