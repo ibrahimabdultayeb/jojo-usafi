@@ -38,7 +38,7 @@ Found while checking and fixed (not in the owner's list):
 
 The owner approved a new product card, and it is now built in the site: `src/components/product/FamilyCard.tsx` and `FamilyCard.module.css`, `CardStepper` in `AddToCartControl.tsx` with `CardStepper.module.css`, and `Price.tsx`. The rules are in `brain/DESIGN.md` and `brain/ANIMATIONS.md`, and the pictures are in `docs/qa/REDESIGN-CARD/`. The mockup's card now copies the built one, wherever a card appears: the Shop at every number per row, the Home shelf, "Goes Well With" and "You May Also Need". Top to bottom:
 
-- **The photo is completely clear.** Nothing sits on it. A stock note ("Only 3 left", "Sold Out") or "Best Seller" is a small tag in its own column at the photo's top left, and the pack fills the rest. Narrow cards say "3 left" ("Zipo 3").
+- **The photo is completely clear.** Nothing sits on it. A stock note ("Only 3 left", "Sold Out") or "Best Seller" is a small tag in its own column at the photo's top left, and the pack fills the rest. Narrow cards say "3 left" ("3 tu").
 - **A smaller name:** 13px bold, with the product type in 12px grey under it. On three-per-row phone cards the name is 12px on up to two lines, and the type line is left out.
 - **One row with the size on the left and the price on the right.** "TZS" is tiny (9–10px) and sits right beside the amount (14–16px; 11.5–12px on the narrowest cards). The row keeps room for the family's highest price, so it never shifts when you change size.
 - **The size:**
@@ -481,7 +481,7 @@ New with the quantity adjuster (15 and 16 are settled by the approved card):
 New with the approved card:
 
 19. **The card's small type** (13px names, 9–10px "TZS", 10–12px sizes) comes from the built card and is smaller than the rest of the mockup's type scale. The owner asked for a small name and a tiny "TZS"; the alternative is the scale's 12px for "TZS" and 14px for names, which would make cards taller.
-20. **"Zipo 3"** is the narrow card's Kiswahili stock tag, taken from the site's own dictionary (`storefront-sw.ts`); it joins the wording that needs a reviewer (item 7).
+20. **"3 tu"** is the narrow card's Kiswahili stock tag, taken from the site's own dictionary (`storefront-sw.ts`); it joins the wording that needs a reviewer (item 7).
 
 **Not decided here:**
 - how pack sizes are grouped in the data: the mockup uses the catalogue's own product families;

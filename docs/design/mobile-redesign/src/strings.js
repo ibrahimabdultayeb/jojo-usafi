@@ -120,7 +120,7 @@ const STR = {
     addToCart: "Weka Kikapuni", add: "Weka", addAria: "Weka {name} kikapuni", soldOut: "Imeisha", outOfStock: "Haipatikani", // add new (short form)
     viewCart: "Ona Kikapu", viewCartWithCount: "Ona Kikapu · {items}", // the site's own wording (dictionaries/sw.ts)
     onlyLeft: "Zimebaki {count} tu", inStock: "Inapatikana", inCart: "{count} Kikapuni", chooseSize: "Chagua Ukubwa",
-    leftShort: "Zipo {count}", // the narrow card's stock tag (storefront-sw.ts product.leftShort)
+    leftShort: "{count} tu", // the narrow card's stock tag (storefront-sw.ts product.leftShort)
     quantity: "Idadi", decrease: "Punguza Idadi", increase: "Ongeza Idadi", remove: "Ondoa {name} kikapuni",
     backTo: "Rudi Kwenye {category}", zoomPhoto: "Kuza Picha", closePhoto: "Funga Picha", pinch: "Tumia vidole viwili kukuza", photoOf: "Picha {n} Kati Ya {total}", // new
     promiseDelivery: "Inafikishwa katika maeneo teule ya Dar es Salaam", promisePay: "Lipa ukipokea — lipa inapowasili", promiseGenuine: "Bidhaa halisi, zimefungwa kutoka kiwandani",
