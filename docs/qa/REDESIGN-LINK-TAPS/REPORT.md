@@ -1,5 +1,46 @@
 # WebKit link taps after idle
 
+## Link recovery · 24 December 2026
+
+**Implemented in `64af9c55` after merging `ac233f48`.** Unclaimed storefront clicks now have a fallback. The cause of the original intermittent misses remains open. [Journey section 3](../REDESIGN-JOURNEY/REPORT.md) and the reported HTTPS misses justify keeping the physical iPhone check. All runs here were local. No live visits, orders, submissions or hosted data.
+
+[The listener](../../../src/lib/a11y/link-recovery.ts) shares the early Add script in [StorefrontLayout](../../../src/views/StorefrontLayout.tsx). It adds 1,430 bytes of script text (634 bytes gzipped alone) and uses the existing CSP. It observes clicks at window bubble. It never cancels them. Only a trusted, unclaimed primary, unmodified, same-origin HTTP(S) link without a target or download qualifies. It skips the current address and fragment-only changes.
+
+After 450 ms it rechecks cancellation, visibility and the address. Another click, a history traversal, document departure or a new navigation cancels recovery. The fallback uses an ordinary page load, replacing the temporary history entry only for an open panel at the current address. Next transitions that already prevented the click can take as long as necessary.
+
+### WebKit idle taps on the local production build
+
+| Link | Arrivals | Fallbacks | Full loads | Median / p95 to URL |
+| --- | ---: | ---: | ---: | ---: |
+| Cart → Checkout | 104/104 | 0 | 0 | 344 / 408 ms |
+| Home → category | 104/104 | 0 | 0 | 353 / 613 ms |
+| Menu → Contact | 104/104 | 0 | 0 | 964 / 1,024 ms |
+| Drawer → View Cart | 104/104 | 0 | 0 | 967 / 1,006 ms |
+
+[Idle probe](idle.mjs) · [Trial data and controls](recovery-results.json). Each row includes 26 taps per language and width (EN/SW, 390/820px), after 3, 4.5 or 6 seconds idle. No extra click listener was installed. A test-only counter ran inside the fallback branch. It counted one recovery on each of four forced controls. The first counter prototype broke Next's length-prefixed stream and was discarded. The measured run used a byte-preserving substitution.
+
+### Forced failures and safeguards
+
+[Browser tests](forced.mjs) passed **28/28**. A real tap reached an anchor with the React click prop removed just before delegated dispatch. At window bubble the test temporarily removed the href to block native following without preventing the click. The eight disabled controls stayed put. All 16 enabled combinations (four links, two languages, two engines) made exactly one destination document request. History depth, one Back, panel dismissal, scroll unlock, cart contents and checkout draft passed.
+
+Chromium and WebKit also recovered a Home tile before hydration and let a native Checkout request finish once with the response held for 1.8 seconds. Both browsers reported departure before the response arrived. One exploratory WebKit run reported an RSC access-control error while leaving Cart. The final slow controls let intent prefetch settle before tapping. Three additional WebKit slow controls passed with the intent update removed.
+
+### Cause and remaining risk
+
+Before installing the fallback, 48 WebKit taps with normal prefetch and 48 interleaved taps with LoadingLink's pointer, touch and focus intent updates removed all navigated. Of these, 64 ran without extra event tracing. No naturally failing session was available for a causal comparison. In a session with deliberately dead taps, both intent settings reproduced the signature with recovery off and recovered with it on. The original touch anchor stayed connected through the click. A forced missing handler proves the fallback works for that signature. It cannot identify why the original handler was missed. Prefetch, router and loader behaviour remain unchanged.
+
+Repeat on physical Safari after idle before release. This fallback requires an eligible click to reach window bubble. It deliberately leaves prevented clicks and navigations that have already started alone.
+
+### Regression checks
+
+The [Back suite](../MOBILE-FIX-BACK/check.mjs) passed 30/30 in each browser. Before the test update, all 30 WebKit checks timed out waiting for hidden overflow. The merged lock intentionally keeps the classic scrollbar where hiding it would cross a breakpoint. The suite now requires suspended scroll anchoring and either hidden overflow or the matching scrollbar geometry. It still checks wheel and keyboard movement, history, dismissal and unlock.
+
+Early double Add passed 24/24, drawer and retry checks 12/12, scroll lock 4/4 and hydration/motion 2/2. Typecheck, ESLint on `src`, 2,560 translation keys and 1,984 Vitest tests including [36 recovery cases](../../../src/lib/a11y/link-recovery.test.ts) passed. The final production build passed. Port 3402 was stopped and 3000 was untouched.
+
+To replay against a local production build with local Supabase on 127.0.0.1:54321 and the app on 127.0.0.1:3402, run `node docs/qa/REDESIGN-LINK-TAPS/forced.mjs` and `node docs/qa/REDESIGN-LINK-TAPS/idle.mjs`. The [harness](links.mjs) blocks other origins and removes the HTTPS upgrade directive only for loopback WebKit.
+
+## Earlier investigation · 23 December 2026
+
 **Release question still open.** All 356 delivered idle taps navigated. I could not reproduce [Journey item A](../REDESIGN-JOURNEY/REPORT.md) even on its exact commit. This leaves the onset and cause unresolved. The six earlier misses clustered in two runs, so these clean batches cannot rule out a device or timing problem. No application changes.
 
 ## Three local production builds
