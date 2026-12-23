@@ -40,10 +40,11 @@
   }
   .pdp-track[data-dragging="true"] { transition: none; }
   .pdp-slide { flex: 0 0 100%; min-width: 0; }
-  /* The pack's box leaves a strip at the bottom for the dots and the Zoom label. */
+  /* The pack's box leaves a strip at the bottom for the dots and the Zoom label
+     (the pack fills 90% of this box: 288px of a 340px phone photo, as in the mockup). */
   .pdp-slide > [data-pdp="hero"] {
     position: absolute;
-    inset: -4px 0 28px;
+    inset: -6px 0 26px;
     width: auto;
     height: auto;
     aspect-ratio: auto;
@@ -230,6 +231,7 @@
   /* Description, details and returns fold open. */
   [data-pdp="folds"] { margin-top: 8px; border: 0; border-radius: 0; background: #fff; }
   [data-pdp="folds"] > div { border-color: var(--shop-line); }
+  [data-pdp="folds"] > div:last-child { border-bottom: 1px solid var(--shop-line); }
   [data-pdp="folds"] h2 button {
     min-height: 56px;
     padding-block: 0;
@@ -246,8 +248,29 @@
   .pdp-facts dt { color: var(--shop-muted); }
   .pdp-facts dd { margin: 0; font-weight: 600; color: var(--shop-ink); }
 
-  /* "View all" on the related products rail: readable size. */
-  .pdp-related a[class*="min-h-11"] { font-size: 0.875rem; }
+  /* "Goes Well With": the redesign's 20px section heading and a blue "View All" text link.
+     (The cards themselves stay as they are until the new family card replaces them.) */
+  .pdp-related > div:first-child { margin-bottom: 12px; }
+  .pdp-related > div:first-child > h2 {
+    font-size: var(--shop-text-section);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--shop-ink);
+  }
+  .pdp-related > div:first-child > span[aria-hidden] { visibility: hidden; }
+  .pdp-related a[class*="min-h-11"] {
+    min-width: 44px;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: var(--shop-text-small);
+    font-weight: 600;
+    color: var(--shop-blue);
+  }
+  .pdp-related a[class*="min-h-11"] svg { width: 18px; height: 18px; }
 
   /* Preserve the observed rectangle while the sticky action owns the slot.
      A focused quantity field stays usable when the keyboard resizes the page. */
