@@ -187,6 +187,15 @@ async function check([width, height], locale, reducedMotion) {
       assert.equal(new URL(page.url()).searchParams.get("page"), "2");
 
       await at(tile, height * 0.33);
+      // Isolate the exact-pixel input check. WebKit can move the document
+      // with the grid as the toolbar settles, even with no scripted scroll.
+      // Leave native anchoring in place for every product and panel check.
+      const anchoring = engine === "webkit" ? await page.evaluate(() => {
+        const root = document.documentElement;
+        const previous = root.style.overflowAnchor;
+        root.style.overflowAnchor = "none";
+        return previous;
+      }) : null;
       await page.setViewportSize({ width: height, height: width });
       // Simulate new input inside the settling period. The delayed
       // correction must yield, even when the new target is a different row.
@@ -196,7 +205,26 @@ async function check([width, height], locale, reducedMotion) {
       });
       await pause(500);
       assert.equal(await position(), 550);
+      if (anchoring !== null) await page.evaluate(previous => {
+        document.documentElement.style.overflowAnchor = previous;
+      }, anchoring);
       await turn(false);
+    }
+
+    if (width === 744) {
+      // Turn back as soon as the 24-card slice mounts, before waiting for
+      // placement. The interim row at the old scroll offset belongs to page 2.
+      await page.goto(shop);
+      await turn(false);
+      await at(tile, height * 0.33);
+      const family = await tile.getAttribute("data-family");
+      await page.setViewportSize({ width: height, height: width });
+      await page.waitForFunction(() =>
+        document.querySelector("[data-shop-grid]:not([inert] *)")?.childElementCount === 24);
+      await turn(false);
+      assert.equal(new URL(page.url()).searchParams.get("page"), null);
+      assert.equal(await tile.getAttribute("data-family"), family);
+      await visible(tile, "Shop item across a quick page-size change");
     }
 
     await page.goto(home + (locale === "sw" ? "" : "/"), { timeout: 30000 });

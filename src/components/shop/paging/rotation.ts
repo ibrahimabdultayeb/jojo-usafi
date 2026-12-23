@@ -16,6 +16,9 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
     const defaultSize = root.dataset.default;
     const cards = () => Array.from(root.querySelectorAll<HTMLElement>("[data-shop-grid]:not([inert] *) > [data-family]"));
     function read() {
+      // A second turn can land between the incoming grid's mount and its
+      // first placement. Keep the original family until placement or input.
+      if (anchor.current) return anchor.current;
       if (!scrollY) return null;
       const items = cards();
       const mid = innerHeight / 2;
