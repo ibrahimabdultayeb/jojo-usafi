@@ -1,12 +1,27 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { placeOrderAction, trackOrderAction } from "./actions";
 import { placeOrder, quoteCart } from "./checkout";
-import { emptyCheckoutState, emptyTrackState } from "./state";
+import { emptyCheckoutState, emptyTrackState, orderItemName } from "./state";
 
+import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { getPublicSupabase } from "@/lib/supabase/public";
 import { getDictionary } from "@/lib/i18n";
 
 vi.mock("server-only", () => ({}));
+vi.mock("@/lib/supabase/admin", () => ({ getServiceRoleSupabase: vi.fn() }));
+
+function mockOrderLabels() {
+  const query = {
+    from: vi.fn().mockReturnThis(), select: vi.fn().mockReturnThis(),
+    eq: vi.fn().mockReturnThis(), abortSignal: vi.fn().mockReturnThis(),
+    single: vi.fn().mockResolvedValue({ error: null, data: { order_items: [
+      { sku: "OTHER", brand_name: "Other", variant_label: null },
+      { sku: "EP01-A02", brand_name: "Saved brand", variant_label: "Lemon" },
+    ] } }),
+  };
+  vi.mocked(getServiceRoleSupabase).mockReturnValue(query as never);
+  return query;
+}
 vi.mock("@/lib/supabase/public", () => ({ getPublicSupabase: vi.fn() }));
 vi.mock("./checkout", async (loadOriginal) => ({
   ...await loadOriginal<typeof import("./checkout")>(),
@@ -79,6 +94,7 @@ describe("guest checkout validation", () => {
   );
 
   it.each([false, true])("returns the saved confirmation with replayed=%s", async replayed => {
+    const labels = mockOrderLabels();
     vi.mocked(quoteCart).mockRejectedValue(new Error("current stock cannot be quoted"));
     vi.mocked(placeOrder).mockResolvedValue({ ok: true, order: {
       order_id: "550e8400-e29b-41d4-a716-446655440001", order_number: "JU-000123",
@@ -94,8 +110,9 @@ describe("guest checkout validation", () => {
       attemptKey: "550e8400-e29b-41d4-a716-446655440000",
       placed: { orderId: "550e8400-e29b-41d4-a716-446655440001", orderNumber: "JU-000123", zoneName: "Saved fixture zone",
         address: "Saved fixture address", totalTzs: 14000,
-        items: [{ name: "Saved fixture name", lineTotal: 10000 }] },
+        items: [{ name: "Saved fixture name", brandName: "Saved brand", variant: "Lemon", lineTotal: 10000 }] },
     });
+    expect(labels.eq).toHaveBeenCalledWith("order_number", "JU-000123");
     expect(placeOrder).toHaveBeenCalledWith([{ sku: "EP01-A02", quantity: 1 }],
       expect.objectContaining({ fullName: "Checkout Test" }), "550e8400-e29b-41d4-a716-446655440000");
     expect(quoteCart).not.toHaveBeenCalled();
@@ -143,7 +160,27 @@ describe("tracking recovery", () => {
     vi.mocked(getPublicSupabase).mockReturnValue({ rpc } as never);
     const result = await trackOrderAction(emptyTrackState, trackingForm("sw"));
     expect(result).toEqual({ error: getDictionary("sw").track.notFound, order: null });
+    expect(getServiceRoleSupabase).not.toHaveBeenCalled();
     expect(rpc).toHaveBeenCalledWith("jojo_track_order", { p_order_number: "JU-TEST", p_phone_e164: "+255712345678" });
+  });
+  it("matches the verified order's saved labels by SKU, independent of row order", async () => {
+    const labels = mockOrderLabels();
+    const data = { order_number: "JU-TEST", items: [{ sku: "EP01-A02", product_name: "Detergent" }] };
+    const rpc = vi.fn().mockResolvedValue({ data, error: null });
+    vi.mocked(getPublicSupabase).mockReturnValue({ rpc } as never);
+    const { order } = await trackOrderAction(emptyTrackState, trackingForm());
+    expect(labels.eq).toHaveBeenCalledWith("order_number", data.order_number);
+    expect(order?.items).toHaveLength(1);
+    const item = order!.items[0];
+    expect(orderItemName(item.product_name, item)).toBe("Saved brand Detergent Lemon");
+
+    // An unavailable supplemental read cannot erase a verified order.
+    labels.single.mockRejectedValueOnce(new Error("Unavailable"));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      expect(await trackOrderAction(emptyTrackState, trackingForm())).toEqual({ order: data, error: null });
+      expect(warn).toHaveBeenCalledOnce();
+    } finally { warn.mockRestore(); }
   });
   it("validates the phone in the selected language before a lookup", async () => {
     const form = trackingForm("sw");

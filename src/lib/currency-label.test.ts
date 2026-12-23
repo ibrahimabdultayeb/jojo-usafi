@@ -21,6 +21,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 import { site } from "@/lib/site";
+import { orderItemName } from "@/lib/commerce/state";
 import { formatAmount, formatPrice } from "@/lib/format";
 import { CURRENCY_LABEL, formatTsh } from "@/lib/admin/format";
 import { CURRENCY_CODE } from "@/lib/domain/money";
@@ -230,6 +231,7 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
 
 const orderReceived = (locale: Locale) => loadSource("src/components/checkout/OrderReceived.tsx", {
   react: { ...React, useLayoutEffect: () => undefined },
+  "@/lib/commerce/state": { orderItemName },
   "@/components/ui/AnimatedList": {
     AnimatedList: ({ as, className, children }: { as?: string; className?: string; children?: React.ReactNode }) =>
       React.createElement(as ?? "div", { className }, children),
@@ -279,11 +281,14 @@ describe.each(LOCALES)("rendered storefront money (%s)", locale => {
         orderNumber: "JU-TEST-0001", subtotalTzs: 162_500, deliveryFeeTzs: 4_000, totalTzs: 166_500,
         zoneName: "Sinza", address: "Fixture street", paymentPreference: "cash_on_delivery",
         items: [
-          { sku: "EP01-A02", name: "Multix", packSize: "5LT", quantity: 1, lineTotal: 34_000 },
+          { sku: "EP01-A02", brandName: "Multix", name: "Multipurpose Detergent", variant: "Lemon Fresh", packSize: "5LT", quantity: 1, lineTotal: 34_000 },
           { sku: "EP05-A03", name: "Ozone", packSize: "1500ML", quantity: 1, lineTotal: 128_500 },
         ],
       },
     }));
+    expect(visibleText(html)).toContain("Multix Multipurpose Detergent Lemon Fresh");
+    const share = fill(getDictionary(locale).confirmation.shareMessage, { order: "JU-TEST-0001" });
+    expect(html).toContain("https://wa.me/?text=" + encodeURIComponent(share));
     expectTzsOnly(html, [34_000, 128_500, 162_500, 4_000, 166_500]);
   });
 });

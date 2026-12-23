@@ -29,6 +29,15 @@ describe("same-tab order receipt", () => {
     expect(readReceipt(tab)).toBeNull();
   });
 
+  it("keeps the saved brand and variant on refresh while accepting older receipts", () => {
+    const tab = session();
+    const item = { ...receipt.order.items[0], brandName: "Saved brand", variant: "Lemon" };
+    saveReceipt(tab, { ...receipt, order: { ...receipt.order, items: [item] } });
+    expect(readReceipt(tab)?.order.items).toEqual([item]);
+    saveReceipt(tab, receipt);
+    expect(readReceipt(tab)).toEqual(receipt);
+  });
+
   it("only auto-checks the order linked from this tab's receipt", () => {
     const tab = session();
     saveReceipt(tab, receipt);

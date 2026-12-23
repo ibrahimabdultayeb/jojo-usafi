@@ -106,8 +106,11 @@ export const confirmationSchema = z.object({
   orderNumber: z.string().min(1), totalTzs: z.number().int().nonnegative(),
   subtotalTzs: z.number().int().nonnegative(), deliveryFeeTzs: z.number().int().nonnegative(),
   zoneName: z.string(), address: z.string(), paymentPreference: z.string(),
-  items: z.array(z.object({sku:z.string(),name:z.string(),packSize:z.string().nullable(),
-    quantity:z.number().int().positive(),lineTotal:z.number().int().nonnegative()})),
+  items: z.array(z.object({
+    sku: z.string(), name: z.string(), packSize: z.string().nullable(),
+    brandName: z.string().nullish(), variant: z.string().nullish(),
+    quantity: z.number().int().positive(), lineTotal: z.number().int().nonnegative(),
+  })),
 });
 export function normalizeOutcome(value: CheckoutState, attempt: CheckoutAttempt): CheckoutState {
   const uncertain: CheckoutState = { ...emptyCheckoutState, attemptKey: attempt.key, code: "CHECKOUT_UNCERTAIN", error: "Uncertain" };
