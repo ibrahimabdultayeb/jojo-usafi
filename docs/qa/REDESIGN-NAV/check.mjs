@@ -181,6 +181,19 @@ async function routeCheck(p,width,height,lang,route) {
     assert.ok(await header.locator(".showroom-header-row").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     assert.ok(await header.locator(".nav-search-trigger").evaluate(el=>el.offsetHeight>=44));
   }
+  if (route==="cart") {
+    const rows=p.locator(".cart-lines .cart-line");
+    await rows.nth(2).waitFor();
+    assert.equal(await rows.count(),3);
+    for (const row of await rows.all()) {
+      const photo=await row.locator(".cart-photo").boundingBox();
+      for (const selector of [".cart-name",".cart-unit",".cart-quantity",".cart-amount"]) {
+        const box=await row.locator(selector).boundingBox();
+        assert.ok(box.x>=photo.x+photo.width-1 || box.y>=photo.y+photo.height-1,
+          "Cart photo overlaps "+selector);
+      }
+    }
+  }
   const bar=await bars(p,phone,route);
   await p.screenshot({path:dir+[p.context().browser().browserType().name(),lang,width,route].join("-")+".png"});
   const positions=new Set([bar]);
@@ -217,8 +230,11 @@ async function detailCheck(p,width,height,lang) {
   assert.deepEqual(labels.slice(-3),["/shop","/track-order","/contact"]);
   const tiles=nav.locator('.nav-categories li a[data-category-tile][data-size=compact]');
   assert.equal(await tiles.count(),6);
-  assert.equal((await tiles.first().boundingBox()).y,(await tiles.nth(1).boundingBox()).y);
-  assert.ok((await tiles.nth(2).boundingBox()).y>(await tiles.first().boundingBox()).y);
+  // Read the grid in one frame. The drawer can still be moving between
+  // separate browser calls, even when two tiles share the same row.
+  const tops=await tiles.evaluateAll(els=>els.map(el=>el.getBoundingClientRect().top));
+  assert.equal(tops[0],tops[1]);
+  assert.ok(tops[2]>tops[0]);
   await nav.locator("[data-choose-language]").click();
   const current=p.locator('[data-language-switch=chooser] [aria-pressed=true]');
   await current.waitFor();

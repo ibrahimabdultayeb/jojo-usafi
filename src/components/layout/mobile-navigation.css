@@ -92,8 +92,8 @@
   }
   .quick-product { border-bottom: 1px solid var(--shop-line); }
   .quick-product > a { flex: 1; min-width: 0; padding-block: 6px; color: var(--shop-muted); }
-  .nav-photo > div, .cart-photo > div { height: 100%; }
-  .nav-photo img, .cart-photo img { padding: 0; transform: scale(1.2); }
+  .nav-photo > div, .cart-pack > .cart-photo > div { height: 100%; }
+  .nav-photo img, .cart-pack > .cart-photo img { padding: 0; transform: scale(1.2); }
   .quick-product strong { color: var(--shop-ink); font-weight: 600; }
   .jojo-storefront .nav-price {
     font: 800 var(--shop-text-body)/1.2 Archivo, sans-serif;
