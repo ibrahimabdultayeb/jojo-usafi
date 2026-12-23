@@ -52,13 +52,13 @@ for (const size of sizes) {
         const scope = overlay || document.body;
         const offscreen = [];
         for (const el of scope.querySelectorAll("*")) {
-          if (!visible(el) || inScroller(el) || el.closest(".hero-canvas")) continue;
+          if (!visible(el) || inScroller(el) || el.closest(".hero-canvas, .mclip")) continue; // decorative layers clipped by their tile
           const r = el.getBoundingClientRect();
           if (r.right > vw + 0.5 || r.left < -0.5) offscreen.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${Math.round(r.left)}..${Math.round(r.right)}`);
         }
         const clipped = [];
         for (const el of scope.querySelectorAll("b, span, p, h1, h2, h3, a, button, label")) {
-          if (!visible(el) || inScroller(el)) continue;
+          if (!visible(el) || inScroller(el) || !el.textContent.trim() || el.closest(".mclip")) continue;
           const cs = getComputedStyle(el);
           if (cs.textOverflow === "ellipsis" || el.closest(".pc-name, .note, .srow, .mini .nm, .pbar, .abar, .hsearch")) continue;
           if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== "visible") clipped.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${el.textContent.trim().slice(0, 30)}"`);

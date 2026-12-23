@@ -248,6 +248,7 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 @media (min-width: 1000px) { .tile { min-height: 132px; } }
 /* The need's line pattern: right-hand side, faded at its edges, behind the words. Lines keep a
    steady 1.4px at any tile size. */
+.mclip { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .motif { pointer-events: none; }
 .motif * { vector-effect: non-scaling-stroke; }
 .tile .motif { position: absolute; z-index: -1; top: 50%; right: -20%; width: 88%; aspect-ratio: 1; height: auto; transform: translateY(-50%); color: var(--accent); opacity: .36; stroke-width: 1.4;
@@ -274,7 +275,9 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .need h3 { margin-top: 10px; font: 800 20px/1.2 var(--display); }
 .need p { margin-top: 4px; color: #c9d6ea; font-size: 14px; }
 .need .cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--ink); font: 600 14px/1 var(--sans); }
+.need { isolation: isolate; }
 .need .pic { position: relative; display: block; margin: auto 0 -10px -12%; width: 112%; }
+.need .pic .mclip { inset: -30% 0 -10%; overflow: visible; }
 .need .pic img { position: relative; width: 100%; max-width: none; }
 /* As on the desktop (need-carousel.css): the pattern behind the products, faded at its edges. */
 .need .pic .motif { position: absolute; left: 71%; top: 50%; width: 74%; aspect-ratio: 1; height: auto; transform: translate(-50%, -50%); color: var(--accent); opacity: .34; stroke-width: 1.5; -webkit-mask-image: radial-gradient(closest-side, #000 62%, #0000 100%); mask-image: radial-gradient(closest-side, #000 62%, #0000 100%); }
@@ -293,7 +296,8 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .logos .k { display: block; margin: 0 var(--pad) 12px; color: var(--muted); font: 600 14px/1.3 var(--sans); text-align: center; }
 .loop { display: flex; width: max-content; gap: 36px; align-items: center; animation: loop 42s linear infinite; }
 .loop:hover, .loop:active { animation-play-state: paused; }
-.loop img { height: 36px; width: auto; }
+.loop > a { flex: none; } /* never squeeze the logos (the reduced-motion row scrolls instead) */
+.loop img { height: 36px; width: auto; max-width: none; }
 @keyframes loop { to { transform: translateX(-50%); } }
 
 /* ---------- Surfex & steps ---------- */
@@ -959,7 +963,8 @@ if (document.documentElement.classList.contains("app")) {
     vehicle: `<g transform="translate(430 372)"><circle r="176"/><circle r="160"/>${Array.from({ length: 30 }, (_, i) => `<path transform="rotate(${i * 12})" d="M0-162V-174"/>`).join("")}<circle r="108"/><circle r="26" fill="currentColor" fill-opacity=".14"/>${Array.from({ length: 5 }, (_, i) => `<path transform="rotate(${i * 72 + 18})" d="M-9-40Q0-44 9-40L20-84Q21-90 15-91A92 92 0 0 0-15-91Q-21-90-20-84Z" fill="currentColor" fill-opacity=".14"/>`).join("")}</g>`
       + `<path d="M24 300H196"/><path d="M64 344H220"/><path d="M8 388H204"/><path d="M76 432H218"/><circle cx="96" cy="214" r="12"/><circle cx="128" cy="246" r="6"/>` + glint(150, 158, 28) + glint(214, 110, 12) + glint(604, 140, 16),
   };
-  const motif = k => `<svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">${MOTIF[k] || ""}</svg>`;
+  // The clip layer keeps the enlarged drawing from adding any overflow to its tile or card.
+  const motif = k => `<span class="mclip" aria-hidden="true"><svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">${MOTIF[k] || ""}</svg></span>`;
 
   /* Category tiles: no product photo; the need's line pattern behind. Number, ArrowSwap and the
      name each have their own grid cell. */

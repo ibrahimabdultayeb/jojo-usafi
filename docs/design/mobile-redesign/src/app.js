@@ -152,7 +152,8 @@
     vehicle: `<g transform="translate(430 372)"><circle r="176"/><circle r="160"/>${Array.from({ length: 30 }, (_, i) => `<path transform="rotate(${i * 12})" d="M0-162V-174"/>`).join("")}<circle r="108"/><circle r="26" fill="currentColor" fill-opacity=".14"/>${Array.from({ length: 5 }, (_, i) => `<path transform="rotate(${i * 72 + 18})" d="M-9-40Q0-44 9-40L20-84Q21-90 15-91A92 92 0 0 0-15-91Q-21-90-20-84Z" fill="currentColor" fill-opacity=".14"/>`).join("")}</g>`
       + `<path d="M24 300H196"/><path d="M64 344H220"/><path d="M8 388H204"/><path d="M76 432H218"/><circle cx="96" cy="214" r="12"/><circle cx="128" cy="246" r="6"/>` + glint(150, 158, 28) + glint(214, 110, 12) + glint(604, 140, 16),
   };
-  const motif = k => `<svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">${MOTIF[k] || ""}</svg>`;
+  // The clip layer keeps the enlarged drawing from adding any overflow to its tile or card.
+  const motif = k => `<span class="mclip" aria-hidden="true"><svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">${MOTIF[k] || ""}</svg></span>`;
 
   /* Category tiles: no product photo; the need's line pattern behind. Number, ArrowSwap and the
      name each have their own grid cell. */
