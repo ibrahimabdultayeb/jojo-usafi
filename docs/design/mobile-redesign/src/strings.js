@@ -42,6 +42,7 @@ const STR = {
     addToCart: "Add To Cart", add: "Add", addAria: "Add {name} to cart", soldOut: "Sold Out", outOfStock: "Out Of Stock",
     viewCart: "View Cart", viewCartWithCount: "View Cart · {items}", // the site's own wording (dictionaries/en.ts)
     onlyLeft: "Only {count} left", inStock: "In Stock", inCart: "{count} In Cart", chooseSize: "Choose A Size",
+    leftShort: "{count} left", // the narrow card's stock tag (storefront-en.ts product.leftShort)
     quantity: "Quantity", decrease: "Decrease Quantity", increase: "Increase Quantity", remove: "Remove {name} from cart",
     backTo: "Back To {category}", zoomPhoto: "Zoom Photo", closePhoto: "Close Photo", pinch: "Pinch to zoom", photoOf: "Photo {n} Of {total}", // pinch, photoOf new
     promiseDelivery: "Delivered across selected Dar es Salaam areas", promisePay: "Lipa ukipokea — pay when it arrives", promiseGenuine: "Genuine stock, sealed from the manufacturer",
@@ -119,6 +120,7 @@ const STR = {
     addToCart: "Weka Kikapuni", add: "Weka", addAria: "Weka {name} kikapuni", soldOut: "Imeisha", outOfStock: "Haipatikani", // add new (short form)
     viewCart: "Ona Kikapu", viewCartWithCount: "Ona Kikapu · {items}", // the site's own wording (dictionaries/sw.ts)
     onlyLeft: "Zimebaki {count} tu", inStock: "Inapatikana", inCart: "{count} Kikapuni", chooseSize: "Chagua Ukubwa",
+    leftShort: "Zipo {count}", // the narrow card's stock tag (storefront-sw.ts product.leftShort)
     quantity: "Idadi", decrease: "Punguza Idadi", increase: "Ongeza Idadi", remove: "Ondoa {name} kikapuni",
     backTo: "Rudi Kwenye {category}", zoomPhoto: "Kuza Picha", closePhoto: "Funga Picha", pinch: "Tumia vidole viwili kukuza", photoOf: "Picha {n} Kati Ya {total}", // new
     promiseDelivery: "Inafikishwa katika maeneo teule ya Dar es Salaam", promisePay: "Lipa ukipokea — lipa inapowasili", promiseGenuine: "Bidhaa halisi, zimefungwa kutoka kiwandani",

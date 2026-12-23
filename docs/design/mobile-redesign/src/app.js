@@ -122,54 +122,102 @@
     return ["", ""];
   }
 
-  /* The quantity pill = the site's card control (src/components/product/AddToCartControl.tsx,
-     CardStepper). One element that is never re-rendered: a round plus that grows sideways into
-     [ − quantity + ] (leftwards, its right edge stays put) and shrinks back at zero. syncQty()
-     patches it in place. The bin replaces − at quantity 1. The hidden half is inert, as on the site.
-     .qslot holds its place in a row at its open width, so opening never moves anything. */
+  /* The quantity bar = the site's card control (CardStepper in src/components/product/AddToCartControl.tsx
+     and CardStepper.module.css; brain/ANIMATIONS.md "Add to cart on a product card"). One bar that stays
+     mounted and never changes size or place: a 34px painted bar inside a 44px target. Closed, it is Jojo
+     blue with the plus in its centre, and all of it adds. On the first add it morphs in place: the plus
+     glides to the right end (300ms, cubic-bezier(.34,1.45,.64,1)) as the blue eases to the light tint
+     (300ms), and after 100ms the bin and the count come in from the left (200ms). Above one, minus
+     replaces the bin. At zero the bin and count fade (100ms) and slide back (160ms) while the plus
+     returns to the centre and the blue fills in again. The plus keeps every point right of the bin,
+     the count included, so repeated taps keep adding. syncQty() patches it in place; only the bar being
+     used animates (data-motion): other copies of the same size, saved quantities and reduced motion
+     change without a transition. Cards use it full width as their last row; search, Surfex and the
+     Version B stand use a 120px bar, as the site does. */
   const qsLabel = (q, name) => q === 1 ? t("remove", { name }) : `${t("decrease")} · ${name}`;
   function qs(sku) {
-    const { f, s } = bySku.get(sku), q = qtyOf(sku), open = q > 0, name = `${full(f)} ${s.size}`;
-    return `<div class="qslot"><div class="qs" data-qs="${sku}" data-open="${open}" ${s.inStock ? "" : "data-out"}>
-      <button class="qs-add" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} ${open ? "inert" : ""} aria-label="${esc(t("addAria", { name }))}">${I("plus")}</button>
-      <div class="qs-in" ${open ? "" : "inert"}><span class="qs-n" data-n aria-hidden="true">${q || 1}</span><span class="vh" data-nv>${t("inCart", { count: q })}</span>
-        <button class="qs-dec" data-act="dec" data-sku="${sku}" data-icon="${(q || 1) === 1 ? "trash" : "minus"}" aria-label="${esc(qsLabel(q || 1, name))}">${I((q || 1) === 1 ? "trash" : "minus", "ic-q")}</button>
-        <button class="qs-inc" data-act="add" data-sku="${sku}" ${q >= s.available ? "disabled" : ""} aria-label="${esc(`${t("increase")} · ${name}`)}">${I("plus", "ic-q")}</button></div></div></div>`;
+    const { f, s } = bySku.get(sku), q = qtyOf(sku), open = q > 0, name = `${full(f)} ${s.size}`, ic = (q || 1) === 1 ? "trash" : "minus";
+    return `<div class="qs" data-qs="${sku}" data-open="${open}">
+      <div class="qs-in"${open ? "" : " inert"}><button class="qs-dec" type="button" data-act="dec" data-sku="${sku}" data-icon="${ic}" aria-label="${esc(qsLabel(q || 1, name))}">${I(ic, "ic-q")}</button><span class="qs-n" data-n aria-hidden="true">${q || 1}</span></div>
+      <button class="qs-add" type="button" data-act="add" data-sku="${sku}"${!s.inStock || q >= s.available ? " disabled" : ""} aria-label="${esc(open ? `${t("increase")} · ${name}` : t("addAria", { name }))}"><span class="qs-pi">${I("plus", "ic-p")}</span></button>
+      <span class="vh" data-nv>${t("inCart", { count: q })}</span></div>`;
   }
-  function syncQty(sku) {
+  function syncQty(sku, src) {
     const { f, s } = bySku.get(sku), q = qtyOf(sku), open = q > 0, name = `${full(f)} ${s.size}`;
     document.querySelectorAll(`.qs[data-qs="${sku}"]`).forEach(el => {
-      const add = el.querySelector(".qs-add"), inner = el.querySelector(".qs-in"), dec = el.querySelector(".qs-dec"), inc = el.querySelector(".qs-inc");
+      const add = el.querySelector(".qs-add"), inner = el.querySelector(".qs-in"), dec = el.querySelector(".qs-dec");
       const had = el.contains(document.activeElement), was = el.dataset.open === "true";
-      // Closing keeps the last number and the bin while it fades out, like the site.
+      if (open !== was) { if (el === src && !S.reduce) el.dataset.motion = ""; else delete el.dataset.motion; }
+      // Closing keeps the last number and the bin while they fade out, as the site does.
       if (open) {
         el.querySelector("[data-n]").textContent = q;
-        if (dec.dataset.icon !== (q === 1 ? "trash" : "minus")) { dec.dataset.icon = q === 1 ? "trash" : "minus"; dec.innerHTML = I(dec.dataset.icon, "ic-q"); }
+        const ic = q === 1 ? "trash" : "minus";
+        if (dec.dataset.icon !== ic) { dec.dataset.icon = ic; dec.innerHTML = I(ic, "ic-q"); }
         dec.setAttribute("aria-label", qsLabel(q, name));
-        inc.disabled = q >= s.available;
       }
+      add.disabled = !s.inStock || q >= s.available;
+      add.setAttribute("aria-label", open ? `${t("increase")} · ${name}` : t("addAria", { name }));
       el.querySelector("[data-nv]").textContent = t("inCart", { count: q });
-      el.dataset.open = open; add.inert = open; inner.inert = !open;
-      // Focus follows the control: opening moves it to −, closing back to the plus.
-      if (had && open !== was) (open ? dec : add).focus({ preventScroll: true });
+      el.dataset.open = open; inner.inert = !open;
+      // The plus stays where it is; closing takes the bin away, so its focus goes back to the plus.
+      if (had && was && !open) add.focus({ preventScroll: true });
     });
   }
 
-  /* One card per product. Sizes inside; choosing one changes the photo, price, stock note and what Add adds. */
+  /* One card per product = FamilyCard (src/components/product/FamilyCard.tsx and FamilyCard.module.css,
+     approved and built 23 Dec; brain/DESIGN.md). Nothing covers the photo: a stock or best-seller tag
+     takes its own column at the photo's top left and the pack sits in the rest. Below it: the name
+     (small), then one row with the size on the left and the price on the right (a tiny TZS beside the
+     amount), then the full-width quantity bar as the last row. Two short sizes show as chips when they
+     fit; otherwise one size button opens Glide Select (fitCards()). A single size is plain text.
+     Choosing a size changes the photo, the price, the tag and what the bar adds. */
+  let cardSeq = 0;
   function card(f, o = {}) {
     const sku = selSku(f), s = bySku.get(sku).s, p = parts(f), [nc, nt] = noteFor(s, false);
-    const tag = o.badge && f.bestSeller ? `<span class="tag tag-best">${t("bestSeller")}</span>` : "";
-    const chips = f.sizes.length > 1
-      ? f.sizes.map(z => `<button class="chip ${z.inStock ? "" : "out"}" data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-pressed="${z.sku === sku}" aria-label="${z.size}${z.inStock ? "" : " · " + t("soldOut")}"><span>${z.size}</span></button>`).join("")
-      : `<span class="chip one"><span>${s.size}</span></span>`;
-    return `<article class="pc" data-card="${f.id}">
-      <a class="pc-photo" href="#/p/${f.id}?s=${sku}" aria-label="${esc(full(f))}, ${s.size}">${tag}<img src="${s.image}" alt="" loading="lazy" style="aspect-ratio:${s.ratio}"></a>
+    const name = `${full(f)} ${s.size}`, href = `#/p/${f.id}?s=${sku}`, nid = `pcn${++cardSeq}`;
+    const best = o.badge && f.bestSeller && !nt;
+    // A narrow card says "3 left" instead of "Only 3 left" (CSS picks one).
+    const tag = nc === "low" ? `<span class="tl">${nt}</span><span class="ts">${t("leftShort", { count: s.available })}</span>` : best ? t("bestSeller") : nt;
+    const pair = f.sizes.length === 2 && f.sizes.every(z => z.size.length <= 5);
+    const choose = `${t("chooseSize")} · ${p.main}`;
+    const chips = pair ? `<div class="sizes" role="group" aria-label="${esc(choose)}">${f.sizes.map(z => `<button class="chip${z.inStock ? "" : " out"}" type="button" data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-pressed="${z.sku === sku}" aria-label="${z.size}${z.inStock ? "" : " · " + t("soldOut")}"><span>${z.size}</span></button>`).join("")}</div>` : "";
+    const size = f.sizes.length > 1 ? chips + sizePicker(f, sku, choose) : `<span class="pc-one">${s.size}</span>`;
+    // A hidden copy of the family's highest price holds the amount's width, so the row never
+    // changes between sizes (and the chips-or-button choice stays the same while choosing).
+    const top = Math.max(...f.sizes.map(z => z.price));
+    const desc = nt ? ` aria-describedby="${nid}"` : "";
+    return `<article class="pc" data-card="${f.id}" data-sku="${sku}"${o.badge ? " data-bs" : ""}>
+      <a class="pc-photo" href="${href}" tabindex="-1" aria-hidden="true"><span class="pc-tag" id="${nid}" data-note="${best ? "best" : nc}">${tag}</span><span class="pc-frame"><img src="${s.image}" alt="" loading="lazy"></span></a>
       <div class="pc-body">
-        <a class="pc-name" href="#/p/${f.id}?s=${sku}"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span><i class="psz">${s.size}</i></a>
-        <div class="sizes" role="group" aria-label="${t("chooseSize")}">${chips}</div>
-        <div class="buy"><div class="pr">${P(s.price)}<span class="note ${nc}">${nt}</span></div>${qs(sku)}</div>
+        <a class="pc-name" href="${href}" aria-label="${esc(name)}"${desc}><b${p.main.length >= 23 ? " data-long" : ""}>${esc(p.main)}</b><span${p.main === f.brandName ? " data-essential" : ""}>${esc(p.sub)}</span></a>
+        <div class="pc-det"${pair ? " data-pair" : ""}>${size}<span class="pc-amt" aria-live="polite" aria-atomic="true"><span class="price pc-w" aria-hidden="true"><span class="cur">${CUR}</span>${fmt(top)}</span>${P(s.price)}</span></div>
+        ${qs(sku).replace('class="qs-add"', `class="qs-add"${desc}`)}
       </div></article>`;
   }
+  /* The card's size button: a Glide Select of the family's sizes (a sold-out size carries a tag). */
+  function sizePicker(f, sku, label) {
+    const key = `sz-${f.id}`, opts = f.sizes.map(z => ({ v: z.sku, text: z.size, tag: z.inStock ? "" : t("soldOut") }));
+    GSEL[key] = { opts, value: sku, label, mw: 186, onPick: v => { S.sel[f.id] = v; updateCards(f.id); } };
+    const cur = opts.find(o => o.v === sku) || opts[0], swap = S.gsSwap === key;
+    if (swap) S.gsSwap = null;
+    return `<span class="gsel gsel-sz"><button class="gsel-t" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(label)} · ${esc(cur.text)}${cur.tag ? " · " + esc(cur.tag) : ""}" data-act="gsel" data-key="${key}">
+      <span class="gsel-w">${opts.map(o => `<span class="gsel-r" aria-hidden="true">${esc(o.text)}</span>`).join("")}<span class="gsel-l"${swap ? " data-swap" : ""}>${esc(cur.text)}</span></span>${I("chevronDown", "gsel-c")}</button></span>`;
+  }
+  /* Chips or the size button (FamilyCard): two short sizes show as chips when both fit beside the
+     family's widest price with 4px to spare; otherwise the card shows one size button. Measured on
+     every card as it appears and whenever its width changes (a new number per row, a turned
+     tablet), before the frame is drawn. */
+  function fitCards(scope = document) {
+    const dets = scope.matches?.(".pc-det[data-pair]") ? [scope] : [...scope.querySelectorAll(".pc-det[data-pair]")];
+    for (const det of dets) {
+      const w = det.clientWidth; if (!w) continue;
+      const fit = det.querySelector(".sizes").scrollWidth + 4 + det.querySelector(".pc-amt").offsetWidth <= w ? "chips" : "pick";
+      if (det.dataset.fit !== fit) det.dataset.fit = fit;
+    }
+  }
+  const fitObs = new ResizeObserver(es => { for (const e of es) { if (e.target.isConnected) fitCards(e.target); else fitObs.unobserve(e.target); } });
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) (n.matches(".pc-det[data-pair]") ? [n] : n.querySelectorAll(".pc-det[data-pair]")).forEach(d => { fitCards(d); fitObs.observe(d); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.fonts?.ready.then(() => fitCards());
 
   function rail(fams, o = {}) {
     return `<ul class="rail" data-rail data-drag aria-label="${esc(o.label || "")}">${fams.map(f => `<li>${card(f, o)}</li>`).join("")}</ul>${o.bar ? `<div class="sbar" data-sbar aria-hidden="true"><i></i></div>` : ""}`;
@@ -496,7 +544,7 @@
     const sel = cfg.opts.findIndex(o => o.v === cfg.value), id = `gsl-${trigger.dataset.key}`;
     const menu = document.createElement("div");
     menu.className = "gsel-menu"; menu.dataset.state = "open";
-    menu.innerHTML = `<div class="gsel-list" role="listbox" id="${id}" aria-label="${esc(cfg.label)}"><span class="gsel-pill" aria-hidden="true"></span>${cfg.opts.map((o, i) => `<div class="gsel-o" role="option" id="${id}-${i}" data-act="gpick" data-i="${i}" aria-selected="${i === sel}"><span class="gsel-n">${esc(o.text)}</span>${I("check", `gsel-k${i === sel ? "" : " off"}`)}</div>`).join("")}</div>`;
+    menu.innerHTML = `<div class="gsel-list" role="listbox" id="${id}" aria-label="${esc(cfg.label)}"><span class="gsel-pill" aria-hidden="true"></span>${cfg.opts.map((o, i) => `<div class="gsel-o" role="option" id="${id}-${i}" data-act="gpick" data-i="${i}" aria-selected="${i === sel}"><span class="gsel-n">${esc(o.text)}</span>${o.tag ? `<span class="gsel-tag">${esc(o.tag)}</span>` : ""}${I("check", `gsel-k${i === sel ? "" : " off"}`)}</div>`).join("")}</div>`;
     document.body.append(menu);
     // Keep focus on the trigger (the list is driven by aria-activedescendant).
     menu.addEventListener("mousedown", e => e.preventDefault());
@@ -518,7 +566,7 @@
       if (br.top < vh / 2) ceiling = Math.max(ceiling, br.bottom); else floor = Math.min(floor, br.top);
     });
     const below = floor - r.bottom - 14, above = r.top - ceiling - 14;
-    const width = Math.min(Math.max(r.width, 176), vw - 24);
+    const width = Math.min(Math.max(r.width, gs.cfg.mw || 176), vw - 24);
     menu.style.width = width + "px";
     const desired = Math.min(320, list.scrollHeight + 8);
     const onTop = below < desired && above > below;
@@ -1132,12 +1180,16 @@
   function updateCards(fid) {
     const f = byId.get(fid);
     document.querySelectorAll(`[data-card="${fid}"]`).forEach(el => {
-      const badgeOn = !!el.querySelector(".tag-best");
-      const tmp = document.createElement("div"); tmp.innerHTML = card(f, { badge: badgeOn });
+      // Focus stays on the same control in the new card (the size button, a chip, the bar).
+      const a = el.contains(document.activeElement) ? document.activeElement : null;
+      const keep = !a ? null : a.matches(".gsel-t") ? ".gsel-t" : a.matches(".chip") ? `.chip[data-sku="${a.dataset.sku}"]` : a.matches(".qs-add, .qs-dec, .pc-name") ? `.${a.className.split(" ")[0]}` : null;
+      const tmp = document.createElement("div"); tmp.innerHTML = card(f, { badge: el.hasAttribute("data-bs") });
       const fresh = tmp.firstElementChild; el.replaceWith(fresh);
+      fitCards(fresh);
       // FamilyCard: the price slides up into place (200ms) and the new photo fades in (160ms).
-      fresh.querySelector(".pr .price")?.classList.add("swap");
-      fresh.querySelector(".pc-photo img")?.classList.add("fadein");
+      fresh.querySelector(".pc-amt > .price:not(.pc-w)")?.classList.add("swap");
+      fresh.querySelector(".pc-frame img")?.classList.add("fadein");
+      if (keep) fresh.querySelector(keep)?.focus({ preventScroll: true });
     });
   }
   function updateBadges(pop) {
@@ -1248,9 +1300,9 @@
       case "painc": { const sku = el.closest("[data-sku]").dataset.sku, { s } = bySku.get(sku), q = qtyOf(sku); if (q) { if (q < s.available) addToCart(sku); } else S.pdpQty = Math.min(s.available, 20, (S.pdpQty || 1) + 1); pdpSync(); syncQty(sku); break; }
       case "padec": { const sku = el.closest("[data-sku]").dataset.sku, l = S.cart.find(x => x.sku === sku); if (l) { l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); announce(t("inCart", { count: l.qty })); pdpSync(); syncQty(sku); if (!qtyOf(sku)) el.closest("[data-addrow]")?.querySelector(".pa-btn")?.focus({ preventScroll: true }); } else { S.pdpQty = Math.max(1, (S.pdpQty || 1) - 1); pdpSync(); } break; }
       case "paadd": { const sku = el.closest("[data-sku]").dataset.sku; if (qtyOf(sku)) { openOv("cart", el); break; } addToCart(sku, S.pdpQty || 1); S.pdpQty = 1; pdpSync(); syncQty(sku); break; }
-      // The quantity pill: patched in place (never re-rendered), so its width can animate.
-      case "add": addToCart(d.sku); syncQty(d.sku); break;
-      case "dec": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); syncQty(d.sku); announce(t("inCart", { count: l.qty })); break; }
+      // The quantity bar: patched in place (never re-rendered); only the bar being used animates.
+      case "add": addToCart(d.sku); syncQty(d.sku, el.closest(".qs")); break;
+      case "dec": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); syncQty(d.sku, el.closest(".qs")); announce(t("inCart", { count: l.qty })); break; }
       case "addq": { addToCart(d.sku, S.pdpQty || 1); S.pdpQty = 1; refreshPdp(); break; }
       case "pq": { const s = bySku.get(selSku(byId.get(S.route.id))).s; S.pdpQty = Math.max(1, Math.min(s.available, (S.pdpQty || 1) + +d.d)); refreshPdp(); break; }
       case "qty": {

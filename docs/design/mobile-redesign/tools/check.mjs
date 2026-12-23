@@ -109,31 +109,26 @@ for (const size of sizes) {
         for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
           const [a, ra] = rects[i], [b, rb] = rects[j];
           if (a.contains(b) || b.contains(a)) continue;
-          // A card's quantity pill may sit on its own photo by design (cd405bdb, owner 23 Dec); it
-          // must be the thing a tap there reaches, which is checked below.
-          if (a.closest(".pc") === b.closest(".pc") && [a, b].some(e => e.matches(".pc-photo")) && [a, b].some(e => e.matches(".pc .qs button"))) continue;
           // Page content scrolling under a fixed or sticky bar is normal: the bar is on top.
           if (!!a.closest(CHROME) !== !!b.closest(CHROME)) continue;
           const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
           if (x > 2 && y > 2) overlaps.push(`${a.className || a.tagName} × ${b.className || b.tagName} (${Math.round(x)}x${Math.round(y)})`);
         }
-        // Text running under a control: prices and stock notes vs the button in the same row.
-        // A quantity pill in a row counts at its open width (its slot), and must leave the text 12px
+        // Text running under a control: prices and stock notes vs the button in the same row. A
+        // 120px quantity bar in a row (search, Surfex, the Version B stand) must leave the text 12px
         // clear: "in the price row if both fit clearly" (owner, 23 Dec).
         for (const row of scope.querySelectorAll(".buy, .srow, .lrow, .line .ctl, .abar, .pbar, .mini .row, .ordno")) {
           if (!visible(row)) continue;
-          const slot = [...row.querySelectorAll(":scope > .qslot")].find(s => getComputedStyle(s).display !== "contents");
+          const slot = [...row.querySelectorAll(":scope > .qs")].find(visible);
           const btn = slot || row.querySelector("button, a.btn"); if (!btn) continue;
-          // The pill's real open extent (.qs-in), in case it ever outgrows its slot.
-          const sr = btn.getBoundingClientRect(), or = slot?.querySelector(".qs-in")?.getBoundingClientRect() || sr;
-          const b = { left: Math.min(sr.left, or.left), right: Math.max(sr.right, or.right), top: Math.min(sr.top, or.top), bottom: Math.max(sr.bottom, or.bottom) }, gap = slot ? 12 : 0;
+          const b = btn.getBoundingClientRect(), gap = slot ? 12 : 0;
           for (const tx of row.querySelectorAll(".price, .note, .tx b, .tx span")) {
             if (btn.contains(tx) || !visible(tx) || tx.closest(".qs")) continue;
             // The text itself (a price fills its column's width); an ellipsis box is its own edge.
             let r = tx.getBoundingClientRect();
             if (getComputedStyle(tx).textOverflow !== "ellipsis") { const rg = document.createRange(); rg.selectNodeContents(tx); r = rg.getBoundingClientRect(); }
             const x = Math.min(r.right + gap, b.right) - Math.max(r.left, b.left), y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
-            if (x > 1 && y > 1) overlaps.push(slot ? `text "${tx.textContent.trim().slice(0, 16)}" ${Math.round(b.left - r.right)}px from the open quantity pill (12px needed)` : `text "${tx.textContent.trim().slice(0, 16)}" under ${btn.className || btn.tagName} (${Math.round(x)}x${Math.round(y)})`);
+            if (x > 1 && y > 1) overlaps.push(slot ? `text "${tx.textContent.trim().slice(0, 16)}" ${Math.round(b.left - r.right)}px from the quantity bar (12px needed)` : `text "${tx.textContent.trim().slice(0, 16)}" under ${btn.className || btn.tagName} (${Math.round(x)}x${Math.round(y)})`);
           }
         }
         // Centring (from tools/check-centres.mjs, every screen): in every button that shows only a
@@ -146,7 +141,9 @@ for (const size of sizes) {
         for (const el of scope.querySelectorAll("button, a.ibtn, a.btn, a.pg-step, .dock a")) {
           // List rows are laid out left to right on purpose (sidebar, menu list, radios, folds), as
           // is a dropdown's label beside its chevron.
-          if (el.matches(".side button, .mlist > *, .radio, .opt, .check, .acc > button, .lchoice, .hsearch, .srow *, .scrim, .dscrim, .gsel-t")) continue;
+          // An open quantity bar's plus sits at the right end of a wider button on purpose: the rest
+          // of the button, the count included, keeps adding (CardStepper).
+          if (el.matches(".side button, .mlist > *, .radio, .opt, .check, .acc > button, .lchoice, .hsearch, .srow > a, .scrim, .dscrim, .gsel-t, .qs[data-open=true] > .qs-add")) continue;
           // Every rendered button on the page counts, above or below the fold (centring does not
           // depend on scrolling); only those cut off sideways in a swipe row are skipped.
           const r0 = el.getBoundingClientRect(), cs0 = getComputedStyle(el);
@@ -179,15 +176,15 @@ for (const size of sizes) {
             if (x > -2 && y > 0) overlaps.push(`range text touches ${c.tagName.toLowerCase()}.${c.className || c.dataset.act} (${Math.round(x)}px)`);
           }
         }
-        // Product rows: across each row of a grid, every card's name, size and price start at the
-        // same height (within 1px), whatever the length of the names.
-        for (const grid of scope.querySelectorAll(".grid[data-grid]")) {
+        // Product rows: across each row of a grid (and each shelf), every card's name, size, price and
+        // quantity bar start at the same height (within 1px), whatever the length of the names.
+        for (const grid of scope.querySelectorAll(".grid[data-grid], .rail")) {
           const rows = new Map();
-          for (const pc of grid.querySelectorAll(":scope > .pc")) { const top = Math.round(pc.getBoundingClientRect().top); rows.set(top, [...(rows.get(top) || []), pc]); }
+          for (const pc of grid.querySelectorAll(":scope > .pc, :scope > li > .pc")) { const top = Math.round(pc.getBoundingClientRect().top); rows.set(top, [...(rows.get(top) || []), pc]); }
           for (const cards of rows.values()) {
             if (cards.length < 2 || !cards[0].getBoundingClientRect().height) continue; // every row, above or below the fold
-            const part = (pc, sel) => { const el = [...pc.querySelectorAll(sel)].find(e => getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height); return el ? el.getBoundingClientRect().top : null; };
-            for (const [name, sel] of [["name", ".pc-name b"], ["size", ".pc-name .psz, .pc .sizes"], ["price", ".pc .price"]]) {
+            const part = (pc, sel) => { const el = [...pc.querySelectorAll(sel)].find(e => { const cs = getComputedStyle(e); return cs.display !== "none" && cs.visibility !== "hidden" && e.getBoundingClientRect().height; }); return el ? el.getBoundingClientRect().top : null; };
+            for (const [name, sel] of [["name", ".pc-name b"], ["size", ".pc-det > .sizes, .pc-det > .gsel, .pc-det > .pc-one"], ["price", ".pc-amt > .price:not(.pc-w)"], ["quantity bar", ".pc-body > .qs"]]) {
               const tops = cards.map(pc => part(pc, sel)).filter(v => v !== null);
               if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 1) overlaps.push(`row of ${cards.length} (${cards.map(c => c.dataset.card).join(",")}): ${name} out of line by ${(Math.max(...tops) - Math.min(...tops)).toFixed(1)}px`);
             }
@@ -206,38 +203,51 @@ for (const size of sizes) {
           const tr = tile.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(tile.querySelector(".lbl"));
           if ([...rg.getClientRects()].some(l => l.right > tr.right - 8 || l.left < tr.left + 8 || l.bottom > tr.bottom - 8)) clipped.push(`tile "${tile.textContent.trim()}" name not inside its padding`);
         }
-        // Product cards: names, sizes, prices, notes and the quantity pill (closed, and at its open
-        // width: .qs-in) stay whole inside their card.
+        // Product cards = FamilyCard (owner, 23 Dec; brain/DESIGN.md). On every card, above or below
+        // the fold:
+        //  - the name, size, price, tag and bar stay whole inside the card, and no text is cut;
+        //  - nothing covers the photo: nothing of the card's body lies over it, the tag keeps to its
+        //    own column beside (or above) the pack, and a tap on the pack reaches the photo;
+        //  - the size and the price share one row, size left and price right, at least 4px apart;
+        //  - chips show only when they fit (they never swipe); the size button's label is never cut;
+        //  - the quantity bar is the last row, spans the card's inner width and is 44px tall.
+        const shown = el => { if (!el) return false; const cs = getComputedStyle(el); return cs.display !== "none" && cs.visibility !== "hidden" && el.getBoundingClientRect().width > 0; };
+        const hit2 = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > .5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > .5;
         for (const pc of scope.querySelectorAll(".pc")) {
-          if (!visible(pc)) continue; const cr = pc.getBoundingClientRect();
-          for (const el of pc.querySelectorAll(".pc-name b, .pc-name span, .pc-name .psz, .price, .note, .chip > span, .qs, .qs-in")) {
-            if (getComputedStyle(el).display === "none") continue; const r = el.getBoundingClientRect(); if (!r.width) continue;
-            if (el.closest(".sizes") && el.closest(".sizes").scrollWidth > el.closest(".sizes").clientWidth) continue; // size chips may swipe
-            // Text is clipped when it is wider than its box (the pill clips its own contents on purpose).
-            const textCut = !el.matches(".qs, .qs-in") && el.scrollWidth > el.clientWidth + 1;
-            if (r.left < cr.left - .5 || r.right > cr.right + .5 || textCut) clipped.push(`card ${pc.dataset.card}: ${el.className || el.tagName} "${el.textContent.trim().slice(0, 20)}" not whole`);
+          if (!pc.getBoundingClientRect().height) continue;
+          const cr = pc.getBoundingClientRect(), id = pc.dataset.card;
+          for (const el of pc.querySelectorAll(".pc-name b, .pc-name span, .pc-amt > .price, .chip > span, .gsel-t, .pc-one, .pc-tag, .qs")) {
+            if (!shown(el)) continue; const r = el.getBoundingClientRect();
+            // (A compact card's type line may end in an ellipsis, as on the site; the link keeps the full name.)
+            const textCut = !el.matches(".qs, .gsel-t, .pc-name b") && getComputedStyle(el).textOverflow !== "ellipsis" && el.scrollWidth > el.clientWidth + 1;
+            if (r.left < cr.left - .5 || r.right > cr.right + .5 || r.top < cr.top - .5 || r.bottom > cr.bottom + .5 || textCut) clipped.push(`card ${id}: ${el.className || el.tagName} "${el.textContent.trim().slice(0, 20)}" not whole`);
           }
-          const q = pc.querySelector(".qs"), photoEl = pc.querySelector(".pc-photo"), photo = photoEl?.getBoundingClientRect();
-          if (!q || !photo) continue;
-          // On the photo (phones at 2 or 3 per row, shelves, narrow cards): open, the pill stays on
-          // the photo and never covers the name, size or price.
-          if (getComputedStyle(q).position === "absolute") {
-            const o = q.querySelector(".qs-in").getBoundingClientRect();
-            if (o.left < photo.left - .5 || o.right > photo.right + .5 || o.top < photo.top - .5 || o.bottom > photo.bottom + .5) clipped.push(`card ${pc.dataset.card}: the open quantity pill leaves the photo`);
-            for (const el of pc.querySelectorAll(".pc-name b, .pc-name span, .pc-name .psz, .sizes, .price, .note")) {
-              if (getComputedStyle(el).display === "none") continue; const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
-              if (Math.min(r.right, o.right) - Math.max(r.left, o.left) > 0 && Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) > 0) overlaps.push(`card ${pc.dataset.card}: the open quantity pill covers ${el.className || el.tagName}`);
-            }
+          const photoEl = pc.querySelector(".pc-photo"), photo = photoEl.getBoundingClientRect(), frame = pc.querySelector(".pc-frame").getBoundingClientRect(), tag = pc.querySelector(".pc-tag");
+          for (const el of pc.querySelectorAll(".pc-body *")) if (shown(el) && hit2(el.getBoundingClientRect(), photo)) { overlaps.push(`card ${id}: ${el.className || el.tagName} lies over the photo`); break; }
+          if (shown(tag) && hit2(tag.getBoundingClientRect(), frame)) overlaps.push(`card ${id}: the tag "${tag.textContent.trim()}" lies over the pack`);
+          const fx = frame.left + frame.width / 2, fy = frame.top + frame.height / 2, sc = pc.closest(".rail")?.getBoundingClientRect() || { left: 0, right: vw };
+          if (fy > 0 && fy < vh && fx > Math.max(0, sc.left) && fx < Math.min(vw, sc.right)) {
+            const h = document.elementFromPoint(fx, fy);
+            if (h && !photoEl.contains(h) && !h.closest(CHROME) && !h.closest(".ov, .gsel-menu")) overlaps.push(`card ${id}: something covers the photo (${h.className || h.tagName})`);
           }
-          // A pill placed on the photo must be what a tap on it reaches.
-          const plus = q.querySelector(q.dataset.open === "true" ? ".qs-inc" : ".qs-add"), pr = plus.getBoundingClientRect();
-          const onPhoto = pr.width && pr.top < photo.bottom && pr.bottom > photo.top && pr.left < photo.right && pr.right > photo.left;
-          // Only where it is on screen: a shelf card swiped out of view cannot be tapped.
-          const sc = pc.closest(".rail")?.getBoundingClientRect() || { left: 0, right: vw };
-          if (onPhoto && pr.top >= 0 && pr.bottom <= vh && pr.left >= Math.max(0, sc.left) && pr.right <= Math.min(vw, sc.right)) {
-            const hit = document.elementFromPoint(pr.left + pr.width / 2, pr.top + pr.height / 2);
-            // The fixed bars may pass over a card while scrolling; that is not the photo covering it.
-            if (!hit || (!q.contains(hit) && !hit.closest(CHROME))) clipped.push(`card ${pc.dataset.card}: the quantity pill on the photo is covered`);
+          const det = pc.querySelector(".pc-det"), sizeEl = [...det.querySelectorAll(":scope > .sizes, :scope > .gsel, :scope > .pc-one")].find(shown), amt = det.querySelector(".pc-amt > .price:not(.pc-w)");
+          if (!sizeEl) clipped.push(`card ${id}: no size shown`);
+          else {
+            const rg = document.createRange(); rg.selectNodeContents(amt); const a = rg.getBoundingClientRect();
+            let s = sizeEl.getBoundingClientRect();
+            if (sizeEl.matches(".pc-one")) { const r2 = document.createRange(); r2.selectNodeContents(sizeEl); s = r2.getBoundingClientRect(); }
+            if (sizeEl.matches(".sizes")) { const last = [...sizeEl.querySelectorAll(".chip > span")].at(-1).getBoundingClientRect(); s = { ...s.toJSON(), right: last.right }; if (sizeEl.scrollWidth > sizeEl.clientWidth + 1) clipped.push(`card ${id}: the size chips do not fit (they would swipe)`); }
+            if (a.left - s.right < 3.5) overlaps.push(`card ${id}: price ${(a.left - s.right).toFixed(1)}px from the size (4px needed)`);
+            if (a.top < s.top - .5 || a.bottom > s.bottom + .5) overlaps.push(`card ${id}: size and price not on one row`);
+            const lab = sizeEl.querySelector(".gsel-l"), chev = sizeEl.querySelector(".gsel-c");
+            if (lab) { const r3 = document.createRange(); r3.selectNodeContents(lab); const l = r3.getBoundingClientRect(), c = chev.getBoundingClientRect(), t0 = sizeEl.getBoundingClientRect(); if (l.left < t0.left - .5 || l.right > c.left + .5 || lab.scrollWidth > lab.clientWidth + .5) clipped.push(`card ${id}: the size button's label "${lab.textContent}" is cut or under its chevron`); }
+          }
+          const body = pc.querySelector(".pc-body"), bar = body.lastElementChild;
+          if (!bar?.matches(".qs")) clipped.push(`card ${id}: the quantity bar is not the last row`);
+          else {
+            const br = bar.getBoundingClientRect(), bc = body.getBoundingClientRect(), bs = getComputedStyle(body), L = bc.left + parseFloat(bs.paddingLeft), R = bc.right - parseFloat(bs.paddingRight);
+            if (Math.abs(br.left - L) > .5 || Math.abs(br.right - R) > .5 || Math.abs(br.height - 44) > .5) clipped.push(`card ${id}: the bar is not the full inner width (${Math.round(br.left - L)}, ${Math.round(R - br.right)}) or not 44px (${br.height})`);
+            if (br.top < det.getBoundingClientRect().bottom - .5) overlaps.push(`card ${id}: the bar runs into the size and price row`);
           }
         }
         // Hero: the copy keeps 8px clear of every bottle, price tag, the arch and the ribbed panel.
@@ -276,7 +286,7 @@ for (const size of sizes) {
         const bars = [...document.querySelectorAll(".hdr, .dock, .stb, .pbar.show, .abar, .catnav, .prog")].filter(visible).map(el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { c: el.className.split(" ")[0], top: Math.round(r.top), h: Math.round(Math.min(r.bottom, vh) - Math.max(r.top, 0)), pos: cs.position }; });
         let firstBuy = null;
         const dockTop = document.querySelector(".dock") && visible(document.querySelector(".dock")) ? document.querySelector(".dock").getBoundingClientRect().top : vh;
-        const buy = [...document.querySelectorAll(".pc .buy, .stand-strip .mini .row")].find(visible);
+        const buy = [...document.querySelectorAll(".pc .qs, .stand-strip .mini .row")].find(visible);
         if (buy) { const r = buy.getBoundingClientRect(); firstBuy = { bottom: Math.round(r.bottom), dockTop: Math.round(dockTop), clear: r.bottom <= dockTop }; }
         return { overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth, offscreen: offscreen.slice(0, 6), clipped: clipped.slice(0, 6), small: small.slice(0, 8), overlaps: overlaps.slice(0, 6), offCentre: [...new Set(offCentre)].slice(0, 12), fontset, bars, firstBuy, pageH: document.documentElement.scrollHeight };
       }, centreTol);

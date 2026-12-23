@@ -187,10 +187,10 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .stand-strip .sk { display: block; grid-column: 1 / -1; color: var(--muted); font: 600 14px/1.2 var(--sans); }
 .mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; container-type: inline-size; }
 .mini .nm { font: 600 14px/19px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* Phones: the price, then the quantity pill on its own line, opening to the item's width (91-127px).
-   Wider (tablets and laptops): price and pill share one row. */
+/* Phones: the price, then the quantity bar on its own line at the item's width (91-120px).
+   Wider (tablets and laptops): price and the 120px bar share one row. */
 .mini .row { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
-.mini .qslot { --qo: min(120px, 100cqw); align-self: flex-end; }
+.mini .qs { width: min(120px, 100%); align-self: flex-end; }
 @container (min-width: 220px) { .mini .row { flex-direction: row; align-items: center; justify-content: space-between; } }
 
 /* ---------- Product card (one card per product, sizes inside) ---------- */
@@ -199,57 +199,117 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .grid.d3 { gap: 8px; }
 @media (min-width: 600px) { .grid, .grid.d3 { gap: 16px; } }
 @media (min-width: 1280px) { .grid, .grid.d3 { gap: 20px; } }
-/* Each card sizes itself from its own width (container units), so every density is designed. */
-.pc { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--card); border-radius: 16px; box-shadow: 0 1px 2px rgb(10 27 61 / 6%), 0 2px 12px rgb(10 27 61 / 5%); overflow: hidden; container-type: inline-size; }
-.rail > li > .pc { height: 100%; }
-.pc-photo { position: relative; display: flex; align-items: flex-end; justify-content: center; height: clamp(112px, 80cqw, 240px); padding: 8px 8px 2px; background: #fff; }
-.pc-photo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; transition: opacity var(--fast); }
-.pc-photo .tag { position: absolute; top: 8px; left: 8px; max-width: calc(100% - 16px); }
-.pc-body { display: flex; flex-direction: column; flex: 1; padding: 8px 10px 8px; border-top: 1px solid #f0f3f8; }
-@media (min-width: 600px) { .pc-body { padding: 10px 12px 12px; } }
-.pc-name { display: block; min-height: 44px; padding-block: 3px; }
-/* Names wrap rather than being cut off; sizes, price and Add sit at the bottom so rows still line up. */
-.pc-name b, .pc-name span, .pc-name .psz { display: block; font-size: 14px; line-height: 19px; overflow-wrap: anywhere; }
-.pc-name b { font-weight: 600; color: var(--ink); }
-.pc-name span { color: var(--muted); }
-.pc-name .psz { display: none; font-style: normal; color: var(--muted); }
-.pc .sizes { margin-top: auto; padding-top: 2px; }
-/* Every card keeps the stock-note line, empty or not, so a note ("Only 3 left") never lifts
-   its price above the prices beside it. */
-.pc .buy .note:empty { display: block; height: 1.2em; }
-/* Three per row on a phone (screens up to 444px, cards about 90-127px): its own compact layout.
-   Name in full, the chosen size as a line (the other sizes are on the product page), the price,
-   and a round plus on the photo's corner (cd405bdb).
-   Each card spans four rows of the grid and lays its photo, name, size and price on them
-   (subgrid), so a three-line name moves its whole row: names, sizes and prices stay in line.
-   Subgrid is switched off inside a size container, so here the grid is the size container
-   instead of each card, and a card's width (--cw) is a third of the grid less its two gaps. */
-@media (max-width: 444px) {
-  .grid.d3 { container-type: inline-size; row-gap: 0; }
-  .grid.d3 > .pc { --cw: calc((100cqw - 16px) / 3); container-type: normal; overflow: clip; grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 8px; }
-  .grid.d3 > .pc > .pc-body { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; padding: 6px 7px 8px; }
-  .grid.d3 .pc-name { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; min-height: 0; padding-block: 2px; }
-  .grid.d3 .pc-photo { height: calc(var(--cw) * .92); padding: 8px 8px 6px; }
-  .grid.d3 .pc-photo .tag { top: 4px; left: 4px; max-width: calc(100% - 8px); height: auto; min-height: 20px; padding: 2px 6px; white-space: normal; line-height: 1.2; }
-  .grid.d3 .pc-name b { min-height: 38px; }
-  .grid.d3 .pc-name span { display: none; }
-  .grid.d3 .pc-name .psz { display: block; }
-  .grid.d3 .pc .sizes { display: none; }
-  /* The quantity pill sits on the photo's corner (36px visible, 44px to tap: --qi), where the
-     Lead's round plus was; open, it spans the card less 4px each side. The price is one line. */
-  .grid.d3 .pc .buy { display: block; min-height: 0; margin-top: auto; }
-  .grid.d3 .pc .buy .pr { min-height: 0; }
-  .grid.d3 .pc .pr .price { font-size: 14px; white-space: nowrap; }
-  .grid.d3 .pc .note, .grid.d3 .pc .note:empty { display: block; height: auto; min-height: 16px; font-size: 12px; line-height: 16px; white-space: nowrap; }
-  .grid.d3 .pc .buy .qslot { display: contents; }
-  .grid.d3 .pc .qs { --qi: 4px; --qo: calc(var(--cw) - 8px); position: absolute; z-index: 2; top: calc(var(--cw) * .92 - 44px); right: 0; }
-  .grid.d3 .pc .qs-add .ic { width: 20px; height: 20px; }
+/* = FamilyCard (src/components/product/FamilyCard.tsx + FamilyCard.module.css, approved and built
+   23 Dec; brain/DESIGN.md: nothing covers the photo, the quantity bar spans the card below the price,
+   size and price share one row, the name is small, TZS is tiny and close to the amount, cards are as
+   short as possible). The card keeps the built card's own small type: the name 13px (12px on narrow
+   cards), sizes 10-12px, amounts 11.5-16px with a 9-10px TZS. Each card sizes itself from its own
+   width (container units), so every density is designed; in a row of cards the photo, name, the
+   size-and-price row and the bar line up because every card in the row is as tall as the row. */
+.pc { position: relative; display: flex; flex-direction: column; height: 100%; min-width: 0; background: var(--card); border-radius: 16px; box-shadow: 0 2px 10px rgb(10 27 61 / 7%); color: var(--ink); container-type: inline-size; font: 400 13px/15px var(--sans); }
+.pc :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: -2px; border-radius: 8px; }
+/* The photo: a tag (stock, Sold Out or Best Seller) in its own column at the top left; the pack in
+   the rest, never under anything. */
+.pc-photo { flex: none; display: flex; height: clamp(98px, 62.5cqw, 184px); border-radius: inherit; overflow: hidden; background: #fff; }
+.pc-tag { flex: none; align-self: flex-start; max-width: max(46px, 42%); margin: 7px 0 0 6px; padding: 3px 5px; border-radius: 8px; background: var(--tint); color: #184fb0; text-align: center; font: 600 10px/12px var(--sans); overflow-wrap: anywhere; pointer-events: none; }
+.pc-tag:empty { display: none; }
+.pc-tag[data-note="low"] { background: var(--amber-bg); color: var(--amber); }
+.pc-tag[data-note="out"] { background: var(--page); color: var(--muted); }
+.pc-tag .ts { display: none; }
+.pc-frame { position: relative; flex: 1; min-width: 0; min-height: 0; }
+.pc-frame img { position: absolute; inset: 5%; width: 90%; height: 90%; max-width: none; object-fit: contain; transition: opacity var(--fast); }
+.pc-body { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 2px 7px 4px; }
+.pc-name { position: relative; display: block; margin-bottom: auto; overflow-wrap: anywhere; letter-spacing: -.01em; }
+/* The name keeps a 44px tall tap area; it reaches up over the photo, which opens the same page. */
+.pc-name::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: max(100%, 44px); }
+.pc-name b { display: block; font-weight: 700; }
+.pc-name span { display: block; font-size: 12px; color: var(--muted); }
+@media (hover: hover) { .pc-name:hover b { color: #184fb0; } }
+/* One row: the size on the left, the price on the right. */
+.pc-det { --ps: 14px; --pcur: 9px; position: relative; display: flex; height: 46px; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: -.025em; white-space: nowrap; }
+.pc-amt { display: inline-grid; margin-left: auto; line-height: 44px; }
+.pc-amt > .price { grid-area: 1 / 1; justify-self: end; font-size: var(--ps); line-height: 44px; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.pc-amt .cur { margin-right: 1px; font-size: var(--pcur); letter-spacing: 0; }
+.pc-amt > .pc-w { visibility: hidden; }
+.pc-one { font-size: 12px; line-height: 44px; }
+/* Size chips: 44px to tap, 26px painted. */
+.pc .sizes { display: flex; align-items: center; gap: 0; margin: 0; overflow-x: auto; scrollbar-width: none; }
+.pc .chip { flex: 0 0 auto; display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 1px; }
+.pc .chip > span { display: block; width: auto; min-width: 100%; height: 26px; padding: 0 2px; border: 0; border-radius: 8px; background: var(--page); color: var(--muted); font: inherit; line-height: 26px; text-align: center; transition: background-color 160ms, color 160ms, box-shadow 160ms; }
+.pc .chip[aria-pressed="true"] > span { background: var(--tint); color: #184fb0; box-shadow: inset 0 0 0 1px var(--blue); }
+.pc .chip.out > span { text-decoration: line-through; outline: 1px dashed currentColor; outline-offset: -1px; }
+.pc .chip.out[aria-pressed="true"] > span { background: var(--tint); color: #184fb0; }
+/* When the chips do not fit (fitCards()), the one size button shows instead; the chips stay
+   measurable but out of sight and out of reach. */
+.pc-det[data-fit="pick"] .sizes { position: absolute; top: 0; left: 0; width: max-content; visibility: hidden; pointer-events: none; }
+.pc-det[data-pair]:not([data-fit="pick"]) .gsel { display: none; }
+/* The size button = Glide Select with the built card's trigger: the label and a small chevron on a
+   26px tint, 44px to tap; the menu is 186px wide and tags a sold-out size. */
+.pc-det .gsel-sz { flex: none; min-width: 44px; }
+.gsel-sz .gsel-t { position: relative; display: block; height: 44px; padding: 0 20px 0 6px; border-radius: 0; background: transparent; box-shadow: none; color: #184fb0; font: inherit; line-height: 44px; }
+.gsel-sz .gsel-t::before { content: ""; position: absolute; inset: 9px 0; border-radius: 8px; background: var(--tint); box-shadow: inset 0 0 0 1px #c7d9f7; transition: background-color 100ms ease; }
+.gsel-sz .gsel-t > * { position: relative; }
+.gsel-sz .gsel-t[aria-expanded="true"], .gsel-sz .gsel-t:hover { background: transparent; }
+.gsel-sz .gsel-t[aria-expanded="true"]::before { background: var(--tint-2); }
+@media (hover: hover) and (pointer: fine) { .gsel-sz .gsel-t:hover::before { background: var(--tint-2); } }
+.gsel-sz .gsel-w { display: grid; overflow: visible; }
+.gsel-sz .gsel-w > * { line-height: inherit; text-align: center; }
+.gsel-sz .gsel-c { position: absolute; top: 50%; right: 6px; width: 12px; height: 12px; margin-top: -6px; color: inherit; }
+.gsel-tag { flex: none; padding: 3px 5px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--muted); font: 600 12px/1.2 var(--sans); }
+/* The full-width quantity bar is the card's last row. */
+.pc .qs { flex: none; width: 100%; }
+
+@container (min-width: 210px) {
+  .pc-det { --ps: 16px; --pcur: 10px; font-size: 12px; }
+  .pc .chip > span { padding-inline: 6px; }
+  :is(.rail, .grid:not(.d1)) .pc-name { line-height: 17px; }
+  .pc-body { padding: 4px 12px 6px; }
 }
-/* One per row on a phone: a list row, photo beside the details. */
-.grid.d1 .pc { flex-direction: row; }
-.grid.d1 .pc-photo { flex: none; width: 112px; height: auto; min-height: 164px; align-items: center; padding: 10px 6px; }
-.grid.d1 .pc-photo img { height: 140px; }
-.grid.d1 .pc-body { min-width: 0; border-top: 0; border-left: 1px solid #f0f3f8; padding: 10px 12px; }
+/* One per row: a list row, the photo beside the details. */
+.grid.d1 > .pc { flex-direction: row; }
+.grid.d1 .pc-photo { flex-direction: column; width: min(31%, 136px); height: auto; }
+.grid.d1 .pc-tag { max-width: calc(100% - 8px); }
+.grid.d1 .pc-body { padding: 9px 10px 4px 2px; }
+.grid.d1 .pc-det { --ps: 15px; font-size: 11px; }
+@container (width < 210px) {
+  .pc-name b[data-long] { font: 700 12px/15px Arial, sans-serif; letter-spacing: -.03em; }
+}
+@container (width < 170px) {
+  .pc-body { padding-inline: 6px; }
+  .pc-tag { margin: 4px 0 0 3px; padding-inline: 3px; }
+}
+/* Three per row on a phone (cards about 96-127px): a short photo, the name on two lines, the size
+   button beside the price, the bar below. */
+@container (width < 140px) {
+  .pc-tag[data-note="low"] .tl { display: none; }
+  .pc-tag[data-note="low"] .ts { display: inline; }
+  .pc-photo { height: 59px; }
+  .pc-body { padding: 1px 4px 2px; }
+  .pc-name { height: 28px; font-size: 12px; line-height: 14px; text-wrap: balance; }
+  .pc-name b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .pc-name span:not([data-essential]) { display: none; }
+  .pc-name span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-det { --ps: 12px; gap: 2px; font-size: 10px; letter-spacing: -.03em; }
+  .gsel-sz .gsel-t { padding: 0 10px 0 1px; }
+  .gsel-sz .gsel-c { right: 0; width: 10px; height: 10px; margin-top: -5px; }
+  .pc-one { font-size: 10px; }
+}
+@container (width < 124px) {
+  .pc-det { --pcur: 9px; }
+  .gsel-sz .gsel-t { padding-left: 0; }
+  .gsel-sz .gsel-w > * { font-family: Arial, sans-serif; letter-spacing: -.045em; }
+}
+@container (width < 116px) {
+  .pc-amt > .price { transform-origin: right; transform: scaleX(.93); margin-left: -3px; }
+}
+@container (width < 109px) {
+  .pc-body { padding-inline: 3px; }
+  .pc-amt > .price { transform: scaleX(.84); margin-left: -8px; }
+  .pc-det { --ps: 11.5px; letter-spacing: -.04em; }
+  .gsel-sz .gsel-t { padding-right: 9px; }
+  .gsel-sz .gsel-c { width: 9px; height: 9px; margin-top: -4.5px; }
+}
+html.reduce .pc .chip > span, html.reduce .gsel-sz .gsel-t::before { transition: none; }
 .sizes { display: flex; gap: 6px; margin-top: 2px; overflow-x: auto; scrollbar-width: none; }
 .sizes::-webkit-scrollbar { display: none; }
 .chip { flex: none; display: inline-flex; align-items: center; min-width: 44px; height: 44px; padding: 6px 0; }
@@ -259,60 +319,50 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .chip.out[aria-pressed="true"] > span { background: #f2f4f8; border-color: #8a97ad; color: #5d6c85; }
 .chip.one { cursor: default; }
 .buy { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin-top: 2px; }
-.buy .pr { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; min-height: 44px; }
 .note { font: 600 12px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .note:empty { display: none; }
 .note.ok { color: var(--green); } .note.low { color: var(--amber); } .note.out { color: #5d6c85; }
-.pr .price { transition: opacity var(--fast); }
 .swap { animation: swap 200ms var(--ease); }
 @keyframes swap { from { opacity: .2; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
-/* ---------- Quantity pill (src/components/product/AddToCartControl.tsx, CardStepper) ----------
-   One element: a round Jojo-blue plus whose width springs open into [ − quantity + ] in 300ms
-   (cubic-bezier(.34,1.45,.64,1)), leftwards from its right edge, and back at zero. The plus fades
-   out (200ms); the stepper fades in 200ms after a 100ms wait. The bin replaces − at quantity 1.
-   --qo: the open width shown; --qi: a clear margin round the visible pill that still takes taps
-   (4px where the pill is 36px, so every button stays 44 × 44). The box clips its contents while
-   it grows (the site's overflow: hidden); the visible pill is its ::before. */
-.qslot { --qo: 120px; --qi: 0px; flex: none; display: flex; justify-content: flex-end; width: calc(var(--qo) + 2 * var(--qi)); }
-.qs { --spring: cubic-bezier(.34, 1.45, .64, 1);
-  position: relative; flex: none; width: 44px; height: 44px; overflow: hidden; transition: width 300ms var(--spring); }
-.qs::before { content: ""; position: absolute; inset: var(--qi); border-radius: 999px; background: var(--blue); box-shadow: 0 2px 6px -2px rgb(10 27 61 / 35%); transition: background-color 300ms var(--spring), box-shadow 300ms var(--spring); }
-.qs[data-open="true"] { width: calc(var(--qo) + 2 * var(--qi)); }
-.qs[data-open="true"]::before { background: var(--tint); box-shadow: inset 0 0 0 1px var(--tint-2), 0 2px 6px -2px rgb(10 27 61 / 22%); }
-.qs[data-out]::before { background: #e6ebf2; box-shadow: none; }
-.qs:has(.qs-add:active)::before { background: var(--blue-press); }
-@media (hover: hover) { .qs[data-open="false"]:not([data-out]):has(.qs-add:hover)::before { background: var(--blue-press); } }
-.qs button { position: absolute; top: 0; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; }
-.qs-add { right: 0; color: #fff; transition: opacity 200ms; }
-.qs-add[disabled] { color: #8090a8; cursor: not-allowed; }
-.qs[data-open="true"] .qs-add { opacity: 0; pointer-events: none; }
-.qs-in { position: absolute; top: 0; right: 0; bottom: 0; width: calc(var(--qo) + 2 * var(--qi)); opacity: 0; pointer-events: none; transition: opacity 200ms; }
-.qs[data-open="true"] .qs-in { opacity: 1; pointer-events: auto; transition-delay: 100ms; }
-.qs-dec { left: 0; } .qs-inc { right: 0; }
-.qs-in button { color: var(--blue); }
-.qs-in button::before { content: ""; position: absolute; inset: calc(var(--qi) + 4px); border-radius: 50%; transition: background-color var(--fast); }
-@media (hover: hover) { .qs-in button:not([disabled]):hover::before { background: var(--tint-2); } }
-.qs-in button[disabled] { color: #a3afc2; cursor: not-allowed; }
-.qs-in .ic-q { position: relative; width: 16px; height: 16px; }
-.qs-n { position: absolute; inset: 0; display: grid; place-items: center; font: 800 14px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
-html.reduce .qs, html.reduce .qs::before, html.reduce .qs-add, html.reduce .qs-in, html.reduce .qs-in button::before { transition: none; }
-
-/* Where it sits on a card. In the price row when the price and the open pill both fit with 12px
-   to spare (the widest price or note is 79px: cards from 234px). Otherwise on the photo's
-   bottom-right corner, clear of the name, size and price: phones at 2 or 3 per row, the shelves,
-   4 per row on tablets and 5 on laptops. The card's container units give its photo height. */
-@container (max-width: 233px) {
-  .pc .buy .qslot { display: contents; }
-  .pc .qs { position: absolute; z-index: 2; right: 8px; top: calc(clamp(112px, 80cqw, 240px) - 52px); }
+/* ---------- Quantity bar = CardStepper (src/components/product/AddToCartControl.tsx and
+   CardStepper.module.css; brain/ANIMATIONS.md) ----------
+   One mounted bar that never changes size: a 34px painted bar (its ::before) inside a 44px target,
+   120px wide in rows and the full width of a card. Closed: Jojo blue, the plus centred, and the whole
+   bar adds. Open: the light tint, bin or minus at the left (44px), the count in the middle and the
+   plus at the right end; the plus button keeps everything right of the bin, so the centre still adds.
+   The morph plays only on the bar being used (data-motion), never on reduced motion. */
+.qs { --spring: 300ms cubic-bezier(.34, 1.45, .64, 1); position: relative; flex: none; width: 120px; max-width: 100%; height: 44px; overflow: clip; color: var(--blue); touch-action: manipulation; }
+.qs::before { content: ""; position: absolute; inset: 5px 0; border-radius: 12px; background: var(--blue); }
+.qs[data-open="true"]::before { background: var(--tint); }
+.qs[data-open="false"]:has(.qs-add:disabled)::before { background: #d9e2ef; }
+.qs button { position: absolute; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: inherit; touch-action: manipulation; }
+.qs button:disabled { cursor: not-allowed; }
+.qs button:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; border-radius: 999px; }
+.qs-in { position: absolute; inset: 0; pointer-events: none; }
+.qs-in:not([inert]) button { pointer-events: auto; }
+.qs-in[inert] :is(svg, .qs-n) { opacity: 0; }
+.qs-dec { left: 0; }
+.qs-dec .ic-q { width: 16px; height: 16px; }
+.qs-n { display: grid; place-items: center; height: 100%; color: var(--ink); font: 800 14px/1 var(--display); font-variant-numeric: tabular-nums; }
+.qs .qs-add { right: 0; width: calc(100% - 44px); }
+.qs[data-open="false"] .qs-add { width: 100%; color: #fff; }
+.qs[data-open="false"] .qs-add:disabled { color: var(--muted); }
+.qs[data-open="true"] .qs-add:disabled { opacity: .45; }
+.qs-pi { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transform: translateX(-22px); }
+.qs[data-open="false"] .qs-pi { left: 44px; }
+.qs[data-open="true"] .qs-pi { transform: translateX(calc(50% - 22px)); }
+.qs-pi .ic-p { width: 20px; height: 20px; }
+.qs[data-open="false"]:has(.qs-add:enabled:active)::before { background: var(--blue-press); }
+@media (hover: hover) {
+  .qs[data-open="false"]:has(.qs-add:enabled:hover)::before { background: var(--blue-press); }
+  .qs[data-open="true"] button:enabled:hover { color: var(--blue-press); }
 }
-/* One per row on a narrow phone (320, 360): the price row is too short, so the pill sits on the
-   photo's corner at the photo's width (36px visible, 44px to tap). */
-@container (max-width: 347px) {
-  .grid.d1 .pc .buy .qslot { display: contents; }
-  .grid.d1 .pc .qs { --qi: 4px; --qo: 104px; position: absolute; z-index: 2; right: calc(100% - 112px); bottom: 0; }
-  .grid.d1 .pc .qs-add .ic { width: 20px; height: 20px; }
-}
+html:not(.reduce) .qs[data-motion]::before { transition: background-color 300ms ease; }
+html:not(.reduce) .qs[data-motion] .qs-pi { transition: transform var(--spring), color 300ms ease; }
+html:not(.reduce) .qs[data-motion] .qs-in :is(svg, .qs-n) { transition: opacity 100ms ease-out, transform 160ms ease-out; }
+html:not(.reduce) .qs[data-motion][data-open="true"] .qs-in :is(svg, .qs-n) { transition: opacity 200ms 100ms, transform 200ms cubic-bezier(.34, 1.45, .64, 1) 100ms; }
+html:not(.reduce) .qs-in[inert] :is(svg, .qs-n) { transform: translateX(-9px); }
 
 /* ---------- Rails (Curated Shelf etc.) ---------- */
 .rail { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 4px var(--pad) 12px; margin: 0; list-style: none; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -1094,6 +1144,7 @@ const STR = {
     addToCart: "Add To Cart", add: "Add", addAria: "Add {name} to cart", soldOut: "Sold Out", outOfStock: "Out Of Stock",
     viewCart: "View Cart", viewCartWithCount: "View Cart · {items}", // the site's own wording (dictionaries/en.ts)
     onlyLeft: "Only {count} left", inStock: "In Stock", inCart: "{count} In Cart", chooseSize: "Choose A Size",
+    leftShort: "{count} left", // the narrow card's stock tag (storefront-en.ts product.leftShort)
     quantity: "Quantity", decrease: "Decrease Quantity", increase: "Increase Quantity", remove: "Remove {name} from cart",
     backTo: "Back To {category}", zoomPhoto: "Zoom Photo", closePhoto: "Close Photo", pinch: "Pinch to zoom", photoOf: "Photo {n} Of {total}", // pinch, photoOf new
     promiseDelivery: "Delivered across selected Dar es Salaam areas", promisePay: "Lipa ukipokea — pay when it arrives", promiseGenuine: "Genuine stock, sealed from the manufacturer",
@@ -1171,6 +1222,7 @@ const STR = {
     addToCart: "Weka Kikapuni", add: "Weka", addAria: "Weka {name} kikapuni", soldOut: "Imeisha", outOfStock: "Haipatikani", // add new (short form)
     viewCart: "Ona Kikapu", viewCartWithCount: "Ona Kikapu · {items}", // the site's own wording (dictionaries/sw.ts)
     onlyLeft: "Zimebaki {count} tu", inStock: "Inapatikana", inCart: "{count} Kikapuni", chooseSize: "Chagua Ukubwa",
+    leftShort: "Zipo {count}", // the narrow card's stock tag (storefront-sw.ts product.leftShort)
     quantity: "Idadi", decrease: "Punguza Idadi", increase: "Ongeza Idadi", remove: "Ondoa {name} kikapuni",
     backTo: "Rudi Kwenye {category}", zoomPhoto: "Kuza Picha", closePhoto: "Funga Picha", pinch: "Tumia vidole viwili kukuza", photoOf: "Picha {n} Kati Ya {total}", // new
     promiseDelivery: "Inafikishwa katika maeneo teule ya Dar es Salaam", promisePay: "Lipa ukipokea — lipa inapowasili", promiseGenuine: "Bidhaa halisi, zimefungwa kutoka kiwandani",
@@ -1337,54 +1389,102 @@ if (document.documentElement.classList.contains("app")) {
     return ["", ""];
   }
 
-  /* The quantity pill = the site's card control (src/components/product/AddToCartControl.tsx,
-     CardStepper). One element that is never re-rendered: a round plus that grows sideways into
-     [ − quantity + ] (leftwards, its right edge stays put) and shrinks back at zero. syncQty()
-     patches it in place. The bin replaces − at quantity 1. The hidden half is inert, as on the site.
-     .qslot holds its place in a row at its open width, so opening never moves anything. */
+  /* The quantity bar = the site's card control (CardStepper in src/components/product/AddToCartControl.tsx
+     and CardStepper.module.css; brain/ANIMATIONS.md "Add to cart on a product card"). One bar that stays
+     mounted and never changes size or place: a 34px painted bar inside a 44px target. Closed, it is Jojo
+     blue with the plus in its centre, and all of it adds. On the first add it morphs in place: the plus
+     glides to the right end (300ms, cubic-bezier(.34,1.45,.64,1)) as the blue eases to the light tint
+     (300ms), and after 100ms the bin and the count come in from the left (200ms). Above one, minus
+     replaces the bin. At zero the bin and count fade (100ms) and slide back (160ms) while the plus
+     returns to the centre and the blue fills in again. The plus keeps every point right of the bin,
+     the count included, so repeated taps keep adding. syncQty() patches it in place; only the bar being
+     used animates (data-motion): other copies of the same size, saved quantities and reduced motion
+     change without a transition. Cards use it full width as their last row; search, Surfex and the
+     Version B stand use a 120px bar, as the site does. */
   const qsLabel = (q, name) => q === 1 ? t("remove", { name }) : `${t("decrease")} · ${name}`;
   function qs(sku) {
-    const { f, s } = bySku.get(sku), q = qtyOf(sku), open = q > 0, name = `${full(f)} ${s.size}`;
-    return `<div class="qslot"><div class="qs" data-qs="${sku}" data-open="${open}" ${s.inStock ? "" : "data-out"}>
-      <button class="qs-add" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} ${open ? "inert" : ""} aria-label="${esc(t("addAria", { name }))}">${I("plus")}</button>
-      <div class="qs-in" ${open ? "" : "inert"}><span class="qs-n" data-n aria-hidden="true">${q || 1}</span><span class="vh" data-nv>${t("inCart", { count: q })}</span>
-        <button class="qs-dec" data-act="dec" data-sku="${sku}" data-icon="${(q || 1) === 1 ? "trash" : "minus"}" aria-label="${esc(qsLabel(q || 1, name))}">${I((q || 1) === 1 ? "trash" : "minus", "ic-q")}</button>
-        <button class="qs-inc" data-act="add" data-sku="${sku}" ${q >= s.available ? "disabled" : ""} aria-label="${esc(`${t("increase")} · ${name}`)}">${I("plus", "ic-q")}</button></div></div></div>`;
+    const { f, s } = bySku.get(sku), q = qtyOf(sku), open = q > 0, name = `${full(f)} ${s.size}`, ic = (q || 1) === 1 ? "trash" : "minus";
+    return `<div class="qs" data-qs="${sku}" data-open="${open}">
+      <div class="qs-in"${open ? "" : " inert"}><button class="qs-dec" type="button" data-act="dec" data-sku="${sku}" data-icon="${ic}" aria-label="${esc(qsLabel(q || 1, name))}">${I(ic, "ic-q")}</button><span class="qs-n" data-n aria-hidden="true">${q || 1}</span></div>
+      <button class="qs-add" type="button" data-act="add" data-sku="${sku}"${!s.inStock || q >= s.available ? " disabled" : ""} aria-label="${esc(open ? `${t("increase")} · ${name}` : t("addAria", { name }))}"><span class="qs-pi">${I("plus", "ic-p")}</span></button>
+      <span class="vh" data-nv>${t("inCart", { count: q })}</span></div>`;
   }
-  function syncQty(sku) {
+  function syncQty(sku, src) {
     const { f, s } = bySku.get(sku), q = qtyOf(sku), open = q > 0, name = `${full(f)} ${s.size}`;
     document.querySelectorAll(`.qs[data-qs="${sku}"]`).forEach(el => {
-      const add = el.querySelector(".qs-add"), inner = el.querySelector(".qs-in"), dec = el.querySelector(".qs-dec"), inc = el.querySelector(".qs-inc");
+      const add = el.querySelector(".qs-add"), inner = el.querySelector(".qs-in"), dec = el.querySelector(".qs-dec");
       const had = el.contains(document.activeElement), was = el.dataset.open === "true";
-      // Closing keeps the last number and the bin while it fades out, like the site.
+      if (open !== was) { if (el === src && !S.reduce) el.dataset.motion = ""; else delete el.dataset.motion; }
+      // Closing keeps the last number and the bin while they fade out, as the site does.
       if (open) {
         el.querySelector("[data-n]").textContent = q;
-        if (dec.dataset.icon !== (q === 1 ? "trash" : "minus")) { dec.dataset.icon = q === 1 ? "trash" : "minus"; dec.innerHTML = I(dec.dataset.icon, "ic-q"); }
+        const ic = q === 1 ? "trash" : "minus";
+        if (dec.dataset.icon !== ic) { dec.dataset.icon = ic; dec.innerHTML = I(ic, "ic-q"); }
         dec.setAttribute("aria-label", qsLabel(q, name));
-        inc.disabled = q >= s.available;
       }
+      add.disabled = !s.inStock || q >= s.available;
+      add.setAttribute("aria-label", open ? `${t("increase")} · ${name}` : t("addAria", { name }));
       el.querySelector("[data-nv]").textContent = t("inCart", { count: q });
-      el.dataset.open = open; add.inert = open; inner.inert = !open;
-      // Focus follows the control: opening moves it to −, closing back to the plus.
-      if (had && open !== was) (open ? dec : add).focus({ preventScroll: true });
+      el.dataset.open = open; inner.inert = !open;
+      // The plus stays where it is; closing takes the bin away, so its focus goes back to the plus.
+      if (had && was && !open) add.focus({ preventScroll: true });
     });
   }
 
-  /* One card per product. Sizes inside; choosing one changes the photo, price, stock note and what Add adds. */
+  /* One card per product = FamilyCard (src/components/product/FamilyCard.tsx and FamilyCard.module.css,
+     approved and built 23 Dec; brain/DESIGN.md). Nothing covers the photo: a stock or best-seller tag
+     takes its own column at the photo's top left and the pack sits in the rest. Below it: the name
+     (small), then one row with the size on the left and the price on the right (a tiny TZS beside the
+     amount), then the full-width quantity bar as the last row. Two short sizes show as chips when they
+     fit; otherwise one size button opens Glide Select (fitCards()). A single size is plain text.
+     Choosing a size changes the photo, the price, the tag and what the bar adds. */
+  let cardSeq = 0;
   function card(f, o = {}) {
     const sku = selSku(f), s = bySku.get(sku).s, p = parts(f), [nc, nt] = noteFor(s, false);
-    const tag = o.badge && f.bestSeller ? `<span class="tag tag-best">${t("bestSeller")}</span>` : "";
-    const chips = f.sizes.length > 1
-      ? f.sizes.map(z => `<button class="chip ${z.inStock ? "" : "out"}" data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-pressed="${z.sku === sku}" aria-label="${z.size}${z.inStock ? "" : " · " + t("soldOut")}"><span>${z.size}</span></button>`).join("")
-      : `<span class="chip one"><span>${s.size}</span></span>`;
-    return `<article class="pc" data-card="${f.id}">
-      <a class="pc-photo" href="#/p/${f.id}?s=${sku}" aria-label="${esc(full(f))}, ${s.size}">${tag}<img src="${s.image}" alt="" loading="lazy" style="aspect-ratio:${s.ratio}"></a>
+    const name = `${full(f)} ${s.size}`, href = `#/p/${f.id}?s=${sku}`, nid = `pcn${++cardSeq}`;
+    const best = o.badge && f.bestSeller && !nt;
+    // A narrow card says "3 left" instead of "Only 3 left" (CSS picks one).
+    const tag = nc === "low" ? `<span class="tl">${nt}</span><span class="ts">${t("leftShort", { count: s.available })}</span>` : best ? t("bestSeller") : nt;
+    const pair = f.sizes.length === 2 && f.sizes.every(z => z.size.length <= 5);
+    const choose = `${t("chooseSize")} · ${p.main}`;
+    const chips = pair ? `<div class="sizes" role="group" aria-label="${esc(choose)}">${f.sizes.map(z => `<button class="chip${z.inStock ? "" : " out"}" type="button" data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-pressed="${z.sku === sku}" aria-label="${z.size}${z.inStock ? "" : " · " + t("soldOut")}"><span>${z.size}</span></button>`).join("")}</div>` : "";
+    const size = f.sizes.length > 1 ? chips + sizePicker(f, sku, choose) : `<span class="pc-one">${s.size}</span>`;
+    // A hidden copy of the family's highest price holds the amount's width, so the row never
+    // changes between sizes (and the chips-or-button choice stays the same while choosing).
+    const top = Math.max(...f.sizes.map(z => z.price));
+    const desc = nt ? ` aria-describedby="${nid}"` : "";
+    return `<article class="pc" data-card="${f.id}" data-sku="${sku}"${o.badge ? " data-bs" : ""}>
+      <a class="pc-photo" href="${href}" tabindex="-1" aria-hidden="true"><span class="pc-tag" id="${nid}" data-note="${best ? "best" : nc}">${tag}</span><span class="pc-frame"><img src="${s.image}" alt="" loading="lazy"></span></a>
       <div class="pc-body">
-        <a class="pc-name" href="#/p/${f.id}?s=${sku}"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span><i class="psz">${s.size}</i></a>
-        <div class="sizes" role="group" aria-label="${t("chooseSize")}">${chips}</div>
-        <div class="buy"><div class="pr">${P(s.price)}<span class="note ${nc}">${nt}</span></div>${qs(sku)}</div>
+        <a class="pc-name" href="${href}" aria-label="${esc(name)}"${desc}><b${p.main.length >= 23 ? " data-long" : ""}>${esc(p.main)}</b><span${p.main === f.brandName ? " data-essential" : ""}>${esc(p.sub)}</span></a>
+        <div class="pc-det"${pair ? " data-pair" : ""}>${size}<span class="pc-amt" aria-live="polite" aria-atomic="true"><span class="price pc-w" aria-hidden="true"><span class="cur">${CUR}</span>${fmt(top)}</span>${P(s.price)}</span></div>
+        ${qs(sku).replace('class="qs-add"', `class="qs-add"${desc}`)}
       </div></article>`;
   }
+  /* The card's size button: a Glide Select of the family's sizes (a sold-out size carries a tag). */
+  function sizePicker(f, sku, label) {
+    const key = `sz-${f.id}`, opts = f.sizes.map(z => ({ v: z.sku, text: z.size, tag: z.inStock ? "" : t("soldOut") }));
+    GSEL[key] = { opts, value: sku, label, mw: 186, onPick: v => { S.sel[f.id] = v; updateCards(f.id); } };
+    const cur = opts.find(o => o.v === sku) || opts[0], swap = S.gsSwap === key;
+    if (swap) S.gsSwap = null;
+    return `<span class="gsel gsel-sz"><button class="gsel-t" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(label)} · ${esc(cur.text)}${cur.tag ? " · " + esc(cur.tag) : ""}" data-act="gsel" data-key="${key}">
+      <span class="gsel-w">${opts.map(o => `<span class="gsel-r" aria-hidden="true">${esc(o.text)}</span>`).join("")}<span class="gsel-l"${swap ? " data-swap" : ""}>${esc(cur.text)}</span></span>${I("chevronDown", "gsel-c")}</button></span>`;
+  }
+  /* Chips or the size button (FamilyCard): two short sizes show as chips when both fit beside the
+     family's widest price with 4px to spare; otherwise the card shows one size button. Measured on
+     every card as it appears and whenever its width changes (a new number per row, a turned
+     tablet), before the frame is drawn. */
+  function fitCards(scope = document) {
+    const dets = scope.matches?.(".pc-det[data-pair]") ? [scope] : [...scope.querySelectorAll(".pc-det[data-pair]")];
+    for (const det of dets) {
+      const w = det.clientWidth; if (!w) continue;
+      const fit = det.querySelector(".sizes").scrollWidth + 4 + det.querySelector(".pc-amt").offsetWidth <= w ? "chips" : "pick";
+      if (det.dataset.fit !== fit) det.dataset.fit = fit;
+    }
+  }
+  const fitObs = new ResizeObserver(es => { for (const e of es) { if (e.target.isConnected) fitCards(e.target); else fitObs.unobserve(e.target); } });
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) (n.matches(".pc-det[data-pair]") ? [n] : n.querySelectorAll(".pc-det[data-pair]")).forEach(d => { fitCards(d); fitObs.observe(d); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.fonts?.ready.then(() => fitCards());
 
   function rail(fams, o = {}) {
     return `<ul class="rail" data-rail data-drag aria-label="${esc(o.label || "")}">${fams.map(f => `<li>${card(f, o)}</li>`).join("")}</ul>${o.bar ? `<div class="sbar" data-sbar aria-hidden="true"><i></i></div>` : ""}`;
@@ -1711,7 +1811,7 @@ if (document.documentElement.classList.contains("app")) {
     const sel = cfg.opts.findIndex(o => o.v === cfg.value), id = `gsl-${trigger.dataset.key}`;
     const menu = document.createElement("div");
     menu.className = "gsel-menu"; menu.dataset.state = "open";
-    menu.innerHTML = `<div class="gsel-list" role="listbox" id="${id}" aria-label="${esc(cfg.label)}"><span class="gsel-pill" aria-hidden="true"></span>${cfg.opts.map((o, i) => `<div class="gsel-o" role="option" id="${id}-${i}" data-act="gpick" data-i="${i}" aria-selected="${i === sel}"><span class="gsel-n">${esc(o.text)}</span>${I("check", `gsel-k${i === sel ? "" : " off"}`)}</div>`).join("")}</div>`;
+    menu.innerHTML = `<div class="gsel-list" role="listbox" id="${id}" aria-label="${esc(cfg.label)}"><span class="gsel-pill" aria-hidden="true"></span>${cfg.opts.map((o, i) => `<div class="gsel-o" role="option" id="${id}-${i}" data-act="gpick" data-i="${i}" aria-selected="${i === sel}"><span class="gsel-n">${esc(o.text)}</span>${o.tag ? `<span class="gsel-tag">${esc(o.tag)}</span>` : ""}${I("check", `gsel-k${i === sel ? "" : " off"}`)}</div>`).join("")}</div>`;
     document.body.append(menu);
     // Keep focus on the trigger (the list is driven by aria-activedescendant).
     menu.addEventListener("mousedown", e => e.preventDefault());
@@ -1733,7 +1833,7 @@ if (document.documentElement.classList.contains("app")) {
       if (br.top < vh / 2) ceiling = Math.max(ceiling, br.bottom); else floor = Math.min(floor, br.top);
     });
     const below = floor - r.bottom - 14, above = r.top - ceiling - 14;
-    const width = Math.min(Math.max(r.width, 176), vw - 24);
+    const width = Math.min(Math.max(r.width, gs.cfg.mw || 176), vw - 24);
     menu.style.width = width + "px";
     const desired = Math.min(320, list.scrollHeight + 8);
     const onTop = below < desired && above > below;
@@ -2347,12 +2447,16 @@ if (document.documentElement.classList.contains("app")) {
   function updateCards(fid) {
     const f = byId.get(fid);
     document.querySelectorAll(`[data-card="${fid}"]`).forEach(el => {
-      const badgeOn = !!el.querySelector(".tag-best");
-      const tmp = document.createElement("div"); tmp.innerHTML = card(f, { badge: badgeOn });
+      // Focus stays on the same control in the new card (the size button, a chip, the bar).
+      const a = el.contains(document.activeElement) ? document.activeElement : null;
+      const keep = !a ? null : a.matches(".gsel-t") ? ".gsel-t" : a.matches(".chip") ? `.chip[data-sku="${a.dataset.sku}"]` : a.matches(".qs-add, .qs-dec, .pc-name") ? `.${a.className.split(" ")[0]}` : null;
+      const tmp = document.createElement("div"); tmp.innerHTML = card(f, { badge: el.hasAttribute("data-bs") });
       const fresh = tmp.firstElementChild; el.replaceWith(fresh);
+      fitCards(fresh);
       // FamilyCard: the price slides up into place (200ms) and the new photo fades in (160ms).
-      fresh.querySelector(".pr .price")?.classList.add("swap");
-      fresh.querySelector(".pc-photo img")?.classList.add("fadein");
+      fresh.querySelector(".pc-amt > .price:not(.pc-w)")?.classList.add("swap");
+      fresh.querySelector(".pc-frame img")?.classList.add("fadein");
+      if (keep) fresh.querySelector(keep)?.focus({ preventScroll: true });
     });
   }
   function updateBadges(pop) {
@@ -2463,9 +2567,9 @@ if (document.documentElement.classList.contains("app")) {
       case "painc": { const sku = el.closest("[data-sku]").dataset.sku, { s } = bySku.get(sku), q = qtyOf(sku); if (q) { if (q < s.available) addToCart(sku); } else S.pdpQty = Math.min(s.available, 20, (S.pdpQty || 1) + 1); pdpSync(); syncQty(sku); break; }
       case "padec": { const sku = el.closest("[data-sku]").dataset.sku, l = S.cart.find(x => x.sku === sku); if (l) { l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); announce(t("inCart", { count: l.qty })); pdpSync(); syncQty(sku); if (!qtyOf(sku)) el.closest("[data-addrow]")?.querySelector(".pa-btn")?.focus({ preventScroll: true }); } else { S.pdpQty = Math.max(1, (S.pdpQty || 1) - 1); pdpSync(); } break; }
       case "paadd": { const sku = el.closest("[data-sku]").dataset.sku; if (qtyOf(sku)) { openOv("cart", el); break; } addToCart(sku, S.pdpQty || 1); S.pdpQty = 1; pdpSync(); syncQty(sku); break; }
-      // The quantity pill: patched in place (never re-rendered), so its width can animate.
-      case "add": addToCart(d.sku); syncQty(d.sku); break;
-      case "dec": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); syncQty(d.sku); announce(t("inCart", { count: l.qty })); break; }
+      // The quantity bar: patched in place (never re-rendered); only the bar being used animates.
+      case "add": addToCart(d.sku); syncQty(d.sku, el.closest(".qs")); break;
+      case "dec": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); syncQty(d.sku, el.closest(".qs")); announce(t("inCart", { count: l.qty })); break; }
       case "addq": { addToCart(d.sku, S.pdpQty || 1); S.pdpQty = 1; refreshPdp(); break; }
       case "pq": { const s = bySku.get(selSku(byId.get(S.route.id))).s; S.pdpQty = Math.max(1, Math.min(s.available, (S.pdpQty || 1) + +d.d)); refreshPdp(); break; }
       case "qty": {
