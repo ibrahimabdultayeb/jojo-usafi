@@ -56,7 +56,7 @@ export async function ShopView({ locale, searchParams }: Props) {
       brands={brands.map(({ slug, name }) => ({ value: slug, label: name }))}
       sort={query.sort} search={query.search} facets={facets} position={position}>
       <ShopResults>
-        <ShopPaging copy={getDictionary(locale).shop.paging} preferences={preferences} position={position}>
+        <ShopPaging locale={locale} preferences={preferences} position={position}>
           <ShopGrid firstRow={preferences.firstRow} families={families.map(f => ({ ...f, sizes: f.sizes.map(cardPack) }))}
             showBadges={result.bestSellerEnd === null} />
         </ShopPaging>
