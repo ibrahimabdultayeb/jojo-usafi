@@ -60,12 +60,13 @@ export const REDESIGN = [
   { group: "Shop paging and product cards (merged today)", source: "app", key: "product.addShort", where: "Shop, shelf and cards → the mockup's short Add; not shown yet (the built cards have a + button, read out as `product.addAria`)", check: "Short form of the glossary's *Weka kikapuni* (never *Ongeza*). OK; the full \"Weka kikapuni\" is still the button's accessible name." },
   { group: "Shop paging and product cards (merged today)", source: "app", key: "product.noPhoto", where: "Product card → when a size has no photo", check: "OK." },
   {
-    group: "Shop paging and product cards (merged today)", source: "app", key: "product.leftShort", where: "Small product card on phones (3 per row) → low-stock note on the photo, beside the + button",
+    group: "Shop paging and product cards (merged today)", source: "app", key: "product.leftShort", where: "Small product card on phones (3 per row) → low-stock note in the photo's top-left corner, beside the bottle",
     check: "Must say \"only N left\", as the full `product.onlyLeft` (*Zimebaki {count} tu*); the old *Zipo {count}* only said N exist. " +
-      "Measured on the small card for counts 1–19 at 360, 375, 390 and 430px (docs/qa/SW-LOWSTOCK-TAG): *Zimebaki {count}* does not fit " +
-      "at 360–390px (its text spills out of its pill and up to 9px over the blue + button), so it was not used. *{count} tu* fits everywhere (22px to spare at 360px).",
+      "Measured on the redesigned small card for counts 1–19 at 360, 375, 390 and 430px (docs/qa/SW-LOWSTOCK-TAG): *Zimebaki {count}* breaks onto two lines " +
+      "in the corner at every width (on the previous card it ran under the + button), so it was not used. *{count} tu* stays on one line everywhere, at most 29px wide " +
+      "(the sold-out *Imeisha* in the same corner is 43px), 18px or more clear of the bottle.",
     applied: "Changed 23 Dec from *Zipo {count}* to the shortest natural form: *tu* = \"only\", the same word as `product.onlyLeft`, " +
-      "and no verb prefix to get wrong for 1 (*Zimebaki 1* should be *Imebaki 1*). *Ni {count} tu* also fits if you prefer it.",
+      "and no verb prefix to get wrong for 1 (*Zimebaki 1* should be *Imebaki 1*). *Ni {count} tu* also fits (41px) if you prefer it.",
   },
 
   // ---- Merged later on 23 December: the product page and the Home video controls

@@ -24,19 +24,29 @@ export const TITLE = "Kiswahili check: new words in the Jojo Usafi shop";
  * return today's wording, so a question never quotes a stale phrase.
  */
 export const QUESTIONS = [
-  (sw, en) => `**Does “${sw("app:product.leftShort", { count: 3 })}” say “only 3 left”?** On phones the small product cards have room for only a very short note on the photo. ` +
-    `We wanted “Zimebaki 3”, but it was too long and ran under the + button. So the small card now says “${sw("app:product.leftShort", { count: 3 })}”, ` +
+  (sw, en) => `**Does “${sw("app:product.leftShort", { count: 3 })}” say “only 3 left”?** On phones the small product cards have room for only a very short note in the corner of the photo. ` +
+    `We wanted “Zimebaki 3”, but it is too long for that corner (it breaks onto two lines). So the small card now says “${sw("app:product.leftShort", { count: 3 })}”, ` +
     `while the product page still says the full “${sw("app:product.onlyLeft", { count: 3 })}”. ` +
-    "If it does not read well, what would you write? It must be no longer than about “Zipo 10”. “Ni 3 tu” would also fit.",
+    `If it does not read well, what would you write? It must be no longer than “${sw("app:product.soldOut")}” (sold out), which uses the same corner. “Ni 3 tu” would also fit.`,
   (sw) => `**When only one is left**, the product page says “${sw("app:product.onlyLeft", { count: 1 })}”. Should it be “Imebaki 1 tu”? ` +
     `(The small card's “${sw("app:product.leftShort", { count: 1 })}” does not have this problem.)`,
   (sw, en) => `**“${sw("app:shop.paging.prev")}” and “${sw("app:shop.paging.next")}” on their own**, for “${en("app:shop.paging.prev")}” and “${en("app:shop.paging.next")}” page. ` +
     "They agree with *ukurasa* (page), but that word is not on the button. Do they read naturally alone? They are not on a screen yet, so now is the easy time to change them.",
-  (sw) => `**The delivery rider is *msafirishaji*** (not *dereva*), for example “${sw("app:checkout.paymentCashNote")}”. Is that natural for the person on a motorbike who brings the order?`,
+  (sw) => `**The delivery rider is *msafirishaji*** (not *dereva*). For example, checkout says “${sw("app:checkout.paymentCashNote")}” Is that natural for the person on a motorbike who brings the order?`,
   (sw, en) => `**The Home page video:** “${sw("home:videoPlay")}” for “${en("home:videoPlay")}”, and “${sw("home:videoError")}” if it cannot play ` +
     `(the English adds “press Play”). Natural, or would you say “Tazama video”?`,
   (sw, en) => `**“${sw("mockup:pinch")}”** for “${en("mockup:pinch")}”, a hint on the big product photo. Natural?`,
 ];
+
+/** A caption per picture (capture-shopper-shots.mjs). Plain words, never quoting wording. */
+export const SHOT_CAPTIONS = {
+  "card-low": "Small product cards on a phone, 3 in a row. Top left of the first photo: the note that only a few are left.",
+  "card-nophoto": "A small product card for a size we have no photo of (this one is also sold out).",
+  "shop-top": "Above the list of products: which products you are seeing, how many per page, and per row.",
+  "shop-bottom": "Below the list: the page buttons. The arrows are read aloud.",
+  "track-empty": "Track an order, after pressing the button with both boxes empty.",
+  "contact-empty": "Contact, report a problem: sent without a choice and without details.",
+};
 
 /** The phrases, by where a shopper meets them. */
 export const PLACES = [

@@ -71,7 +71,7 @@ async function clipAround(page, locators, pad = 8) {
   const settled = await union();
   if (settled.top >= 0 && settled.bottom <= page.viewportSize().height) break;
   }
-  if (process.env.SHOTS_DEBUG) console.log("scroll:", tried);
+  if (process.env.SHOTS_DEBUG) console.log("scroll:", tried); // SHOTS_DEBUG=1 shows what was scrolled
   const box = await union();
   if (!(box.top >= 0 && box.bottom <= page.viewportSize().height)) {
     const scroll = await page.evaluate(() => ({ top: document.scrollingElement.scrollTop, height: document.scrollingElement.scrollHeight,
@@ -197,7 +197,8 @@ try {
     const clip = await shot.take(page);
     const file = `${id}.jpg`;
     await page.screenshot({ path: path.join(OUT, file), type: "jpeg", quality: 72, clip });
-    manifest.shots[id] = { file, refs: Object.fromEntries(refs.map(ref => [ref, live(ref)])) };
+    manifest.shots[id] = { file, width: Math.round(clip.width), height: Math.round(clip.height),
+      refs: Object.fromEntries(refs.map(ref => [ref, live(ref)])) };
     console.log(`${id}: ${Math.round(clip.width)}x${Math.round(clip.height)} css px, ${refs.length} phrases` +
       (problems.length ? `; browser console: ${[...new Set(problems)].join(" | ")}` : ""));
     await context.close();

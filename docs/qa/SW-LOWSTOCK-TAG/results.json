@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23T14:06:35.889Z",
+  "date": "2026-12-23T14:13:41.087Z",
   "card": "redesigned compact FamilyCard (setup 3e8c87bd)",
   "url": "http://127.0.0.1:3407/dev/family-card?lang=sw&stock=1",
   "widths": [
@@ -245,6 +245,59 @@
           "widestCount": 1,
           "clearOfBottle": 17.4,
           "clearOfQuantityBar": 100,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        }
+      }
+    },
+    "Ni {count} tu": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 40.7,
+          "widestCount": 10,
+          "clearOfBottle": 12.1,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "375": {
+          "cardWidth": 109,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 40.7,
+          "widestCount": 10,
+          "clearOfBottle": 14.6,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "390": {
+          "cardWidth": 114,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 40.7,
+          "widestCount": 10,
+          "clearOfBottle": 17.1,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 40.7,
+          "widestCount": 10,
+          "clearOfBottle": 23.7,
+          "clearOfQuantityBar": 112,
           "packNarrowerBy": "0%",
           "states": "bar closed and open"
         }
