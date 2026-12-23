@@ -41,21 +41,27 @@ try {
     await add.waitFor();
     const sku=await card.getAttribute("data-sku");
     const box=await add.boundingBox();
-    await page.touchscreen.tap(box.x+22,box.y+22);
+    const centre=()=>page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+    await centre();
     const saved=()=>page.evaluate(sku=>JSON.parse(localStorage.getItem("jojo-usafi.cart.v1")).find(l=>l.sku===sku)?.quantity,sku);
     await page.waitForFunction(sku=>JSON.parse(localStorage.getItem("jojo-usafi.cart.v1")).some(l=>l.sku===sku && l.quantity===1),sku);
     assert.ok(waiting && !restored);
     assert.equal(requested,0);
     assert.ok(await page.locator(".shop-bar nav").isVisible());
     const feet=await card.boundingBox();
-    assert.equal(await page.locator("[data-shop-grid] > [data-family] img").count(),4);
+    // The new shorter cards put a third row within the activation margin.
+    await page.waitForFunction(() => {
+      const cards=[...document.querySelectorAll("[data-shop-grid] > [data-family]")];
+      return cards.length===12 && cards.every(card=>!!card.querySelector("img")===(card.getBoundingClientRect().top<=innerHeight+144));
+    });
+    assert.equal(await page.locator("[data-shop-grid] > [data-family] img").count(),6);
     release();
     await page.locator(".shop-filter-tabs button").first().waitFor();
     await page.waitForTimeout(400);
     assert.ok(restored);
     assert.equal(await saved(),1);
     assert.deepEqual(await card.boundingBox(),feet);
-    await page.touchscreen.tap(box.x+22,box.y+22);
+    await centre();
     await page.waitForTimeout(350);
     assert.equal(await saved(),2);
     const open=page.locator(".shop-sheet-trigger"), dialog=page.locator("dialog[open].bottom-sheet");
@@ -76,7 +82,8 @@ try {
     await dialog.waitFor({state:"hidden"});
     const last=page.locator("[data-shop-grid] > [data-family]").last();
     await last.evaluate(el=>el.scrollIntoView({behavior:"instant",block:"center"}));
-    await last.locator("button[aria-busy=false]").first().waitFor();
+    await last.locator("[data-open] > button[aria-busy=false]").waitFor();
+    await last.locator("img").waitFor();
     assert.ok(await last.locator("img").count());
     assert.deepEqual(errors,[]);
     console.log(lang,"first Add during delayed restore, repeat tap, filter, scroll passed");

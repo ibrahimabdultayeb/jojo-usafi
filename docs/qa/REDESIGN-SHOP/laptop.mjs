@@ -22,18 +22,22 @@ try {
     const brand=page.locator('.shop-side a[data-brand="multix"]');
     await brand.click();
     await count(4);
-    const item=page.locator(cards).filter({has:page.locator('button[aria-pressed=false] span:not([data-out])')}).first();
+    const item=page.locator(cards).filter({has:page.locator('button[aria-pressed=false]:visible span:not([data-out]),[role=combobox]:visible')}).first();
     const id=await item.getAttribute("data-family");
     const card=page.locator(cards+'[data-family="'+id+'"]');
     const old=await card.getAttribute("data-sku");
-    await item.locator('button[aria-pressed=false] span:not([data-out])').first().click();
+    const picker=item.locator('[role=combobox]:visible');
+    if (await picker.count()) {
+      await picker.click();
+      await page.locator('[role=listbox] [role=option][aria-selected=false]:not([aria-disabled=true])').first().click();
+    } else await item.locator('button[aria-pressed=false]:visible span:not([data-out])').first().click();
     const sku=await card.getAttribute("data-sku");
     assert.notEqual(sku,old);
     await page.locator('.shop-side a[href*="sort=price-asc"]').click();
     await page.waitForURL(/sort=price-asc/);
     await page.locator('.shop-side a[href*="sort=price-asc"][aria-current]:not([data-brand])').waitFor();
     await count(4);
-    const prices=await page.locator(cards+" [data-size]").evaluateAll(nodes=>nodes.map(el=>Number(el.innerText.replace(/\D/g,""))));
+    const prices=await page.locator(cards+" [data-size=regular]").evaluateAll(nodes=>nodes.map(el=>Number(el.innerText.replace(/\D/g,""))));
     assert.deepEqual(prices,[...prices].sort((a,b)=>a-b));
     assert.equal(await card.getAttribute("data-sku"),sku);
     await page.reload();

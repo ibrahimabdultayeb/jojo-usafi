@@ -4,7 +4,7 @@
     "rows": 710,
     "cards": 2118,
     "activationDelta": 0,
-    "worst": 0.015625,
+    "worst": 0.028657226562472715,
     "states": {
       "cart": 520,
       "low": 160,
@@ -14,6 +14,31 @@
   "errors": [],
   "results": [
     {
+      "width": 360,
+      "lang": "en",
+      "state": "default",
+      "cols": 2,
+      "count": 12,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0050097656250045475,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
       "width": 320,
       "lang": "en",
       "state": "default",
@@ -24,7 +49,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.002963867187645519,
+        "pack": 0.0033642578125636646,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -49,57 +74,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.002963867187645519,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 360,
-      "lang": "en",
-      "state": "default",
-      "cols": 2,
-      "count": 12,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.0034130859373817657,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 320,
-      "lang": "en",
-      "state": "density",
-      "cols": 1,
-      "count": 12,
-      "rows": 12,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
+        "pack": 0.0033642578125636646,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -140,6 +115,31 @@
     },
     {
       "width": 320,
+      "lang": "en",
+      "state": "density",
+      "cols": 1,
+      "count": 12,
+      "rows": 12,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 320,
       "lang": "sw",
       "state": "density",
       "cols": 1,
@@ -173,12 +173,12 @@
       "spread": {
         "top": 0,
         "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.009389648437490905,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "photo": 0,
+        "pack": 0.00406738281253638,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -239,6 +239,31 @@
       "activationDelta": 0
     },
     {
+      "width": 360,
+      "lang": "en",
+      "state": "last",
+      "cols": 3,
+      "count": 12,
+      "rows": 4,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004658184051550052,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 4
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
       "width": 320,
       "lang": "en",
       "state": "one",
@@ -264,31 +289,6 @@
       "activationDelta": 0
     },
     {
-      "width": 360,
-      "lang": "en",
-      "state": "last",
-      "cols": 3,
-      "count": 12,
-      "rows": 4,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.008395996093781832,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 4
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
       "width": 320,
       "lang": "sw",
       "state": "one",
@@ -349,7 +349,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0034130859373817657,
+        "pack": 0.0050097656250045475,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -374,7 +374,32 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0035034179687727374,
+        "pack": 0.002993164062672804,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 390,
+      "lang": "sw",
+      "state": "default",
+      "cols": 2,
+      "count": 12,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.002993164062672804,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -441,15 +466,15 @@
     {
       "width": 390,
       "lang": "sw",
-      "state": "default",
-      "cols": 2,
+      "state": "density",
+      "cols": 1,
       "count": 12,
-      "rows": 6,
+      "rows": 12,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0035034179687727374,
+        "pack": 0,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -473,12 +498,12 @@
       "spread": {
         "top": 0,
         "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.009389648437490905,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "photo": 0,
+        "pack": 0.00406738281253638,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -498,12 +523,12 @@
       "spread": {
         "top": 0,
         "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.011501464843718168,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "photo": 0,
+        "pack": 0.00406738281253638,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -515,6 +540,281 @@
     },
     {
       "width": 390,
+      "lang": "sw",
+      "state": "density",
+      "cols": 3,
+      "count": 12,
+      "rows": 4,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.00406738281253638,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 360,
+      "lang": "sw",
+      "state": "last",
+      "cols": 3,
+      "count": 12,
+      "rows": 4,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004658184051550052,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 4
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "state": "last",
+      "cols": 3,
+      "count": 12,
+      "rows": 4,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004658184051550052,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 4
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 390,
+      "lang": "sw",
+      "state": "last",
+      "cols": 3,
+      "count": 12,
+      "rows": 4,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004658184051550052,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 4
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 360,
+      "lang": "sw",
+      "state": "one",
+      "cols": 3,
+      "count": 1,
+      "rows": 1,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 0,
+        "out": 1,
+        "cart": 0
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "state": "one",
+      "cols": 3,
+      "count": 1,
+      "rows": 1,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 0,
+        "out": 1,
+        "cart": 0
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 390,
+      "lang": "sw",
+      "state": "one",
+      "cols": 3,
+      "count": 1,
+      "rows": 1,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 0,
+        "out": 1,
+        "cart": 0
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "state": "default",
+      "cols": 2,
+      "count": 12,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004228706359867829,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 430,
+      "lang": "sw",
+      "state": "default",
+      "cols": 2,
+      "count": 12,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004228706359867829,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 844,
+      "lang": "en",
+      "state": "default",
+      "cols": 3,
+      "count": 12,
+      "rows": 4,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004143066406186335,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "state": "density",
+      "cols": 1,
+      "count": 12,
+      "rows": 12,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 430,
       "lang": "sw",
       "state": "density",
       "cols": 1,
@@ -539,356 +839,6 @@
       "activationDelta": 0
     },
     {
-      "width": 390,
-      "lang": "sw",
-      "state": "density",
-      "cols": 3,
-      "count": 12,
-      "rows": 4,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.011501464843718168,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 360,
-      "lang": "sw",
-      "state": "last",
-      "cols": 3,
-      "count": 12,
-      "rows": 4,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.008395996093781832,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 4
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 390,
-      "lang": "en",
-      "state": "last",
-      "cols": 3,
-      "count": 12,
-      "rows": 4,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.009736328125086402,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 4
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 360,
-      "lang": "sw",
-      "state": "one",
-      "cols": 3,
-      "count": 1,
-      "rows": 1,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 0,
-        "out": 1,
-        "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 390,
-      "lang": "sw",
-      "state": "last",
-      "cols": 3,
-      "count": 12,
-      "rows": 4,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.009736328125086402,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 4
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 390,
-      "lang": "en",
-      "state": "one",
-      "cols": 3,
-      "count": 1,
-      "rows": 1,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 0,
-        "out": 1,
-        "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 390,
-      "lang": "sw",
-      "state": "one",
-      "cols": 3,
-      "count": 1,
-      "rows": 1,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 0,
-        "out": 1,
-        "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 430,
-      "lang": "en",
-      "state": "default",
-      "cols": 2,
-      "count": 12,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.004001464843781832,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 430,
-      "lang": "sw",
-      "state": "default",
-      "cols": 2,
-      "count": 12,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.004001464843781832,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 430,
-      "lang": "en",
-      "state": "density",
-      "cols": 1,
-      "count": 12,
-      "rows": 12,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 430,
-      "lang": "sw",
-      "state": "density",
-      "cols": 1,
-      "count": 12,
-      "rows": 12,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 844,
-      "lang": "en",
-      "state": "default",
-      "cols": 3,
-      "count": 12,
-      "rows": 4,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.011567382812472715,
-        "name": 0.015625,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 430,
-      "lang": "en",
-      "state": "density",
-      "cols": 3,
-      "count": 12,
-      "rows": 4,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.005192871093640861,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 430,
-      "lang": "sw",
-      "state": "density",
-      "cols": 3,
-      "count": 12,
-      "rows": 4,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.005192871093640861,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
       "width": 844,
       "lang": "en",
       "state": "density",
@@ -899,7 +849,57 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.00543029785148974,
+        "pack": 0.0035131835937818323,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "state": "density",
+      "cols": 3,
+      "count": 12,
+      "rows": 4,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.00406738281253638,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 430,
+      "lang": "sw",
+      "state": "density",
+      "cols": 3,
+      "count": 12,
+      "rows": 4,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.00406738281253638,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -924,7 +924,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.00468261718742724,
+        "pack": 0.005678710937559117,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -949,7 +949,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.00447265625007276,
+        "pack": 0.004658184051550052,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -974,7 +974,32 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.00447265625007276,
+        "pack": 0.004658184051550052,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 4
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 844,
+      "lang": "en",
+      "state": "last",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0049999999999954525,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1009,31 +1034,6 @@
         "low": 0,
         "out": 1,
         "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 844,
-      "lang": "en",
-      "state": "last",
-      "cols": 4,
-      "count": 12,
-      "rows": 3,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.004483814239506501,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 4
       },
       "issues": [],
       "activationDelta": 0
@@ -1098,9 +1098,9 @@
       "spread": {
         "top": 0,
         "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.011567382812472715,
-        "name": 0.015625,
+        "photo": 0,
+        "pack": 0.004143066406186335,
+        "name": 0,
         "size": 0,
         "price": 0,
         "add": 0
@@ -1124,57 +1124,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004656982421806788,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 844,
-      "lang": "sw",
-      "state": "density",
-      "cols": 2,
-      "count": 12,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00543029785148974,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 768,
-      "lang": "en",
-      "state": "density",
-      "cols": 2,
-      "count": 12,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00543029785148974,
+        "pack": 0.004736328124977263,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1199,32 +1149,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004656982421806788,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 844,
-      "lang": "sw",
-      "state": "density",
-      "cols": 4,
-      "count": 12,
-      "rows": 3,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00468261718742724,
+        "pack": 0.004736328124977263,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1242,14 +1167,39 @@
       "width": 768,
       "lang": "en",
       "state": "density",
-      "cols": 4,
+      "cols": 2,
       "count": 12,
-      "rows": 3,
+      "rows": 6,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005341796874972715,
+        "pack": 0.0035131835937818323,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 844,
+      "lang": "sw",
+      "state": "density",
+      "cols": 2,
+      "count": 12,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0035131835937818323,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1274,7 +1224,57 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.00543029785148974,
+        "pack": 0.0035131835937818323,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "state": "density",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.002900390625086402,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 844,
+      "lang": "sw",
+      "state": "density",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.005678710937559117,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1299,7 +1299,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005341796874972715,
+        "pack": 0.002900390625086402,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1309,6 +1309,31 @@
         "low": 1,
         "out": 0,
         "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "state": "last",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.005119628906243179,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 4
       },
       "issues": [],
       "activationDelta": 0
@@ -1324,7 +1349,32 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004483814239506501,
+        "pack": 0.0049999999999954525,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 4
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 768,
+      "lang": "sw",
+      "state": "last",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.005119628906243179,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1341,56 +1391,6 @@
     {
       "width": 768,
       "lang": "en",
-      "state": "last",
-      "cols": 4,
-      "count": 12,
-      "rows": 3,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.0040234374999954525,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 4
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 768,
-      "lang": "sw",
-      "state": "last",
-      "cols": 4,
-      "count": 12,
-      "rows": 3,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.0040234374999954525,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 4
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 844,
-      "lang": "sw",
       "state": "one",
       "cols": 4,
       "count": 1,
@@ -1414,8 +1414,8 @@
       "activationDelta": 0
     },
     {
-      "width": 768,
-      "lang": "en",
+      "width": 844,
+      "lang": "sw",
       "state": "one",
       "cols": 4,
       "count": 1,
@@ -1474,7 +1474,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0034448242187181677,
+        "pack": 0.005720214843790927,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1499,57 +1499,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0034448242187181677,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 820,
-      "lang": "en",
-      "state": "density",
-      "cols": 2,
-      "count": 12,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00543029785148974,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 820,
-      "lang": "sw",
-      "state": "density",
-      "cols": 2,
-      "count": 12,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00543029785148974,
+        "pack": 0.005720214843790927,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1574,7 +1524,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005747070312509095,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1592,14 +1542,14 @@
       "width": 820,
       "lang": "en",
       "state": "density",
-      "cols": 4,
+      "cols": 2,
       "count": 12,
-      "rows": 3,
+      "rows": 6,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0030419540405546286,
+        "pack": 0.0035131835937818323,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1617,14 +1567,14 @@
       "width": 820,
       "lang": "sw",
       "state": "density",
-      "cols": 4,
+      "cols": 2,
       "count": 12,
-      "rows": 3,
+      "rows": 6,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0030419540405546286,
+        "pack": 0.0035131835937818323,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1649,7 +1599,57 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.00543029785148974,
+        "pack": 0.0035131835937818323,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "state": "density",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.005105018615722656,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 820,
+      "lang": "sw",
+      "state": "density",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.005105018615722656,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1674,7 +1674,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005258102416973998,
+        "pack": 0.005834960937477263,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1699,7 +1699,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0032617187499681677,
+        "pack": 0.004860496521018831,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1724,7 +1724,32 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0032617187499681677,
+        "pack": 0.004860496521018831,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 4
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1023,
+      "lang": "en",
+      "state": "last",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0028662109375545697,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1759,31 +1784,6 @@
         "low": 0,
         "out": 1,
         "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1023,
-      "lang": "en",
-      "state": "last",
-      "cols": 4,
-      "count": 12,
-      "rows": 3,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.001735954284640684,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 4
       },
       "issues": [],
       "activationDelta": 0
@@ -1849,7 +1849,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005747070312509095,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1874,7 +1874,57 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004794921875031832,
+        "pack": 0.00473529815673146,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1024,
+      "lang": "sw",
+      "state": "default",
+      "cols": 4,
+      "count": 24,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.00473529815673146,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "state": "density",
+      "cols": 3,
+      "count": 24,
+      "rows": 8,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.005639648437522737,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1899,7 +1949,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.00543029785148974,
+        "pack": 0.0035131835937818323,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1915,7 +1965,7 @@
     },
     {
       "width": 1024,
-      "lang": "en",
+      "lang": "sw",
       "state": "density",
       "cols": 3,
       "count": 24,
@@ -1924,7 +1974,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.006262207031227263,
+        "pack": 0.005639648437522737,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -1934,56 +1984,6 @@
         "low": 2,
         "out": 0,
         "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1024,
-      "lang": "sw",
-      "state": "default",
-      "cols": 4,
-      "count": 24,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.004794921875031832,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1023,
-      "lang": "sw",
-      "state": "density",
-      "cols": 4,
-      "count": 12,
-      "rows": 3,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.005258102416973998,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 2
       },
       "issues": [],
       "activationDelta": 0
@@ -1999,7 +1999,57 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005788917541508454,
+        "pack": 0.005783691406236358,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 7
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1023,
+      "lang": "sw",
+      "state": "density",
+      "cols": 4,
+      "count": 12,
+      "rows": 3,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.005834960937477263,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 2
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1024,
+      "lang": "sw",
+      "state": "density",
+      "cols": 5,
+      "count": 25,
+      "rows": 5,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.005783691406236358,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -2015,25 +2065,50 @@
     },
     {
       "width": 1024,
-      "lang": "sw",
-      "state": "density",
-      "cols": 3,
-      "count": 24,
-      "rows": 8,
+      "lang": "en",
+      "state": "last",
+      "cols": 5,
+      "count": 23,
+      "rows": 5,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.006262207031227263,
+        "pack": 0.00465820312501819,
         "name": 0,
         "size": 0,
         "price": 0,
         "add": 0
       },
       "states": {
-        "low": 2,
+        "low": 1,
         "out": 0,
-        "cart": 6
+        "cart": 7
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1024,
+      "lang": "sw",
+      "state": "last",
+      "cols": 5,
+      "count": 23,
+      "rows": 5,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.00465820312501819,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 7
       },
       "issues": [],
       "activationDelta": 0
@@ -2049,7 +2124,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.001735954284640684,
+        "pack": 0.0028662109375545697,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -2065,50 +2140,50 @@
     },
     {
       "width": 1024,
-      "lang": "sw",
-      "state": "density",
+      "lang": "en",
+      "state": "one",
       "cols": 5,
-      "count": 25,
-      "rows": 5,
+      "count": 1,
+      "rows": 1,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005788917541508454,
+        "pack": 0,
         "name": 0,
         "size": 0,
         "price": 0,
         "add": 0
       },
       "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 7
+        "low": 0,
+        "out": 1,
+        "cart": 0
       },
       "issues": [],
       "activationDelta": 0
     },
     {
       "width": 1024,
-      "lang": "en",
-      "state": "last",
+      "lang": "sw",
+      "state": "one",
       "cols": 5,
-      "count": 23,
-      "rows": 5,
+      "count": 1,
+      "rows": 1,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.0034228515623908606,
+        "pack": 0,
         "name": 0,
         "size": 0,
         "price": 0,
         "add": 0
       },
       "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 7
+        "low": 0,
+        "out": 1,
+        "cart": 0
       },
       "issues": [],
       "activationDelta": 0
@@ -2139,33 +2214,233 @@
       "activationDelta": 0
     },
     {
-      "width": 1024,
+      "width": 1180,
       "lang": "en",
-      "state": "one",
-      "cols": 5,
-      "count": 1,
-      "rows": 1,
+      "state": "default",
+      "cols": 4,
+      "count": 24,
+      "rows": 6,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0,
+        "pack": 0.0037866210936954303,
         "name": 0,
         "size": 0,
         "price": 0,
         "add": 0
       },
       "states": {
-        "low": 0,
-        "out": 1,
-        "cart": 0
+        "low": 2,
+        "out": 0,
+        "cart": 6
       },
       "issues": [],
       "activationDelta": 0
     },
     {
-      "width": 1024,
+      "width": 1180,
       "lang": "sw",
+      "state": "default",
+      "cols": 4,
+      "count": 24,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0037866210936954303,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "state": "default",
+      "cols": 4,
+      "count": 24,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004226074218763642,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1180,
+      "lang": "en",
+      "state": "density",
+      "cols": 3,
+      "count": 24,
+      "rows": 8,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0036279296875818545,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1180,
+      "lang": "sw",
+      "state": "density",
+      "cols": 3,
+      "count": 24,
+      "rows": 8,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0036279296875818545,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "state": "density",
+      "cols": 3,
+      "count": 24,
+      "rows": 8,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0033715820312636424,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1180,
+      "lang": "en",
+      "state": "density",
+      "cols": 5,
+      "count": 25,
+      "rows": 5,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0.015625,
+        "pack": 0.025417480468718168,
+        "name": 0.015625,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 7
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1180,
+      "lang": "sw",
+      "state": "density",
+      "cols": 5,
+      "count": 25,
+      "rows": 5,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0.015625,
+        "pack": 0.025417480468718168,
+        "name": 0.015625,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 7
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "state": "density",
+      "cols": 5,
+      "count": 25,
+      "rows": 5,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0.015625,
+        "pack": 0.02811035156264552,
+        "name": 0.015625,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 7
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1180,
+      "lang": "en",
       "state": "last",
       "cols": 5,
       "count": 23,
@@ -2173,9 +2448,9 @@
       "spread": {
         "top": 0,
         "bottom": 0,
-        "photo": 0,
-        "pack": 0.0034228515623908606,
-        "name": 0,
+        "photo": 0.015625,
+        "pack": 0.028657226562472715,
+        "name": 0.015625,
         "size": 0,
         "price": 0,
         "add": 0
@@ -2189,233 +2464,8 @@
       "activationDelta": 0
     },
     {
-      "width": 1024,
-      "lang": "sw",
-      "state": "one",
-      "cols": 5,
-      "count": 1,
-      "rows": 1,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 0,
-        "out": 1,
-        "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1180,
-      "lang": "en",
-      "state": "default",
-      "cols": 4,
-      "count": 24,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00504638671873181,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
       "width": 1180,
       "lang": "sw",
-      "state": "default",
-      "cols": 4,
-      "count": 24,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00504638671873181,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1180,
-      "lang": "en",
-      "state": "density",
-      "cols": 3,
-      "count": 24,
-      "rows": 8,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00488464355476026,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1180,
-      "lang": "sw",
-      "state": "density",
-      "cols": 3,
-      "count": 24,
-      "rows": 8,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.00488464355476026,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1280,
-      "lang": "en",
-      "state": "default",
-      "cols": 4,
-      "count": 24,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.004819335937440883,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1180,
-      "lang": "en",
-      "state": "density",
-      "cols": 5,
-      "count": 25,
-      "rows": 5,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.010424804687545475,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 7
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1280,
-      "lang": "en",
-      "state": "density",
-      "cols": 3,
-      "count": 24,
-      "rows": 8,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.005747070312509095,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1180,
-      "lang": "sw",
-      "state": "density",
-      "cols": 5,
-      "count": 25,
-      "rows": 5,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.010424804687545475,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 7
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1180,
-      "lang": "en",
       "state": "last",
       "cols": 5,
       "count": 23,
@@ -2424,11 +2474,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.00930175781240905,
+        "pack": 0.028657226562472715,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -2441,31 +2491,6 @@
     {
       "width": 1280,
       "lang": "en",
-      "state": "density",
-      "cols": 5,
-      "count": 25,
-      "rows": 5,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.01234863281251819,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 7
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1180,
-      "lang": "sw",
       "state": "last",
       "cols": 5,
       "count": 23,
@@ -2474,11 +2499,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.00930175781240905,
+        "pack": 0.027583007812495453,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -2509,31 +2534,6 @@
         "low": 0,
         "out": 1,
         "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1280,
-      "lang": "en",
-      "state": "last",
-      "cols": 5,
-      "count": 23,
-      "rows": 5,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.011539306640656832,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 7
       },
       "issues": [],
       "activationDelta": 0
@@ -2599,32 +2599,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004819335937440883,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1440,
-      "lang": "en",
-      "state": "default",
-      "cols": 4,
-      "count": 24,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.004965820312577307,
+        "pack": 0.004226074218763642,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -2649,7 +2624,32 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005747070312509095,
+        "pack": 0.0033715820312636424,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "state": "default",
+      "cols": 4,
+      "count": 24,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004053344726571595,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -2674,7 +2674,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004965820312577307,
+        "pack": 0.004053344726571595,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -2699,7 +2699,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005747070312509095,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -2724,11 +2724,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.01234863281251819,
+        "pack": 0.02811035156264552,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 2,
@@ -2749,7 +2749,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005747070312509095,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -2774,11 +2774,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.010429687499936335,
+        "pack": 0.02740722656244543,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 2,
@@ -2799,11 +2799,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.010429687499936335,
+        "pack": 0.02740722656244543,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 2,
@@ -2824,11 +2824,36 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.011539306640656832,
+        "pack": 0.027583007812495453,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 7
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1440,
+      "lang": "sw",
+      "state": "last",
+      "cols": 5,
+      "count": 23,
+      "rows": 5,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0.015625,
+        "pack": 0.027583007812495453,
+        "name": 0.015625,
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -2849,11 +2874,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.012583007812509095,
+        "pack": 0.027583007812495453,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -2891,31 +2916,6 @@
     {
       "width": 1440,
       "lang": "sw",
-      "state": "last",
-      "cols": 5,
-      "count": 23,
-      "rows": 5,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.012583007812509095,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 7
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1440,
-      "lang": "en",
       "state": "one",
       "cols": 5,
       "count": 1,
@@ -2940,7 +2940,7 @@
     },
     {
       "width": 1440,
-      "lang": "sw",
+      "lang": "en",
       "state": "one",
       "cols": 5,
       "count": 1,
@@ -2974,7 +2974,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004965820312577307,
+        "pack": 0.004053344726571595,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -2999,32 +2999,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005747070312509095,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 1920,
-      "lang": "sw",
-      "state": "default",
-      "cols": 4,
-      "count": 24,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.004965820312577307,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -3049,7 +3024,57 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004965820312577307,
+        "pack": 0.004053344726571595,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 1920,
+      "lang": "sw",
+      "state": "default",
+      "cols": 4,
+      "count": 24,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004053344726571595,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "state": "density",
+      "cols": 3,
+      "count": 24,
+      "rows": 8,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -3074,11 +3099,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.010429687499936335,
+        "pack": 0.02740722656244543,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 2,
@@ -3099,7 +3124,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005747070312509095,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -3117,15 +3142,15 @@
       "width": 2560,
       "lang": "en",
       "state": "density",
-      "cols": 3,
-      "count": 24,
-      "rows": 8,
+      "cols": 5,
+      "count": 25,
+      "rows": 5,
       "spread": {
         "top": 0,
         "bottom": 0,
-        "photo": 0,
-        "pack": 0.005747070312509095,
-        "name": 0,
+        "photo": 0.015625,
+        "pack": 0.02740722656244543,
+        "name": 0.015625,
         "size": 0,
         "price": 0,
         "add": 0
@@ -3133,7 +3158,7 @@
       "states": {
         "low": 2,
         "out": 0,
-        "cart": 6
+        "cart": 7
       },
       "issues": [],
       "activationDelta": 0
@@ -3149,11 +3174,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.010429687499936335,
+        "pack": 0.02740722656244543,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 2,
@@ -3174,11 +3199,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.012583007812509095,
+        "pack": 0.027583007812495453,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -3191,22 +3216,22 @@
     {
       "width": 2560,
       "lang": "en",
-      "state": "density",
+      "state": "last",
       "cols": 5,
-      "count": 25,
+      "count": 23,
       "rows": 5,
       "spread": {
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.010429687499936335,
+        "pack": 0.027583007812495453,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
-        "low": 2,
+        "low": 1,
         "out": 0,
         "cart": 7
       },
@@ -3249,11 +3274,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.012583007812509095,
+        "pack": 0.027583007812495453,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -3266,24 +3291,24 @@
     {
       "width": 2560,
       "lang": "en",
-      "state": "last",
+      "state": "one",
       "cols": 5,
-      "count": 23,
-      "rows": 5,
+      "count": 1,
+      "rows": 1,
       "spread": {
         "top": 0,
         "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.012583007812509095,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "photo": 0,
+        "pack": 0,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
-        "low": 1,
-        "out": 0,
-        "cart": 7
+        "low": 0,
+        "out": 1,
+        "cart": 0
       },
       "issues": [],
       "activationDelta": 0
@@ -3315,31 +3340,6 @@
     },
     {
       "width": 2560,
-      "lang": "en",
-      "state": "one",
-      "cols": 5,
-      "count": 1,
-      "rows": 1,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 0,
-        "out": 1,
-        "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 2560,
       "lang": "sw",
       "state": "default",
       "cols": 4,
@@ -3349,57 +3349,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004965820312577307,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 2560,
-      "lang": "sw",
-      "state": "density",
-      "cols": 3,
-      "count": 24,
-      "rows": 8,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.005747070312509095,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 3440,
-      "lang": "sw",
-      "state": "default",
-      "cols": 4,
-      "count": 24,
-      "rows": 6,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0.004965820312577307,
+        "pack": 0.004053344726571595,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -3424,7 +3374,82 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.004965820312577307,
+        "pack": 0.004053344726571595,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 2560,
+      "lang": "sw",
+      "state": "density",
+      "cols": 3,
+      "count": 24,
+      "rows": 8,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0033715820312636424,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 3440,
+      "lang": "sw",
+      "state": "default",
+      "cols": 4,
+      "count": 24,
+      "rows": 6,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.004053344726571595,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 2,
+        "out": 0,
+        "cart": 6
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 3440,
+      "lang": "en",
+      "state": "density",
+      "cols": 3,
+      "count": 24,
+      "rows": 8,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -3449,11 +3474,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.010429687499936335,
+        "pack": 0.02740722656244543,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 2,
@@ -3474,7 +3499,7 @@
         "top": 0,
         "bottom": 0,
         "photo": 0,
-        "pack": 0.005747070312509095,
+        "pack": 0.0033715820312636424,
         "name": 0,
         "size": 0,
         "price": 0,
@@ -3492,46 +3517,21 @@
       "width": 3440,
       "lang": "en",
       "state": "density",
-      "cols": 3,
-      "count": 24,
-      "rows": 8,
+      "cols": 5,
+      "count": 25,
+      "rows": 5,
       "spread": {
         "top": 0,
         "bottom": 0,
-        "photo": 0,
-        "pack": 0.005747070312509095,
-        "name": 0,
+        "photo": 0.015625,
+        "pack": 0.02740722656244543,
+        "name": 0.015625,
         "size": 0,
         "price": 0,
         "add": 0
       },
       "states": {
         "low": 2,
-        "out": 0,
-        "cart": 6
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 2560,
-      "lang": "sw",
-      "state": "last",
-      "cols": 5,
-      "count": 23,
-      "rows": 5,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.012583007812509095,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 1,
         "out": 0,
         "cart": 7
       },
@@ -3549,36 +3549,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.010429687499936335,
+        "pack": 0.02740722656244543,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
-      },
-      "states": {
-        "low": 2,
-        "out": 0,
-        "cart": 7
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 3440,
-      "lang": "en",
-      "state": "density",
-      "cols": 5,
-      "count": 25,
-      "rows": 5,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0.015625,
-        "pack": 0.010429687499936335,
-        "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 2,
@@ -3591,31 +3566,6 @@
     {
       "width": 2560,
       "lang": "sw",
-      "state": "one",
-      "cols": 5,
-      "count": 1,
-      "rows": 1,
-      "spread": {
-        "top": 0,
-        "bottom": 0,
-        "photo": 0,
-        "pack": 0,
-        "name": 0,
-        "size": 0,
-        "price": 0,
-        "add": 0
-      },
-      "states": {
-        "low": 0,
-        "out": 1,
-        "cart": 0
-      },
-      "issues": [],
-      "activationDelta": 0
-    },
-    {
-      "width": 3440,
-      "lang": "sw",
       "state": "last",
       "cols": 5,
       "count": 23,
@@ -3624,11 +3574,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.012583007812509095,
+        "pack": 0.027583007812495453,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -3649,11 +3599,11 @@
         "top": 0,
         "bottom": 0,
         "photo": 0.015625,
-        "pack": 0.012583007812509095,
+        "pack": 0.027583007812495453,
         "name": 0.015625,
-        "size": 0.015625,
-        "price": 0.015625,
-        "add": 0.015625
+        "size": 0,
+        "price": 0,
+        "add": 0
       },
       "states": {
         "low": 1,
@@ -3665,6 +3615,31 @@
     },
     {
       "width": 3440,
+      "lang": "sw",
+      "state": "last",
+      "cols": 5,
+      "count": 23,
+      "rows": 5,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0.015625,
+        "pack": 0.027583007812495453,
+        "name": 0.015625,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 1,
+        "out": 0,
+        "cart": 7
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 2560,
       "lang": "sw",
       "state": "one",
       "cols": 5,
@@ -3691,6 +3666,31 @@
     {
       "width": 3440,
       "lang": "en",
+      "state": "one",
+      "cols": 5,
+      "count": 1,
+      "rows": 1,
+      "spread": {
+        "top": 0,
+        "bottom": 0,
+        "photo": 0,
+        "pack": 0,
+        "name": 0,
+        "size": 0,
+        "price": 0,
+        "add": 0
+      },
+      "states": {
+        "low": 0,
+        "out": 1,
+        "cart": 0
+      },
+      "issues": [],
+      "activationDelta": 0
+    },
+    {
+      "width": 3440,
+      "lang": "sw",
       "state": "one",
       "cols": 5,
       "count": 1,

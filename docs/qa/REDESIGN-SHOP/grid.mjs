@@ -27,10 +27,14 @@ async function measure({cols,frames}) {
   await Promise.all(images.map(img => img.decode()));
   const issues = [], spread = {}, states = {low:0,out:0,cart:0};
   const box = e => e.getBoundingClientRect();
-  function text(el) {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    return range.getBoundingClientRect();
+  // Match the card review's baseline probe for text in chips, a picker or a single label.
+  function baseline(el) {
+    const marker = document.createElement("i");
+    marker.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+    el.appendChild(marker);
+    const y = box(marker).top;
+    marker.remove();
+    return y;
   }
   if (document.documentElement.scrollWidth > innerWidth) issues.push("viewport");
   if (getComputedStyle(grid).gridTemplateColumns.split(" ").length !== cols) issues.push("columns");
@@ -43,24 +47,30 @@ async function measure({cols,frames}) {
       const [photo, name] = card.querySelectorAll("a");
       const img = photo.querySelector("img"), rect = box(img);
       const [,h,,y,,ph] = frames[card.dataset.sku];
-      const price = card.querySelector("[data-size]");
-      const add = card.querySelector('button[aria-busy]:not([inert] *)');
-      const size = card.dataset.density === "compact" ? name.querySelector("span")
-        : card.querySelector('[role=group] > :first-child > span');
+      const price = card.querySelector("[data-size=regular]");
+      const bar = card.querySelector("[data-open]");
+      const add = bar.querySelector(":scope > button");
+      const multi = [...card.querySelectorAll("[role=combobox], button[aria-pressed]")].filter(el=>el.offsetWidth);
+      const size = multi[0]?.querySelector(".glide-select__label, [aria-pressed] > span") ?? card.querySelector('[class*="single"]');
+      if (box(multi.at(-1) ?? size).right > box(price).left + .5) issues.push("size overlaps price");
+      if (box(bar).width < box(name).width - .5 || box(bar).top < box(price).bottom - .5) issues.push("quantity bar");
       const bounds = box(card);
       const note = card.querySelector("[data-note]").dataset.note;
       if (note !== "empty") states[note]++;
       if (card.querySelector('[data-open=true]')) states.cart++;
       if (note === "out" && !add.disabled) issues.push("sold out enabled");
       if (box(add).width < 43.99 || box(add).height < 43.99) issues.push("small Add");
+      // The moving plus uses a translated full-width layer inside the clipped bar.
+      const icon = box(add.querySelector("svg"));
+      if (icon.left < box(bar).left-.5 || icon.right > box(bar).right+.5) issues.push("plus outside bar");
       for (const el of [price, size, name, add]) {
         const r = box(el);
-        if (r.x < bounds.x-.5 || r.right > bounds.right+.5 || el.scrollWidth>el.clientWidth+1)
+        if (r.x < bounds.x-.5 || r.right > bounds.right+.5 || (el !== add && el.scrollWidth>el.clientWidth+1))
           issues.push([card.dataset.sku,"overflow",el.tagName]);
       }
       const positions = {top:bounds.top,bottom:bounds.bottom,photo:box(photo).bottom,
-        pack:rect.top+rect.height*(y+ph)/h,name:text(name.querySelector("strong")).top,
-        size:text(size).top,price:text(price.lastElementChild).top,add:box(add).top+box(add).height/2};
+        pack:rect.top+rect.height*(y+ph)/h,name:box(name).top,
+        size:baseline(size),price:baseline(price.lastElementChild),add:box(add).top+box(add).height/2};
       for (const [key,value] of Object.entries(positions)) (values[key] ??= []).push(value);
     }
     for (const [key, track] of Object.entries(values)) {
@@ -89,14 +99,15 @@ async function run([width,height],lang) {
     await page.waitForSelector("[data-family] button[aria-busy=false]");
     await page.waitForTimeout(260);
     // Visit each row in turn. An eager decoder alone cannot exercise the
-    // transition from the server links to an observed photo and stepper.
+    // transition from size links to the picker and the activation of photos.
     const delta=await page.evaluate(async cols=>{
       await document.fonts.ready;
       const grid=document.querySelector("[data-shop-grid]:not([inert] *)");
       const items=[...grid.children];
       const track=()=>items.flatMap(el=>{
         const b=el.getBoundingClientRect();
-        return [b.top-grid.getBoundingClientRect().top,b.left,b.width,b.height];
+        const bar=el.querySelector("[data-open]").getBoundingClientRect();
+        return [b.top-grid.getBoundingClientRect().top,b.left,b.width,b.height,bar.top-b.top,bar.left-b.left,bar.width,bar.height];
       });
       const before=track();
       for(let i=0;i<items.length;i+=cols){
@@ -112,7 +123,7 @@ async function run([width,height],lang) {
     await page.waitForFunction(n=>document.querySelectorAll("[data-shop-grid]:not([inert] *) > [data-family] button[aria-busy=false]").length===n,expected);
     const result = await page.evaluate(measure,{cols,frames});
     result.activationDelta=delta;
-    if(delta>.5) result.issues.push(["card moved on activation",delta]);
+    if(delta!==0) result.issues.push(["card or bar moved on activation",delta]);
     results.push({width,lang,state,cols,...result});
     if(result.issues.length) errors.push([width,lang,state,cols,...result.issues.slice(0,4)]);
     if ((lang==="sw" && [320,844,1180,1920].includes(width) && state==="default") ||

@@ -73,9 +73,9 @@ async function check(lang,url) {
   if(lang==="sw") assert.ok(frames.every(f=>f[1]==="none"));
   else assert.ok(frames.some(f=>f[1]!=="none"));
   await page.waitForTimeout(850);
-  const picker=page.locator('.shop-shell [role=combobox]');
+  const picker=page.locator('.shop-shell [role=group][tabindex] [role=combobox]');
   const bar=page.locator(".shop-bar");
-  const landing = await page.evaluate(()=>[scrollY,...[".showroom-header",".shop-bar",".shop-shell [role=combobox]"].map(sel=>{
+  const landing = await page.evaluate(()=>[scrollY,...[".showroom-header",".shop-bar",".shop-shell [role=group][tabindex] [role=combobox]"].map(sel=>{
     const box=document.querySelector(sel).getBoundingClientRect();
     return [box.top,box.bottom];
   })]);
