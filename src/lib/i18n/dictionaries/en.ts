@@ -2332,6 +2332,8 @@ export const en = {
   },
 
   product: {
+    addShort: "Add",
+    noPhoto: "No photo",
     priceSize: "Price & Size",
     inStock: "In Stock",
     deliveryPayment: "Delivery & Payment",

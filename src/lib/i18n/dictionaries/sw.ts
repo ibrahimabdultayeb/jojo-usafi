@@ -2341,6 +2341,8 @@ export const sw: Dictionary = {
   },
 
   product: {
+    addShort: "Weka",
+    noPhoto: "Hakuna picha",
     priceSize: "Bei Na Ukubwa",
     inStock: "Inapatikana",
     deliveryPayment: "Usafirishaji Na Malipo",

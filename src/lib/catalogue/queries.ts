@@ -144,6 +144,7 @@ const loadCatalogue = unstable_cache(
       itf14: null,
       stockQty: row.available ?? 0,
       lowStockThreshold: 0,
+      lowStock: Boolean(row.low_stock),
       description: descriptions.get(row.id!)?.en ?? "",
       descriptions: descriptions.get(row.id!) ?? {},
       badges: badgesFor(row),
@@ -176,7 +177,7 @@ const loadCatalogue = unstable_cache(
     };
     return { catalogue, guidance };
   },
-  ["jojo-catalogue-v3-guidance"],
+  ["jojo-catalogue-v4-stock"],
   { revalidate: REVALIDATE_SECONDS, tags: ["catalogue"] },
 );
 
