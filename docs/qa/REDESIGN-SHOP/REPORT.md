@@ -1,6 +1,44 @@
 # Shop review · 23 December 2026
 
-## Shop speed follow-up
+## Merged Shop and product cards
+
+**The median Add became available 0.30 s sooner in English and 0.66 s sooner in Kiswahili.** Both met the 4.90 s readiness target. Blocking did not consistently fall. English increased by 146 ms and Kiswahili fell by 33 ms. The ranges overlap. Other Node processes were active and the machine load varied. The 7.111 s Kiswahili visit is included.
+
+| Build | KiB | Add enabled, s | Cart saved, s | Blocking, ms |
+| --- | ---: | ---: | ---: | ---: |
+| Main EN | 751 | 5.019 (4.728–5.508) | 5.306 (4.946–5.852) | 725 (512–1279) |
+| Merged EN | 623 | 4.716 (4.033–4.996) | 5.056 (4.281–5.372) | 871 (585–1413) |
+| Main SW | 752 | 5.528 (4.976–6.290) | 5.844 (5.224–6.657) | 1047 (439–1257) |
+| Merged SW | 624 | 4.864 (4.234–7.111) | 5.219 (4.451–7.679) | 1014 (822–1849) |
+
+Medians with minimum–maximum. [Main 0c9d48aa](setup-full-runs.json) and [combined 8565470c](combined-runs.json) used separate production builds, six cold visits per language per build. The [phone profile](profile.mjs) alternates EN/SW at 360×640, DPR 2, 4× CPU slowdown, 150 ms latency and 200,000/94,000 B/s down/up, starting with EP20-A09 in the cart. Times start at navigation. Each run tapped the first enabled Add and verified exactly one additional item in storage. Blocking sums the time beyond 50 ms in each long task starting before Add was enabled.
+
+[Main trace](setup-full-en-network.json) · [English](combined-en-network.json) · [Kiswahili](combined-sw-network.json). Transfer fell **128 KiB per visit**. Product photos went from 293.85 to 160.77 KiB in English. Script rose about 2 KiB and CSS about 4 KiB. No product pages were prefetched. Card activation caused no movement. Small initial page shifts remained around the header and text as fonts settled (median CLS 0.00170 EN and 0.00182 SW).
+
+### Which card work stayed
+
+Shop uses **one observer**. It prioritises the first row and activates photos and size pickers within 144px of the screen or on focus or pointer entry. The shorter card puts six of twelve photos within reach on the test phone. Every Add bar stays in the HTML from the start, including far down the page. The filter sheet loads its choices on intent and small screens get category links while the draggable tabs load.
+
+Setup’s `ProductGrid` uses independent React boundaries. Shop calls `FamilyCard` directly. In a separate trial I applied the same boundaries to Shop beyond the priority row, with no observer. Median blocking was 811 ms EN and 740 ms SW, versus 485 ms and 373 ms with the observer. The trial loaded twelve original photos. I kept the observer alone in Shop and left ProductGrid unchanged. [Boundaries](merged-react-runs.json) · [Observer](merged-shop-runs.json) · [Initial setup](merged-main-runs.json). The two initial archive builds emitted a smaller shared stylesheet. The main comparison above uses fresh builds with the documentation sources available to both CSS builds.
+
+**Integration fixes** · Kept main’s chips, Glide Select, full-width bar, visible product binding, queued taps, server snapshot, no-script links and storefront dictionaries. The newly mounted bin and count had skipped the first entrance. CSS now supplies the existing closed state on first Add. The original 100 ms delay, 200 ms entrance, 300 ms plus glide and reduced motion passed. Shop now holds the reading position until the replacement page arrives. This fixed a 520 ms delayed turn from 24 products to 12. No resized photos were applied.
+
+[Production motion frames](quantity-motion.png) · The top row opens and the bottom closes. Frames are 75 ms apart.
+
+![First Add and removal on the merged Shop](quantity-motion.png)
+
+### Verification
+
+- [Shop grid](measurements.json) · 148 checks in both languages at 15 widths, including each density, last page, single result, sold out, low stock and saved cart. Activation moved cards and bars **0px**. Worst spread within a row was **0.029px** across 710 rows. [Kitchen and chips](en-filtered.jpg) · [Three columns and pickers](en-360-last.jpg) · [Laptop](en-1440-density.jpg)
+- [Early input](../REDESIGN-STARTUP/early-input.mjs) · 24/24 in Chromium and WebKit, both languages, empty and 20-line carts. [Lower-row taps](early-row.mjs) · 4/4. Two busy taps on the same far-down bar saved two of the correct size without replacing that button.
+- [Card checks](../REDESIGN-CARD/REPORT.md) · 6,912 cards per browser in the local development fixture. Worst alignment difference 0.016px Chromium and 0.5px WebKit. All 95 packs in each of three layouts passed in Chromium. Control tests passed 12/12, including keyboard and reduced motion. The development checks preceded the last setup merge. The final production build passed all 116 Shop combinations, including the updated Kiswahili low-stock wording. Temporary test copies used port 3404.
+- [Shop journey](journey.mjs) · 48 families, 95 size destinations and photos available per language without JavaScript. [Response checks](payload.json) · 12/12. Paging, category, sort, brand, Kitchen, retry, Back (7/7), panel and language tests (20/20), scroll lock (4/4), rotation (28/28) and both delayed rotations passed. The rotation check observes the rendered Shop grid and sticky button while the page size changes. It still checks the same product, scroll position and draft.
+- Typecheck, ESLint on `src`, 2,560 translation keys, 1,940 Vitest tests and the production build passed. All tests used local Supabase, isolated browser carts and loopback. Port 3404 stopped. No push, deployment, storage changes or migration.
+
+<details>
+<summary>Earlier Shop speed and redesign checks</summary>
+
+## Earlier Shop speed follow-up
 
 **The median enabled Add met the 4.90 s target in both sets.** Against the old 6.40 s baseline, the combined improvement was 1.55 s in English and 1.56 s in Kiswahili. Individual runs went above 4.90 s. All 24 taps saved exactly one additional item. Storage confirmation took about 5.06 s from navigation.
 
@@ -100,3 +138,5 @@ One cold Chromium visit per language, 360×640 at 2×, CPU slowed 4×, 150 ms la
 - Typecheck, 2,560 translation keys, 1,921 tests and the production build passed. ESLint found zero errors and 15 existing warnings outside Shop.
 - The grid, payload, Back and lock checks ran on **788f0337**. After the rotation fix, we repeated the comparisons, Shop journey, rotation, timing, build and code checks on **cb01a11d**.
 - Local Supabase only. The server on port 3404 is stopped. Browser carts were isolated fixtures. No customer orders, hosted checks, migrations, push or deployment. Review the screenshots before integrating.
+
+</details>
