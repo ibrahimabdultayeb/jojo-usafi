@@ -3,7 +3,10 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useBottomBarSlot } from "@/components/layout/bottom-bar";
-import { Spinner } from "@/components/ui/Spinner";
+import { ArrowSwap } from "@/components/ui/ArrowSwap";
+import { PendingContent } from "@/components/ui/Loader";
+import { OrderPrice } from "./OrderReceived";
+import "./purchase.css";
 import Link from "@/components/ui/LoadingLink";
 
 /** True while the on-screen keyboard is probably open (a text field is focused and the screen is much shorter). */
@@ -63,25 +66,27 @@ export function CheckoutBar({
   const show = visible && !keyboard;
   useBottomBarSlot("checkout-total", show, 68);
   if (!show || !host) return null;
-  const buttonClass = "flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-brand-600 px-4 text-center font-display text-base leading-tight font-bold text-white shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-40 max-[360px]:text-sm";
+  const buttonClass = "shop-btn purchase-cta";
   return createPortal(
     <div
       data-checkout-bar
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 shadow-[0_-8px_24px_rgb(15_23_42/0.08)] backdrop-blur lg:hidden"
+      className="purchase-bar fixed inset-x-0 bottom-0 z-30 lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div className="shell flex h-[68px] items-center gap-3">
-        <div className="shrink-0 leading-tight">
-          <p className="text-sm font-bold text-slate-600">{totalLabel}</p>
-          <p className="font-display text-lg font-black whitespace-nowrap text-slate-900">{total}</p>
-          {note && <p className="text-xs font-bold whitespace-nowrap text-brand-700">{note}</p>}
+      <div className="purchase-bar-row">
+        <div className="purchase-bar-total">
+          <p>{totalLabel}</p>
+          <OrderPrice value={total} />
+          {note && <p>{note}</p>}
         </div>
         {href ? (
-          <Link href={href} className={buttonClass}>{hrefLabel ?? label}</Link>
+          <Link href={href} className={buttonClass}>
+            <span>{hrefLabel ?? label}</span>
+            <ArrowSwap horizontal />
+          </Link>
         ) : (
           <button type="button" form="checkout-form" disabled={disabled} onClick={onPress} aria-busy={busy} className={buttonClass}>
-            {busy && <Spinner />}
-            {label}
+            <PendingContent pending={!!busy}>{label}</PendingContent>
           </button>
         )}
       </div>
