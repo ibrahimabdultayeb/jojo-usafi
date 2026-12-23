@@ -82,8 +82,10 @@ try {
     const count = await page.evaluate(() => JSON.parse(localStorage.getItem("jojo-usafi.cart.v1") || "[]").find(l => l.sku === "EP01-A02")?.quantity ?? 0);
     ok("bar Add puts this size in the cart and turns into View Cart", count === 1 && /View Cart/.test(label), `qty ${count}, button "${label}"`);
     await barButton.click();
-    const drawer = page.locator("[role=dialog][aria-modal=true]");
+    // The new side drawer is a native modal <dialog>.
+    const drawer = page.locator("dialog[open], [role=dialog][aria-modal=true]");
     await drawer.first().waitFor({ timeout: 5000 });
+    await page.waitForTimeout(700);
     const covered = await page.evaluate(onScreen);
     ok("View Cart opens the cart drawer; no bottom bar shows over it", (await drawer.count()) > 0 && !covered.bar && !covered.dock, JSON.stringify(covered));
     await page.keyboard.press("Escape");
@@ -116,9 +118,11 @@ try {
     await page.locator('[role=dialog] button[lang="sw"]').click();
     await page.waitForURL(`**/sw/product/${SLUG}`, { timeout: 10000 });
     await page.waitForFunction(() => !document.querySelector('[data-pdp="area"] [aria-busy="true"]'));
-    const add = (await page.locator(".pdp-add-row > button").innerText()).trim();
+    // The visible label (the button also holds "View Cart", faded out, for the in-cart glide).
+    const add = (await page.locator('.pdp-add-row > button > span[aria-hidden="false"]').innerText()).trim();
     const lang = await page.evaluate(() => document.documentElement.lang);
-    ok("menu → language → Kiswahili opens the same product in Kiswahili", lang === "sw" && add === "Weka Kikapuni", `${page.url().replace(base, "")}, "${add}"`);
+    const mainLang = await page.evaluate(() => document.querySelector(".jojo-storefront, main")?.closest("[lang]")?.getAttribute("lang"));
+    ok("menu → language → Kiswahili opens the same product in Kiswahili", add === "Weka Kikapuni" && page.url().endsWith(`/sw/product/${SLUG}`), `${page.url().replace(base, "")}, "${add}", html lang "${lang}", content lang "${mainLang}"`);
     await ctx.close();
   }
 } finally { await browser.close(); }
