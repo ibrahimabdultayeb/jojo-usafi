@@ -1,6 +1,6 @@
 /**
- * Reads the live English and Kiswahili dictionaries for the Kiswahili review
- * sheet (docs/content/SW-REVIEW.md). Read only: the dictionaries are plain
+ * Reads the live English and Kiswahili dictionaries (and the Home page's copy) for the
+ * Kiswahili review sheets (docs/content/SW-REVIEW*.md). Read only: the dictionaries are plain
  * object literals, evaluated in memory exactly as scripts/i18n-check.mjs does.
  */
 
@@ -30,4 +30,18 @@ export function flatten(value, prefix = "", out = new Map()) {
 
 export function loadDictionaries() {
   return { en: flatten(load("en.ts")), sw: flatten(load("sw.ts")) };
+}
+
+/**
+ * The Home page's own copy (src/components/home/showroom-copy.ts: `const en = {...}` and
+ * `const sw: typeof en = {...}`, plain literals), e.g. the Surfex video controls. Read only.
+ */
+export function loadHomeCopy() {
+  const source = fs.readFileSync(path.join(process.cwd(), "src", "components", "home", "showroom-copy.ts"), "utf8");
+  const body = source
+    .replace(/^import[\s\S]*?;$/gm, "")
+    .replace(/const sw\s*:\s*typeof en\s*=/, "const sw =")
+    .replace(/export function[\s\S]*$/, "return { en, sw };");
+  const { en, sw } = new Function(body)();
+  return { en: flatten(en), sw: flatten(sw) };
 }

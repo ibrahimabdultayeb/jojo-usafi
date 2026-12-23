@@ -14,7 +14,7 @@ One list of every Kiswahili string the analytics and admin reports flagged for a
 
 ## How many
 
-**683 strings** in 13 tables: 642 on admin screens and 41 search words. I suggest a change for **40**; another **94** were singled out by the workers. Separately, **42 customer-facing phrases** from the 23 December storefront redesign are in [their own section](#redesign-2026-12-23).
+**683 strings** in 13 tables: 642 on admin screens and 41 search words. I suggest a change for **40**; another **94** were singled out by the workers. Separately, **47 customer-facing phrases** from the 23 December storefront redesign are in [their own section](#redesign-2026-12-23).
 
 | Table | Strings | Where it comes from |
 |---|---|---|
@@ -41,9 +41,11 @@ One list of every Kiswahili string the analytics and admin reports flagged for a
 
 <a id="redesign-2026-12-23"></a>
 
-## NEW 23 December: storefront redesign phrases (customer-facing) (42)
+## NEW 23 December: storefront redesign phrases (customer-facing) (47)
 
-> **Clearly separate from the admin tables.** These are the phrases a shopper will read in the approved mobile redesign. **app** rows are in the app now: Track Order and Contact, the merged Shop paging and product cards, and the strings changed on 23 December by the agreed fixes (Previous/Next agreeing with *ukurasa*, *msafirishaji* for the rider, *Kifungashio* for Pack Type). **mockup** rows are new wording in the approved mockup (`docs/design/mobile-redesign/src/strings.js`) that is not in the app yet. A phrase appears once: where the app now has a mockup phrase, only the app key is listed. Each was checked against the glossary in `docs/qa/CONTENT-08/kiswahili-review.md` and the app's existing wording. **Applied** means the decision is already in the app (or, for a mockup row, is the wording to use when it is built) — it still needs your ✓. Please mark **OK?** as above.
+> **Clearly separate from the admin tables.** These are the phrases a shopper will read in the approved mobile redesign. **app** rows are in the app now: Track Order and Contact, the merged Shop paging and product cards, the product page and the Home video controls (keys marked `showroom-copy.ts` live in `src/components/home/showroom-copy.ts`), and the strings changed on 23 December by the agreed fixes (Previous/Next agreeing with *ukurasa*, *msafirishaji* for the rider, *Kifungashio* for Pack Type). **mockup** rows are new wording in the approved mockup (`docs/design/mobile-redesign/src/strings.js`) that is not in the app yet. A phrase appears once: where the app now has a mockup phrase, only the app key is listed. Each was checked against the glossary in `docs/qa/CONTENT-08/kiswahili-review.md` and the app's existing wording. **Applied** means the decision is already in the app (or, for a mockup row, is the wording to use when it is built) — it still needs your ✓. Please mark **OK?** as above.
+
+For a native speaker who is not technical, the same shopper phrases (without the 5 admin rows) are in a short sheet with pictures: [SW-REVIEW-SHOPPER.md](SW-REVIEW-SHOPPER.md), or the printable [SW-REVIEW-SHOPPER.html](SW-REVIEW-SHOPPER.html) that opens on a phone.
 
 **Track Order and Contact**
 
@@ -68,51 +70,61 @@ One list of every Kiswahili string the analytics and admin reports flagged for a
 | R12 | Shop → per-page picker value | {n} per page | {n} kwa ukurasa | OK. |  |  |  | `shop.paging.pageSize` |
 | R13 | Shop → products-per-row icons, read out | Products Per Row | Bidhaa Kwa Mstari | *Mstari* (row/line) as the admin's "Mstari". OK. |  |  |  | `shop.paging.perRow` |
 | R14 | Shop → products-per-row choice, read out | {n} per row | {n} kwa mstari | OK. |  |  |  | `shop.paging.rowSize` |
-| R15 | Shop → bottom pager button | Previous | Uliotangulia | Agrees with *ukurasa* (U class), as the screen-reader label "Ukurasa uliotangulia". | Changed 23 Dec from *Iliyotangulia* (N-class form). Same change in the admin pagers below. |  |  | `shop.paging.prev` |
-| R16 | Shop → bottom pager button | Next | Unaofuata | Agrees with *ukurasa*, as "Ukurasa unaofuata". | Changed 23 Dec from *Inayofuata*. |  |  | `shop.paging.next` |
+| R15 | Shop → the mockup's bottom pager button; not shown yet (the built pager has arrows, read out as `shop.paging.previousPage`) | Previous | Uliotangulia | Agrees with *ukurasa* (U class), as the screen-reader label "Ukurasa uliotangulia". | Changed 23 Dec from *Iliyotangulia* (N-class form). Same change in the admin pagers below. |  |  | `shop.paging.prev` |
+| R16 | Shop → the mockup's bottom pager button; not shown yet (the built pager has arrows, read out as `shop.paging.nextPage`) | Next | Unaofuata | Agrees with *ukurasa*, as "Ukurasa unaofuata". | Changed 23 Dec from *Inayofuata*. |  |  | `shop.paging.next` |
 | R17 | Shop → pager arrow, read out | Previous page | Ukurasa uliotangulia | U-class agreement correct. OK. |  |  |  | `shop.paging.previousPage` |
 | R18 | Shop → pager arrow, read out | Next page | Ukurasa unaofuata | U-class agreement correct. OK. |  |  |  | `shop.paging.nextPage` |
 | R19 | Shop → top pager, read out | Pages, top | Kurasa, juu | Same as the admin's `adminToolbar.pagesTop`. OK. |  |  |  | `shop.paging.top` |
 | R20 | Shop → bottom pager, read out | Pages, bottom | Kurasa, chini | Same as the admin's `adminToolbar.pagesBottom`. OK. |  |  |  | `shop.paging.bottom` |
 | R21 | Shop → the results region, read out | Results | Matokeo | *Matokeo* as the admin. OK. |  |  |  | `shop.paging.results` |
-| R22 | Shop → More Products | More Products | Bidhaa Zaidi | *Bidhaa* (glossary). OK. |  |  |  | `shop.paging.more` |
+| R22 | Shop → the mockup's More Products button; not shown yet (the built shop pages with numbers) | More Products | Bidhaa Zaidi | *Bidhaa* (glossary). OK. |  |  |  | `shop.paging.more` |
 | R23 | Shop → while a page loads | Loading products… | Inapakia bidhaa… | *Inapakia…* is the glossary's "Loading". OK. |  |  |  | `shop.paging.loading` |
-| R24 | Shop, shelf and cards → the short Add | Add | Weka | Short form of the glossary's *Weka kikapuni* (never *Ongeza*). OK; the full "Weka kikapuni" is still the button's accessible name. |  |  |  | `product.addShort` |
+| R24 | Shop, shelf and cards → the mockup's short Add; not shown yet (the built cards have a + button, read out as `product.addAria`) | Add | Weka | Short form of the glossary's *Weka kikapuni* (never *Ongeza*). OK; the full "Weka kikapuni" is still the button's accessible name. |  |  |  | `product.addShort` |
 | R25 | Product card → when a size has no photo | No photo | Hakuna picha | OK. |  |  |  | `product.noPhoto` |
-| R26 | Product card → low-stock note, e.g. "Zipo 3" | {count} left | Zipo {count} | The full form `product.onlyLeft` says *Zimebaki {count} tu* (only N remain); *Zipo {count}* only says N exist, so the warning is lost. |  | **Zimebaki {count}** — Same verb as `product.onlyLeft`, still short enough for the card. Not applied: please decide. |  | `product.leftShort` |
+| R26 | Small product card on phones (3 per row) → low-stock note on the photo, beside the + button | {count} left | {count} tu | Must say "only N left", as the full `product.onlyLeft` (*Zimebaki {count} tu*); the old *Zipo {count}* only said N exist. Measured on the small card for counts 1–19 at 360, 375, 390 and 430px (docs/qa/SW-LOWSTOCK-TAG): *Zimebaki {count}* does not fit at 360–390px (its text spills out of its pill and up to 9px over the blue + button), so it was not used. *{count} tu* fits everywhere (22px to spare at 360px). | Changed 23 Dec from *Zipo {count}* to the shortest natural form: *tu* = "only", the same word as `product.onlyLeft`, and no verb prefix to get wrong for 1 (*Zimebaki 1* should be *Imebaki 1*). *Ni {count} tu* also fits if you prefer it. |  |  | `product.leftShort` |
+
+**Product page and Home video (merged later today)**
+
+| # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
+|---|---|---|---|---|---|---|---|---|
+| R27 | Product page → photo position, read out | Photo {n} Of {total} | Picha {n} Kati Ya {total} | Glossary-neutral. *kati ya* is the app's established "of". |  |  |  | `product.photoOf` |
+| R28 | Product page → Description fold when the shop has none | The shop has not added a description for this product yet. This space shows it when it does. | Duka bado halijaweka maelezo ya bidhaa hii. Yataonekana hapa yakiwekwa. | *Maelezo* = the product description, as the live `product.description`. OK. |  |  |  | `product.noDescription` |
+| R29 | Home → Surfex video, the play button (read out with the video's name) | Play | Cheza | *Cheza* is the usual media verb; the mockup's "Cheza Video" is shortened because the video's name follows. *Tazama* is the alternative (the showroom says "Tazama kwenye video…"). |  |  |  | `showroom-copy.ts videoPlay` |
+| R30 | Home → Surfex video, the same button while it plays (read out) | Pause | Sitisha | *Sitisha* is the usual "pause". OK. |  |  |  | `showroom-copy.ts videoPause` |
+| R31 | Home → Surfex video, the sound button while it plays (read out; a tooltip on laptops) | Mute | Zima sauti | OK. |  |  |  | `showroom-copy.ts videoMute` |
+| R32 | Home → Surfex video, the sound button while it plays (read out; a tooltip on laptops) | Turn on sound | Washa sauti | Pairs with *Zima sauti*. OK. |  |  |  | `showroom-copy.ts videoUnmute` |
+| R33 | Home → Surfex video, written on the sound button when the clip has no sound | No audio | Bila sauti | OK. |  |  |  | `showroom-copy.ts videoSilent` |
+| R34 | Home → Surfex video, if it cannot play | Playback failed. Press Play to retry. | Video haikucheza. Jaribu tena. | Shorter than the English: "Press Play to retry" becomes *Jaribu tena*, with the play button beside it. Please confirm. |  |  |  | `showroom-copy.ts videoError` |
 
 **Changed today by the agreed fixes**
 
 | # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
 |---|---|---|---|---|---|---|---|---|
-| R27 | Admin → every list pager | Previous | Uliotangulia | Agrees with *ukurasa*. | Changed 23 Dec from *Iliyotangulia*: one pair for shop and admin. |  |  | `adminToolbar.prev` |
-| R28 | Admin → every list pager | Next | Unaofuata | Agrees with *ukurasa*. | Changed 23 Dec from *Inayofuata*. |  |  | `adminToolbar.next` |
-| R29 | Admin → Regular customers pager | Previous | Uliotangulia | Agrees with *ukurasa* ("Ukurasa wa {n} kati ya {total}" beside it). | Changed 23 Dec from *Iliyotangulia*. |  |  | `adminRhythm.previous` |
-| R30 | Admin → Regular customers pager | Next | Unaofuata | Agrees with *ukurasa*. | Changed 23 Dec from *Inayofuata*. |  |  | `adminRhythm.next` |
-| R31 | Checkout → Payment, cash on delivery | Pay the rider in cash when your order arrives. | Mlipe msafirishaji fedha taslimu agizo lako linapowasili. | Glossary: Rider = *msafirishaji* (the English says "rider"). | Changed 23 Dec from "Mlipe dereva…". |  |  | `checkout.paymentCashNote` |
-| R32 | Admin → order, before handing over | Check the packed items and delivery address, then hand the order to the rider. | Kagua bidhaa zilizofungwa na anwani ya usafirishaji, kisha mkabidhi msafirishaji agizo. | Rider = *msafirishaji*; the admin's own term list (top of the admin strings in sw.ts) now says so too. | Changed 23 Dec from "…mkabidhi dereva agizo". |  |  | `admin.order.hintHandOver` |
-| R33 | Admin → Activity Log, the changed field; and the product page's details list (mockup "Pack Type") when it is built | Pack type | Kifungashio | One word for Pack Type in shop and admin; *aina* already means Category, and the product page's details list shows Category as *Aina*. | Changed 23 Dec from "Aina ya pakiti". The product page must use the same word; the mockup file still says "Aina Ya Kifungashio". |  |  | `admin.activity.fields.pack_type` |
+| R35 | Admin → every list pager | Previous | Uliotangulia | Agrees with *ukurasa*. | Changed 23 Dec from *Iliyotangulia*: one pair for shop and admin. |  |  | `adminToolbar.prev` |
+| R36 | Admin → every list pager | Next | Unaofuata | Agrees with *ukurasa*. | Changed 23 Dec from *Inayofuata*. |  |  | `adminToolbar.next` |
+| R37 | Admin → Regular customers pager | Previous | Uliotangulia | Agrees with *ukurasa* ("Ukurasa wa {n} kati ya {total}" beside it). | Changed 23 Dec from *Iliyotangulia*. |  |  | `adminRhythm.previous` |
+| R38 | Admin → Regular customers pager | Next | Unaofuata | Agrees with *ukurasa*. | Changed 23 Dec from *Inayofuata*. |  |  | `adminRhythm.next` |
+| R39 | Checkout → Payment, cash on delivery | Pay the rider in cash when your order arrives. | Mlipe msafirishaji fedha taslimu agizo lako linapowasili. | Glossary: Rider = *msafirishaji* (the English says "rider"). | Changed 23 Dec from "Mlipe dereva…". |  |  | `checkout.paymentCashNote` |
+| R40 | Admin → order, before handing over | Check the packed items and delivery address, then hand the order to the rider. | Kagua bidhaa zilizofungwa na anwani ya usafirishaji, kisha mkabidhi msafirishaji agizo. | Rider = *msafirishaji*; the admin's own term list (top of the admin strings in sw.ts) now says so too. | Changed 23 Dec from "…mkabidhi dereva agizo". |  |  | `admin.order.hintHandOver` |
+| R41 | Admin → Activity Log, the changed field; and the product page's details list (mockup "Pack Type") when it is built | Pack type | Kifungashio | One word for Pack Type in shop and admin; *aina* already means Category, and the product page's details list shows Category as *Aina*. | Changed 23 Dec from "Aina ya pakiti". The product page must use the same word; the mockup file still says "Aina Ya Kifungashio". |  |  | `admin.activity.fields.pack_type` |
 
 **Mockup phrase already in the app**
 
 | # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
 |---|---|---|---|---|---|---|---|---|
-| R34 | Order Received → thank-you line with the phone number | Thank you, {name}. We will call {phone} to confirm. | Asante, {name}. Tutakupigia simu kwenye namba {phone} ili kuthibitisha agizo lako. | In the app since 22 Dec (the mockup's shorter "thanks" is not used). Keep `{name}` and `{phone}` exactly. OK. |  |  |  | `confirmation.subtitle` |
+| R42 | Order Received → thank-you line with the phone number | Thank you, {name}. We will call {phone} to confirm. | Asante, {name}. Tutakupigia simu kwenye namba {phone} ili kuthibitisha agizo lako. | In the app since 22 Dec (the mockup's shorter "thanks" is not used). Keep `{name}` and `{phone}` exactly. OK. |  |  |  | `confirmation.subtitle` |
 
 **Mockup phrases not in the app yet**
 
 | # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
 |---|---|---|---|---|---|---|---|---|
-| R35 | Shop → the Filter button beside the categories | Filter | Chuja | Glossary noun is *kichujio / vichujio*; as a button (a verb) *Chuja* matches the live "Chuja Na Panga". OK. |  |  |  | `mockup filter` |
-| R36 | Filter & Sort → under the first 8 brands | Show All Brands | Onyesha Chapa Zote | *Chapa* = brand, as the live `shop.brand`. OK. |  |  |  | `mockup allBrands` |
-| R37 | Product page → hint on the large photo | Pinch to zoom | Tumia vidole viwili kukuza | No glossary entry; the live "Kuza Picha" uses the same verb *kukuza*. Please confirm it reads naturally. |  |  |  | `mockup pinch` |
-| R38 | Product page → photo position, read out | Photo {n} Of {total} | Picha {n} Kati Ya {total} | Glossary-neutral. *kati ya* is the app's established "of". |  |  |  | `mockup photoOf` |
-| R39 | Home → Surfex video button | Play Video | Cheza Video | *Cheza* is the usual media verb; *Tazama Video* is the alternative (the showroom says "Tazama kwenye video…"). |  |  |  | `mockup playVideo` |
-| R40 | Product page → Description fold when the shop has none | The shop has not added a description for this product yet. This space shows it when it does. | Duka bado halijaweka maelezo ya bidhaa hii. Yataonekana hapa yakiwekwa. | *Maelezo* = the product description, as the live `product.description`. OK. |  |  |  | `mockup noDescription` |
-| R41 | Checkout step 1 → under Full Name | Enter your name so the rider knows who to ask for. | Weka jina lako ili msafirishaji ajue amuulize nani. | Glossary: Rider = *msafirishaji*. | Decided 23 Dec: use this wording when built. The mockup file still says *dereva*. |  |  | `mockup nameNeeded` |
-| R42 | Home and menu → Kitchen category tile | Dishwashing liquids and degreasers. | Sabuni za kuosha vyombo na za kuondoa mafuta. | *Jikoni* (live category label); *kuondoa mafuta* = degreasers. OK. |  |  |  | `mockup blurbs.kitchen` |
+| R43 | Shop → the Filter button beside the categories | Filter | Chuja | Glossary noun is *kichujio / vichujio*; as a button (a verb) *Chuja* matches the live "Chuja Na Panga". OK. |  |  |  | `mockup filter` |
+| R44 | Filter & Sort → under the first 8 brands | Show All Brands | Onyesha Chapa Zote | *Chapa* = brand, as the live `shop.brand`. OK. |  |  |  | `mockup allBrands` |
+| R45 | Product page → hint on the large photo | Pinch to zoom | Tumia vidole viwili kukuza | No glossary entry; the live "Kuza Picha" uses the same verb *kukuza*. Please confirm it reads naturally. |  |  |  | `mockup pinch` |
+| R46 | Checkout step 1 → under Full Name | Enter your name so the rider knows who to ask for. | Weka jina lako ili msafirishaji ajue amuulize nani. | Glossary: Rider = *msafirishaji*. | Decided 23 Dec: use this wording when built. The mockup file still says *dereva*. |  |  | `mockup nameNeeded` |
+| R47 | Home and menu → Kitchen category tile | Dishwashing liquids and degreasers. | Sabuni za kuosha vyombo na za kuondoa mafuta. | *Jikoni* (live category label); *kuondoa mafuta* = degreasers. OK. |  |  |  | `mockup blurbs.kitchen` |
 
-Left out as duplicates (the app key above is the one to review): mockup `add` → product.addShort; mockup `rangeOf` → shop.paging.of; mockup `perPage` → shop.paging.perPage; mockup `nPerPage` → shop.paging.pageSize; mockup `perRow` → shop.paging.perRow; mockup `nPerRow` → shop.paging.rowSize; mockup `pages` → shop.paging.top / bottom; mockup `page` → shop.paging.page; mockup `prevPage` → shop.paging.prev; mockup `nextPage` → shop.paging.next; mockup `prevPageAria` → shop.paging.previousPage; mockup `nextPageAria` → shop.paging.nextPage; mockup `thanks` → confirmation.subtitle; mockup `packType` → admin.activity.fields.pack_type (same phrase: Kifungashio on the product page too); mockup `resultsFor` → shop.resultsFor (older, reviewed in CONTENT-08); mockup `sample` → mockup-only tag, never shown in the app; mockup `sampleData` → mockup-only tag, never shown in the app.
+Left out as duplicates (the app key above is the one to review): mockup `add` → product.addShort; mockup `rangeOf` → shop.paging.of; mockup `perPage` → shop.paging.perPage; mockup `nPerPage` → shop.paging.pageSize; mockup `perRow` → shop.paging.perRow; mockup `nPerRow` → shop.paging.rowSize; mockup `pages` → shop.paging.top / bottom; mockup `page` → shop.paging.page; mockup `prevPage` → shop.paging.prev; mockup `nextPage` → shop.paging.next; mockup `prevPageAria` → shop.paging.previousPage; mockup `nextPageAria` → shop.paging.nextPage; mockup `thanks` → confirmation.subtitle; mockup `packType` → admin.activity.fields.pack_type (same phrase: Kifungashio on the product page too); mockup `resultsFor` → shop.resultsFor (older, reviewed in CONTENT-08); mockup `sample` → mockup-only tag, never shown in the app; mockup `sampleData` → mockup-only tag, never shown in the app; mockup `photoOf` → product.photoOf (in the app since the product page merge); mockup `noDescription` → product.noDescription (in the app since the product page merge); mockup `playVideo` → Home videoPlay (the built button says Cheza, read out with the video's name).
 
 ## Decisions that affect many strings
 
