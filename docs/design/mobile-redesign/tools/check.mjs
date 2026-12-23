@@ -180,6 +180,13 @@ for (const size of sizes) {
             }
           }
         }
+        // The page switcher below the products is one line: Previous, the numbers and Next never
+        // wrap apart (on phones it is the only page switcher).
+        for (const pager of scope.querySelectorAll(".pager")) {
+          const parts = [...pager.querySelectorAll(".pg-step, .pg-nums button, .pg-gap")].filter(e => e.getBoundingClientRect().height);
+          const mids = parts.map(e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+          if (mids.length > 1 && Math.max(...mids) - Math.min(...mids) > 1) overlaps.push(`page switcher wraps onto ${new Set(mids.map(Math.round)).size} lines`);
+        }
         // Category tiles: every line of the name stays inside the tile's padding.
         for (const tile of scope.querySelectorAll(".tile")) {
           if (!visible(tile) || inScroller(tile)) continue;

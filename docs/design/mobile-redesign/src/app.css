@@ -448,6 +448,9 @@ html[data-head="hidden"] .stb { top: 0; }
 .pg-nums button[aria-current="page"] { color: #fff; }
 .pg-nums .glide { top: 0; bottom: 0; background: var(--blue); box-shadow: 0 4px 10px -6px rgb(10 27 61 / 45%); }
 .pg-gap { display: grid; place-items: center; width: 20px; color: var(--muted); }
+/* The 320 phone: Previous, four numbers and Next need 292px with 8px gaps; at 4px they fit the
+   288px column on one line instead of Next dropping below the numbers. */
+@media (max-width: 359px) { .pager { column-gap: 4px; } }
 .pg-sum { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .pg-sum b { margin: 0 .12em; color: var(--ink); font-weight: 600; }
 @media (max-width: 599px) { .pg-txt { display: none; } .pg-step { width: 44px; padding: 0; } }
