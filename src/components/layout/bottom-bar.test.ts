@@ -20,9 +20,9 @@ function fakeRoot() {
 describe("phone bottom-bar contract", () => {
   it("lets one bar own the bottom edge and restores the previous owner", () => {
     const root = fakeRoot();
-    const releaseDock = claimBottomBar("dock", 56, root);
+    const releaseDock = claimBottomBar("dock", 60, root);
     expect(currentBottomBar(root)).toBe("dock");
-    expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("56px");
+    expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("60px");
 
     const releaseAdd = claimBottomBar("pdp-add", 64, root);
     expect(currentBottomBar(root)).toBe("pdp-add");
@@ -30,7 +30,7 @@ describe("phone bottom-bar contract", () => {
 
     releaseAdd();
     expect(currentBottomBar(root)).toBe("dock");
-    expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("56px");
+    expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("60px");
 
     releaseDock();
     expect(root.getAttribute(BOTTOM_BAR_ATTR)).toBeNull();
@@ -48,12 +48,25 @@ describe("phone bottom-bar contract", () => {
   it("keeps a returning dock behind Add and forgets withdrawn claims", () => {
     const root = fakeRoot();
     const release = claimBottomBar("pdp-add", 64, root);
-    const hide = claimBottomBar("dock", 56, root);
+    const hide = claimBottomBar("dock", 60, root);
     expect(currentBottomBar(root)).toBe("pdp-add");
     hide();
     release();
     expect(currentBottomBar(root)).toBeNull();
     expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("");
+  });
+
+  it("hands the phone slot back after the cart total gives way to the page", () => {
+    const root = fakeRoot();
+    const releaseTotal = claimBottomBar("checkout-total", 68, root);
+    const releaseDock = claimBottomBar("dock", 60, root);
+    expect(currentBottomBar(root)).toBe("checkout-total");
+    expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("68px");
+    releaseTotal();
+    expect(currentBottomBar(root)).toBe("dock");
+    expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("60px");
+    releaseDock();
+    expect(currentBottomBar(root)).toBeNull();
   });
 
   it("ignores stale releases across same-name remounts", () => {
