@@ -125,6 +125,10 @@ export default function GlideSelect({
     const popup = menu.current;
     const viewport = list.current;
     if (!button || !popup || !viewport) return;
+    // Checkout rows slide in from 14px below. Their temporary scroll overflow
+    // must not resize the observed viewport while WebKit toggles its scrollbar.
+    const rows = size === "checkout" && animateOptions
+      ? viewport.querySelector<HTMLElement>(".animated-list") : null;
     const place = () => {
       // The chip scales on press. Anchor to its stationary box.
       const rect = (root.current ?? button).getBoundingClientRect();
@@ -150,7 +154,7 @@ export default function GlideSelect({
       const width = Math.min(Math.max(rect.width, menuWidth), available - 24);
       popup.style.width = width + "px";
       // Measure the actual list. Long translated options can wrap onto two lines.
-      const desired = Math.min(320, viewport.scrollHeight + 8);
+      const desired = Math.min(320, (rows?.offsetHeight ?? viewport.scrollHeight) + 8);
       const onTop = placement === "top" ? above >= desired || above > below : below < desired && above > below;
       // A short landscape viewport may have less than one row on either
       // side. Allow the menu to cover the chip before losing the last row.
@@ -188,7 +192,7 @@ export default function GlideSelect({
       stop();
       observer.disconnect();
     };
-  }, [phase, optionsKey, size, placement, align, menuWidth, menuBounds, row]);
+  }, [phase, optionsKey, size, animateOptions, placement, align, menuWidth, menuBounds, row]);
 
   useLayoutEffect(() => {
     if (phase !== "open") return;
