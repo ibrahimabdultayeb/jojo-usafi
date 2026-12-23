@@ -68,7 +68,7 @@ function trace({ cart, lang }) {
       steps: at(".checkout-progress"), field: at("#fullName"), heading: at(".cart-heading"),
       note: at(".checkout-summary > p:last-child"),
       loader: at("#main .section-loader"), lattice: !!$("#main .lattice-loader"),
-      route: !!at(".workspace-loader-route"), overlay: !!at(".workspace-loader-overlay"),
+      route: !!at(".workspace-loader-route"), overlay: at(".workspace-loader-overlay .section-loader"),
       bottom: round(bar?.height || dock?.height || 0),
       reserve: document.documentElement.style.getPropertyValue("--bottom-bar-h"),
       rows: photos.map(photoY), lines: main.querySelectorAll(".cart-line,.purchase-items > li").length,
@@ -162,6 +162,9 @@ function verify(result) {
     assert(ready && !ready.route && !ready.loader && ready.lines === lines, name + " did not settle");
     assert(current.every(f => Math.abs(f.main[0] - ready.main[0]) < 1), name + " moved while loading");
     const centers = current.filter(f => f.loader && (f.route || name === "cart")).map(f => f.loader[0] + f.loader[1] / 2);
+    if (name !== result.first) {
+      for (const f of frames) if (f.overlay) centers.push(f.overlay[0] + f.overlay[1] / 2);
+    }
     if (centers.length) assert(Math.max(...centers) - Math.min(...centers) < 1, name + " loader moved");
     if (name === "checkout") {
       assert(current.filter(f => f.note).every(f => f.note[0] === ready.note?.[0]), "Payment note moved");

@@ -169,32 +169,27 @@
   .cart-continue.shop-btn { display: none; }
 }
 
-@media (height >= 500px) {
-  /* The browse fallback can paint before the page mounts. Cart has a static
-     canonical link. Checkout can stream its metadata later, so use the same
-     header signal as below. Centre all stages independently of the phone dock. */
-  html:has(link[rel="canonical"][href$="/cart"]) #main > .workspace-loader-route,
+@media (500px <= height) and (width < 1024px), (height >= 660px) {
+  /* Lattice can pass from the outgoing link overlay to the browse fallback,
+     page loader and saved-cart loader. Use a single viewport centre throughout.
+     Before the page mounts, Checkout's header can precede its canonical link. */
+  .jojo-storefront:has(#main :is(.cart-page, .checkout-page)) .workspace-loader-overlay > .section-loader,
+  html:has(link[rel="canonical"]:is([href$="/cart"], [href$="/checkout"])) #main > .workspace-loader-route,
   .jojo-storefront:has(.showroom-header:not([data-compact])) #main > .workspace-loader-route,
   .purchase-page > .workspace-loader-route,
   .cart-page > .section-loader {
-    position: absolute;
-    inset: var(--purchase-loader-top, 0px) 0 var(--purchase-loader-bottom, 0px);
+    position: fixed;
+    /* Reserve the same slim header and total bar in both directions. */
+    inset: 56px 0 calc(68px + env(safe-area-inset-bottom));
+    @media (width >= 1024px) {
+      inset: calc(var(--showroom-nav-height) + var(--purchase-announcement, 0px)) 0 0;
+    }
     /* Override WorkspaceLoader's inline measurement of the previous page. */
     min-height: 12rem !important;
     pointer-events: none;
     & button { pointer-events: auto; }
   }
-  @media (width < 1024px) {
-    .jojo-storefront:has(.showroom-header:not([data-compact])) #main:has(.workspace-loader-route) {
-      min-height: 100svh;
-      --purchase-loader-top: var(--checkout-head);
-    }
-    #main:has(.purchase-page),
-    .jojo-storefront:has(.showroom-header:not([data-compact])) #main,
-    html:has(link[rel="canonical"][href$="/cart"]) #main {
-      --purchase-loader-bottom: 68px;
-    }
-  }
+  .jojo-storefront:has(.showroom-utility) { --purchase-announcement: 38px; }
 }
 
 /* Only Checkout omits data-compact. The parent route loader can paint before
@@ -203,6 +198,7 @@
 @media (width < 1024px) {
   .jojo-storefront:is(:has(.checkout-header), :has(.showroom-header:not([data-compact])):has(#main .workspace-loader-route)) {
     --checkout-head: 56px;
+    & #main:has(.workspace-loader-route) { min-height: 100svh; }
     & .showroom-utility { display: none; }
     /* The area picker still measures the first header's bottom edge. */
     & .showroom-header:not(:has([data-open])) {
