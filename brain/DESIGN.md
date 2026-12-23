@@ -4,6 +4,9 @@ These requirements come from the user's later Jojo Usafi directions and supersed
 older instructions to copy the EcoPlus corporate website. See [[STATE]] for the
 latest implemented checkpoint; reproduce each reported issue before fixing it.
 
+**Anything that moves, opens, loads or responds to a tap: read [[ANIMATIONS]] first** and use the
+approved animation listed there, in the real site and in mockups.
+
 ## Common standards
 
 - Owner rule (2026-12-22) — The page behind any modal pop-up must never scroll while it is open.
