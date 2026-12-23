@@ -94,7 +94,7 @@ export function ShowroomHero({ locale, content, products, categories, kitchenAva
             const cutout = heroCutoutImage(image);
             preload(cutout.src, { as: "image", imageSrcSet: cutout.srcSet, imageSizes: cutout.sizes, fetchPriority: "high" });
             return (
-              <Link key={name} className={`group showroom-stand-product showroom-stand-${name}`}
+              <Link key={name} className={`showroom-stand-product showroom-stand-${name}`}
                 href={localePath(locale, `/product/${product.slug}`)}
                 aria-label={`${copy.viewProduct} · ${productName(product)} · ${product.packSize}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- image optimisation is off (next.config.ts); next/image would send the full original. */}
@@ -208,7 +208,7 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
             <span className="need-category">{category ? categoryLabel(category, locale) : copy.categories[1][0]}</span>
             <h3>{copy.categories[index][1]}</h3>
             <p>{label}</p>
-            <span className="need-cta group">{copy.categories[index][2]}<ArrowSwap horizontal /></span>
+            <span className="need-cta">{copy.categories[index][2]}<ArrowSwap horizontal /></span>
           </div>
           <div className="need-picture">
             <NeedMotif theme={theme} />

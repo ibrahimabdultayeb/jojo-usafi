@@ -268,7 +268,7 @@
   clip-path: inset(0 0 0 var(--cut, calc(100% - var(--diameter))) round 100px);
   transform: translateX(var(--travel, 0px));
 }
-.showroom-stand-cue span {
+.showroom-stand-cue > span:first-child {
   font-size: 12px;
   font-weight: 800;
   margin-right: 4px;
@@ -281,7 +281,7 @@
 }
 @media (max-width: 639px) {
   .showroom-stand-cue { --diameter: 30px; right: -6px; padding-left: 10px; }
-  .showroom-stand-cue span { font-size: 11px; }
+  .showroom-stand-cue > span:first-child { font-size: 11px; }
   .showroom-stand-ozone { --room: 42px; }
 }
 .showroom-stand-product:focus-visible {
@@ -304,10 +304,7 @@
   :root:not([data-showroom-reduced]) .showroom-stand-cue {
     transition: clip-path 340ms ease-in-out, transform 340ms ease-in-out;
   }
-  :root:not([data-showroom-reduced]) .showroom-stand-cue span { transition: opacity 340ms ease-in-out; }
-}
-@media (hover: none) {
-  .showroom-stand-product:not(:focus-visible) .showroom-stand-cue svg > g { animation: none; }
+  :root:not([data-showroom-reduced]) .showroom-stand-cue > span:first-child { transition: opacity 340ms ease-in-out; }
 }
 .showroom-bubble { position: absolute; width: 24px; aspect-ratio: 1; border-radius: 50%; animation: showroom-float 16s infinite ease-in-out; background: radial-gradient(circle at 30% 27%, rgb(255 255 255 / 45%), transparent 40%); box-shadow: inset 0 0 4px rgb(255 255 255 / 60%); }
 .showroom-bubble-one { top: 14%; left: 74%; width: 35px; }
@@ -746,7 +743,7 @@
     padding: 0;
     transform: none;
   }
-  .showroom-stand-cue span { display: none; }
+  .showroom-stand-cue > span:first-child { display: none; }
   .showroom-stand-list {
     display: block;
     order: 2;

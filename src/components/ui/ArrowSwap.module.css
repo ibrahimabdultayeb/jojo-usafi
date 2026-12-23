@@ -5,18 +5,18 @@
   pointer-events: none;
 }
 
-.arrow > g[data-horizontal] { --swap-y: 0%; }
+/* Clip at the fixed wrapper. Both paths travel on one composited layer and
+   the incoming copy lands exactly where the outgoing copy started. */
+.arrow > svg { display: block; overflow: visible; }
+.arrow > svg[data-horizontal] { --swap-y: 0%; }
 
-/* Distinct names restart the same forward travel on both edges. */
-@keyframes enter {
-  to { transform: translate(100%, var(--swap-y, -100%)); }
+@keyframes swap {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(100%, var(--swap-y, -100%), 0); }
 }
-@keyframes leave {
-  to { transform: translate(100%, var(--swap-y, -100%)); }
-}
+
 @media (prefers-reduced-motion: no-preference) {
-  :global(.group) .arrow > g { animation: leave 340ms ease-in-out; }
-  :global(a:focus-visible .group) .arrow > g[data-horizontal],
-  :global(.group:is(:hover, :focus-visible)) .arrow > g { animation-name: enter; }
-  :global([data-showroom-reduced]) .arrow > g { animation: none; }
+  :global(html:not([data-showroom-reduced])) .arrow[data-playing] > svg {
+    animation: swap 620ms cubic-bezier(.45, 0, .2, 1);
+  }
 }
