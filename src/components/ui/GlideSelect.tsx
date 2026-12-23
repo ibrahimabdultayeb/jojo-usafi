@@ -15,7 +15,7 @@ import "./GlideSelect.css";
 export interface GlideSelectOption { value: string; label: ReactNode; textValue?: string; disabled?: boolean; tag?: string }
 interface Props {
   animateOptions?: boolean;
-  size?: "sm" | "md" | "lg" | "checkout";
+  size?: "sm" | "md" | "lg" | "checkout" | "shop";
   radius?: number;
   menuWidth?: number;
   placement?: "top" | "bottom";
@@ -42,6 +42,7 @@ const sizes = {
   sm: { chip: 32, row: 28, font: 12 },
   md: { chip: 38, row: 34, font: 13 },
   lg: { chip: 44, row: 40, font: 14 },
+  shop: { chip: 44, row: 44, font: 14 },
   checkout: { chip: 56, row: 48, font: 16 },
 };
 const pop = 180;
@@ -278,7 +279,7 @@ export default function GlideSelect({
       {options.map(option => <option key={option.value} value={option.value} disabled={option.disabled}>{textOf(option)}</option>)}
     </select>}
     {phase !== "closed" && typeof document !== "undefined" && createPortal(
-      <div ref={menu} className="glide-select__menu" data-state={phase} data-align={align} style={dimensions}
+      <div ref={menu} className="glide-select__menu" data-size={size} data-state={phase} data-align={align} style={dimensions}
         aria-hidden={phase === "closing" || undefined}
         onMouseDown={event => event.preventDefault()}>
         <div ref={list} id={listId} role="listbox" aria-label={ariaLabel} className="glide-select__list"

@@ -145,6 +145,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
+      // Limit viewport negotiation to the paging lab until Shop adopts it.
+      ...(process.env.NODE_ENV === "development" ? [{
+        source: "/dev/shop-paging",
+        headers: [
+          { key: "Accept-CH", value: "Sec-CH-Viewport-Width" },
+          { key: "Critical-CH", value: "Sec-CH-Viewport-Width" },
+        ],
+      }] : []),
       {
         // The dashboard is never a search result, on any deployment. This is
         // separate from the staging-wide rule in `src/app/robots.ts`, because

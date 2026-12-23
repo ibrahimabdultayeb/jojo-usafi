@@ -2304,6 +2304,12 @@ export const sw: Dictionary = {
   },
 
   shop: {
+    paging: {
+      of: "kati ya", page: "Ukurasa", perPage: "Bidhaa Kwa Ukurasa", perRow: "Bidhaa Kwa Mstari",
+      pageSize: "{n} kwa ukurasa", rowSize: "{n} kwa mstari", prev: "Iliyotangulia", next: "Inayofuata",
+      previousPage: "Ukurasa uliotangulia", nextPage: "Ukurasa unaofuata", top: "Kurasa, juu", bottom: "Kurasa, chini",
+      results: "Matokeo", more: "Bidhaa Zaidi", loading: "Inapakia bidhaa…",
+    },
     offline: "Hakuna intaneti.",
     retry: "Jaribu Tena",
     filters: "Chuja Na Panga",
