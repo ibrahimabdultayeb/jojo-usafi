@@ -1,27 +1,27 @@
 {
   "en": {
-    "textMs": 724,
-    "readyMs": 6604,
-    "addedMs": 7116,
+    "textMs": 843,
+    "readyMs": 7133,
+    "addedMs": 7708,
     "bytes": {
-      "document": 30203,
-      "script": 434821,
-      "stylesheet": 102300,
-      "image": 342069,
+      "document": 30196,
+      "script": 434840,
+      "stylesheet": 102276,
+      "image": 342070,
       "font": 61776,
-      "fetch": 27231,
+      "fetch": 27178,
       "other": 0
     },
     "totalKiB": 975
   },
   "sw": {
-    "textMs": 782,
-    "readyMs": 7040,
-    "addedMs": 7658,
+    "textMs": 803,
+    "readyMs": 7242,
+    "addedMs": 7699,
     "bytes": {
-      "document": 31832,
-      "script": 434828,
-      "stylesheet": 102300,
+      "document": 31830,
+      "script": 434847,
+      "stylesheet": 102276,
       "image": 342067,
       "font": 61776,
       "fetch": 28290,
