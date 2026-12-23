@@ -59,7 +59,13 @@ export async function mergedHome(p, lang) {
     await p.setViewportSize({width:390,height:844});
     await p.goto(path(lang,"/"),{waitUntil:"domcontentloaded"});
     const cards = p.locator(".showroom-shelf-card article[data-family]");
-    await cards.first().locator("button[aria-pressed]").first().waitFor();
+    // The streamed shell can overlap the hydrated page briefly. Require
+    // exactly one set of cards, with a working selector for every family.
+    await p.waitForFunction(n=>{
+      const cards=[...document.querySelectorAll(".showroom-shelf-card article[data-family]")];
+      return cards.length===n && cards.every(card=>card.querySelector("button[aria-pressed]") ||
+        card.querySelector('[data-count="1"]'));
+    },picks.length);
     assert.deepEqual(await cards.evaluateAll(els=>els.map(el=>el.dataset.sku)),picks);
     for (const [i,sku] of picks.slice(0,3).entries()) {
       const stand = p.locator(".showroom-stand-product").nth(i);

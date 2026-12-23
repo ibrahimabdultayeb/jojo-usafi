@@ -1,7 +1,20 @@
 # Storefront payload review
 
-## What changed
-The layout shares brands, categories and a Kitchen availability flag. Home passes six featured packs. The current Shop grid starts with 24 and sends filter counts. It loads later batches on Show More or to fill the desktop list. Search loads a public index on open and filters it locally.
+## Setup integration · 23 December 2026
+
+Merged `76060c85` preserving both test suites. Home sends **13 of 95 packs** in EN and SW. Six cards offer 12 sizes, including two sold out. The hero reuses three prices and Surfex sends its one displayed size. Selecting another size and adding worked during saved-cart recovery.
+
+[Follow the 750 ml selection through Cart and Checkout](merged-home-checkout.webp). Both pages start with **zero embedded packs**. Checkout waits for the saved lines. A failed lookup leaves the stored receipt and separate cart intact. Scoping drawer photo styles fixed an overlap in Cart.
+
+All 33 [payload checks](check.mjs) passed in the final run, covering Chromium and WebKit in EN and SW. Warm search took 14–86 ms. An earlier WebKit sample reached 427 ms under full CPU load. Navigation, Back, scroll lock, drawer and arrow motion, and all four [checkout tests](../REDESIGN-CHECKOUT/checkout.test.mjs) passed. Production build, typecheck, 2,557 translation keys and 1,897 unit tests passed. ESLint retained 17 warnings.
+
+Tests used local Supabase and a browser receipt fixture. Port 3405 is stopped. No orders, push or deployment.
+
+## Original payload comparison
+
+The measurements below predate the new Home, Cart and Checkout. They describe the first payload change.
+
+The layout shares brands, categories and a Kitchen availability flag. That Home passed six featured packs. The current Shop grid starts with 24 and sends filter counts. It loads later batches on Show More or to fill the desktop list. Search loads a public index on open and filters it locally.
 
 The cart still stores SKUs and quantities only. Saved details load in batches of up to 24. New Adds use the displayed product. The public GET endpoint uses the existing tagged catalogue cache with a five-minute refresh and HTTP revalidation. Checkout still prices on the server.
 
@@ -22,7 +35,7 @@ Shop HTML fell 38% and its React data fell 71%. The first heading appeared 0.64 
 
 Action means a click that increased the saved quantity. Cart and Checkout report time to an enabled primary control or empty-cart link. JavaScript includes prefetches through 1.5 s after load. [Compare runs](index.html) · [Before](before.json) · [After](after.json)
 
-## Checks and handoff
+## Original checks and handoff
 - All 25 [payload checks](check.mjs) passed. Chromium and WebKit covered both languages, offline recovery, slow and failed replies, Add during a delayed 20-line restore, missing packs, Checkout placeholders and Back/Forward. A WebKit hydration error on early scrolling was fixed by moving the back-to-top control into the toolbar. WebKit used the existing test-only exception for HTTPS upgrades on loopback.
 - Warm input to matching frame took 58–83 ms in Chromium at 4× CPU slowdown and 23–138 ms in WebKit at native speed. No request per keystroke.
 - TypeScript, 1,840 unit tests, 2,548 translation keys, production build and ESLint passed. ESLint retained 17 warnings.
