@@ -2606,6 +2606,11 @@ export const sw: Dictionary = {
     needHelp: "Unahitaji Msaada?",
     retryEdit: "Kagua Taarifa Zako",
     retryAgain: "Jaribu Tena",
+    // Redesign 23 Dec (PENDING NATIVE REVIEW, docs/content/SW-REVIEW.md): the stage timeline.
+    stageDone: "Imekamilika",
+    stageNow: "Hatua Ya Sasa",
+    stageNext: "Bado",
+    cancelledNote: "Agizo hili limeghairiwa, kwa hiyo halitafikishwa.",
   },
 
   issue: {
@@ -2623,6 +2628,11 @@ export const sw: Dictionary = {
     sent: "Taarifa imetumwa. Kwa usiri, hatuthibitishi hapa kama taarifa zinafanana na agizo. Zikilingana, duka linaweza kupitia hadi taarifa tatu kwa agizo moja kwa siku.",
     invalid: "Hakiki namba ya agizo na uandike maelezo mafupi.",
     failed: "Imeshindikana kutuma taarifa. Tafadhali jaribu tena.",
+    // Redesign 23 Dec (PENDING NATIVE REVIEW, docs/content/SW-REVIEW.md): one message per field.
+    orderRequired: "Weka namba ya agizo lako.",
+    phoneRequired: "Weka namba ya simu uliyotumia kuagiza.",
+    kindRequired: "Chagua tatizo lililotokea.",
+    messageRequired: "Eleza tatizo kwa maneno machache.",
   },
   contact: {
     title: "Ongea Nasi",

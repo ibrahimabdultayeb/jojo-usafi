@@ -1,0 +1,93 @@
+﻿{
+ "screens": 330,
+ "failed": [],
+ "sidewaysScroll": [],
+ "pastEdge": [],
+ "smallTargets": [
+  "en 1440x900 track-found: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-new: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-out_for_delivery: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-completed: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-cancelled: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-delivery_failed: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-from-receipt: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-form: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-found: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-new: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-out_for_delivery: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-completed: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-cancelled: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-state-delivery_failed: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-notfound: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-wrongphone: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-badphone: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-offline: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-from-receipt: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-saved: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 contact: a \"Home\" 42x36; select \"Choose A ProblemDamaged ItemWr\" 1x1",
+  "en 1440x900 contact-report-errors: a \"Home\" 42x36; select \"Choose A ProblemDamaged ItemWr\" 1x1",
+  "sw 1440x900 track-found: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-new: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-out_for_delivery: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-completed: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-cancelled: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-delivery_failed: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-from-receipt: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-form: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-found: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-new: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-out_for_delivery: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-completed: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-cancelled: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-state-delivery_failed: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-notfound: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-wrongphone: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-badphone: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-offline: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-from-receipt: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-saved: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 contact: a \"Mwanzo\" 58x36; select \"Chagua TatizoBidhaa Imeharibik\" 1x1",
+  "sw 1440x900 contact-report-errors: a \"Mwanzo\" 58x36; select \"Chagua TatizoBidhaa Imeharibik\" 1x1"
+ ],
+ "tsh": [],
+ "pageErrors": [],
+ "blockedRequests": 0,
+ "phonesAndTablets": {
+  "screens": 286,
+  "textSizes": [
+   12,
+   14,
+   16,
+   20,
+   26
+  ],
+  "weights": [
+   400,
+   600,
+   800
+  ],
+  "fonts": [
+   "Archivo",
+   "Manrope"
+  ],
+  "breadcrumbShown": [],
+  "titleNotLeft": [],
+  "titleSizes": [
+   26
+  ]
+ },
+ "laptops": {
+  "screens": 44,
+  "textSizes": [
+   11,
+   12,
+   14,
+   15,
+   16,
+   20,
+   24,
+   48
+  ],
+  "breadcrumbShown": 44
+ }
+}

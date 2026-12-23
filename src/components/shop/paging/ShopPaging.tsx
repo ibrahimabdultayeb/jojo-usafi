@@ -2,11 +2,13 @@
 
 import { useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { SectionLoader } from "@/components/ui/Loader";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { fitPageSize, shopHref, type PerPage, type ShopQuery } from "@/lib/catalogue/shop-address";
 import { bands, laptopQuery, remember, type Preferences } from "./preferences";
 import { PageSize, Pager, Range, RowPicker, type Position } from "./Controls";
 import { ResultsTransition } from "./ResultsTransition";
+import { shopViewport } from "./viewport";
 import styles from "./paging.module.css";
 
 export function ShopPaging({ locale, position, preferences, children }: {
@@ -70,8 +72,15 @@ export function ShopPaging({ locale, position, preferences, children }: {
     if (landing.current === "bottom" || document.activeElement?.getAttribute("aria-disabled") === "true") {
       node.focus({ preventScroll: true });
     }
-    if (landing.current === "bottom" || node.getBoundingClientRect().top < 0)
-      node.scrollIntoView({ block: "start", behavior: "instant" });
+    const y = node.getBoundingClientRect().top;
+    const ceiling = shopViewport().top;
+    if (landing.current === "bottom" || y < ceiling) {
+      // Keep the existing scroll margin and page padding, but never land
+      // behind a sticky bar, even after filters wrap onto a second line.
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const margin = parseFloat(getComputedStyle(node).scrollMarginTop) || 0;
+      window.scrollBy({ top: y - Math.max(ceiling + 12, padding + margin), behavior: "instant" });
+    }
     landing.current = null;
   }, [page, pending]);
 
@@ -99,21 +108,21 @@ export function ShopPaging({ locale, position, preferences, children }: {
       else router.replace(url, { scroll: false });
     });
   }
-  const pager = { position, t, href: (n: number) => href({ page: n }), onPage: go };
+  const pager = { position, t, pending, href: (n: number) => href({ page: n }), onPage: go };
   const summary = `${from}–${to} ${t.of} ${total}. ${t.page} ${page} ${t.of} ${pages}.`;
   return <section className={styles.results} aria-label={t.results}
     data-default={preferences.automatic || rows.laptop === 5 ? preferences.defaultPer : undefined}>
-    <p role="status" className={styles.sizing}>{t.loading}</p>
+    <div className={styles.sizing}><SectionLoader label={t.loading} /></div>
     <div className={styles.tools} ref={top} tabIndex={-1} role="group" aria-label={summary}>
       <span role="status" aria-atomic="true">
         <span className="sr-only">{pending ? t.loading : summary}</span>
-        <span aria-hidden="true"><Range position={position} t={t} /></span>
+        <span aria-hidden="true"><Range position={position} t={t} pending={pending} /></span>
       </span>
       <PageSize position={position} t={t} onChange={resize} />
       <RowPicker rows={rows} t={t} onChange={changeRows} />
       <Pager compact {...pager} />
     </div>
-    <div aria-busy={pending} className={styles.body}>
+    <div aria-busy={pending}>
       <ResultsTransition rows={rows} page={page} perPage={perPage} filterKey={filters.toString()}>
         {children}
       </ResultsTransition>

@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "@/components/ui/LoadingLink";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AddToCartControl } from "@/components/product/AddToCartControl";
+import { FamilyCard } from "@/components/product/FamilyCard";
+import { groupFamilies } from "@/lib/catalogue/families";
 import { Icon } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
 import type { Product } from "@/lib/catalogue/types";
 import { formatPrice } from "@/lib/format";
-import { localePath, type Locale } from "@/lib/i18n";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import { ShowroomLabel } from "./Showroom";
 import { cutoutImage, shelfSizes } from "./cutout-files";
@@ -21,10 +23,14 @@ export function FeaturedShelf({ products, locale }: { products: Product[]; local
   const rail = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const { reduced } = useShowroomMotion();
-  const items = curatedProducts.flatMap(([sku, brand, image]) => {
-    const product = products.find((candidate) => candidate.sku === sku);
-    return product ? [{ product, brand, image }] : [];
-  });
+  const items = useMemo(() => {
+    const families = groupFamilies(products);
+    return curatedProducts.flatMap(([sku, brand, image]) => {
+      const product = products.find(candidate => candidate.sku === sku);
+      const family = families.find(item => item.id === (product?.familyId || sku));
+      return product && family ? [{ product, brand, image, family }] : [];
+    });
+  }, [products]);
   useEffect(() => {
     const element = rail.current;
     if (!element) return;
@@ -47,6 +53,9 @@ export function FeaturedShelf({ products, locale }: { products: Product[]; local
       <div className="showroom-wrap">
         <header className="showroom-section-heading">
           <div><ShowroomLabel>{copy.featured}</ShowroomLabel><h2>{copy.featuredTitle}</h2></div>
+          <Link href={localePath(locale, "/shop")} className="shop-btn shop-btn-third">
+            {getDictionary(locale).home.viewAll}<Icon name="arrowRight" />
+          </Link>
           <div className="showroom-shelf-nav">
             <Link href={localePath(locale, "/shop")} className="showroom-text-link">
               {copy.browseAll}<Icon name="arrowUpRight" />
@@ -58,11 +67,12 @@ export function FeaturedShelf({ products, locale }: { products: Product[]; local
           </div>
         </header>
         <ul className="showroom-shelf-rail" ref={rail} tabIndex={0} aria-label={copy.featuredTitle}>
-          {items.map(({ product, brand, image }) => {
+          {items.map(({ product, brand, image, family }) => {
             // Sized copies (cutout-files.ts) instead of the full original; same lazy fill image as before.
             const cutout = cutoutImage(image, shelfSizes(image));
             return (
             <li className="showroom-shelf-card" key={product.sku}>
+              <FamilyCard family={family} initialSku={product.sku} brandName={brand} locale={locale} density="regular" />
               <Link className="showroom-shelf-product" href={localePath(locale, `/product/${product.slug}`)}>
                 <div className="showroom-shelf-image">
                   {/* eslint-disable-next-line @next/next/no-img-element -- image optimisation is off (next.config.ts); next/image would send the full original. */}

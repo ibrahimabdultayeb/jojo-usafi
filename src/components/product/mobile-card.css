@@ -7,8 +7,7 @@
 /* Ignore the transient 1px viewport during a compositor resize. Otherwise
    returning to desktop interpolates every card border and shadow. */
 @media (min-width: 2px) and (max-width: 1023.98px) {
-  .product-tile h3:has(.product-card-title-link),
-  .showroom-shelf-card .showroom-shelf-product h3 {
+  .product-tile h3:has(.product-card-title-link) {
     display: block;
     overflow: visible;
     overflow-wrap: anywhere;
@@ -38,12 +37,12 @@
     line-height: 20px;
   }
   .product-tile p.whitespace-nowrap > span:last-child { font-size: 17px; font-weight: 700; }
-  .product-tile [data-open="false"], .showroom-shelf-price [data-open="false"] { box-shadow: 0 0 0 2px white, 0 3px 9px #0f172a40; }
+  .product-tile [data-open="false"] { box-shadow: 0 0 0 2px white, 0 3px 9px #0f172a40; }
   .product-tile:has(.product-card-title-link:focus-visible) { outline: 2px solid #1d4ed8; outline-offset: 2px; }
 }
 @media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
-  html:not([data-showroom-reduced]) :is(.product-tile, .showroom-shelf-card) { transition: scale 120ms ease-out; }
-  html:not([data-showroom-reduced]) :is(.product-tile, .showroom-shelf-card):active { scale: .98; }
+  html:not([data-showroom-reduced]) .product-tile { transition: scale 120ms ease-out; }
+  html:not([data-showroom-reduced]) .product-tile:active { scale: .98; }
 }
 
 @media (max-width: 1023.98px) {
@@ -54,19 +53,6 @@
       linear-gradient(#e2e8f0 0 0) 15% 90% / 46% 6%, white;
     background-repeat: no-repeat;
   }
-}
-
-/* The home shelf has separate card markup. Keep its rail and widths untouched. */
-@media (max-width: 1023.98px) {
-  .showroom-shelf-card .showroom-shelf-image { height: auto; aspect-ratio: 1 / 1.05; background: white; }
-  .showroom-shelf-card .showroom-shelf-image img { padding: 12%; }
-  .showroom-shelf-card .showroom-shelf-product h3 {
-    font-size: 15px;
-    line-height: 20px;
-    font-weight: 700;
-  }
-  .showroom-shelf-card .showroom-shelf-price strong { font-size: 17px; }
-  .showroom-shelf-card .showroom-shelf-price [data-open] { border-radius: 999px; }
 }
 
 @media (min-width: 2px) and (max-width: 639.98px) {
@@ -87,6 +73,5 @@
 }
 
 @media (min-width: 2px) and (max-width: 639.98px) {
-  .pdp-related .tile-actions > p,
-  .showroom-shelf-card .showroom-shelf-price strong { flex-basis: 100%; }
+  .pdp-related .tile-actions > p { flex-basis: 100%; }
 }

@@ -9,12 +9,10 @@ import { cutoutFile, cutoutImage, cutoutWidths } from "./cutout-files";
  * with the other cut-out places (cutout-files.ts); this module keeps the hero's
  * `sizes` rules.
  *
- * `sizes` follows the slot each bottle actually renders at, measured from the
- * production build at 26 screen widths (320 to 3440 px, three heights each:
- * docs/qa/MOBILE-FIX-IMAGES-OFFLINE/measurements/hero-slots.json). The slots scale
- * with the showroom canvas and do not depend on screen height:
- *   up to 899 px:  Multix 17.2% of the screen width (rounded up to 17.5vw)
- *   900-1199 px:   fixed 141 / 80 / 58 px
+ * Version A uses a 250vw canvas on phones and 150vw from 600 to 1023.
+ * The slots are 7.83%, 4.45% and 3.24% of the canvas. Desktop retains
+ * the original measured slots (hero-slots.json):
+ *   1024-1199 px:  fixed 141 / 80 / 58 px
  *   1200-1279 px:  fixed 172 / 98 / 71 px
  *   1280-1679 px:  13.45% of the screen width
  *   1680 px and up: fixed 226 / 128 / 93 px
@@ -29,15 +27,15 @@ import { cutoutFile, cutoutImage, cutoutWidths } from "./cutout-files";
 export const heroCutouts = {
   "multix-5l": {
     widths: cutoutWidths["multix-5l"],
-    sizes: "(max-width: 899px) 17.5vw, (max-width: 1199px) 141px, (max-width: 1279px) 172px, (max-width: 1679px) 13.5vw, 226px",
+    sizes: "(max-width: 599px) 19.6vw, (max-width: 1023px) 11.75vw, (max-width: 1199px) 141px, (max-width: 1279px) 172px, (max-width: 1679px) 13.5vw, 226px",
   },
   "ozone-15l": {
     widths: cutoutWidths["ozone-15l"],
-    sizes: "(max-width: 899px) 10vw, (max-width: 1199px) 80px, (max-width: 1279px) 98px, (max-width: 1679px) 7.7vw, 128px",
+    sizes: "(max-width: 599px) 11.2vw, (max-width: 1023px) 6.7vw, (max-width: 1199px) 80px, (max-width: 1279px) 98px, (max-width: 1679px) 7.7vw, 128px",
   },
   "softi-500ml": {
     widths: cutoutWidths["softi-500ml"],
-    sizes: "(max-width: 899px) 7.3vw, (max-width: 1199px) 58px, (max-width: 1279px) 71px, (max-width: 1679px) 5.6vw, 93px",
+    sizes: "(max-width: 599px) 8.1vw, (max-width: 1023px) 4.9vw, (max-width: 1199px) 58px, (max-width: 1279px) 71px, (max-width: 1679px) 5.6vw, 93px",
   },
 } as const;
 

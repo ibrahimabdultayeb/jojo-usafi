@@ -2,6 +2,7 @@ import * as curated from "@/components/home/curated-products";
 import * as shopAddress from "@/lib/catalogue/shop-address";
 import * as shelfRequests from "@/lib/catalogue/shelf-request";
 import * as shelfData from "@/lib/catalogue/shelf";
+import { groupFamilies } from "@/lib/catalogue/families";
 import { shopCategories } from "@/components/shop/shop-categories";
 import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
@@ -46,6 +47,7 @@ const common = {
 };
 const carousel = loadSource("src/components/home/NeedCarousel.tsx", {
   ...common, "./need-carousel.css": {},
+  "@/components/layout/useMobileNavigation": { useMobileNavigation: () => false },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
 });
 const { needIndex } = carousel as unknown as typeof import("@/components/home/NeedCarousel");
@@ -72,14 +74,12 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   }),
   "./NeedMotif": loadSource("src/components/home/NeedMotif.tsx", {}),
   "./NeedCarousel": carousel,
-  "./CategoryStrip": loadSource("src/components/home/CategoryStrip.tsx", {
-    ...common,
-    "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
-  }),
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
   "./curated-products": curated,
+  "@/components/product/FamilyCard": { FamilyCard: ({ initialSku }: { initialSku: string }) => React.createElement("article", { "data-sku": initialSku }) },
+  "@/lib/catalogue/families": { groupFamilies },
   ...common, "./Showroom": showroom, "./cutout-files": cutoutFiles,
   "@/components/product/AddToCartControl": { AddToCartControl: () => null },
   "./ShelfScrollbar": { ShelfScrollbar: () => null },
@@ -87,6 +87,8 @@ const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
 });
 const surfexStory = loadSource("src/components/home/SurfexStory.tsx", {
   ...common, "./Showroom": showroom,
+  "@/components/product/AddToCartControl": { AddToCartControl: () => null },
+  "@/components/product/Price": { Price: () => null },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
 });
 
@@ -110,6 +112,13 @@ function catalogueFor(test: CatalogueCase) {
 }
 async function home(content: SiteContent, catalogue: ReturnType<typeof catalogueFor>, locale: Locale) {
   const view = loadSource("src/views/HomeView.tsx", {
+    "@/lib/i18n": { getDictionary, localePath },
+    "@/components/ui/CategoryTile": loadSource("src/components/ui/CategoryTile.tsx", {
+      "next/link": { default: leaf("a") }, "./ArrowSwap": { ArrowSwap: () => null },
+      "@/components/home/NeedMotif": { NeedMotif: () => null },
+      "@/components/shop/shop-categories": { shopCategories },
+      "@/components/home/need-themes.css": {}, "./CategoryTile.module.css": { default: {} },
+    }),
     "@/components/home/HomeMotion": { HomeMotion: leaf("main") },
     "@/components/home/FeaturedShelf": shelf,
     "@/components/home/curated-products": curated,
@@ -124,9 +133,25 @@ async function home(content: SiteContent, catalogue: ReturnType<typeof catalogue
 }
 const sections = (html: string) => [...html.matchAll(/<(?:section|p) class="showroom-(hero|promo|brands|needs|shelf|surfex|ordering|closing)(?:\s|")/g)].map(m => m[1]);
 describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
+  it("keeps the owner's heading, description and localised button on the stand", async () => {
+    const content = {
+      ...resolveContent(null, locale),
+      heroHeading: "Heading ".repeat(12).trim(),
+      heroSub: "Description ".repeat(20).trim(),
+      heroCtaLabel: "My button",
+      heroCtaHref: "/shop?need=kitchen",
+    };
+    const html = await home(content, catalogueFor(catalogues.cases[0]), locale);
+    expect(html).toContain(content.heroHeading);
+    expect(html).toContain(content.heroSub);
+    expect(html).toContain(`class="shop-btn" href="${localePath(locale, content.heroCtaHref)}">My button`);
+  });
+
   for (const test of settings.cases) it(test.id + " section order", async () => {
     const content = resolveContent(test.row === null ? null : { ...settings.baseRow, ...test.over }, locale);
-    expect(sections(await home(content, catalogueFor(catalogues.cases[0]), locale))).toEqual(test.expect.proposed.filter((name: string) => !["proof", "why"].includes(name)));
+    const html = await home(content, catalogueFor(catalogues.cases[0]), locale);
+    expect(html.includes('id="categories"')).toBe(content.sections.categories);
+    expect(sections(html)).toEqual(test.expect.proposed.filter((name: string) => !["proof", "why"].includes(name)));
   });
   for (const test of catalogues.cases.filter(c => ["C-01","C-02","C-03","C-04","C-05","C-08"].includes(c.id))) {
     it(test.id + " curated shelf selection and order", async () => {
@@ -135,6 +160,7 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
       const html = renderToStaticMarkup(React.createElement(shelf.FeaturedShelf, { products: [...catalogue.products].reverse(), locale }));
       const slugs = [...html.matchAll(/class="showroom-shelf-product" href="[^"]*\/product\/([^"]+)"/g)].map(m => m[1]);
       expect(slugs.map(slug => catalogue.products.find(p => p.slug === slug)?.sku)).toEqual(test.expect.shelfSkus ?? []);
+      expect([...html.matchAll(/<article data-sku="([^"]+)"/g)].map(m => m[1])).toEqual(test.expect.shelfSkus ?? []);
       if (test.id === "C-05") {
         // The approved cut-outs, as sized copies with a srcset (never the full originals), still lazy.
         const names = ["multix-5l","ozone-15l","softi-500ml","chap-chap-750ml","quack-750ml","tashu-15l"] as const;
@@ -164,7 +190,7 @@ describe.each(["en", "sw"] as const)("hero stands %s (audit H15)", locale => {
       const tag = /<img[^>]*>/.exec(stands[index])![0];
       expect(tag).toContain(`src="/showroom/cutouts/${image}-`);
       expect(tag).toMatch(new RegExp(`srcSet="/showroom/cutouts/${image}-\\d+\\.webp \\d+w`, "i"));
-      expect(tag).toMatch(/sizes="\(max-width: 899px\)/);
+      expect(tag).toMatch(/sizes="\(max-width: 599px\)/);
       expect(tag).not.toContain(`/showroom/${image}.webp`);
     }
   });
