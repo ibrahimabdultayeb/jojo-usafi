@@ -29,6 +29,13 @@ latest implemented checkpoint; reproduce each reported issue before fixing it.
   prices or controls. Keep navbar hover, active and focus states consistent.
 - 2026-12-22 owner: never use the Star Border effect (a glowing light or star travelling
   around a button's edge) anywhere. Removed from the hero button.
+- 2026-12-23 owner: storefront money is written **TZS**, never "TSh".
+- 2026-12-23 owner: category tiles carry no product photo; use the Shop By Need background
+  patterns and the arrow-swap hover. The arrow plays once, slowly and smoothly, from a small
+  hover area. No large white arrow circles on the phone hero.
+- 2026-12-23 owner: the menu and cart drawer on phones animate like the desktop side drawer.
+- 2026-12-23 owner: the shop shows a page range (e.g. 1–12 of 84), a per-page choice, a grid
+  density choice and a page switcher, all animated.
 - Brand logos loop continuously on a single clipped track with no visible
   scrollbar; pause on hover. The user rejected a separate playback control.
   Respect reduced motion rather than forcing motion for those users.
