@@ -1,0 +1,129 @@
+{
+ "version": "4f597f65",
+ "fullRun": {
+  "minutes": 24.1,
+  "runs": 47,
+  "screens": 541,
+  "orders": {
+   "before": 487,
+   "after": 502,
+   "bySuite": 15,
+   "confirmed": 15,
+   "notConfirmed": [],
+   "numbers": [
+    "JU-000226 chromium 320x568 journey",
+    "JU-000227 chromium 360x800 journey",
+    "JU-000228 chromium 430x932 journey",
+    "JU-000229 chromium 390x844 journey",
+    "JU-000230 chromium 844x390 journey",
+    "JU-000231 chromium 1024x768 journey",
+    "JU-000232 chromium 768x1024 journey",
+    "JU-000233 chromium 820x1180 journey",
+    "JU-000234 chromium 390x844 offline",
+    "JU-000235 chromium 1440x900 journey",
+    "JU-000236 chromium 1920x1080 journey",
+    "JU-000237 webkit 1024x768 journey",
+    "JU-000238 webkit 390x844 offline",
+    "JU-000239 webkit 1440x900 journey",
+    "JU-000240 webkit 1920x1080 journey"
+   ]
+  },
+  "deadLinkTaps": [
+   "webkit 320x568 category tile",
+   "webkit 320x568 View Cart in the drawer",
+   "webkit 360x800 Checkout on the cart page",
+   "webkit 320x568 Contact in the menu",
+   "webkit 844x390 category tile",
+   "webkit 390x844 View Cart in the drawer",
+   "webkit 430x932 View Cart in the drawer",
+   "webkit 390x844 Contact in the menu",
+   "webkit 430x932 Contact in the menu",
+   "webkit 820x1180 category tile",
+   "webkit 768x1024 View Cart in the drawer",
+   "webkit 844x390 View Cart in the drawer",
+   "webkit 768x1024 Contact in the menu",
+   "webkit 844x390 Contact in the menu",
+   "webkit 820x1180 Checkout on the cart page",
+   "webkit 820x1180 Contact in the menu"
+  ],
+  "cards": {
+   "measured": 3183,
+   "handTests": 73,
+   "clean": 73
+  },
+  "styles": {
+   "mainButtons": {
+    "rgb(243, 246, 250) · 44px · 400 16px Manrope": "home \"Search products...\" (320x568 chromium)",
+    "rgb(30, 95, 208) · 52px · 600 16px Manrope": "home \"Shop All Products\" (320x568 chromium)",
+    "rgb(243, 246, 250) · 44px · 400 14px Manrope": "home \"Tafuta bidhaa…\" (360x800 chromium)",
+    "rgb(30, 95, 208) · 48px · 800 16px Manrope": "filter sheet \"Show 48 Products\" (320x568 chromium)",
+    "rgb(24, 79, 176) · 52px · 600 16px Manrope": "product added \"Add To CartView Cart\" (320x568 chromium)",
+    "rgb(30, 95, 208) · 50px · 600 16px Manrope": "cart drawer \"Kamilisha Agizo\" (320x568 chromium)",
+    "color(srgb 0.950588 0.967059 0.995294) · 44px · 600 14px Manrope": "per-page choice open \"12 per page24 per page48 per p\" (844x390 chromium)",
+    "oklch(0.208 0.042 265.755) · 56px · 700 16px Archivo": "product \"Weka KikapuniOna Kikapu\" (1024x768 chromium)",
+    "rgb(30, 95, 208) · 56px · 700 16px Archivo": "product added \"Weka KikapuniOna Kikapu\" (1024x768 chromium)",
+    "oklab(0.987072 -0.00103367 -0.00598908) · 56px · 600 16px Manrope": "checkout, delivery \"Kariakoo (local) — TZS 4,000Ma\" (1024x768 chromium)",
+    "oklch(0.208 0.042 265.755) · 56px · 700 16px Manrope": "order received \"Track This OrderTrack My Order\" (1024x768 chromium)",
+    "rgb(230, 235, 242) · 52px · 600 16px Manrope": "sold-out product \"Out Of Stock\" (390x844 chromium)",
+    "oklch(0.929 0.013 255.508) · 56px · 700 16px Manrope": "sold-out product \"Out Of Stock\" (1440x900 chromium)",
+    "rgb(30, 95, 208) · 48px · 700 16px Manrope": "placing an order offline \"Try Again\" (390x844 chromium)",
+    "oklab(0.98708 -0.00103299 -0.0059853) · 56px · 600 16px Manrope": "checkout, delivery \"Kariakoo (local) — TZS 4,000Ma\" (1440x900 chromium)",
+    "oklab(0.976322 -0.00193147 -0.010988) · 56px · 600 16px Manrope": "checkout, delivery \"Kariakoo (local) — TZS 4,000Ma\" (1920x1080 chromium)",
+    "rgb(24, 79, 176) · 50px · 600 16px Manrope": "checkout, phone mistake \"Endelea Kwa Usafirishaji\" (1024x768 webkit)",
+    "oklch(0.929 0.013 255.507996) · 56px · 700 16px Manrope": "sold-out product \"Out Of Stock\" (1440x900 webkit)",
+    "oklch(0.208 0.042 265.755005) · 56px · 700 16px Archivo": "low-stock product \"Add To CartView Cart\" (1440x900 webkit)",
+    "oklch(0.208 0.042 265.755005) · 56px · 700 16px Manrope": "order received \"Track This OrderTrack My Order\" (1440x900 webkit)"
+   },
+   "prices": {
+    "Archivo 800": "home \"TZS 34,000\" (320x568 chromium)",
+    "Archivo 900": "product \"TZS 34,000\" (1024x768 chromium)",
+    "Manrope 700": "product \"TZS 34,000\" (1024x768 chromium)",
+    "Manrope 900": "product \"TZS 36,600\" (1024x768 chromium)",
+    "Manrope 600": "cart \"TZS 8,800\" (1024x768 chromium)"
+   }
+  }
+ },
+ "webkitRerunFreshServer": {
+  "minutes": 8.3,
+  "runs": 8,
+  "screens": 207,
+  "orders": {
+   "before": 502,
+   "after": 510,
+   "bySuite": 8,
+   "confirmed": 8,
+   "notConfirmed": [],
+   "numbers": [
+    "JU-000241 webkit 320x568 journey",
+    "JU-000242 webkit 360x800 journey",
+    "JU-000243 webkit 430x932 journey",
+    "JU-000244 webkit 390x844 journey",
+    "JU-000245 webkit 844x390 journey",
+    "JU-000246 webkit 768x1024 journey",
+    "JU-000247 webkit 820x1180 journey",
+    "JU-000248 webkit 1024x768 journey"
+   ]
+  },
+  "deadLinkTaps": [],
+  "cards": {
+   "measured": 1046,
+   "handTests": 29,
+   "clean": 29
+  },
+  "styles": {
+   "mainButtons": {
+    "rgb(243, 246, 250) · 44px · 400 16px Manrope": "home \"Search products...\" (390x844 webkit)",
+    "rgb(30, 95, 208) · 52px · 600 16px Manrope": "home \"Shop All Products\" (390x844 webkit)",
+    "rgb(243, 246, 250) · 44px · 400 14px Manrope": "home \"Tafuta bidhaa…\" (360x800 webkit)",
+    "rgb(30, 95, 208) · 48px · 800 16px Manrope": "filter sheet \"Show 48 Products\" (320x568 webkit)",
+    "rgb(24, 79, 176) · 52px · 600 16px Manrope": "product added \"Add To CartView Cart\" (320x568 webkit)",
+    "rgb(30, 95, 208) · 50px · 600 16px Manrope": "cart drawer \"Kamilisha Agizo\" (320x568 webkit)",
+    "color(srgb 0.950588 0.967059 0.995294) · 44px · 600 14px Manrope": "per-page choice open \"12 per page24 per page48 per p\" (844x390 webkit)",
+    "rgb(24, 79, 176) · 50px · 600 16px Manrope": "checkout, phone mistake \"Continue To Delivery\" (1024x768 webkit)"
+   },
+   "prices": {
+    "Archivo 800": "home \"TZS 34,000\" (390x844 webkit)"
+   }
+  }
+ }
+}

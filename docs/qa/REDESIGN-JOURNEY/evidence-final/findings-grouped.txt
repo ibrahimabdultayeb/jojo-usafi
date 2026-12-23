@@ -1,0 +1,10 @@
+﻿fail | page behind a pop-up is not locked | menu | x2 | 1440x900 1920x1080 | sw/en | webkit | html/body still scroll while it is open | 
+fail | page behind a pop-up is not locked | cart drawer | x2 | 1440x900 1920x1080 | en/sw | webkit | html/body still scroll while it is open | 
+fail | page behind a pop-up is not locked | language pop-up | x1 | 1440x900 | en | webkit | html/body still scroll while it is open | 
+warn | layout shift | home | x1 | 1024x768 | sw | chromium | 0.032 (#text, a.loading-link, a.loading-link) | 
+warn | layout shift | home | x1 | 1920x1080 | sw | chromium | 0.032 (div.showroom-hero-overlay, #text, #text) | 
+warn | test machine | a full cart | x1 | 390x844 | en | chromium | Failed to load resource: net::ERR_NO_BUFFER_SPACE | 
+warn | per-row choices | shop, products per row | x1 | 1024x768 | sw | webkit | offers 2, 3, 4; expected 3, 4, 5 | 
+info | card kind not on this screen | card size and quantity (chips) | x5 | 320x568 360x800 1024x768 | en/sw | chromium/webkit | no chips card with two sizes in stock here | 
+
+14 findings in 8 groups

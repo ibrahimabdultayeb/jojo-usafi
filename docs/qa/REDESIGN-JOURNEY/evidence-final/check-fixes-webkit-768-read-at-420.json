@@ -1,0 +1,423 @@
+{
+ "when": "2026-12-23T20:16:09.049Z",
+ "passed": 52,
+ "failed": 0,
+ "results": [
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
+   "ok": true,
+   "detail": "title at 64–114px "
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "turning the screen keeps the product being read on screen",
+   "ok": true,
+   "detail": "13–24 of 48. Page 2 of 4. · product read before turning still on screen: true"
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
+   "ok": true,
+   "detail": "title at 64–114px "
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
+   "ok": true,
+   "detail": "title at 172–222px "
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 of 48. Page 1 of 2."
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
+   "ok": true,
+   "detail": "title at 56–106px "
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
+   "ok": true,
+   "detail": "title at 64–114px "
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "turning the screen keeps the product being read on screen",
+   "ok": true,
+   "detail": "13–24 kati ya 48. Ukurasa 2 kati ya 4. · product read before turning still on screen: true"
+  },
+  {
+   "browser": "webkit",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
+   "ok": true,
+   "detail": "title at 64–114px "
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
+   "ok": true,
+   "detail": "title at 172–222px "
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 kati ya 48. Ukurasa 1 kati ya 2."
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
+   "ok": true,
+   "detail": "title at 56–106px "
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
