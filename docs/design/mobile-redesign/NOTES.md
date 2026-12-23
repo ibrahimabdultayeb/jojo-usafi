@@ -1,6 +1,6 @@
 # New phone & tablet shop: design notes
 
-*22 December 2026, revised 23 December after the owner's feedback, and again later that day after the Lead's changes to the shop (see "The Lead's shop changes" below) · Design Critic · mockup for the owner's approval. Nothing in `src` has changed by this mockup.*
+*22 December 2026, revised 23 December after the owner's feedback, again later that day after the Lead's changes to the shop (see "The Lead's shop changes" below), and once more for the owner's quantity adjuster (see "The quantity adjuster on every card") · Design Critic · mockup for the owner's approval. Nothing in `src` has changed by this mockup.*
 
 ## How to look at it
 
@@ -34,6 +34,79 @@ Found while checking and fixed (not in the owner's list):
 - **Cart drawer at 320:** the drawer is 280 px wide there, and the line totals ran past its edge. The stepper and total now get their own row in a narrow drawer.
 - **Product names:** they were cut off with "…" in places. They now wrap.
 
+## The quantity adjuster on every card (owner, 23 December)
+
+> "When I click on the cart icon, why is there no quantity adjuster? The animation we created for PC, I want that."
+
+**Tapping the round plus now opens it into the desktop quantity adjuster.** This is `CardStepper` in `src/components/product/AddToCartControl.tsx`, copied:
+- **One pill:** the blue round plus grows sideways into **[ − quantity + ]** and shrinks back to the plus at zero.
+- **The bin** replaces − at quantity 1.
+- **Width:** 300 ms, cubic-bezier(0.34, 1.45, 0.64, 1). This springs slightly past its width (124.7 px for 120) and settles.
+- **The plus** fades out in 200 ms.
+- **The stepper** fades in over 200 ms after a 100 ms wait.
+- **Colours:** blue closed; the light-blue tint with a fine border when open.
+- **The hidden half** cannot be tapped or read out (`inert`, as on the site).
+- **Focus** follows, as on the site: opening moves it to −, closing back to the plus.
+
+**It is the same element throughout,** never redrawn. Taps patch its number, icon and width in place. Before, adding re-rendered the whole card.
+
+**It opens leftwards from its right edge.** The right edge does not move by even a pixel while the width animates.
+
+**Cards never change size or move.** In a row, the pill keeps a slot at its open width, so opening takes up only empty space.
+
+**Where it sits:**
+
+| Where | Placement |
+|---|---|
+| Phones, 2 and 3 per row | On the photo's bottom-right corner, clear of the name, size and price. At 3 per row it is the Lead's 36 px plus, still 44 px to tap, and opens to the card's width less 4 px each side. |
+| The Home shelf and "Goes Well With" (cards of 172–220 px) | On the photo's corner |
+| Tablets at 4 per row, laptops at 5 | On the photo's corner |
+| 1 per row at 390 and 430, tablets at 2 and 3 per row, laptops at 3 and 4 | In the price row, where the price and the open pill both fit with at least 12 px between them |
+| 1 per row at 320 and 360 | On the photo's corner, at the photo's width (104 px open) |
+
+- **The fit rule:** the widest price or stock note in the catalogue is 79 px in either language, so the price row is used from a 234 px card.
+- **Search suggestions and results:** the pill sits at the row's right, and the price moves under the name.
+- **The Surfex row:** the price and pill share a row under the name.
+- **Version B's stand:** on phones, the price and then the pill, which opens to the item's width (91–127 px). On tablets and laptops, one row. This replaces the old text "+ Add" button.
+
+**"✓ 1 In Cart" is gone from cards,** because the pill shows the quantity. "Only N left" and "Sold Out" stay, and + stops at the stock. The product page keeps its "In Cart" line, because it has no pill.
+
+**The cart badge still pulses** on every add. **With reduced motion it is instant:** no transitions at all, hover included.
+
+**The cart drawer's own steppers** update any pill on the page behind in the same way.
+
+**How it was checked:**
+- **Frames** (`review/motion/qty-<width>-<language>.jpg`, at 360, 390, 820 and 1440 in English and Kiswahili): the opening at 0–450 ms and the closing at 0–300 ms. Measured:
+  - the timings;
+  - the right edge;
+  - the overshoot;
+  - the contents hidden for the first 100 ms;
+  - the card not moving;
+  - the badge pulse;
+  - reduced motion.
+- **A click-through test in 15 places,** each run through plus → + → − → bin:
+  - Shop at 1, 2 and 3 per row on phones (photo corner and price row);
+  - tablets at 3 and 4 per row, laptops at 4 and 5;
+  - the Home shelf, the Surfex row and the Version B stand (phone and laptop);
+  - "Goes Well With", search suggestions and search results.
+
+  It checks:
+  - the same element;
+  - the same card position and size;
+  - the same right edge;
+  - the bin at 1;
+  - the cart count and badge;
+  - no "In Cart" note.
+
+  A separate test checks that "Only 3 left" stays and + stops at 3.
+- **`check.mjs`:**
+  - **Photo corner:** the open pill must stay on its photo and never cover the name, size or price.
+  - **Price row:** the open pill must leave 12 px clear of the price and note.
+  - **Tapping:** the pill must be what a tap there reaches.
+  - **Seeded cart:** with `--cart=`, a run can start with pills open.
+
+  Shown to catch the fault: when forced too wide, or moved onto the name, the pill is flagged at 320, 390, 820 and 1440.
+
 ## The Lead's shop changes (23 December, commit cd405bdb), and what followed
 
 After more owner feedback, the Lead changed the Shop:
@@ -51,7 +124,7 @@ What I did after merging it:
 
    The full run with the new check found two other faults, both now fixed:
    - **At 360 in Kiswahili the one control row ran 7px off the screen.** Below 380px the range now reads **"1–12 / 48"**, and screen readers still hear "of" / "kati ya".
-   - **On the 320 phone at 2 per row, "Zimebaki 3 tu" was cut off.** In cards that narrow, the stock note now has its own full-width line under the price and Add.
+   - **On the 320 phone at 2 per row, "Zimebaki 3 tu" was cut off.** In cards that narrow, the stock note got its own full-width line under the price and Add. Since the quantity pill moved onto the photo on phones, the note simply sits under the price.
 3. **Names, sizes and prices now line up across each 3-per-row row.**
    - **The fault:** a three-line name ("Bubbles Limette & Aloevera") pushed its size and price 19px below the cards beside it.
    - **The fix:** each card now lays its photo, name, size and price on four rows that the whole grid row shares (CSS subgrid). A longer name makes the name row taller for the whole row, so every size and price moves down together.
@@ -91,9 +164,9 @@ The brief was my audit (`docs/qa/MOBILE-AUDIT-DEC22/1-design.md`) and Group 3 of
 - **Packs fill the photo area:** photos are cropped to the pack, so it fills about 90% of the photo height.
 - **Bars take 14% of the screen while browsing at 390×844.** The page title is one line with the product count. Categories are a swipe row beside one Filter button. Under them is **one control row**: the range, the per-page picker and the per-row icons, plus the compact pager on tablets and laptops. Below 380px the range is shortened to "1–12 / 48" so the row fits in Kiswahili.
 - **Best sellers come first, not badged.** In the default order they appear first, with no heading (the Lead took the headings out of the grid), so no card carries a badge in that order.
-- **Every card has the same slot for its stock note** ("Only 3 left", "✓ 1 In Cart", "Sold Out"), even when it is empty, so prices and Add buttons line up. In the narrowest 2-per-row cards (the 320 phone) the note gets its own line under the price.
+- **Every card has the same slot for its stock note** ("Only 3 left", "Sold Out"), even when it is empty, so prices line up across a row.
 - **Rows line up at 3 per row too:** a longer name makes the name row taller for the whole row, so sizes and prices stay level.
-- **Adding needs no pop-up over the card.** The card shows "✓ 1 In Cart" and the cart badge pulses.
+- **Adding needs no pop-up over the card.** The round plus opens into the desktop quantity adjuster, [ − 1 + ] (the bin at 1), and the cart badge pulses. See "The quantity adjuster on every card".
 - **Products per row, by choice:** phones 1, 2 (default) or 3 (3 from 360px up; the 320 phone offers 1 or 2); tablets 2, 3 (default upright) or 4 (default sideways); laptops 3, 4 (default) or 5. Sideways and on laptops, the header bar is the category navigation and the sidebar only refines (sort, brand), so categories are never shown three times.
 - **12 products per page by default** (24 or 48 to choose). "1–12 of 48" at the top; the full pager below the products (and the compact one in the control row on tablets and laptops).
 
@@ -170,7 +243,7 @@ These are the rules the build would follow. Everything in the mockup obeys them,
 | Main | Solid Jojo blue, white text, fully rounded, 48–52px tall | Shop All Products (hero), Add To Cart, Checkout, Continue, Place Order, Show N Products |
 | Second | White with a blue outline | Copy, Clear |
 | Third | Blue text with an arrow | View All, Continue Shopping, Edit |
-| Round | 44px round "+" in Jojo blue | Add on cards and rows (on the compact 3-per-row card a 36px plus on the photo's corner, taking taps across 44px) |
+| Round | 44px round "+" in Jojo blue that opens into the quantity adjuster [ − quantity + ] (120px, light blue) | Add on cards, rows and the Version B stand (on the compact 3-per-row card a 36px plus that takes taps across 44px) |
 | Choice | White pill; the chosen one has a light-blue glide (per row) or a solid blue glide (page number) | Products per row, page numbers |
 
 - No gradients, glows or sparkles.
@@ -181,10 +254,11 @@ These are the rules the build would follow. Everything in the mockup obeys them,
 - **Photo:** white, with the pack about 90% of the photo height. Its height follows the card's own width, so every density looks designed.
 - **Name:** "Brand + variant" in bold (Multix Lemon Fresh), then the product type (Multipurpose Detergent). Names wrap; they are never cut off with "…".
 - **Size chips.**
-- **Price, stock note and the round Add button,** always at the bottom, so they line up across a row.
+- **Price and stock note,** always at the bottom, so they line up across a row.
+- **The quantity pill:** in the price row when the price and the open pill fit with 12px to spare (cards from 234px), otherwise on the photo's bottom-right corner. It never covers the name, size or price, and opening it never moves anything.
 
 **Two more layouts:**
-- **Compact (3 per row on a phone from 360px up, cards under 132px):** the full name, the chosen size as a line (other sizes are on the product page), the price on one line, and a round plus on the photo's corner. The product type line is left out here. Name, size and price share rows with the other cards in the row (subgrid), so they line up whatever the name's length.
+- **Compact (3 per row on a phone from 360px up, cards under 132px):** the full name, the chosen size as a line (other sizes are on the product page), the price on one line, and a round plus on the photo's corner that opens across the photo into [ − quantity + ]. The product type line is left out here. Name, size and price share rows with the other cards in the row (subgrid), so they line up whatever the name's length.
 - **List (1 per row on a phone):** the photo beside the details.
 
 The card has one soft shadow, 16px corners and no divider lines.
@@ -194,6 +268,7 @@ The card has one soft shadow, 16px corners and no divider lines.
 - **Menu and cart drawers** use the desktop side drawer's exact timings (see the table above).
 - **The ArrowSwap** plays once: 620 ms, cubic-bezier(.45,0,.2,1), from the arrow's own area only.
 - **Paging:** the numbers roll (460 ms) and the cards cross-slide (old out in 300 ms, new in over 520 ms with a 30 ms stagger). A change of per-row moves cards from where they were (480 ms). The glides take 380 ms. All use cubic-bezier(.22,.75,.24,1) unless stated.
+- **The quantity pill** uses the desktop card control's timing: the width springs open in 300ms, cubic-bezier(0.34, 1.45, 0.64, 1), leftwards from its right edge. The stepper fades in over 200ms after 100ms, and the pill shrinks back at zero.
 - The cart badge gives a small pop, and the logo loop keeps moving.
 - Nothing holds the scroll, and nothing moves on its own except the logo loop and the announcement line.
 - **Reduced motion** (the "Motion" switch, or the phone's own setting) turns every movement into a short fade. The logo loop becomes a still, swipeable row.
@@ -209,7 +284,7 @@ A "product" is a product family from the catalogue (for example Multix Multipurp
 - **Out-of-stock sizes** stay visible as a dashed, crossed-out chip (for example Ozone Ocean Breeze 5LT in the local data).
   - **Choosing a crossed-out size:** the note says "Sold Out" and the Add button greys out.
   - **When the whole product is out of stock:** the card stays, with every chip crossed out.
-- **"Only N left" and "In Cart"** sit in the same reserved slot under the price, so every row lines up.
+- **"Only N left" and "Sold Out"** sit in the same reserved slot under the price, so every row lines up. How many are in the cart shows in the quantity pill, not as a note.
 - **In the cart, each size is its own line,** because it is a different item with its own price.
 
 ## Real data and sample data
@@ -269,18 +344,21 @@ The checker gained checks for most of these kinds of fault (panel overflow, thin
 
 After the Lead's shop changes I looked at the Shop (2 and 3 per row, the top and the switcher below the products), the menu and the cart drawer at 320, 360, 390, 820 and 1440, in both languages. That review found the wrapping switcher at 320 (item 4 above). The checker missed it, so a check for it was added.
 
-**Final run (23 Dec, after the Lead's shop changes):**
+For the quantity adjuster I looked at the Shop at every per-row choice, the Home shelf, the Surfex row, search and the Version B stand. I looked at 360, 390, 820 and 1440 in both languages, with the pills open and closed, and at their opening and closing frames.
+
+**Final run (23 Dec, with the quantity adjuster):** all 266 screens with an empty cart. The product screens were also run again (126 more screens) with items in the cart, so open pills were measured too.
 
 | Check | Result |
 |---|---|
 | Sideways scroll | None, all 266 screens |
+| An open quantity pill off its photo, over a name, size or price, or less than 12px from the price in a price row | Never, open or closed, at every size |
 | Anything running off the screen or out of a panel | None |
 | Clipped text; any name, size, price, stock note or Add not whole inside its card | None |
 | Overlapping controls, text under a control, the range touching a pager button | None |
 | A number, icon or short label off its button's centre by more than 1px (every such button on every screen, open drawers and pop-ups included) | None. Largest: 0.9px up-down (text rounding on Edit, Clear, Copy). |
 | Name, size or price out of line across a row of cards (every row, below the fold too) | None, at 2, 3, 4 and 5 per row |
 | The page switcher wrapping onto two lines | Never |
-| The plus on the 3-per-row card's photo covered by anything | Never |
+| A quantity pill on a photo covered by anything | Never |
 | Hero copy within 8px of a bottle, price tag, the arch or the ribbed panel | Never, at any size, A or B, both languages |
 | "TSh" anywhere on screen | Never (all TZS) |
 | Tap targets under 44px | None. Controls half-scrolled out of a swipe row are measured at full size. |
@@ -291,18 +369,28 @@ After the Lead's shop changes I looked at the Shop (2 and 3 per row, the top and
 | Home length | 4.1 screens at 390×844 (today 7.9); B 4.3. 2.8 on the 820 tablet. |
 | Dark bands on Home | Only the footer |
 
-**Click-through tests (`tools/check-viewer.mjs`): 30 of 30 passed.** It drives the viewer as the owner would and the shop as a shopper would. It confirms that:
+**Click-through tests (`tools/check-viewer.mjs`): 46 of 46 passed.** It drives the viewer as the owner would and the shop as a shopper would. It confirms that:
 - **Viewer controls reach the frame:** screen, language, device (including the laptop) and Version B all change what the frame shows, and changing device does not reload the prototype.
 - **The hero** has no arrow circles, does have the solid blue button, and shows the price tags in A only. **The tiles** have no photos and a pattern on each of the six.
 - **Shop paging:** it opens on 1–12 of 48 with one control row, and on phones it pages with the switcher below the products (the small one is hidden). The next page reads 13–24. 3 per row gives the compact card with the plus on the photo; there are no group headings; and a 340px screen offers only 1 or 2 per row. **Prices read TZS.**
-- **Cards work:** choosing a size changes the price, Add updates the badge and the card, and a sold-out size disables Add.
+- **Cards work:** choosing a size changes the price, Add updates the badge and opens the card's quantity pill, and a sold-out size disables Add and says Sold Out.
+- **The quantity pill works in 15 places** (see "The quantity adjuster on every card"). Each runs plus → + → − → bin, with the same element, the same card position and size, and the same right edge. "Only N left" stays, and + stops at the stock.
 - **The menu** is a side drawer with the dimmed sliver, the page behind does not move, and tapping the sliver closes it.
 - **Search, the product bar and checkout** work end to end. **No page errors** appear.
 
-**Motion checks (`tools/motion.mjs`): 49 of 49 passed.** A still image does not prove motion, so this tool freezes each animation at set moments and lays the frames side by side in `review/motion/`. It checks:
+**Motion checks (`tools/motion.mjs`): 105 of 105 passed.** A still image does not prove motion, so this tool freezes each animation at set moments and lays the frames side by side in `review/motion/`. It checks:
 - **ArrowSwap** (`arrow-frames.jpg`): 620 ms with the owner's easing; plays once; not from the tile body, not on leave, not on load, not under a still pointer while scrolling; no restart mid-play; once per tap, and not on a swipe.
 - **Drawers** (`drawer-menu-390.jpg`, `drawer-cart-820.jpg` and the others): the desktop timings measured on the running page, opening and closing frames, the 47 px sliver at 390, the 464 px width on tablets, and the page not scrolling behind.
 - **Paging** (`paging-next-*.jpg`, `paging-density-*.jpg`, phone in English and laptop in Kiswahili; phones page with the switcher below the products): the range values; the bottom pager returning to the top of the results; the pill on the current page; 24 per page keeping the first product; 3 and 5 columns; the choices remembered after a reload; filters going back to page 1; and reduced motion as 160 ms fades with no sliding.
+- **The quantity pill** (`qty-360-en.jpg` … `qty-1440-sw.jpg`: 360, 390, 820 and 1440, English and Kiswahili). Measured on the running page:
+  - width 300 ms with cubic-bezier(0.34, 1.45, 0.64, 1);
+  - the plus fading out in 200 ms, and the stepper fading in over 200 ms after 100 ms;
+  - the right edge fixed in every frame, and the card never moving or resizing;
+  - the spring past the open width (124.7 px for 120);
+  - the stepper hidden until 100 ms;
+  - back to the round plus at zero;
+  - the badge pulse;
+  - reduced motion with no transition at all.
 
 The screenshot runs use the reduced-motion version and the click-through and motion runs use normal motion, so both are exercised.
 
@@ -329,6 +417,13 @@ New with the 23 December revision:
 12. **The compact 3-per-row card leaves out the product type line** ("Multipurpose Detergent") so names never need cutting. It shows at 1 and 2 per row and on the product page.
 13. **Per-page choice is a picker** ("12 per page ▾" on tablets and laptops, "12 ▾" on phones), because a labelled three-way switch does not fit beside the per-row icons on a 320 phone. It opens the phone's own list, and screen readers hear its label, "Products Per Page".
 14. **"1–12 / 48" below 380px.** The one control row only fits in Kiswahili at 360 with the short form. The alternative is to give the range its own line again.
+
+New with the quantity adjuster:
+
+15. **The open pill on a photo covers the bottom of the pack** while it is open: it is 120px wide at 2 per row, and the photo's width at 3 per row. The other option is a slimmer pill there (36px tall), which is what 3 per row uses.
+16. **Where it sits depends on fit.** It sits in the price row when the price and the open pill fit with 12px to spare, otherwise on the photo. So 1 per row puts it on the photo at 320 and 360 but in the price row from 390, and laptops put it in the price row at 4 per row but on the photo at 5. One fixed place per device is possible instead, but then the photo would be covered on wide cards too.
+17. **Version B's stand now uses the round plus and pill** instead of a text "+ Add" button, so every place that adds to the cart works the same way.
+18. **In search, the price moved under the name,** so the pill has room to open without pushing anything.
 
 **Not decided here:**
 - how pack sizes are grouped in the data: the mockup uses the catalogue's own product families;
