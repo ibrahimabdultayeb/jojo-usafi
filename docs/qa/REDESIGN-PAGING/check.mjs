@@ -133,11 +133,14 @@ async function check(width, lang) {
   assert.equal(await columns(),max);
   await dimensions(p);
   await p.goto(url + "?lang=" + lang);
+  // The saved grid is server-rendered before the page-size keyboard handler loads.
+  await p.waitForLoadState("networkidle");
   await p.locator(cards).first().waitFor();
   assert.equal(await columns(),max);
   assert.equal(await p.locator(cards).count(),48);
   await picker.focus();
   await p.keyboard.press("Enter");
+  await p.getByRole("option").first().waitFor();
   await p.keyboard.press("Home");
   await p.keyboard.press("Enter");
   await p.waitForFunction(n => document.querySelectorAll("article").length === n,max === 5 ? 10 : 12);
