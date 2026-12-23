@@ -1,7 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
-import { useLocale } from "@/lib/i18n/client";
+import { useAdminLocaleValue as useLocale } from "@/components/admin/AdminLocale";
 import { deviceSize, pageSize, readSize, matches, parseList, updateList, type Facet, type Option } from "./model";
 
 /** The dictionary in the admin's language (AdminLocaleProvider: `?lang=` or the remembered choice). */

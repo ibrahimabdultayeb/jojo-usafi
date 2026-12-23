@@ -1,0 +1,42 @@
+[
+  {
+    "round": 0,
+    "lang": "en",
+    "lines": 0,
+    "id": "retry",
+    "shellMs": 246,
+    "fps": 55.6,
+    "transitionFps": 54.9,
+    "longestFrameMs": 50
+  },
+  {
+    "round": 0,
+    "lang": "en",
+    "lines": 20,
+    "id": "retry",
+    "shellMs": 263,
+    "fps": 57.9,
+    "transitionFps": 57.5,
+    "longestFrameMs": 50.1
+  },
+  {
+    "round": 0,
+    "lang": "sw",
+    "lines": 0,
+    "id": "retry",
+    "shellMs": 141,
+    "fps": 59.3,
+    "transitionFps": 58.7,
+    "longestFrameMs": 33.3
+  },
+  {
+    "round": 0,
+    "lang": "sw",
+    "lines": 20,
+    "id": "retry",
+    "shellMs": 183,
+    "fps": 59.3,
+    "transitionFps": 58.7,
+    "longestFrameMs": 33.3
+  }
+]

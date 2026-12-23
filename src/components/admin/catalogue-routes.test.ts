@@ -110,7 +110,7 @@ for (const locale of ["en", "sw"] as const) {
   const modules: Record<string, unknown> = {
     react: React,
     "next/navigation": { useRouter: () => ({ refresh: () => {} }) },
-    "@/lib/i18n/client": { useLocale: () => ({ t: getDictionary(locale) }) },
+    "@/components/admin/AdminLocale": { useAdminLocaleValue: () => ({ t: getDictionary(locale) }) },
     "@/components/ui/LoadingLink": { default: "a" },
     "./AdminState": {
       AdminState: ({ title, body, action }: { title: string; body: string; action: React.ReactNode }) =>

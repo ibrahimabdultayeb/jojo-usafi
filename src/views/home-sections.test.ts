@@ -78,6 +78,7 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
+  "@/lib/i18n/client": { useLocale: (locale: Locale) => ({ t: getDictionary(locale) }) },
   "./curated-products": curated,
   "@/lib/catalogue/shelf": shelfData,
   "@/components/product/FamilyCard": { FamilyCard: ({ initialSku, family }: { initialSku: string; family: ReturnType<typeof groupFamilies>[number] }) =>

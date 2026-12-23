@@ -1,0 +1,110 @@
+[
+  {
+    "lang": "en",
+    "lines": 0,
+    "id": "menu",
+    "shellMs": 344,
+    "fps": 54.3,
+    "transitionFps": 56,
+    "longestFrameMs": 66.7
+  },
+  {
+    "lang": "en",
+    "lines": 0,
+    "id": "cart",
+    "shellMs": 311,
+    "fps": 56.2,
+    "transitionFps": 56.1,
+    "longestFrameMs": 50
+  },
+  {
+    "lang": "en",
+    "lines": 0,
+    "id": "retry",
+    "shellMs": 384,
+    "fps": 50.7,
+    "transitionFps": 50.9,
+    "longestFrameMs": 83.4
+  },
+  {
+    "lang": "en",
+    "lines": 20,
+    "id": "menu",
+    "shellMs": 296,
+    "fps": 58.6,
+    "transitionFps": 58.7,
+    "longestFrameMs": 33.4
+  },
+  {
+    "lang": "en",
+    "lines": 20,
+    "id": "cart",
+    "shellMs": 431,
+    "fps": 22.4,
+    "transitionFps": 21.3,
+    "longestFrameMs": 333.4
+  },
+  {
+    "lang": "en",
+    "lines": 20,
+    "id": "retry",
+    "shellMs": 344,
+    "fps": 56,
+    "transitionFps": 56.1,
+    "longestFrameMs": 50
+  },
+  {
+    "lang": "sw",
+    "lines": 0,
+    "id": "menu",
+    "shellMs": 477,
+    "fps": 55.5,
+    "transitionFps": 56.1,
+    "longestFrameMs": 66.7
+  },
+  {
+    "lang": "sw",
+    "lines": 0,
+    "id": "cart",
+    "shellMs": 375,
+    "fps": 51.7,
+    "transitionFps": 52.2,
+    "longestFrameMs": 116.7
+  },
+  {
+    "lang": "sw",
+    "lines": 0,
+    "id": "retry",
+    "shellMs": 439,
+    "fps": 56.4,
+    "transitionFps": 56.2,
+    "longestFrameMs": 50
+  },
+  {
+    "lang": "sw",
+    "lines": 20,
+    "id": "menu",
+    "shellMs": 472,
+    "fps": 54,
+    "transitionFps": 54.8,
+    "longestFrameMs": 83.3
+  },
+  {
+    "lang": "sw",
+    "lines": 20,
+    "id": "cart",
+    "shellMs": 379,
+    "fps": 14.9,
+    "transitionFps": 13.3,
+    "longestFrameMs": 416.6
+  },
+  {
+    "lang": "sw",
+    "lines": 20,
+    "id": "retry",
+    "shellMs": 354,
+    "fps": 58.3,
+    "transitionFps": 58.7,
+    "longestFrameMs": 33.4
+  }
+]

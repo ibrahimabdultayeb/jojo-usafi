@@ -34,8 +34,28 @@ async function check([width, height], locale, reducedMotion) {
     await pause(550);
   };
   const turn = async side => {
-    await page.setViewportSize(side ? { width: height, height: width } : { width, height });
-    await pause(650);
+    const size = side ? { width: height, height: width } : { width, height };
+    await page.setViewportSize(size);
+    // Under CPU load the original 650ms could elapse before the first paint.
+    // Wait for the viewport and geometry, never for the *expected* item.
+    await page.evaluate(async ({ width, height }) => {
+      const start = performance.now();
+      let previous = "", stable = 0;
+      while (stable < 3) {
+        await new Promise(requestAnimationFrame);
+        const layout = JSON.stringify([scrollY, document.documentElement.scrollHeight,
+          document.querySelector(".need-stage")?.scrollLeft,
+          document.querySelector(".showroom-shelf-rail")?.scrollLeft,
+          document.querySelector(".need-slide[data-active] a")?.getAttribute("href"),
+          document.querySelectorAll(".product-tile").length]);
+        // A visual viewport can still be scaled after turning a phone.
+        // Compare the CSS layout viewport used by the breakpoints.
+        const root = document.documentElement;
+        stable = root.clientWidth === width && root.clientHeight === height && layout === previous ? stable + 1 : 0;
+        previous = layout;
+        if (performance.now() - start > 10000) throw new Error("Viewport did not settle: " + layout);
+      }
+    }, size);
   };
   const position = () => page.evaluate(() => scrollY);
   const visible = async (item, label) => {

@@ -1,0 +1,409 @@
+{
+  "events": [
+    "ms",
+    "event",
+    "width",
+    "pageY",
+    "needX",
+    "shelfX",
+    "activeNeed"
+  ],
+  "cases": [
+    {
+      "engine": "webkit",
+      "rate": 4,
+      "locale": "en",
+      "motion": "reduce",
+      "target": "need",
+      "scenario": "slow",
+      "w": 744,
+      "h": 1133,
+      "side": "portrait",
+      "failure": true,
+      "initial": {
+        "visible": true,
+        "dot": true,
+        "id": "/shop?need=kitchen",
+        "x": 24,
+        "y": 150,
+        "w": 744,
+        "h": 1133,
+        "scroll": 1219,
+        "left": 346
+      },
+      "result": {
+        "visible": false,
+        "dot": false,
+        "id": "/shop?category=washroom-and-surface-care",
+        "x": -322,
+        "y": 175,
+        "w": 744,
+        "h": 1133,
+        "scroll": 1194,
+        "left": 692
+      },
+      "log": [
+        [
+          56742,
+          "start",
+          744,
+          1219,
+          346,
+          0,
+          "/shop?need=kitchen"
+        ],
+        [
+          56828,
+          "resize",
+          998,
+          1219,
+          346,
+          0,
+          "/shop?need=kitchen"
+        ],
+        [
+          57420,
+          "scroll",
+          1024,
+          1219,
+          0,
+          8,
+          "/shop?need=kitchen"
+        ],
+        [
+          57956,
+          "resize",
+          1133,
+          1219,
+          0,
+          0,
+          "/shop?need=kitchen"
+        ],
+        [
+          57956,
+          "scroll",
+          1133,
+          1219,
+          0,
+          0,
+          "/shop?need=kitchen"
+        ],
+        [
+          59102,
+          "resize",
+          744,
+          1219,
+          142,
+          0,
+          "/shop?need=kitchen"
+        ],
+        [
+          59102,
+          "scroll",
+          744,
+          1219,
+          142,
+          0,
+          "/shop?need=kitchen"
+        ],
+        [
+          59502,
+          "scroll",
+          744,
+          1219,
+          668,
+          0,
+          "/shop?need=kitchen"
+        ],
+        [
+          59809,
+          "scroll",
+          744,
+          1194,
+          692,
+          0,
+          "/shop?category=washroom-and-surface-care"
+        ],
+        [
+          59809,
+          "scroll",
+          744,
+          1194,
+          692,
+          0,
+          "/shop?category=washroom-and-surface-care"
+        ]
+      ]
+    },
+    {
+      "engine": "chromium",
+      "rate": 4,
+      "locale": "sw",
+      "motion": "reduce",
+      "target": "shelf",
+      "scenario": "loading",
+      "w": 700,
+      "h": 1080,
+      "side": "portrait",
+      "failure": true,
+      "initial": {
+        "visible": true,
+        "dot": true,
+        "id": "EP09-A07",
+        "x": 24,
+        "y": 149,
+        "w": 700,
+        "h": 1080,
+        "scroll": 397,
+        "left": 472
+      },
+      "result": {
+        "visible": false,
+        "dot": true,
+        "id": "EP09-A07",
+        "x": 24,
+        "y": -1040,
+        "w": 700,
+        "h": 1080,
+        "scroll": 1586,
+        "left": 472
+      },
+      "log": [
+        [
+          116668,
+          "scroll",
+          700,
+          397,
+          346,
+          472,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          116761,
+          "start",
+          700,
+          397,
+          346,
+          472,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          117442,
+          "resize",
+          1080,
+          403,
+          0,
+          461,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          117878,
+          "loaded",
+          1080,
+          403,
+          0,
+          461,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          117909,
+          "scroll",
+          1080,
+          403,
+          0,
+          461,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          117927,
+          "scroll",
+          1080,
+          403,
+          0,
+          461,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          118113,
+          "scroll",
+          1080,
+          403,
+          0,
+          481,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          118284,
+          "scroll",
+          1080,
+          1449,
+          0,
+          481,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          119411,
+          "resize",
+          1060,
+          1449,
+          348,
+          472,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          119419,
+          "scroll",
+          1060,
+          1449,
+          348,
+          472,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          119419,
+          "scroll",
+          1060,
+          1449,
+          348,
+          472,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          120174,
+          "scroll",
+          700,
+          1605,
+          346,
+          472,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          120466,
+          "scroll",
+          700,
+          1589,
+          346,
+          472,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          120532,
+          "scroll",
+          700,
+          1586,
+          346,
+          472,
+          "/sw/shop?need=kitchen"
+        ],
+        [
+          120566,
+          "scroll",
+          700,
+          1586,
+          346,
+          472,
+          "/sw/shop?need=kitchen"
+        ]
+      ]
+    },
+    {
+      "engine": "chromium",
+      "rate": 4,
+      "locale": "sw",
+      "motion": "reduce",
+      "target": "shop",
+      "scenario": "loading",
+      "w": 744,
+      "h": 1133,
+      "side": "portrait",
+      "failure": true,
+      "initial": {
+        "visible": true,
+        "dot": true,
+        "id": "/sw/product/bubbles-shower-gel-bubblegum-5lt",
+        "x": 20,
+        "y": 374,
+        "w": 744,
+        "h": 1133,
+        "scroll": 2739,
+        "left": 0
+      },
+      "result": {
+        "visible": false,
+        "dot": true,
+        "id": "/sw/product/bubbles-shower-gel-bubblegum-5lt",
+        "x": 20,
+        "y": 1743,
+        "w": 744,
+        "h": 1133,
+        "scroll": 1370,
+        "left": 0
+      },
+      "log": [
+        [
+          38913,
+          "scroll",
+          744,
+          2739,
+          null,
+          null,
+          null
+        ],
+        [
+          39040,
+          "start",
+          744,
+          2739,
+          null,
+          null,
+          null
+        ],
+        [
+          39776,
+          "resize",
+          1133,
+          2739,
+          null,
+          null,
+          null
+        ],
+        [
+          41405,
+          "loaded",
+          1133,
+          2683,
+          null,
+          null,
+          null
+        ],
+        [
+          41420,
+          "scroll",
+          1133,
+          2683,
+          null,
+          null,
+          null
+        ],
+        [
+          42658,
+          "scroll",
+          1133,
+          1370,
+          null,
+          null,
+          null
+        ],
+        [
+          45265,
+          "resize",
+          744,
+          1370,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  ]
+}

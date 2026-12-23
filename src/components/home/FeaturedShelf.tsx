@@ -9,7 +9,8 @@ import { Icon } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
 import { displayProduct, type CardPack } from "@/lib/catalogue/shelf";
 import { formatPrice } from "@/lib/format";
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n/client";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import { ShowroomLabel } from "./Showroom";
 import { cutoutImage, shelfSizes } from "./cutout-files";
@@ -19,6 +20,7 @@ import { ShelfScrollbar } from "./ShelfScrollbar";
 import { curatedProducts } from "./curated-products";
 
 export function FeaturedShelf({ products, locale }: { products: CardPack[]; locale: Locale }) {
+  const { t } = useLocale(locale);
   const copy = showroomCopy(locale);
   const rail = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -55,7 +57,7 @@ export function FeaturedShelf({ products, locale }: { products: CardPack[]; loca
         <header className="showroom-section-heading">
           <div><ShowroomLabel>{copy.featured}</ShowroomLabel><h2>{copy.featuredTitle}</h2></div>
           <Link href={localePath(locale, "/shop")} className="shop-btn shop-btn-third">
-            {getDictionary(locale).home.viewAll}<Icon name="arrowRight" />
+            {t.home.viewAll}<Icon name="arrowRight" />
           </Link>
           <div className="showroom-shelf-nav">
             <Link href={localePath(locale, "/shop")} className="showroom-text-link">

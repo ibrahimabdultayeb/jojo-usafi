@@ -3,7 +3,7 @@
 // Adapted from React Bits Rubber Segment by David Haz. See THIRD_PARTY_NOTICES.md.
 
 import React, { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
+import { animate, useMotionValueEvent, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
 import { useShowroomMotion } from '@/components/layout/ShowroomMotion';
 
 import './RubberSegment.css';
@@ -138,6 +138,16 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
   const clipPath = useTransform(
     () => `inset(0 ${Math.max(0, innerW.get() - edgeR.get())}px 0 ${Math.max(0, edgeL.get())}px round ${thumbRadius}px)`
   );
+
+  // Only the clip path moves. Keep Motion's original springs and write their
+  // sampled value directly, without mounting a gesture/layout motion component.
+  const thumb = useRef<HTMLDivElement>(null);
+  useMotionValueEvent(clipPath, 'change', value => {
+    if (thumb.current) thumb.current.style.clipPath = value;
+  });
+  useLayoutEffect(() => {
+    if (thumb.current) thumb.current.style.clipPath = clipPath.get();
+  }, [clipPath]);
 
   const t = (seconds: number) => seconds / speed;
 
@@ -417,14 +427,14 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
           {item.label}
         </button>
       ))}
-      <motion.div className="rubber-segment__thumb" aria-hidden="true" style={{ clipPath }}>
+      <div ref={thumb} className="rubber-segment__thumb" aria-hidden="true" style={{ clipPath: clipPath.get() }}>
         {list.map(item => (
           <span key={item.value} className="rubber-segment__item rubber-segment__copy">
             {item.icon}
             {item.label}
           </span>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 };

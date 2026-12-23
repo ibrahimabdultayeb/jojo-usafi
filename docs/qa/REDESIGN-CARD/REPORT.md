@@ -1,4 +1,102 @@
-# Family card review · 23 December 2026
+# Product cards · 23 December 2026
+
+**At 390px the two-column card is about 68px shorter.** The pack has its own space. A single line pairs the size with the price. The blue quantity bar spans the inner width below it. Adding or removing an item keeps the row still.
+
+![Before and after at 390px, including a saved quantity of two](before-after-390.png)
+
+| Layout at 390px | Before | After | Height saved |
+|---|---:|---:|---:|
+| [Two across](final-regular.png) | [300px](original-regular.png) | 232.25px | 67.75px |
+| [Three across](final-compact.png) | [189px](original-compact.png) | 180px | 9px |
+| [One across](final-list.png) | [146px](original-list.png) | 133px | 13px |
+
+These are the same Multix cards in Chromium on the local review page. The list keeps its photo on the left. All three layouts show the selected pack and quantity independently.
+
+## Choosing the layout
+
+![Three trials at 390px on the development page](layouts-390.png)
+
+I chose **C with a blue outline on the selected chip**. Two short sizes stay visible and one tap away. A gave the unselected chip as much emphasis as the selected one. B needed an extra tap on wide cards and cut off 750ML in the narrow trial.
+
+1. [First pass](round1-regular.png) put the bar below the price and removed the reserved area beneath the pack.
+2. [Second pass](round2-compact.png) tightened the type, shortened the size control and balanced the spaces around the price.
+3. [Third pass](round3-regular.png) kept the longest name intact and separated the size and quantity tap areas.
+4. [Fourth pass](round4-compact.png) aligned the picker text across browsers. The final pass shortened the regular photo frame slightly for WebKit and gave long labels more space.
+
+The choice of chips or Glide Select uses the available width and the whole family’s labels and prices. The control stays the same as each size is selected. Three sizes and long labels use the picker. The compact three-column phone view prioritises the name over the secondary type. The link keeps the full accessible name. Regular and list cards let the name wrap in full.
+
+## Quantity and motion
+
+![Opening across the top and closing below, sampled every 75ms](motion-390.png)
+
+Each row reads from left to right at 0, 75, 150, 225 and 300ms. The top row opens and the bottom closes. These are Chromium screenshots taken by pausing the actual CSS transitions. On the 156px bar, the plus starts 78px from the left edge and settles at 134px. It returns to 78px at zero. The card stays 232.25px tall.
+
+The 34px painted bar sits inside a 44px touch area. The plus and its button remain mounted. The plus slides with `cubic-bezier(0.34,1.45,0.64,1)` over 300ms while blue eases to a pale tint. After 100ms the bin and number ease in from the left over 200ms. At two, minus replaces the bin. At zero the contents fade out in 100ms and slide back in 160ms while the plus returns to centre. Reduced motion removes the transition.
+
+[Controls check](controls.mjs) exercised English and Kiswahili in Chromium and WebKit. Five consecutive taps at the same centre point added five. Five taps on the left returned to zero. Both chips and the picker preserved the quantity for each size. Enter, Space, Home, End and Escape, focus restoration, disabled controls, accessible names, quantity text and live updates were checked through the DOM. No physical screen reader was used.
+
+| At 360px | Two across | Three across | List |
+|---|---|---|---|
+| Kiswahili low stock and sold out | [Pictures](stock-regular.png) | [Pictures](stock-compact.png) | [Pictures](stock-list.png) |
+| Development fixture at TZS 888,888 and quantity 99 | [Pictures](stress-regular.png) | [Pictures](stress-compact.png) | [Pictures](stress-list.png) |
+
+## Catalogue coverage
+
+[Alignment check](alignment.mjs) measured all 48 families in both languages at 320, 360, 390, 430, 768, 820, 1024, 1180, 1440 and 1920 CSS pixels. Each run included the available Shop column counts plus list examples, with both the local stock selection and the high-price fixture. Shop offers one or two across at 320px, adds three at 360px, offers two to four on tablets and three to five on laptops. A request for three at 320px uses two to preserve separate touch targets.
+
+| Browser | Cards measured | Rows measured | Largest difference within a row |
+|---|---:|---:|---:|
+| Chromium | 6,912 | 2,912 | 0.016px |
+| WebKit | 6,912 | 2,912 | 0.5px |
+
+The test sampled card edges, name tops, the text baselines of size and amount, and bar tops. It checked 44px targets for overlap, price and size bounds, stock labels and the disabled sold-out state. The [pack check](sizes.mjs) selected every one of 95 SKUs in regular, compact and list cards in Chromium. Each card kept its height. A narrow list with 1500ML beside a six-digit amount needed less padding around the chevron.
+
+The 13px name uses a 12px muted type. Most prices use 14–16px amounts and 9–10px TZS. Narrow cards use 11–12px amounts and tighter spacing where needed. The smallest cards prioritise space for a readable size and a separate 44px target. The 888,888 price and stock for quantity 99 come from a development-only fixture. They never enter the catalogue.
+
+## In the local production build
+
+The [storefront check](storefront.mjs) uses the Shop density buttons at all ten widths. The Shop screenshots show the first row in Chromium. Heights are CSS pixels, rounded in this table.
+
+| Shop width | Cards per row | Height | Picture |
+|---|---:|---:|---|
+| 390 | 1 | 133 | [List](shop-390-1.png) |
+| 390 | 2 | 232 | [Regular](shop-390-2.png) |
+| 390 | 3 | 180 | [Compact](shop-390-3.png) |
+| 1440 | 3 | 318 | [Three](shop-1440-3.png) |
+| 1440 | 4 | 283 | [Four](shop-1440-4.png) |
+| 1440 | 5 | 243 | [Five](shop-1440-5.png) |
+
+At 390px, WebKit gives the grid 8px more usable width. The two-column card there measures 234.75px and the three-column card is 180px.
+
+| The shared bar at quantity one | |
+|---|---|
+| Home shelf | ![Home shelf](use-home.png) |
+| Goes Well With | ![Related products](use-related.png) |
+| Search | ![Search result](use-search.png) |
+| Surfex | ![Surfex row](use-surfex.png) |
+
+These captures use the Kiswahili route at 390px. Catalogue names stay as entered. Home and related products retain their existing laptop layouts with a full-width quantity bar. Search and Surfex use a 120px bar next to or below the price.
+
+## Verification and scope
+
+The final Shop run passed 29 width and density combinations per browser and language, 116 in total. Home and Goes Well With passed at 390, 768 and 1440px. The mobile search and Surfex rows passed at 390 and 768px. Each tested bar opened and closed without moving. Screenshots show the design. The automated checks separately assert the measurements and interactions.
+
+| Local check | Result |
+|---|---|
+| Typecheck | Passed |
+| ESLint | 0 errors and 15 existing warnings outside the changed files |
+| English and Kiswahili | 2,560 keys in sync |
+| Unit tests | 1,927 passed in 179 files |
+| Production build | Passed with 228 static pages generated. The development fixture returned 404. |
+
+An early unit run saw the analytics test match the digits 712 in a randomly generated session ID. Both full reruns passed without changing that test. The Windows WebKit harness removes HTTP upgrade directives from loopback document responses so local assets can load. Site security headers are unchanged.
+
+Work started from setup commit `413fa9fa`. All browser requests were restricted to the local app and local Supabase. The development and production servers ran in turn on 3405 and were stopped. Port 3000 was left alone. No physical devices, authenticated checkout, live storefront, push or deployment were involved.
+
+For a repeat run, load `scripts/dev/Use-LocalSupabase.ps1` and serve the development app at `127.0.0.1:3405`. Run `alignment.mjs`, `sizes.mjs` and `controls.mjs` with Node. Run `storefront.mjs` against the local production build on the same port.
+
+<details>
+<summary>Earlier card review from before this redesign</summary>
 
 [All three cards with quantities](quantity-controls.png) · [Before and after at 390px](compact-comparison.png) · [Stock states in Kiswahili](after-compact-360-sw.png)
 
@@ -49,3 +147,5 @@ Merged setup through `0c58a227`. Code checkpoints `c3f8c251` and `e665a2cc`. Use
 Home’s existing `AddToCartControl` inherits the pill. The development examples exercised that wrapper and standalone `CardStepper` controls for search and cart suggestions on one SKU. Search can pass its history callback as `onAdd`. Its current `QuickProduct` still uses its own button. Cart suggestions were tested as an example only. No FamilyCard placement on Shop or Home.
 
 Local Chromium emulation only. No physical device, screen reader, authenticated checkout or analytics delivery check. No database writes, push or deployment.
+
+</details>

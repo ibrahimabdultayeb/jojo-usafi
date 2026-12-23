@@ -9,12 +9,12 @@ import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
 import { options, paginate } from "@/components/admin/toolbar/model";
 import styles from "./toolbar/AdminToolbar.module.css";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { Appear } from "./motion/Appear";
 import { CountTo } from "./motion/CountTo";
 import { fill } from "@/lib/i18n";
 
-import { useLocale } from "@/lib/i18n/client";
+import { useAdminLocaleValue as useLocale } from "@/components/admin/AdminLocale";
 import { CatalogueResults, useCatalogueList } from "./products/CatalogueResults";
 import paging from "./products/CatalogueResults.module.css";
 
@@ -72,7 +72,7 @@ function CatalogueRows({rows, page, media, query = ""}: {query?: string; rows: A
   const c = dict.admin.catalogue;
   const p = dict.adminProduct;
   return <div role="group" aria-label={media ? c.groupPhotos : c.groupInventory} className="contents">
-      <AnimatedList as="ul" className="inventory-grid" items={rows} getKey={product => product.sku}
+      <AnimatedRows as="ul" className="inventory-grid" items={rows} getKey={product => product.sku}
         setKey={page} exit reorder rowClassName={() => "inventory-row"}>
         {product => {
           const empty = product.available <= 0;
@@ -99,6 +99,6 @@ function CatalogueRows({rows, page, media, query = ""}: {query?: string; rows: A
             <Link prefetch={false} href={href} className="inventory-manage">{media ? product.imageUrl ? c.managePhoto : c.addPhoto : c.manageStock}</Link>
           </div>;
         }}
-      </AnimatedList>
+      </AnimatedRows>
     </div>;
 }

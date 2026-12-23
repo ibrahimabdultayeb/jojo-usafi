@@ -11,7 +11,7 @@ function keepHomePosition(root: HTMLElement) {
   const sections = [...root.querySelectorAll<HTMLElement>(":scope > section")];
   const footer = document.querySelector("footer");
   if (footer) sections.push(footer);
-  let stop: number | null = null;
+  const needs = root.querySelector(".need-stage");
   return keepOnRotation(() => {
     if (!scrollY) return null;
     const readingLine = innerHeight * 0.36;
@@ -26,8 +26,9 @@ function keepHomePosition(root: HTMLElement) {
     const card = rail && section.contains(rail)
       ? [...rail.children].find(el => el.getBoundingClientRect().left >= rail.getBoundingClientRect().left - 2)
       : null;
-    return { section, fraction, card };
-  }, ({ section, fraction, card }) => {
+    const stop = section.id === "shop-by-need" ? needStop(section) : null;
+    return { section, fraction, card, stop };
+  }, ({ section, fraction, card, stop }) => {
     if (stop !== null) return restoreNeed(section, stop);
     if (card && rail) {
       const first = rail.firstElementChild!;
@@ -39,9 +40,7 @@ function keepHomePosition(root: HTMLElement) {
     }
     const rect = section.getBoundingClientRect();
     window.scrollBy({ top: rect.top + fraction * rect.height - innerHeight * 0.36, behavior: "instant" });
-  }, ({ section }) => {
-    stop = section.id === "shop-by-need" ? needStop(section) : null;
-  }, rail);
+  }, undefined, [rail, needs]);
 }
 
 /** Progressive enhancement: content is visible before hydration and without JS. */
