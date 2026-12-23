@@ -1,54 +1,49 @@
 .card {
   display: flex;
   flex-direction: column;
-  position: relative;
   container-type: inline-size;
-  min-width: 0;
+  position: relative;
   height: 100%;
+  min-width: 0;
   border-radius: var(--shop-radius);
   box-shadow: var(--shop-shadow);
   background: var(--shop-card);
   color: var(--shop-ink);
-  font: 400 var(--shop-text-small)/17px var(--font-inter, Manrope), sans-serif;
+  font: 400 13px/15px var(--font-inter, Manrope), sans-serif;
 }
 
 .card :is(a, button):focus-visible {
   outline: 3px solid var(--shop-ink);
-  outline-offset: 1px;
+  outline-offset: -2px;
   border-radius: 8px;
 }
 
 .photo {
-  display: flex;
   flex: none;
-  flex-direction: column;
-  height: var(--photo-height);
-  overflow: hidden;
+  display: flex;
+  height: clamp(98px, 62.5cqw, 184px);
   border-radius: inherit;
-  background: var(--shop-card);
+  overflow: hidden;
 }
 
 .tag {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  max-width: calc(100% - 16px);
-  padding: 2px 6px;
-  border-radius: 999px;
+  align-self: flex-start;
+  max-width: max(46px, 42%);
+  margin: 7px 0 0 6px;
+  padding: 3px 5px;
   background: var(--shop-tint);
   color: var(--shop-blue-press);
-  font-size: var(--shop-text-tag);
-  font-weight: 600;
-  line-height: 16px;
+  text-align: center;
+  border-radius: 8px;
+  font: 600 10px/12px var(--font-inter, Manrope), sans-serif;
   pointer-events: none;
 }
-
+.tag[data-note=empty] { min-width: min(60px, 50%); overflow-wrap: anywhere; }
 .tag:empty { display: none; }
-.tag[data-note="low"] { background: #fff1d6; color: #8a5200; }
-.tag[data-note="out"] { background: var(--shop-page); color: var(--shop-muted); }
+.tag[data-note=low] { background: #fff1d6; color: #8a5200; }
+.tag[data-note=out] { background: var(--shop-page); color: var(--shop-muted); }
 
-/* The frame owns the geometry before the image arrives. Only the measured
-   white margin of a known photo may extend beyond this box. */
+/* The tag and the measured pack occupy separate columns even for a wide tub. */
 .frame {
   position: relative;
   display: grid;
@@ -57,225 +52,192 @@
   container-type: size;
   overflow: hidden;
 }
-
 .pack, .contained {
   position: absolute;
   max-width: none;
   animation: fade 160ms ease-out;
 }
-
 .pack { left: 50%; top: 50%; height: auto; }
 .contained { width: 90%; height: 90%; object-fit: contain; }
-
-.missing {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  color: var(--shop-muted);
-  overflow-wrap: anywhere;
-}
+.missing { display: grid; justify-items: center; text-align: center; color: var(--shop-muted); }
 
 .body {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
-  flex: 1;
-  padding: 0 8px 8px;
+  padding: 2px 7px 4px;
 }
-
 .name {
   display: block;
-  padding-block: 4px;
-  min-height: 44px;
+  margin-bottom: auto;
   overflow-wrap: anywhere;
-  color: var(--shop-muted);
+  letter-spacing: -.01em;
 }
-
-.name strong { display: block; font-weight: 600; color: var(--shop-ink); }
-.name span { display: block; }
-
-.sizes {
-  display: flex;
-  gap: 4px;
-  margin-top: auto;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.sizes > * {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 999px;
-}
-
-.card .sizes > :focus-visible { outline-offset: -3px; }
-
-.chip {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 32px;
-  padding-inline: 8px;
-  border: 1.5px solid var(--shop-line);
-  border-radius: 999px;
-  font-weight: 600;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-  transition: background-color 160ms, color 160ms, border-color 160ms;
-}
-
-.sizes :is([aria-pressed="true"], [aria-current="true"]) .chip {
-  border-color: var(--shop-blue);
-  background: var(--shop-tint);
-  color: var(--shop-blue-press);
-}
-
-.chip[data-out] {
-  color: var(--shop-muted);
-  border-style: dashed;
-  border-color: var(--shop-muted);
-  text-decoration: line-through;
-}
-
-@container (max-width: 340px) {
-  .card[data-density="list"] .sizes[data-count="3"] .chip { padding-inline: 1px; letter-spacing: -.03em; }
-}
-
-@container (max-width: 192px) {
-  .sizes[data-count="3"] { gap: 2px; }
-  .sizes[data-count="3"] .chip { padding-inline: 1px; letter-spacing: -.025em; }
-}
-
-@container (max-width: 156px) {
-  .sizes[data-count="3"] { margin-inline: -8px; gap: 1px; justify-content: safe center; }
-  .sizes[data-count="3"] .chip { padding: 0; letter-spacing: -.05em; }
-  .buy { --price-size: var(--shop-text-small); }
-}
-
-.buy {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2px;
-  line-height: 1;
-}
-
-.swap { display: block; animation: swap 200ms cubic-bezier(.2,.8,.2,1); }
-
+.name strong { display: block; font-weight: 700; }
+.name span { display: block; font-size: 12px; color: var(--shop-muted); }
 @media (hover: hover) {
   .name:hover strong { color: var(--shop-blue-press); }
 }
 
-.card[data-density="list"] { flex-direction: row; }
-.card[data-density="list"] .photo { width: 112px; height: 140px; align-self: center; }
-.card[data-density="list"] .body { padding: 6px 12px 8px 4px; }
-
-/* Compact cards keep the same square and text tracks regardless of stock. */
-.card[data-density="compact"] { --photo-height: 100cqw; }
-.card[data-density="compact"] .frame { margin-top: 4px; }
-.card[data-density="compact"] .body { padding: 6px 8px 8px; }
-.card[data-density="compact"] .name { padding: 0; line-height: 16px; }
-.card[data-density="compact"] strong {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  height: 32px;
-  overflow: hidden;
-  letter-spacing: -.015em;
-}
-
-.card[data-density="compact"] .buy { margin-top: 1px; --price-label: var(--shop-ink); }
-/* Keep availability alongside the plus, clear of the pack. In the cart the
-   stepper itself shows the count, with the full status still announced. */
-.card[data-density="compact"] .tag:is([data-note="low"], [data-note="out"]) {
-  top: calc(100cqw - 26px);
-  max-width: calc(100% - 52px);
-  padding-inline: 2px;
-  letter-spacing: -.035em;
+.details {
+  --price-size: 14px;
+  --price-currency: 9px;
+  --currency-spacing: -1px;
+  --amount-spacing: -.035em;
+  display: flex;
+  height: 46px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10.5px;
+  letter-spacing: -.025em;
+  font-weight: 600;
   white-space: nowrap;
 }
+.amount { margin-left: auto; line-height: 44px; }
+.swap { display: block; animation: swap 200ms cubic-bezier(.2,.8,.2,1); }
+.single { font-size: 12px; line-height: 44px; }
+.card .stepper { width: 100%; }
+.card .stepper button:focus-visible { outline-offset: -4px; border-radius: 999px; }
 
-/* Each grid uses the same threshold for every SKU, allowing for the widest
-   price, 120px of controls and the spring overshoot. No cart-dependent sizing. */
-.card[data-density="regular"] { --photo-height: calc(clamp(100px, 70cqw, 208px) + 44px); }
-.card[data-density="regular"] .buy { min-height: 26px; }
-.card[data-density="compact"] .stepper { --pill-inset: 4px; }
-.card .stepper button:focus-visible { outline-offset: -4px; border-radius: 50%; }
+.sizes {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sizes > * {
+  flex: 0 0 auto;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding-inline: 1px;
+}
+.chip {
+  display: block;
+  min-width: 100%;
+  text-align: center;
+  padding-inline: 2px;
+  height: 26px;
+  line-height: 26px;
+  background: var(--shop-page);
+  color: var(--shop-muted);
+  border-radius: 8px;
+  transition: background-color 160ms, color 160ms, border-color 160ms;
+}
+.sizes :is([aria-pressed=true], [aria-current=true]) .chip {
+  box-shadow: inset 0 0 0 1px var(--shop-blue);
+  color: var(--shop-blue-press);
+  background: var(--shop-tint);
+}
+.chip[data-out] { text-decoration: line-through; outline: 1px dashed currentColor; outline-offset: -1px; }
 
-.card:not([data-density="list"]) .stepper {
+/* Before hydration and with scripts off, every pack still has a real link. */
+.sizes:has(button) { display: none; }
+.details .picker { flex: 0 1 68px; min-width: 44px; }
+.picker [role=combobox] {
+  display: block;
+  padding: 0 20px 0 6px;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  line-height: 44px;
+  color: var(--shop-blue-press);
+  position: relative;
+}
+.picker [role=combobox]::before {
+  content: "";
   position: absolute;
-  top: calc(var(--photo-height) - 44px);
-  right: 8px;
+  inset: 9px 0;
+  box-shadow: inset 0 0 0 1px #c7d9f7;
+  background: var(--shop-tint);
+  border-radius: 8px;
+}
+.picker [role=combobox] > * { position: relative; }
+.picker [role=combobox] svg { width: 12px; color: inherit; position: absolute; top: 50%; translate: 0 -50%; right: 6px; }
+.picker :global(.glide-select__label) { display: block; text-align: center; line-height: inherit; }
+.picker :global(.glide-select__width) { display: block; overflow: visible; }
+.picker :global(.glide-select__width) > [aria-hidden] { display: none; }
+
+/* Keep the choice stable for the widest amount in the family. */
+@container (min-width: 168px) {
+  .details[data-pair]:not([data-wide]) .sizes { display: flex; }
+  .details[data-pair]:not([data-wide]) .picker { display: none; }
+}
+@container (min-width: 210px) {
+  .details { --price-size: 16px; --price-currency: 10px; font-size: 12px; }
+  .details[data-pair] .sizes { display: flex; }
+  .details[data-pair] .picker { display: none; }
+  .chip { padding-inline: 6px; }
+  .card:not([data-density=list]) .name { line-height: 17px; }
+  .body { padding: 4px 12px 6px; }
 }
 
-.card[data-density="regular"] .frame { margin-bottom: 44px; }
-.card[data-density="compact"] .frame { margin-bottom: 38px; }
-.card[data-density="compact"] .stepper {
-  right: 0;
-  max-width: 100%;
-}
+.card[data-density=list] { flex-direction: row; }
+.card[data-density=list] .photo { flex-direction: column; width: min(31%, 136px); height: auto; }
+.card[data-density=list] .tag { max-width: calc(100% - 8px); }
+.card[data-density=list] .body { padding: 9px 10px 4px 2px; }
+.card[data-density=list] .details { --price-size: 15px; font-size: 11px; }
 
-.card[data-density="compact"]:has([data-open="true"]) .tag:is([data-note="low"], [data-note="out"]) {
-  visibility: hidden;
+@container (width < 290px) {
+  .card[data-density=list] .picker [role=combobox] { padding-inline: 2px 14px; }
+  .card[data-density=list] .picker [role=combobox] svg { right: 2px; }
+  .card[data-density=list] .details[data-pair] .sizes:has(button) { display: none; }
+  .card[data-density=list] .details[data-pair] .picker { display: block; }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Restore the stock tag once the retreating pill has cleared it. */
-  :global(html:not([data-showroom-reduced])) .card[data-density="compact"]:has([data-motion][data-open="false"]) .tag {
-    transition: visibility 0s 160ms;
+@container (width < 210px) {
+  .name strong[data-long] { font: 700 12px/15px Arial, sans-serif; letter-spacing: -.03em; }
+}
+@container (width < 170px) {
+  .body { padding-inline: 6px; }
+  .tag { margin: 4px 0 0 3px; padding-inline: 3px; }
+}
+@container (width < 140px) {
+  .card[data-density=compact] .tag[data-note=empty] { display: none; }
+  .card[data-density=compact] .photo { height: 59px; }
+  .card[data-density=regular] .name { font-size: 12px; }
+  .card[data-density=compact] .body { padding: 1px 4px 2px; }
+  .card[data-density=compact] .name { font-size: 12px; line-height: 14px; height: 28px; text-wrap: balance; }
+  .card[data-density=compact] .name strong {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
+  .card[data-density=compact] .name span:not([data-essential]) { display: none; }
+  .card[data-density=compact] .name span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .details { --price-size: 12px; gap: 2px; font-size: 10px; letter-spacing: -.03em; }
+  .details .picker { flex: 0 0 46px; }
+  .picker [role=combobox] { padding: 0 10px 0 1px; }
+  .picker [role=combobox] svg { width: 10px; right: 0; }
+  .single { font-size: 10px; }
 }
-
-@container (min-width: 112px) {
-  .card[data-density="compact"] .stepper {
-    right: 4px;
-    max-width: calc(100% - 8px);
-  }
+@container (width < 124px) {
+  .details { --price-currency: 9px; }
+  .details[data-wide] { --price-size: 11px; --amount-spacing: -.05em; }
+  .picker [role=combobox] { padding-left: 0; }
+  .picker :global(.glide-select__label) { font-family: Arial, sans-serif; letter-spacing: -.045em; }
 }
-
-@media (min-width: 600px) {
-  @container (min-width: 232px) {
-    .card:not([data-density="list"]) .stepper { position: relative; inset: auto; }
-    .card:not([data-density="list"]) .frame { margin-bottom: 0; }
-    .card[data-density="regular"] .photo { height: clamp(100px, 70cqw, 208px); }
-  }
+@container (width < 116px) {
+  .amount [data-size=regular] { transform-origin: right; transform: scaleX(.93); margin-left: -3px; }
 }
-
-/* A narrower list photo and pill still leave room for the price. */
-@container (316px <= width < 344px) {
-  .card[data-density="list"] .photo { width: 100px; }
-  .card[data-density="list"] .stepper { width: 104px; }
+@container (width < 109px) {
+  .card[data-density=compact] .body { padding-inline: 3px; }
+  .amount [data-size=regular] { transform: scaleX(.84); margin-left: -8px; }
+  .details .picker { flex-basis: 44px; }
+  .details { --price-size: 11.5px; --amount-spacing: -.04em; --currency-spacing: -1.5px; }
+  .details[data-wide] .amount [data-size=regular] { transform: scaleX(.8); margin-left: -11px; }
+  .picker [role=combobox] { padding-right: 9px; }
+  .picker [role=combobox] svg { width: 9px; }
 }
-
-@container (width < 316px) {
-  .card[data-density="list"] .stepper {
-    position: absolute;
-    left: 4px;
-    top: calc(50% + 20px);
-    width: 104px;
-  }
-  .card[data-density="list"] .frame { margin-bottom: 50px; }
-  .card[data-density="list"] .buy { min-height: 26px; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card * { transition-property: none !important; }
 }
-
-@container (max-width: 106px) {
-  .card[data-density="compact"] .tag[data-note="out"] { left: 4px; }
-}
-
-@container (max-width: 103.99px) {
-  .card[data-density="compact"] .body { padding-top: 4px; }
-  .card[data-density="compact"] .buy { margin-top: 0; }
-}
-
 @keyframes swap { from { opacity: .2; transform: translateY(3px); } }
 @keyframes fade { from { opacity: .2; } }
-
 @media (prefers-reduced-motion: reduce) {
-  .card .swap, .card .pack, .card .contained {
-    animation: fade 150ms ease-out !important;
-  }
-  .card button:active { scale: 1 !important; }
+  .card .swap, .card .pack, .card .contained { animation: none; }
 }
+:global(html[data-showroom-reduced]) .card :is(.swap, .pack, .contained) { animation: none; }

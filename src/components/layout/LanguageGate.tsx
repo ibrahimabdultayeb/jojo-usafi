@@ -12,7 +12,7 @@ import { switchLocale } from "@/components/layout/LanguageSwitcher";
 import { useLocale } from "@/lib/i18n/client";
 import {
   LOCALE_STORAGE_KEY,
-  getDictionary,
+  sharedCopy,
   isLocale,
   localeName,
   locales,
@@ -79,20 +79,22 @@ export function LanguageGate() {
   return <LanguageChooser open={open} onClose={() => setOpen(false)} />;
 }
 
-export function LanguageChooser({ open, onClose, fromMenu = false }: {
-  open: boolean;
-  onClose: () => void;
-  fromMenu?: boolean;
-}) {
+type ChooserProps = { onClose: () => void; fromMenu?: boolean };
+
+export function LanguageChooser({ open, ...props }: ChooserProps & { open: boolean }) {
+  return open ? <OpenChooser {...props} /> : null;
+}
+
+function OpenChooser({ onClose, fromMenu = false }: ChooserProps) {
   const { locale, t } = useLocale();
   const pathname = usePathname();
   const [changing, setChanging] = useState<Locale | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
-  useModalScrollLock(dialog, open, onClose);
+  useModalScrollLock(dialog, true, onClose);
   useLayoutEffect(() => {
     const card = dialog.current;
     const layer = card?.parentElement;
-    if (!open || !card || !layer) return;
+    if (!card || !layer) return;
 
     const viewport = window.visualViewport;
     function fitViewport() {
@@ -115,7 +117,7 @@ export function LanguageChooser({ open, onClose, fromMenu = false }: {
       viewport?.removeEventListener("scroll", fitViewport);
       restoreFocus();
     };
-  }, [open]);
+  }, []);
 
   // A full locale navigation can restore this exact React tree from bfcache.
   useEffect(() => {
@@ -147,10 +149,9 @@ export function LanguageChooser({ open, onClose, fromMenu = false }: {
     try { switchLocale(chosen, pathname, fromMenu ? true : undefined); } catch { setChanging(null); }
   }
 
-  if (!open) return null;
 
   const other = locale === "en" ? "sw" : "en";
-  const secondary = getDictionary(other).language;
+  const secondary = sharedCopy(other).language;
   return createPortal(
     <div className={styles.layer}>
       <div

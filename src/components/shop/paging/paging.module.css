@@ -174,6 +174,12 @@
   .tools .select { width: 44px; }
   .select [role="combobox"] { padding: 0 4px; }
 }
+@container paging (348px <= width < 600px) {
+  .tools { gap: 8px; }
+  .tools .range:is([data-digits="4"],[data-digits="5"],[data-digits="6"]) { font-size: var(--shop-text-body); gap: 4px; }
+  .tools .select { width: 66px; }
+  .select [role="combobox"] { padding-inline: 10px; gap: 5px; }
+}
 @container paging (width < 280px) {
   .full, .full .track { column-gap: 1px; }
 }

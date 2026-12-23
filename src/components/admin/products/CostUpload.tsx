@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Appear } from "../motion/Appear";
 import { Collapse } from "../motion/Collapse";
 import { CountTo } from "../motion/CountTo";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { useAdminToast } from "../motion/Toast";
 import styles from "./productEditor.module.css";
 import { Button, Card } from "../ui";
@@ -107,7 +107,7 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
               <tr>{columns.map((label, index) =>
                 <th key={label} className={"px-4 py-3 whitespace-nowrap" + (numericColumn(index) ? " text-right" : "")}>{label}</th>)}</tr>
             </thead>
-            <AnimatedList as="tbody" fade="parent" className="max-md:block" items={rows} getKey={row => row.line}
+            <AnimatedRows as="tbody" fade="parent" className="max-md:block" items={rows} getKey={row => row.line}
               rowClassName={() => "border-t border-(--admin-line) align-top max-md:block max-md:py-3"}>
               {row => {
                 const status = results?.get(row.line) ?? row.status;
@@ -132,7 +132,7 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
                   </Cell>;
                 });
               }}
-            </AnimatedList>
+            </AnimatedRows>
           </table>
         </div>
       </Card>}

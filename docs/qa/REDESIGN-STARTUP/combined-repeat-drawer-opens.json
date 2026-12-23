@@ -1,0 +1,62 @@
+[
+  {
+    "round": 0,
+    "lang": "en",
+    "lines": 20,
+    "id": "cart",
+    "shellMs": 352,
+    "fps": 58.2,
+    "transitionFps": 60,
+    "longestFrameMs": 33.4
+  },
+  {
+    "round": 0,
+    "lang": "sw",
+    "lines": 20,
+    "id": "cart",
+    "shellMs": 189,
+    "fps": 61,
+    "transitionFps": 60,
+    "longestFrameMs": 16.8
+  },
+  {
+    "round": 1,
+    "lang": "en",
+    "lines": 20,
+    "id": "cart",
+    "shellMs": 258,
+    "fps": 58.8,
+    "transitionFps": 60,
+    "longestFrameMs": 33.2
+  },
+  {
+    "round": 1,
+    "lang": "sw",
+    "lines": 20,
+    "id": "cart",
+    "shellMs": 278,
+    "fps": 60.1,
+    "transitionFps": 60,
+    "longestFrameMs": 16.8
+  },
+  {
+    "round": 2,
+    "lang": "en",
+    "lines": 20,
+    "id": "cart",
+    "shellMs": 272,
+    "fps": 59.6,
+    "transitionFps": 60,
+    "longestFrameMs": 33.3
+  },
+  {
+    "round": 2,
+    "lang": "sw",
+    "lines": 20,
+    "id": "cart",
+    "shellMs": 224,
+    "fps": 59.7,
+    "transitionFps": 60,
+    "longestFrameMs": 20.1
+  }
+]

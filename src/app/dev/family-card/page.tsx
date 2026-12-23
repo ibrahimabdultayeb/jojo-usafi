@@ -11,14 +11,18 @@ import styles from "./review.module.css";
 const densities = ["regular", "compact", "list"] as const;
 
 export default async function CardReview({ searchParams }: {
-  searchParams: Promise<{ lang?: string; stock?: string }>;
+  searchParams: Promise<{ lang?: string; stock?: string; stress?: string }>;
 }) {
   if (process.env.NODE_ENV !== "development") notFound();
-  const { lang, stock } = await searchParams;
+  const { lang, stock, stress } = await searchParams;
   const locale = lang === "sw" ? "sw" : "en";
   const catalogue = await getCatalogue();
   const brands = new Map(catalogue.brands.map(b => [b.id, b.name]));
-  const families = groupFamilies(catalogue.products);
+  // Isolated layout fixture. Never write fixture prices or inventory to Supabase.
+  const fixture = stress === "1";
+  const families = groupFamilies(fixture ? catalogue.products.map(p => ({
+    ...p, stockQty: 120, lowStock: false, inStock: true, price: 888888,
+  })) : catalogue.products);
   const example = catalogue.products.find(p => p.inStock && p.stockQty >= 99);
   const sample = families.find(f => f.sizes.length === 3) ?? families[0];
   const soldOut = sample && {
@@ -32,6 +36,7 @@ export default async function CardReview({ searchParams }: {
         <CartProvider>
           <main className={styles.review}>
             <h1>Family cards · {families.length} products · {catalogue.products.length} sizes</h1>
+            {fixture && <p>Layout fixture only · TZS 888,888 and stock for 99 units</p>}
             <nav>
               <a href="?lang=en" lang="en">English</a>
               <a href="?lang=sw" lang="sw">Kiswahili</a>

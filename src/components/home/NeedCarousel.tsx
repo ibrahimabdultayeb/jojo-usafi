@@ -53,8 +53,15 @@ function scrollRange(section: HTMLElement) {
   return { top, distance };
 }
 
-/** Read the last painted selection before the resize observer recalculates it. */
-export function needStop(section: Element) {
+/** Snapshot geometry while scrolling, before the next breakpoint or React update. */
+export function needStop(section: HTMLElement) {
+  const stage = section.querySelector<HTMLElement>(".need-stage");
+  if (stage && stage.children.length > 1) {
+    const step = stride(stage);
+    if (step > 0) return Math.round(stage.scrollLeft / step) / (stage.children.length - 1);
+    const range = scrollRange(section);
+    if (range) return needIndex(-range.top / range.distance, stage.children.length) / (stage.children.length - 1);
+  }
   const buttons = Array.from(section.querySelectorAll(".need-bars button"));
   const current = buttons.findIndex(b => b.hasAttribute("aria-current"));
   return current >= 0 && buttons.length > 1 ? current / (buttons.length - 1) : null;

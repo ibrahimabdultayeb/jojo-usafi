@@ -14,6 +14,8 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],
     environment: "node",
+    // Some tests read every source file, which takes over 5s while other builds run.
+    testTimeout: 30_000,
     reporters: ["default"],
   },
   resolve: {

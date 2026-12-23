@@ -5,7 +5,7 @@ import { useAdminToast } from "../motion/Toast";
 import { NoticeSlot, useFlash, useG2Copy } from "../settings/motion-parts";
 import { Appear } from "../motion/Appear";
 import { Collapse } from "../motion/Collapse";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, Sheet, Toggle, inputClass, useSheetPresence } from "@/components/admin/ui";
@@ -151,7 +151,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
 
       {!zones.length && <AdminState icon="deliveryZones" title={t.emptyTitle} body={t.emptyBody} action={mayEdit ? <Button onClick={() => edit(newZone())}>{t.add}</Button> : undefined}/>}
       {/* Keyed rows: new zones enter, removed ones fold away, a changed position glides. */}
-      <AnimatedList as="ul" className="grid gap-2.5" items={zones} getKey={zone => zone.id} exit reorder
+      <AnimatedRows as="ul" className="grid gap-2.5" items={zones} getKey={zone => zone.id} exit reorder
         rowClassName={zone => flashed.has(zone.id) ? "g2-flash-row" : ""}>
         {(zone, index) => (
             <Card className={`p-4 transition-opacity ${zone.active ? "" : "opacity-80"}`}>
@@ -192,7 +192,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
               </div>
             </Card>
         )}
-      </AnimatedList>
+      </AnimatedRows>
 
       <p className="mt-4 flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-normal text-slate-600">
         <AdminIcon name="info" className="mt-0.5 shrink-0 text-slate-400" size={16} />

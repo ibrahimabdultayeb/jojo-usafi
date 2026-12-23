@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
 
-const site = "http://127.0.0.1:3405";
+const site = "http://127.0.0.1:" + (process.env.JOJO_QA_PORT ?? "3405");
 const local = "http://127.0.0.1:54321";
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, local);
 
@@ -34,13 +34,13 @@ async function shop(t, width, height, lang = "en") {
   return { page, url, trigger, sheet, brand, position, dismiss };
 }
 
-for (const [width, height, index] of [[390, 844, 10], [768, 1024, 10], [1024, 768, 45]]) {
+for (const [width, height, index] of [[390, 844, 10], [768, 1024, 10], [820, 1180, 10]]) {
   test("rotate an open sheet then Back at " + width, async t => {
     const { page, trigger, sheet, brand, dismiss } = await shop(t, width, height);
-    const tile = page.locator(".product-tile").nth(index);
+    const tile = page.locator("[data-shop-grid]:not([inert] *) > [data-family]").nth(index);
     await tile.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
     await page.waitForTimeout(450);
-    const product = await tile.locator(".product-card-title-link").getAttribute("href");
+    const product = await tile.locator("a[aria-label]").getAttribute("href");
     // Open without scrolling the page to the desktop toolbar.
     await trigger.evaluate(el => el.click());
     await brand.tap();
@@ -51,11 +51,11 @@ for (const [width, height, index] of [[390, 844, 10], [768, 1024, 10], [1024, 76
     assert.ok(await sheet.locator('[name="shop-sort"]').nth(1).isChecked());
     assert.equal(await page.evaluate(() => history.state?.jojoPanel?.panel), "filter");
     const list = page.url();
-    if (index >= 24) assert.equal(new URL(list).searchParams.get("page"), "2");
+    assert.equal(new URL(list).searchParams.has("brand"), false);
     await dismiss();
     assert.equal(page.url(), list);
     assert.equal(new URL(list).searchParams.has("brand"), false);
-    assert.equal(await tile.locator(".product-card-title-link").getAttribute("href"), product);
+    assert.equal(await tile.locator("a[aria-label]").getAttribute("href"), product);
     const rect = await tile.boundingBox();
     assert.ok(rect.y + rect.height > 120 && rect.y < width - 70, JSON.stringify(rect));
     await page.goForward({ waitUntil: "commit" });
@@ -73,22 +73,23 @@ for (const [width, height, index] of [[390, 844, 10], [768, 1024, 10], [1024, 76
 for (const [width, height, lang] of [[390, 844, "en"], [1024, 768, "sw"], [1440, 900, "en"], [1920, 1080, "sw"]]) {
   test("apply, Back and Forward online and after Try Again at " + width, async t => {
     const { page, url, trigger, sheet, brand, position } = await shop(t, width, height, lang);
-    if (width >= 1024) assert.match(await trigger.innerText(), lang === "sw" ? /Chapa/ : /Brand/);
+    const side = page.locator(".shop-side [data-brand=multix]");
+    if (width >= 1024) assert.match(await side.innerText(), /Multix/);
     for (const offline of [false, true]) {
       await page.evaluate(y => scrollTo({ top: y, behavior: "instant" }), width < 1024 ? 1450 : 100);
       await page.waitForTimeout(350);
       const original = await position();
       assert.ok(original > 0);
-      const first = page.locator(".product-card-title-link").first();
+      const first = page.locator("[data-family] a[aria-label]").first();
       const product = await first.getAttribute("href");
       const tap = async button => {
         const box = await button.boundingBox();
         await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
       };
-      await tap(trigger);
-      await brand.tap();
+      if (width < 1024) { await tap(trigger); await brand.tap(); }
       if (offline) await page.context().setOffline(true);
-      await sheet.locator("button").last().tap();
+      if (width >= 1024) await side.tap();
+      else await sheet.locator("button").last().tap();
       if (offline) {
         const retry = page.getByRole("button", { name: lang === "sw" ? "Jaribu Tena" : "Try Again", exact: true });
         await retry.waitFor();
@@ -109,7 +110,7 @@ for (const [width, height, lang] of [[390, 844, "en"], [1024, 768, "sw"], [1440,
         await page.waitForURL(expected);
         await page.waitForTimeout(800);
         assert.equal(await sheet.isVisible(), false);
-        assert.equal(await page.locator('.shop-bar a[aria-label]:visible').count() > 0, expected === filtered);
+        assert.equal(await page.locator('.shop-sheet-trigger span:visible,.shop-side [data-brand=multix][aria-current]:visible').count() > 0, expected === filtered);
         const actual = await position();
         assert.ok(Math.abs(actual - y) <= 2, `${direction}, offline=${offline}, expected ${y}, got ${actual}`);
       };

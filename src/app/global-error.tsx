@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useSyncExternalStore, useTransition } from "react";
 import LatticeLoader from "@/components/ui/LatticeLoader";
-import { RecoverySurface } from "@/components/ui/RecoverySurface";
-import { getDictionary } from "@/lib/i18n";
+import { RecoveryContent } from "@/components/ui/RecoverySurface";
+import { sharedCopy } from "@/lib/i18n";
 import "./globals.css";
 import "@/views/showroom.css";
 
@@ -16,7 +16,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
   const pathname = useSyncExternalStore(subscribe, readPath, serverPath);
   const admin = pathname === "/admin" || pathname.startsWith("/admin/");
   const locale = pathname === "/sw" || pathname.startsWith("/sw/") ? "sw" : "en";
-  const t = getDictionary(locale);
+  const t = sharedCopy(locale);
   const [pending, startTransition] = useTransition();
   const retry = <button className="recovery-primary" disabled={pending} aria-busy={pending} onClick={() => startTransition(reset)}>
     {pending && <LatticeLoader decorative showTimer={false} cellSize={4} gap={1.5} shape="square" pattern="orbit"/>}
@@ -32,7 +32,7 @@ export default function GlobalError({ reset }: { reset: () => void }) {
             <p role="alert" className="recovery-body">{t.recovery.adminBody}</p>
             <div className="recovery-actions">{retry}<Link className="recovery-secondary" href="/admin">{t.recovery.adminHome}</Link></div>
           </div>
-        </section> : <RecoverySurface locale={locale} error action={retry}/>}
+        </section> : <RecoveryContent t={t} locale={locale} error action={retry}/>}
       </main>
     </body>
   </html>;

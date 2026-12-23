@@ -19,10 +19,26 @@
   nav{margin:24px auto 8px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:14px}
   nav a{color:#184fb0;padding-block:12px}
   small{display:block;color:#52637f;margin-top:16px}
+  .latest{display:flex;justify-content:center;align-items:flex-start;gap:16px;margin-bottom:20px}
+  .latest figure{margin-inline:0;flex:1;min-width:0}
+  .latest figcaption{display:block}
+  .latest img{border-radius:8px}
+  .latest figure[hidden]{display:none}
+  .choices{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  details{padding-top:16px;border-top:1px solid #c7d4e6}
+  summary{cursor:pointer;font-weight:700;margin-bottom:16px}
+  @media(max-width:640px){.latest{flex-direction:column;align-items:center}}
 </style>
 <main>
   <h1>Navigation review</h1>
-  <p>Compare the approved design with the local build. The category links are temporary. Product sizes, prices and the announcement come from local test data.</p>
+  <p>Open a screenshot for the full view. Search shows the first product at quantity two. The laptop keeps its desktop menu.</p>
+  <div class="choices">
+    <section aria-label="Width in pixels"><button data-size="320">320</button><button data-size="390">390</button><button data-size="820">820</button><button data-size="1180">1180</button></section>
+    <section aria-label="Language"><button data-lang="en">English</button><button data-lang="sw">Kiswahili</button></section>
+  </div>
+  <div class="latest" aria-live="polite"></div>
+  <details><summary>Earlier mockup comparisons</summary>
+  <p>These initial navigation comparisons predate the final category tiles and quantity control.</p>
   <section aria-label="Choose a comparison">
     <button data-screen="home">Home</button>
     <button data-screen="menu" aria-pressed="true">Menu</button>
@@ -40,16 +56,33 @@
     <a href="pair-390-menu.webp"><img src="pair-390-menu.webp" alt="Menu at 390 pixels"></a>
     <small>Open the image to inspect it at full size. Only the navigation is under review. The Home content below the header is a separate part of the redesign.</small>
   </figure>
+  </details>
   <nav aria-label="Motion filmstrips">
-    <strong style="align-self:center">Motion</strong>
-    <a href="chromium-sw-320-motion.webp">320px · Chromium</a>
-    <a href="webkit-en-390-motion.webp">390px · WebKit</a>
-    <a href="webkit-sw-768-motion.webp">768px · WebKit</a>
-    <a href="chromium-en-1440-motion.webp">1440px · Chromium</a>
+    <strong style="align-self:center">Drawer and arrow motion</strong>
+    <a href="compact-chromium-sw-320-motion.webp">320px · Chromium</a>
+    <a href="compact-webkit-en-390-motion.webp">390px · WebKit</a>
+    <a href="compact-webkit-sw-768-motion.webp">768px · WebKit</a>
+    <a href="compact-chromium-en-1440-motion.webp">1440px · Chromium</a>
   </nav>
 </main>
 <script>
-const buttons=document.querySelectorAll("button"), width=document.querySelector("select"), picture=document.querySelector("img");
+let size=390,lang="en";
+const latest=document.querySelector(".latest");
+function update(){
+  for(const b of document.querySelectorAll("[data-size]")) b.setAttribute("aria-pressed",String(+b.dataset.size===size));
+  for(const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed",String(b.dataset.lang===lang));
+  const views=size===1180?["menu"]:size===820?["menu","search"]:["menu","search","categories"];
+  latest.innerHTML=views.map(v=>{
+    const file="compact-"+size+"-"+lang+"-"+v+".webp";
+    const title={menu:"Menu",search:"Search · quantity",categories:"Search · categories"}[v];
+    return '<figure style="width:'+size+'px;max-width:min(100%,'+size+'px)"><figcaption>'+title+
+      '</figcaption><a href="'+file+'"><img src="'+file+'" alt="'+title+' '+size+'px '+lang+'"></a></figure>';
+  }).join("");
+}
+for(const b of document.querySelectorAll("[data-lang]")) b.onclick=()=>{lang=b.dataset.lang;update()};
+for(const b of document.querySelectorAll("[data-size]")) b.onclick=()=>{size=+b.dataset.size;update()};
+update();
+const buttons=document.querySelectorAll("[data-screen]"), width=document.querySelector("select"), picture=document.querySelector("details img");
 function show(active) {
   for(const b of buttons) b.setAttribute("aria-pressed",String(b===active));
   picture.parentElement.href=picture.src="pair-"+width.value+"-"+active.dataset.screen+".webp";
@@ -57,7 +90,7 @@ function show(active) {
   picture.closest("figure").style.width=2*Number(width.value)+12+"px";
 }
 for(const b of buttons)b.onclick=()=>show(b);
-width.onchange=()=>show(document.querySelector('[aria-pressed="true"]'));
+width.onchange=()=>show(document.querySelector('[data-screen][aria-pressed="true"]'));
 width.onchange();
 </script>
 </html>

@@ -1,0 +1,31 @@
+{
+  "milestones": {
+    "markup": 2420.6000000089407,
+    "enabled": 5266.4000000059605,
+    "observedSaved": 5547.9000000059605,
+    "documentReceived": 496.90000000596046,
+    "lastScript": 4079.4000000059605
+  },
+  "sampledMs": {
+    "(program)": 2245,
+    "(idle)": 1773,
+    "4bd1b696-7e449e826346e301.js": 309,
+    "3879-b8e7ce2b3337cf60.js": 273,
+    "webpack-9aba5563c01b7bff.js": 263,
+    "1255-aec6edae1dbb2505.js": 117,
+    "2295-9bb3b55562912fbd.js": 71,
+    "9575-2cd85875de4fc356.js": 25,
+    "1635-3787aaef46f449b5.js": 17,
+    "4514-42ff1f62c3192c60.js": 16,
+    "querySelector": 14,
+    "(garbage collector)": 11,
+    "(anonymous)": 10,
+    "1356-c5fff29c2aaeabba.js": 8,
+    "4807-f8c71b2229126a8d.js": 8,
+    "/shop": 8,
+    "removeChild": 7,
+    "2619-04bc32f026a0d946.js": 6,
+    "5314-a84b8be59caacd61.js": 5,
+    "addEventListener": 4
+  }
+}

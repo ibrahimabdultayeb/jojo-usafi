@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { track } from "./analytics/tracker";
-import { useCatalogue } from "./catalogue/CatalogueContext";
+import { skuRequest, useShelf, type ShelfStatus } from "./catalogue/use-shelf";
 import type { CartLine, Product } from "./catalogue/types";
 import { MAX_PER_LINE, normalizeCartLines, cartQuantityLimit } from "./cart-lines";
 
@@ -29,17 +29,22 @@ interface CartValue {
   items: CartItem[];
   count: number;
   subtotal: number;
+  storageReady: boolean;
   hydrated: boolean;
+  status: ShelfStatus;
+  retry: () => void;
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
   quantityOf: (sku: string) => number;
-  add: (sku: string, quantity?: number) => void;
+  add: (sku: string, quantity?: number, product?: Product) => void;
   setQuantity: (sku: string, quantity: number) => void;
   remove: (sku: string) => void;
   clear: () => void;
 }
 
+type CartControls = Omit<CartValue, "isOpen">;
+const ControlsContext = createContext<CartControls | null>(null);
 const CartContext = createContext<CartValue | null>(null);
 
 function readStored(): CartLine[] {
@@ -54,20 +59,35 @@ function readStored(): CartLine[] {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  // The cart stores SKUs; the catalogue turns them back into products to draw.
-  const { productsBySku } = useCatalogue();
+  // Freeze just the initial lookup. A late response supplies product details,
+  // never quantities, so it cannot undo Add, remove or a completed order.
+  const [request, setRequest] = useState<string | null>(null);
+  const saved = useShelf(request);
+  const [added, setAdded] = useState(() => new Map<string, Product>());
+  const productsBySku = useMemo(() => {
+    const map = new Map(saved.products.map(p => [p.sku, p]));
+    for (const [sku, product] of added) map.set(sku, product);
+    return map;
+  }, [saved.products, added]);
   const [lines, setLines] = useState<CartLine[]>([]);
   const previous = useRef<CartLine[] | null>(null);
-  const [hydrated, setHydrated] = useState(false);
+  const [storageReady, setStorageReady] = useState(false);
+  const hydrated = storageReady && (saved.status === "ready" || !lines.length);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    setLines(readStored());
-    setHydrated(true);
+    const stored = readStored();
+    setLines(stored);
+    // Ignore damaged identities in this lookup only. The server rechecks
+    // every SKU with domain/sku before reading the catalogue.
+    setRequest(skuRequest(stored.map(l => l.sku).filter(s => /^[A-Z0-9][A-Z0-9._-]{1,47}$/.test(s))));
+    setStorageReady(true);
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
+    // A price lookup is not a cart edit. Avoid a second storage write when
+    // details arrive, including if another tab has changed storage meanwhile.
+    if (!storageReady || previous.current === lines) return;
     // Compare committed state, never run side effects in React state updaters.
     if (previous.current) {
       const delta = new Map(previous.current.map(l => [l.sku, -l.quantity]));
@@ -84,7 +104,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch {
       // A full or blocked storage quota must never break the storefront.
     }
-  }, [lines, hydrated, productsBySku]);
+  }, [lines, storageReady, productsBySku]);
 
   const setQuantity = useCallback((sku: string, quantity: number) => {
     if (!Number.isFinite(quantity) || !sku.trim()) return;
@@ -98,10 +118,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const add = useCallback((sku: string, quantity = 1) => {
-    const product = productsBySku.get(sku);
+  const add = useCallback((sku: string, quantity = 1, visible?: Product) => {
+    const product = visible?.sku === sku ? visible : productsBySku.get(sku);
     if (!product || !Number.isFinite(quantity) || quantity < 1) return;
     const limit = cartQuantityLimit(product);
+    if (visible && limit) setAdded(current => current.get(sku) === product ? current : new Map(current).set(sku, product));
     setLines((current) => {
       const existing = current.find((line) => line.sku === sku);
       if ((existing?.quantity ?? 0) >= limit) return current;
@@ -116,7 +137,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((current) => current.filter((l) => l.sku !== sku));
   }, []);
 
-  const value = useMemo<CartValue>(() => {
+  const controls = useMemo<CartControls>(() => {
     const items: CartItem[] = lines.flatMap((line) => {
       const product = productsBySku.get(line.sku);
       if (!product) return [];
@@ -126,10 +147,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return {
       lines,
       items,
-      count: items.reduce((sum, i) => sum + i.quantity, 0),
+      count: (hydrated ? items : lines).reduce((sum, i) => sum + i.quantity, 0),
       subtotal: items.reduce((sum, i) => sum + i.lineTotal, 0),
       hydrated,
-      isOpen,
+      storageReady,
+      status: saved.status,
+      retry: saved.retry,
       openCart: () => setIsOpen(true),
       closeCart: () => setIsOpen(false),
       quantityOf: (sku: string) => lines.find((l) => l.sku === sku)?.quantity ?? 0,
@@ -139,13 +162,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
       // Clearing after a successful order is not a shopper removing items.
       clear: () => { previous.current = null; setLines([]); },
     };
-  }, [lines, hydrated, isOpen, add, setQuantity, remove, productsBySku]);
+  }, [lines, hydrated, storageReady, saved.status, saved.retry, add, setQuantity, remove, productsBySku]);
+  const value = useMemo(() => ({ ...controls, isOpen }), [controls, isOpen]);
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return <CartContext.Provider value={value}>
+    <ControlsContext.Provider value={controls}>{children}</ControlsContext.Provider>
+  </CartContext.Provider>;
 }
 
-export function useCart(): CartValue {
+/** Product controls keep their subscription when only the drawer visibility changes. */
+export function useCartControls(visible?: Product): CartControls {
+  const controls = useContext(ControlsContext);
+  if (!controls) throw new Error("useCartControls must be used inside a CartProvider");
+  return bindProduct(controls, visible);
+}
+
+export function useCart(visible?: Product): CartValue {
   const ctx = useContext(CartContext);
   if (!ctx) throw new Error("useCart must be used inside a CartProvider");
-  return ctx;
+  return bindProduct(ctx, visible);
+}
+
+function bindProduct<T extends CartControls>(ctx: T, visible?: Product): T {
+  if (!visible) return ctx;
+  return { ...ctx, hydrated: ctx.storageReady, add: (sku: string, quantity?: number) => ctx.add(sku, quantity, visible) };
 }

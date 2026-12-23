@@ -9,7 +9,7 @@ import { formatTsh } from "@/lib/admin/format";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { useAdminToast } from "../motion/Toast";
 import { Appear } from "../motion/Appear";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import styles from "./productEditor.module.css";
 
 export function CostEditor({ sku, selling, history, locale, embedded = false }: {
@@ -81,7 +81,7 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
   </>;
   const log = <>
       {!history.length && <p className="mt-2 text-sm text-(--admin-muted)">{t.none}</p>}
-      <AnimatedList as="ul" items={history} getKey={entry => entry.at + ":" + entry.cost} className="divide-y divide-(--admin-line)"
+      <AnimatedRows as="ul" items={history} getKey={entry => entry.at + ":" + entry.cost} className="divide-y divide-(--admin-line)"
         rowClassName={() => "grid grid-cols-2 gap-1 py-3 text-sm sm:grid-cols-3"}>
         {entry => <>
           <time dateTime={entry.at} className="text-(--admin-secondary)">{new Date(entry.at).toLocaleString(
@@ -91,7 +91,7 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
           <span className="col-span-2 break-words sm:col-span-1">{entry.who ?? t.author}</span>
           {entry.note && <span className="col-span-full break-words text-(--admin-muted)">{entry.note}</span>}
         </>}
-      </AnimatedList>
+      </AnimatedRows>
   </>;
 
   /* Embedded in the Price card: the same cost form and history, without a second card around them. */

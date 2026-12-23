@@ -1,12 +1,12 @@
-import { ArrowSwap } from "@/components/ui/ArrowSwap";
+import { CategoryTile } from "@/components/ui/CategoryTile";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-import Link from "@/components/ui/LoadingLink";
+import LoadingLink from "@/components/ui/LoadingLink";
 import { useLocale } from "@/lib/i18n/client";
 
-// Both compact surfaces keep the current catalogue links until the shared tiles land.
-export function NavCategories({ links, close }: {
+// LoadingLink consumes the panel's history entry before pushing the destination.
+// A separate close handler would race that step.
+export function NavCategories({ links }: {
   links: { key: string; label: string; href: string }[];
-  close: () => void;
 }) {
   const { t } = useLocale();
   if (!links.length) return null;
@@ -16,10 +16,8 @@ export function NavCategories({ links, close }: {
       <AnimatedList as="ul" stationary navigation className="nav-categories">
         {links.map(item => (
           <li key={item.key}>
-            <Link className="group" href={item.href} onClick={close}>
-              <ArrowSwap size={18} />
-              <span>{item.label}</span>
-            </Link>
+            <CategoryTile category={item.key} href={item.href} label={item.label}
+              size="compact" linkComponent={LoadingLink} />
           </li>
         ))}
       </AnimatedList>

@@ -83,6 +83,23 @@ describe("Track Order wiring (redesign below 1024 px)", () => {
     expect(view).toContain("window.sessionStorage.setItem(LAST_ORDER_KEY");
   });
 
+  it("empty or bad fields: our messages under each field (page language), focus on the first, no browser pop-up", () => {
+    expect(view).toContain("noValidate");
+    expect(view).toContain("onSubmit={check}");
+    expect(view).toContain("trackFieldErrors({ orderNumber, phone })");
+    expect(view).toContain("event.preventDefault(); // React then does not run the form's action");
+    expect(view).toContain('focusField(first === "orderNumber" ? "order-number" : "phone")');
+    expect(view).toContain("t.issue.orderRequired");
+    expect(view).toContain("t.issue.phoneRequired");
+    // The server's "not a Tanzanian number" lands under the phone field, not in the form-level box.
+    expect(view).toContain("!checking && state.error && !phoneInvalid");
+    expect(view).toContain('else if (state.error === invalidPhoneText) focusField("phone")');
+  });
+
+  it("short phones: tighter 12 px spacing so both fields and the button clear the bottom bar", () => {
+    expect(css).toMatch(/@media \(max-height: 700px\) \{\s*\.sp-page \{ padding-top: 12px; \}\s*\.sp-form \{ gap: 12px; margin-top: 12px; \}/);
+  });
+
   it("folds What The Stages Mean away on phones", () => {
     expect(view).toMatch(/<MobileDisclosure title=\{t\.track\.stagesTitle\}/);
   });

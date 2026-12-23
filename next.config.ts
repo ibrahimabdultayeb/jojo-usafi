@@ -112,8 +112,12 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Keep a named helper import from retaining the staff dictionary on shop routes.
+  experimental: { optimizePackageImports: ["@/lib/i18n"] },
   webpack(config, { dev, isServer }) {
     if (!dev && !isServer) {
+      // A lookup imported only by a server or staff export has no client-side initialization.
+      config.module.rules.push({ test: /[\\/]lib[\\/]i18n[\\/](dictionary|dictionaries[\\/][a-z-]+)\.ts$/, sideEffects: false });
       config.module.rules.push({
         test: /[\\/]next[\\/]dist[\\/]compiled[\\/]react-dom[\\/]cjs[\\/]react-dom-client\.production\.js$/,
         enforce: "pre",
@@ -145,14 +149,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
-      // Limit viewport negotiation to the paging lab until Shop adopts it.
-      ...(process.env.NODE_ENV === "development" ? [{
-        source: "/dev/shop-paging",
+      ...["/shop", "/sw/shop", ...(process.env.NODE_ENV === "development" ? ["/dev/shop-paging"] : [])].map(source => ({
+        source,
         headers: [
           { key: "Accept-CH", value: "Sec-CH-Viewport-Width" },
           { key: "Critical-CH", value: "Sec-CH-Viewport-Width" },
         ],
-      }] : []),
+      })),
       {
         // The dashboard is never a search result, on any deployment. This is
         // separate from the staging-wide rule in `src/app/robots.ts`, because

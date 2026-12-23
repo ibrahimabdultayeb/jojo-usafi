@@ -16,10 +16,14 @@ const paths = [
 ] as const;
 
 /** Provider-free recovery content, also safe when a root layout has failed. */
-export function RecoverySurface({ locale, error = false, action }: {
-  locale: Locale; error?: boolean; action?: ReactNode;
-}) {
-  const t = getDictionary(locale);
+type RecoveryProps = { locale: Locale; error?: boolean; action?: ReactNode };
+type Copy = Pick<ReturnType<typeof getDictionary>, "notFound" | "recovery">;
+
+export function RecoverySurface(props: RecoveryProps) {
+  return <RecoveryContent {...props} t={getDictionary(props.locale)} />;
+}
+
+export function RecoveryContent({ locale, error = false, action, t }: RecoveryProps & { t: Copy }) {
   const copy = showroomCopy(locale);
   const path = (url: string) => localePath(locale, url);
   return <section className="recovery" data-not-found={!error || undefined} aria-labelledby="recovery-title">

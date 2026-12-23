@@ -8,7 +8,8 @@ import { productName } from "@/lib/catalogue/format";
 import { useBrand } from "@/lib/catalogue/CatalogueContext";
 import type { Product } from "@/lib/catalogue/types";
 import { formatAmount } from "@/lib/format";
-import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { fill, localePath, type Locale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n/client";
 import { resolveLocalised } from "@/lib/i18n/content";
 import { site } from "@/lib/site";
 
@@ -47,7 +48,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, locale, priority = false }: ProductCardProps) {
-  const t = getDictionary(locale);
+  const { t } = useLocale(locale);
   const brand = useBrand(product.brandId);
   const badge = product.badges[0];
   const href = localePath(locale, `/product/${product.slug}`);

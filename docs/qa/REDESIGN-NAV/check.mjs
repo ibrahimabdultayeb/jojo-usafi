@@ -181,6 +181,19 @@ async function routeCheck(p,width,height,lang,route) {
     assert.ok(await header.locator(".showroom-header-row").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     assert.ok(await header.locator(".nav-search-trigger").evaluate(el=>el.offsetHeight>=44));
   }
+  if (route==="cart") {
+    const rows=p.locator(".cart-lines .cart-line");
+    await rows.nth(2).waitFor();
+    assert.equal(await rows.count(),3);
+    for (const row of await rows.all()) {
+      const photo=await row.locator(".cart-photo").boundingBox();
+      for (const selector of [".cart-name",".cart-unit",".cart-quantity",".cart-amount"]) {
+        const box=await row.locator(selector).boundingBox();
+        assert.ok(box.x>=photo.x+photo.width-1 || box.y>=photo.y+photo.height-1,
+          "Cart photo overlaps "+selector);
+      }
+    }
+  }
   const bar=await bars(p,phone,route);
   await p.screenshot({path:dir+[p.context().browser().browserType().name(),lang,width,route].join("-")+".png"});
   const positions=new Set([bar]);
@@ -215,10 +228,13 @@ async function detailCheck(p,width,height,lang) {
   const nav=p.locator(drawer+" nav");
   const labels=await nav.locator('a[href]').evaluateAll(links=>links.map(l=>l.pathname.replace(/^\/sw/,"")));
   assert.deepEqual(labels.slice(-3),["/shop","/track-order","/contact"]);
-  const tiles=nav.locator(".nav-categories li");
+  const tiles=nav.locator('.nav-categories li a[data-category-tile][data-size=compact]');
   assert.equal(await tiles.count(),6);
-  assert.equal((await tiles.first().boundingBox()).y,(await tiles.nth(1).boundingBox()).y);
-  assert.ok((await tiles.nth(2).boundingBox()).y>(await tiles.first().boundingBox()).y);
+  // Read the grid in one frame. The drawer can still be moving between
+  // separate browser calls, even when two tiles share the same row.
+  const tops=await tiles.evaluateAll(els=>els.map(el=>el.getBoundingClientRect().top));
+  assert.equal(tops[0],tops[1]);
+  assert.ok(tops[2]>tops[0]);
   await nav.locator("[data-choose-language]").click();
   const current=p.locator('[data-language-switch=chooser] [aria-pressed=true]');
   await current.waitFor();
@@ -255,23 +271,56 @@ async function detailCheck(p,width,height,lang) {
   assert.equal(surface.width,Math.min(680,width));
   assert.ok(Math.abs(surface.x*2+surface.width-width)<2);
   const results=p.locator(".quick-product");
+  await results.first().waitFor();
   assert.equal(await results.count(),4);
-  const categories=p.locator(".mobile-results .nav-categories li");
+  const categories=p.locator('.mobile-results .nav-categories li a[data-category-tile][data-size=compact]');
   assert.equal(await categories.count(),6);
   const columns=phone?2:3;
   assert.equal((await categories.first().boundingBox()).y,(await categories.nth(columns-1).boundingBox()).y);
   assert.ok((await categories.nth(columns).boundingBox()).y>(await categories.first().boundingBox()).y);
   const first=results.first();
   assert.ok(await first.locator(".nav-price").isVisible());
-  await first.locator("button").tap();
-  await first.locator('[data-qa="in-cart"]').waitFor();
+  const previousHeight=(await first.boundingBox()).height;
+  const increase=first.locator(".quick-buy [data-open] > button");
+  const stored=()=>p.evaluate(()=>JSON.parse(localStorage.getItem("jojo-usafi.cart.v1")).reduce((n,l)=>n+l.quantity,0));
+  const original=await stored();
+  await increase.tap();
+  await first.locator('.quick-buy [data-open=true]').waitFor();
+  await p.waitForFunction(n=>JSON.parse(localStorage.getItem("jojo-usafi.cart.v1")).reduce((s,l)=>s+l.quantity,0)===n+1,original);
+  assert.equal((await first.boundingBox()).height,previousHeight);
   await input.fill("zzqnotfound");
-  await p.locator(".mobile-results [role=status]").waitFor();
+  await p.locator(".mobile-results h2[role=status]").waitFor();
   await input.fill("multix");
   assert.ok(await results.count());
+  // A client-side route change doesn't reset the document's networkidle
+  // event. Let Shop finish its route prefetches before deliberately reloading
+  // or closing the page. WebKit reports cancelled fetches as page errors.
+  const pending=new Set();
+  let lastRequest=Date.now();
+  p.on("request",r=>{
+    if (new URL(r.url()).searchParams.has("_rsc")) {
+      pending.add(r);
+      lastRequest=Date.now();
+    }
+  });
+  const done=r=>{if(pending.delete(r)) lastRequest=Date.now()};
+  p.on("requestfinished",done);
+  p.on("requestfailed",done);
+  async function waitForResults() {
+    await match.waitFor();
+    lastRequest=Date.now();
+    const deadline=lastRequest+9000;
+    while(pending.size||Date.now()-lastRequest<500) {
+      assert.ok(Date.now()<deadline,"Shop prefetch still pending");
+      await p.waitForTimeout(100);
+    }
+  }
   await p.locator('.mobile-results button[type=submit]').tap();
   await p.waitForURL(origin+(lang==="sw"?"/sw":"")+"/shop?q=multix");
+  const match=p.locator('main a.product-card-title-link[href*="/product/multix"]').first();
+  await waitForResults();
   await p.reload({waitUntil:"domcontentloaded"});
+  await waitForResults();
   await p.waitForFunction(()=>document.querySelector('[data-qa-anchor=cart] .cart-count-feedback')?.textContent==="6");
   return "scroll,menu,language,cart,search,storage";
 }

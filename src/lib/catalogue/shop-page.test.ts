@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { groupFamilies } from "./families";
 import { readShopQuery, shopHref, shopParams, type ShopQuery } from "./shop-address";
+import { countMatches } from "./shop-facets";
 import { shopPage } from "./shop-page";
 import type { Brand, Category, Product } from "./types";
 
@@ -31,6 +32,10 @@ describe("family pages", () => {
   });
   it("matches a single size against the combined filters", () => {
     const mixed = groupFamilies([size("X"), size("X", { brandId: "c", categoryId: "l", sku: "Y" })]);
+    const { facets } = shopPage(mixed, filters);
+    expect(countMatches(facets, "all", ["other", "multix"])).toBe(1);
+    expect(countMatches(facets, "category:laundry-care", ["multix"])).toBe(0);
+    expect(countMatches(facets, "need:kitchen", [])).toBe(1);
     expect(shopPage(mixed, filters, { category: "laundry-care" }).families[0].defaultSku).toBe("Y");
     expect(shopPage(mixed, filters, { category: "laundry-care", brand: ["multix"] }).total).toBe(0);
   });
@@ -43,6 +48,11 @@ describe("family pages", () => {
     expect(run({ sort: "price-desc" }).families.map(f => f.defaultSku)).toEqual(["B", "A", "C"]);
     expect(run({ sort: "name" }).families[0].id).toBe("C");
     expect(families[0].defaultSku).toBe("A");
+  });
+  it("uses the chosen pack for price order but still honours an exact size search", () => {
+    const page = shopPage(families, filters, { sort: "price-desc" }, ["BIG", "unknown"]);
+    expect(page.families[0].defaultSku).toBe("BIG");
+    expect(shopPage(families, filters, { search: "1L" }, ["BIG"]).families.find(f => f.id === "A")?.defaultSku).toBe("A");
   });
   it("ranks the family even when its best seller is unavailable", () => {
     expect(run({})).toMatchObject({ bestSellerCount: 1, bestSellerEnd: 1 });

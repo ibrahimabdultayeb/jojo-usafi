@@ -9,7 +9,7 @@ import type { OverviewRange } from "@/lib/admin/dashboard-range";
 import { Figure } from "./Figures";
 import { Segment } from "../kit/Segment";
 import { Collapse } from "../motion/Collapse";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { SellerMeter } from "../charts/Meters";
 import { Mini } from "./ChartDay";
 import type { Locale } from "@/lib/i18n";
@@ -48,7 +48,7 @@ export function SellerList({ rankings, trends, dates, today, locale, range, peri
     onChange={key => { setRanking(key); setExpanded(null); }} onReselect={() => setExpanded(null)}/> : <span className={insight.single}>{t.units}</span>;
 
   function list(items: DashboardSeller[], offset = 0) {
-    return <AnimatedList items={items} className={styles.list} getKey={row => row.sku + ":" + row.product_id} exit reorder>
+    return <AnimatedRows items={items} className={styles.list} getKey={row => row.sku + ":" + row.product_id} exit reorder>
       {(row, index) => {
         const key = row.sku + ":" + row.product_id;
         const open = key === expanded;
@@ -82,7 +82,7 @@ export function SellerList({ rankings, trends, dates, today, locale, range, peri
           </div></Collapse>
         </>;
       }}
-    </AnimatedList>;
+    </AnimatedRows>;
   }
 
   return <DashboardCard title={t.title} className={styles.panel} period={label(ranking) + " · " + period} action={controls}>

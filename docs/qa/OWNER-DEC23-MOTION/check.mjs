@@ -8,8 +8,8 @@ const origin = "http://127.0.0.1:3405";
 const database = "http://127.0.0.1:54321";
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, database);
 const sizes = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
-// Keep the earlier owner review intact when recording the redesigned navigation.
-const evidence = name => new URL("../REDESIGN-NAV/" + name, import.meta.url);
+// Preserve the owner and original navigation captures when recording compact tiles.
+const evidence = name => new URL("../REDESIGN-NAV/compact-" + name, import.meta.url);
 const rows = ["case,action,ms,x,y,blueX,greenX,firstOpacity,secondOpacity"];
 
 async function prepare(page, engine, locale) {
@@ -220,7 +220,20 @@ async function drawer(page, name, id, width) {
     const controls = [...el.querySelectorAll("button, a[href], summary")].filter(c => c.getClientRects().length);
     const small = controls.filter(c => c.offsetHeight < 44 || c.offsetWidth < 44);
     const overflow = [el, ...el.querySelectorAll("nav, .nav-categories, .cart-drawer-summary, ul, li, a, button")]
-      .filter(c => c.scrollWidth > c.clientWidth + 1 && c.clientWidth > 0);
+      .filter(c => {
+        if (!c.matches("[data-category-tile]")) return c.scrollWidth > c.clientWidth + 1 && c.clientWidth > 0;
+        // The motif and its glow intentionally bleed beyond the clipped tile.
+        // Measure the visible text and arrow instead of that decorative layer.
+        if (getComputedStyle(c).overflowX !== "hidden") return true;
+        const bounds = c.getBoundingClientRect();
+        const label = document.createRange();
+        label.selectNodeContents(c.lastElementChild);
+        const arrow = c.querySelector("[data-arrow-swap]").getBoundingClientRect();
+        const text = label.getBoundingClientRect();
+        return text.top < arrow.bottom || [text, arrow].some(rect =>
+          !rect.width || !rect.height || rect.left < bounds.left - 1 || rect.right > bounds.right + 1 ||
+          rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1);
+      });
     return { x, width, small: small.map(c => [c.outerHTML.slice(0, 55), c.offsetWidth, c.offsetHeight]),
       overflow: overflow.map(c => [c.className.slice(0, 30), c.scrollWidth, c.clientWidth]),
       focus: el.contains(document.activeElement), scrollLock: document.documentElement.style.overflowY };

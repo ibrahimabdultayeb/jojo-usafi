@@ -1,3 +1,5 @@
+import * as shelfData from "@/lib/catalogue/shelf";
+import * as curated from "@/components/home/curated-products";
 /**
  * TZS-LABEL guard. Owner, 2026-12-23: "instead of TSh, use TZS" (brain/DESIGN.md).
  *
@@ -181,12 +183,15 @@ const productCard = loadSource("src/components/product/ProductCard.tsx", {
   "@/lib/catalogue/format": { productName },
   "@/lib/catalogue/CatalogueContext": { useBrand: () => ({ name: "Multix" }) },
   "@/lib/format": { formatAmount },
-  "@/lib/i18n": { fill, getDictionary, localePath },
+  "@/lib/i18n": { fill, localePath },
+  "@/lib/i18n/client": { useLocale: (lang: Locale) => ({ t: getDictionary(lang) }) },
   "@/lib/i18n/content": { resolveLocalised },
   "@/lib/site": { site },
 });
 
 const featuredShelf = loadSource("src/components/home/FeaturedShelf.tsx", {
+  "./curated-products": curated,
+  "@/lib/catalogue/shelf": shelfData,
   "@/components/product/FamilyCard": { FamilyCard: nothing },
   "@/lib/catalogue/families": { groupFamilies },
   react: React,
@@ -195,7 +200,8 @@ const featuredShelf = loadSource("src/components/home/FeaturedShelf.tsx", {
   "@/components/ui/Icon": { Icon: nothing },
   "@/lib/catalogue/format": { productName },
   "@/lib/format": { formatPrice },
-  "@/lib/i18n": { getDictionary, localePath },
+  "@/lib/i18n": { localePath },
+  "@/lib/i18n/client": { useLocale: (lang: Locale) => ({ t: getDictionary(lang) }) },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
   "./Showroom": { ShowroomLabel: leaf("p") },
   "./cutout-files": cutoutFiles,
