@@ -2,12 +2,13 @@
  * Motion checks for the mockup: a still image does not prove motion, so this freezes each
  * animation at set moments, lays the frames side by side, and asserts the behaviour rules.
  *
- *   node docs/design/mobile-redesign/tools/motion.mjs [outDir] [--only=arrow,drawer,paging]
+ *   node docs/design/mobile-redesign/tools/motion.mjs [outDir] [--only=arrow,drawer,paging,qty]
  *
  * arrow  - ArrowSwap on the category tiles: once, forward only, 620ms; not from the tile body,
  *          not on leave, not under a still pointer while scrolling, no restart mid-play; touch tap.
  * drawer - menu and cart side drawers: layered colour panels, panel, stagger (opening and closing).
  * paging - shop range roll, cards cross-sliding, the page pill gliding, and the grid reflow.
+ * qty    - the card quantity pill opening and closing (AddToCartControl's timing), 360/390/820/1440.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -246,6 +247,62 @@ if (want("paging")) {
     ok(`${w}: reduced motion: page change is a quick fade (no slide)`, !rm.ghost && rm.anims.length > 0 && rm.anims.every(d => d <= 160), JSON.stringify(rm));
     ok(`${w}: no page errors while paging`, errors.length === 0, errors.join("; "));
     await ctx.close();
+  }
+}
+
+if (want("qty")) {
+  // The card quantity pill = AddToCartControl's CardStepper: width 300ms cubic-bezier(.34,1.45,.64,1),
+  // the plus fades out in 200ms, the stepper fades in 200ms after 100ms; its right edge stays put.
+  for (const [w, h, cls, dens, where] of [[360, 800, "phone", 3, "3 per row, on the photo"], [390, 844, "phone", 2, "2 per row, on the photo"], [820, 1180, "tablet", 3, "tablet, price row"], [1440, 900, "laptop", 4, "laptop, price row"]]) {
+    for (const lang of ["en", "sw"]) {
+      const touch = w < 1280;
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, ...(touch ? { isMobile: true, hasTouch: true, userAgent: devices[w < 600 ? "iPhone 14 Pro" : "iPad Pro 11"].userAgent } : {}) });
+      await ctx.addInitScript(([l, c, n]) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: "a", reduce: false, view: { per: 12, dens: { [c]: n } } })); sessionStorage.setItem("seeded", "1"); } }, [lang, cls, dens]);
+      const page = await ctx.newPage();
+      const errors = []; page.on("pageerror", e => errors.push(String(e)));
+      await page.goto(url + "#/shop"); await page.waitForTimeout(800);
+      const CARD = ".grid[data-grid] > .pc";
+      await page.evaluate(s => { const c = document.querySelector(s); c.scrollIntoView({ block: "center", behavior: "instant" }); window.__q = c.querySelector(".qs"); window.__c = c; }, CARD);
+      await page.waitForTimeout(250);
+      const geo = () => page.evaluate(() => { const q = window.__q, r = q.getBoundingClientRect(), c = window.__c.getBoundingClientRect(); return { w: +r.width.toFixed(1), right: +r.right.toFixed(1), card: [c.left, c.top, c.width, c.height].map(v => Math.round(v)).join(","), inner: +(+getComputedStyle(q.querySelector(".qs-in")).opacity).toFixed(2), plus: +(+getComputedStyle(q.querySelector(".qs-add")).opacity).toFixed(2) }; });
+      const clip = await page.evaluate(() => { const r = window.__c.getBoundingClientRect(); return { x: Math.max(0, r.left - 8), y: Math.max(0, r.top - 8), width: Math.min(innerWidth - Math.max(0, r.left - 8), r.width + 16), height: r.height + 16 }; });
+      const press = async part => { const b = await page.evaluate(s => { const r = window.__q.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, part); if (touch) await page.touchscreen.tap(b.x, b.y); else await page.mouse.click(b.x, b.y); };
+      const g0 = await geo();
+      // Open.
+      await press(".qs-add");
+      const pop = await page.evaluate(() => !!document.querySelector("[data-badge].pop"));
+      await freeze(page, CARD);
+      const timing = await page.evaluate(() => window.__q.getAnimations({ subtree: true }).map(a => { const t = a.effect.getComputedTiming(); return { el: (a.effect.target.className.baseVal ?? a.effect.target.className).split(" ")[0] + (a.effect.pseudoElement || ""), prop: a.transitionProperty, duration: t.duration, delay: t.delay, easing: t.easing }; }));
+      const tw = timing.find(x => x.el === "qs" && x.prop === "width"), ti = timing.find(x => x.el === "qs-in" && x.prop === "opacity"), tp = timing.find(x => x.el === "qs-add" && x.prop === "opacity");
+      const frames = [], gs = [];
+      for (const ms of [0, 50, 100, 150, 200, 250, 300, 450]) { await seek(page, ms); gs.push({ ms, ...(await geo()) }); frames.push({ label: `open ${ms} ms`, buf: await page.screenshot({ scale: "css", clip }) }); }
+      await finish(page); await page.waitForTimeout(80);
+      const g1 = await geo();
+      // Close: the bin at quantity 1.
+      await press(".qs-dec");
+      await freeze(page, CARD);
+      const cs = [];
+      for (const ms of [0, 50, 100, 150, 200, 300]) { await seek(page, ms); cs.push({ ms, ...(await geo()) }); frames.push({ label: `close ${ms} ms`, buf: await page.screenshot({ scale: "css", clip }) }); }
+      await finish(page); await page.waitForTimeout(80);
+      const g2 = await geo();
+      await strip(frames, `qty-${w}-${lang}.jpg`, `Quantity pill at ${w}x${h} (${lang.toUpperCase()}, ${where}): the plus springs open leftwards into [ bin 1 + ] (300ms, contents from 100ms), then the bin closes it`, w < 600 ? 150 : 220);
+      const tag = `${w} ${lang.toUpperCase()}`;
+      ok(`${tag}: width 300ms cubic-bezier(0.34,1.45,0.64,1); plus fades 200ms; stepper fades 200ms after 100ms`, tw?.duration === 300 && /0\.34, 1\.45, 0\.64, 1/.test(tw?.easing) && tp?.duration === 200 && ti?.duration === 200 && ti?.delay === 100, JSON.stringify({ tw, tp, ti }));
+      const all = [...gs, ...cs];
+      ok(`${tag}: right edge stays put while the width animates; the card never moves or resizes`, all.every(g => Math.abs(g.right - g0.right) <= .5 && g.card === g0.card), all.map(g => `${g.ms}:${g.w}@${g.right}`).join(" "));
+      ok(`${tag}: springs past its open width, then settles (opening); back to the round plus at zero`, Math.max(...gs.map(g => g.w)) > g1.w + 1 && g1.w > g0.w && g2.w === g0.w, `open ${g1.w}, widest ${Math.max(...gs.map(g => g.w))}, closed ${g2.w}`);
+      ok(`${tag}: the stepper stays hidden for the first 100ms, then shows; the plus is gone`, gs.filter(g => g.ms <= 100).every(g => g.inner === 0) && gs.at(-1).inner === 1 && gs.at(-1).plus === 0 && cs.at(-1).inner === 0 && cs.at(-1).plus === 1, gs.map(g => `${g.ms}:${g.inner}`).join(" "));
+      ok(`${tag}: the cart badge pulses on add`, pop);
+      // Reduced motion: instant (no transition), already at its open width.
+      await page.evaluate(() => window.postMessage({ jojo: "cmd", reduce: true }, "*")); await page.waitForTimeout(400);
+      await page.evaluate(s => { const c = document.querySelectorAll(s)[1]; c.scrollIntoView({ block: "center", behavior: "instant" }); window.__q = c.querySelector(".qs"); window.__c = c; }, CARD);
+      await page.waitForTimeout(150);
+      await press(".qs-add");
+      const rm = await page.evaluate(() => ({ running: window.__q.getAnimations({ subtree: true }).length, w: Math.round(window.__q.getBoundingClientRect().width), open: window.__q.dataset.open }));
+      ok(`${tag}: reduced motion opens it instantly`, rm.running === 0 && rm.open === "true" && rm.w > 44, JSON.stringify(rm));
+      ok(`${tag}: no page errors`, errors.length === 0, errors.join("; "));
+      await ctx.close();
+    }
   }
 }
 

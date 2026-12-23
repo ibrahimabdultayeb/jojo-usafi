@@ -74,10 +74,10 @@ const browser = await chromium.launch();
   await card.locator(".chip").first().tap(); await page.waitForTimeout(300);
   const after = await page.locator(".pc").first().locator(".pr .price").textContent();
   ok("Choosing a size on a card changes its price", before !== after, `${before} → ${after}`);
-  await page.locator(".pc").first().locator("[data-act=add]").tap(); await page.waitForTimeout(400);
+  await page.locator(".pc").first().locator("[data-act=add]").first().tap(); await page.waitForTimeout(500);
   const badge = await page.locator(".dock [data-badge]").textContent();
-  const note = await page.locator(".pc").first().locator(".note").textContent();
-  ok("Add updates the cart badge and the card", badge.trim() === "1" && /In Cart/.test(note), `badge ${badge}, note ${note}`);
+  const pill = await page.locator(".pc").first().evaluate(c => ({ open: c.querySelector(".qs").dataset.open, n: c.querySelector(".qs [data-n]").textContent, note: c.querySelector(".note").textContent }));
+  ok("Add updates the cart badge and opens the card's quantity pill (no \"In Cart\" note)", badge.trim() === "1" && pill.open === "true" && pill.n === "1" && !/In Cart/.test(pill.note), `badge ${badge}, ${JSON.stringify(pill)}`);
   const shown = await page.evaluate(() => document.body.innerText + [...document.querySelectorAll("[aria-label]")].map(e => e.getAttribute("aria-label")).join(" "));
   ok("Prices are written TZS, never TSh", /TZS/.test(shown) && !/TSh/.test(shown));
   // Phones (Lead, 23 Dec, cd405bdb): one control row and no small top pager; the page switcher
@@ -111,7 +111,8 @@ const browser = await chromium.launch();
   await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(500);
   const outCard = page.locator(".pc", { has: page.locator(".chip.out") }).first();
   await outCard.locator(".chip.out").first().tap(); await page.waitForTimeout(300);
-  ok("An out-of-stock size disables Add and says Sold Out", await page.locator(".pc", { has: page.locator(".chip.out[aria-pressed=true]") }).first().locator("[data-act=add]").isDisabled());
+  const outPc = page.locator(".pc", { has: page.locator(".chip.out[aria-pressed=true]") }).first();
+  ok("An out-of-stock size disables Add and says Sold Out", await outPc.locator(".qs-add").isDisabled() && /Sold Out/.test(await outPc.locator(".note").textContent()));
   await page.evaluate(() => scrollTo(0, 900)); await page.waitForTimeout(300);
   const y0 = await page.evaluate(() => scrollY);
   await page.locator(".dock button[data-ov=menu]").tap(); await page.waitForTimeout(500);
@@ -145,6 +146,83 @@ const browser = await chromium.launch();
   await page.locator(".abar [data-act=conext]").tap(); await page.waitForTimeout(600);
   ok("Place Order leads to Order Received with the phone number", /0712 884 210/.test(await page.locator("main").textContent()));
   ok("No page errors in the prototype", errors.length === 0, errors.join("; "));
+  await ctx.close();
+}
+
+// 3. The quantity pill (owner, 23 Dec: "why is there no quantity adjuster? the animation we created
+// for PC, I want that"). In every place with a round plus: tap it, then +, −, and the bin. The same
+// element opens into [ − quantity + ] and closes again (never re-rendered), leftwards from its right
+// edge; the bin shows at 1; the card or row never moves or changes size; the badge follows; no
+// "In Cart" note appears.
+{
+  const places = [
+    [390, "en", "#/shop", { dens: { phone: 2 } }, "a", ".grid[data-grid] > .pc", "Shop, 2 per row, 390 (on the photo)"],
+    [360, "sw", "#/shop", { dens: { phone: 3 } }, "a", ".grid[data-grid] > .pc", "Shop, 3 per row, 360 (on the photo)"],
+    [360, "en", "#/shop", { dens: { phone: 1 } }, "a", ".grid[data-grid] > .pc", "Shop, 1 per row, 360 (on the photo)"],
+    [390, "sw", "#/shop", { dens: { phone: 1 } }, "a", ".grid[data-grid] > .pc", "Shop, 1 per row, 390 (price row)"],
+    [820, "en", "#/shop", { dens: { tablet: 4 } }, "a", ".grid[data-grid] > .pc", "Tablet shop, 4 per row (on the photo)"],
+    [820, "sw", "#/shop", {}, "a", ".grid[data-grid] > .pc", "Tablet shop, 3 per row (price row)"],
+    [1440, "en", "#/shop", {}, "a", ".grid[data-grid] > .pc", "Laptop shop, 4 per row (price row)"],
+    [1440, "sw", "#/shop", { dens: { laptop: 5 } }, "a", ".grid[data-grid] > .pc", "Laptop shop, 5 per row (on the photo)"],
+    [390, "en", "#/home", {}, "a", "section[aria-labelledby=shelf-t] .rail .pc", "Home shelf"],
+    [390, "sw", "#/home", {}, "a", ".sxrow", "Surfex row"],
+    [390, "en", "#/home", {}, "b", ".stand-strip .mini", "Version B stand"],
+    [1440, "sw", "#/home", {}, "b", ".stand-strip .mini", "Version B stand, laptop"],
+    [390, "en", "#/p/ep01-a?s=EP01-A02", {}, "a", ".rail .pc", "Product page, Goes Well With"],
+    [390, "sw", "#/home", {}, "a", "search", "Search suggestions (Popular)"],
+    [390, "en", "#/home", {}, "a", "search:ozone", "Search results"],
+  ];
+  for (const [w, lang, hash, view, top, where, label] of places) {
+    const touch = w < 1280;
+    const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 }, ...(touch ? { isMobile: true, hasTouch: true, userAgent: devices[w < 600 ? "iPhone 14 Pro" : "iPad Pro 11"].userAgent } : {}) });
+    await ctx.addInitScript(([l, v, tp]) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: tp, reduce: false, view: { per: 12, dens: {}, ...v } })); sessionStorage.setItem("seeded", "1"); } }, [lang, view, top]);
+    const page = await ctx.newPage();
+    const errors = []; page.on("pageerror", e => errors.push(String(e)));
+    await page.goto(index + "?app" + hash); await page.waitForTimeout(800);
+    let sel = where;
+    if (where.startsWith("search")) {
+      await page.locator(touch && w < 600 ? ".hsearch" : ".hdr .hsearch").first().click(); await page.waitForTimeout(500);
+      const q = where.split(":")[1]; if (q) { await page.locator("[data-search]").fill(q); await page.waitForTimeout(400); }
+      sel = ".srow";
+    }
+    await page.evaluate(s => { const p = document.querySelector(s); p.scrollIntoView({ block: "center", behavior: "instant" }); window.__place = p; window.__pill = p.querySelector(".qs"); p.__keep = window.__pill.__keep = true; }, sel);
+    await page.waitForTimeout(250);
+    const state = () => page.evaluate(() => {
+      const q = window.__pill, p = window.__place, r = p.getBoundingClientRect(), qr = q.getBoundingClientRect();
+      return { same: document.contains(q) && q.__keep === true && document.contains(p) && p.__keep === true, open: q.dataset.open === "true", n: q.querySelector("[data-n]").textContent, icon: q.querySelector(".qs-dec").dataset.icon,
+        w: Math.round(qr.width), right: Math.round(qr.right), place: [r.left, r.top, r.width, r.height].map(Math.round).join(","),
+        // What is in the cart, and the cart badge wherever the page shows one (the product page has none).
+        cart: String(JSON.parse(localStorage.getItem("jojo-mockup")).cart.reduce((n, l) => n + l.qty, 0)),
+        badge: [...document.querySelectorAll("[data-badge]")].some(b => b.parentElement.getBoundingClientRect().width) ? [...document.querySelectorAll("[data-badge]")].find(b => !b.hidden && b.getBoundingClientRect().width)?.textContent.trim() || "0" : null, note: p.querySelector(".note")?.textContent || "" };
+    });
+    const tap = async part => {
+      const b = await page.evaluate(s => { const r = window.__pill.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, part);
+      if (touch) await page.touchscreen.tap(b.x, b.y); else await page.mouse.click(b.x, b.y);
+      await page.waitForTimeout(450);
+      return state();
+    };
+    const s0 = await state();
+    const s1 = await tap(".qs-add"), s2 = await tap(".qs-inc"), s3 = await tap(".qs-dec"), s4 = await tap(".qs-dec");
+    const steps = [s0, s1, s2, s3, s4];
+    const pass = !s0.open && s1.open && s1.n === "1" && s1.icon === "trash" && s1.cart === "1" && s1.w > s0.w
+      && s2.n === "2" && s2.icon === "minus" && s2.cart === "2" && s3.n === "1" && s3.icon === "trash" && !s4.open && s4.w === s0.w && s4.cart === "0"
+      && steps.every(s => s.same && s.place === s0.place && s.right === s0.right && !/In Cart|Kikapuni/.test(s.note) && (s.badge === null || s.badge === s.cart));
+    ok(`Quantity pill: ${label} (${w} ${lang.toUpperCase()})`, pass && errors.length === 0, `${steps.map(s => `${s.open ? "open" : "closed"} ${s.n}${s.icon === "trash" ? "bin" : "−"} w${s.w} r${s.right} cart ${s.cart} badge ${s.badge ?? "-"}${s.same ? "" : " REPLACED"}`).join(" → ")}${errors.length ? " errors: " + errors.join("; ") : ""}`);
+    await ctx.close();
+  }
+  // Stock: "Only N left" stays, + stops at the stock, and a sold-out size cannot be added.
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: devices["iPhone 14 Pro"].userAgent });
+  await ctx.addInitScript(() => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: "en", cart: [], top: "a", reduce: false })); sessionStorage.setItem("seeded", "1"); } });
+  const page = await ctx.newPage();
+  await page.goto(index + "?app#/shop"); await page.waitForTimeout(800);
+  const low = await page.evaluate(async () => {
+    const c = [...document.querySelectorAll(".grid[data-grid] > .pc")].find(x => x.querySelector(".note.low")); if (!c) return null;
+    const q = c.querySelector(".qs"), note = c.querySelector(".note").textContent, n = +note.match(/\d+/)[0];
+    q.querySelector(".qs-add").click();
+    for (let i = 1; i < n + 2; i++) if (!q.querySelector(".qs-inc").disabled) q.querySelector(".qs-inc").click();
+    return { note, after: c.querySelector(".note").textContent, n, qty: q.querySelector("[data-n]").textContent, plusOff: q.querySelector(".qs-inc").disabled };
+  });
+  ok('Quantity pill: "Only N left" stays, and + stops at the stock', low && low.after === low.note && +low.qty === low.n && low.plusOff, JSON.stringify(low));
   await ctx.close();
 }
 await browser.close();

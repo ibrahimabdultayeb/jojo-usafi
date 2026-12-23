@@ -23,6 +23,8 @@ const sizes = ((args.find(a => a.startsWith("--sizes=")) || "").slice(8) || "320
 const langs = ((args.find(a => a.startsWith("--langs=")) || "").slice(8) || "en,sw").split(",");
 const extraCss = (args.find(a => a.startsWith("--css=")) || "").slice(6); // e.g. to prove a check catches a known fault
 const centreTol = +((args.find(a => a.startsWith("--centre=")) || "").slice(9) || 1); // px a button's content may sit off centre
+// --cart=SKU:QTY,... starts with those lines in the cart, so open quantity pills are checked too.
+const cart = (args.find(a => a.startsWith("--cart=")) || "").slice(7).split(",").filter(Boolean).map(x => { const [sku, qty] = x.split(":"); return { sku, qty: +qty || 1 }; });
 fs.mkdirSync(out, { recursive: true });
 // shopPage2: the second page; shopLo / shopHi: the fewest and most products per row for the screen.
 const SCREENS = ["home", "shop", "shopPage2", "shopLo", "shopHi", "filter", "product", "search", "menu", "drawer", "cart", "checkout1", "checkout2", "checkout3", "order", "track", "contact", "homeB", "lang"].filter(s => !only.length || only.includes(s));
@@ -35,7 +37,7 @@ for (const size of sizes) {
   for (const lang of langs) {
     const laptop = w >= 1280;
     const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: !laptop, hasTouch: !laptop, userAgent: laptop ? undefined : w >= 600 ? devices["iPad Pro 11"].userAgent : devices["iPhone 14 Pro"].userAgent });
-    await context.addInitScript(([l]) => { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: "a", reduce: true })); }, [lang]);
+    await context.addInitScript(([l, c]) => { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: c, top: "a", reduce: true })); }, [lang, cart]);
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", e => errors.push(String(e)));
@@ -77,7 +79,8 @@ for (const size of sizes) {
           if (cs.textOverflow === "ellipsis" || el.closest(".note, .srow, .mini .nm, .pbar, .abar, .hsearch")) continue;
           if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== "visible") clipped.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${el.textContent.trim().slice(0, 30)}"`);
         }
-        const targets = [...scope.querySelectorAll("a[href], button, input, select, textarea, [role=radio], [role=checkbox]")].filter(el => visible(el) && !el.closest("[aria-hidden=true]") && !el.disabled);
+        // Inert controls (the hidden half of a quantity pill) cannot be reached, so they do not count.
+        const targets = [...scope.querySelectorAll("a[href], button, input, select, textarea, [role=radio], [role=checkbox]")].filter(el => visible(el) && !el.closest("[aria-hidden=true], [inert]") && !el.disabled);
         const small = [];
         const rects = [];
         const CHROME = ".dock, .abar, .pbar, .hdr, .stb, .catnav, .prog";
@@ -104,24 +107,31 @@ for (const size of sizes) {
         for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
           const [a, ra] = rects[i], [b, rb] = rects[j];
           if (a.contains(b) || b.contains(a)) continue;
-          // The compact card's round plus sits on its own photo by design (cd405bdb); it must be
-          // the thing a tap there reaches, which is checked below.
-          if (a.closest(".pc") === b.closest(".pc") && [a, b].some(e => e.matches(".pc-photo")) && [a, b].some(e => e.matches(".pc .buy .ibtn"))) continue;
+          // A card's quantity pill may sit on its own photo by design (cd405bdb, owner 23 Dec); it
+          // must be the thing a tap there reaches, which is checked below.
+          if (a.closest(".pc") === b.closest(".pc") && [a, b].some(e => e.matches(".pc-photo")) && [a, b].some(e => e.matches(".pc .qs button"))) continue;
           // Page content scrolling under a fixed or sticky bar is normal: the bar is on top.
           if (!!a.closest(CHROME) !== !!b.closest(CHROME)) continue;
           const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
           if (x > 2 && y > 2) overlaps.push(`${a.className || a.tagName} × ${b.className || b.tagName} (${Math.round(x)}x${Math.round(y)})`);
         }
         // Text running under a control: prices and stock notes vs the button in the same row.
+        // A quantity pill in a row counts at its open width (its slot), and must leave the text 12px
+        // clear: "in the price row if both fit clearly" (owner, 23 Dec).
         for (const row of scope.querySelectorAll(".buy, .srow, .lrow, .line .ctl, .abar, .pbar, .mini .row, .ordno")) {
           if (!visible(row)) continue;
-          const btn = row.querySelector("button, a.btn"); if (!btn) continue;
-          const b = btn.getBoundingClientRect();
+          const slot = [...row.querySelectorAll(":scope > .qslot")].find(s => getComputedStyle(s).display !== "contents");
+          const btn = slot || row.querySelector("button, a.btn"); if (!btn) continue;
+          // The pill's real open extent (.qs-in), in case it ever outgrows its slot.
+          const sr = btn.getBoundingClientRect(), or = slot?.querySelector(".qs-in")?.getBoundingClientRect() || sr;
+          const b = { left: Math.min(sr.left, or.left), right: Math.max(sr.right, or.right), top: Math.min(sr.top, or.top), bottom: Math.max(sr.bottom, or.bottom) }, gap = slot ? 12 : 0;
           for (const tx of row.querySelectorAll(".price, .note, .tx b, .tx span")) {
-            if (btn.contains(tx) || !visible(tx)) continue;
-            const r = tx.getBoundingClientRect();
-            const x = Math.min(r.right, b.right) - Math.max(r.left, b.left), y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
-            if (x > 1 && y > 1) overlaps.push(`text "${tx.textContent.trim().slice(0, 16)}" under ${btn.className || btn.tagName} (${Math.round(x)}x${Math.round(y)})`);
+            if (btn.contains(tx) || !visible(tx) || tx.closest(".qs")) continue;
+            // The text itself (a price fills its column's width); an ellipsis box is its own edge.
+            let r = tx.getBoundingClientRect();
+            if (getComputedStyle(tx).textOverflow !== "ellipsis") { const rg = document.createRange(); rg.selectNodeContents(tx); r = rg.getBoundingClientRect(); }
+            const x = Math.min(r.right + gap, b.right) - Math.max(r.left, b.left), y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+            if (x > 1 && y > 1) overlaps.push(slot ? `text "${tx.textContent.trim().slice(0, 16)}" ${Math.round(b.left - r.right)}px from the open quantity pill (12px needed)` : `text "${tx.textContent.trim().slice(0, 16)}" under ${btn.className || btn.tagName} (${Math.round(x)}x${Math.round(y)})`);
           }
         }
         // Centring (from tools/check-centres.mjs, every screen): in every button that shows only a
@@ -137,7 +147,7 @@ for (const size of sizes) {
           // Every rendered button on the page counts, above or below the fold (centring does not
           // depend on scrolling); only those cut off sideways in a swipe row are skipped.
           const r0 = el.getBoundingClientRect(), cs0 = getComputedStyle(el);
-          if (!r0.width || !r0.height || cs0.visibility === "hidden" || el.closest("[aria-hidden=true], .tart, .mclip")) continue;
+          if (!r0.width || !r0.height || cs0.visibility === "hidden" || el.closest("[aria-hidden=true], [inert], .tart, .mclip")) continue;
           if (r0.left < 0 || r0.right > vw) continue;
           const sc = el.parentElement?.closest(".rail, .cats, .gal-track, .sizes, .catnav"); if (sc) { const s = sc.getBoundingClientRect(); if (r0.left < s.left || r0.right > s.right) continue; }
           const parts = [];
@@ -193,24 +203,38 @@ for (const size of sizes) {
           const tr = tile.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(tile.querySelector(".lbl"));
           if ([...rg.getClientRects()].some(l => l.right > tr.right - 8 || l.left < tr.left + 8 || l.bottom > tr.bottom - 8)) clipped.push(`tile "${tile.textContent.trim()}" name not inside its padding`);
         }
-        // Product cards: names, sizes, prices, notes and Add stay whole inside their card.
+        // Product cards: names, sizes, prices, notes and the quantity pill (closed, and at its open
+        // width: .qs-in) stay whole inside their card.
         for (const pc of scope.querySelectorAll(".pc")) {
           if (!visible(pc)) continue; const cr = pc.getBoundingClientRect();
-          for (const el of pc.querySelectorAll(".pc-name b, .pc-name span, .pc-name .psz, .price, .note, .chip > span, .buy .ibtn")) {
+          for (const el of pc.querySelectorAll(".pc-name b, .pc-name span, .pc-name .psz, .price, .note, .chip > span, .qs, .qs-in")) {
             if (getComputedStyle(el).display === "none") continue; const r = el.getBoundingClientRect(); if (!r.width) continue;
             if (el.closest(".sizes") && el.closest(".sizes").scrollWidth > el.closest(".sizes").clientWidth) continue; // size chips may swipe
-            // Text is clipped when it is wider than its box; a button's invisible larger tap area
-            // (::after) widens its scrollWidth without clipping anything, so buttons use their box only.
-            const textCut = !el.matches(".ibtn") && el.scrollWidth > el.clientWidth + 1;
+            // Text is clipped when it is wider than its box (the pill clips its own contents on purpose).
+            const textCut = !el.matches(".qs, .qs-in") && el.scrollWidth > el.clientWidth + 1;
             if (r.left < cr.left - .5 || r.right > cr.right + .5 || textCut) clipped.push(`card ${pc.dataset.card}: ${el.className || el.tagName} "${el.textContent.trim().slice(0, 20)}" not whole`);
           }
-          // A plus placed on the photo must be what a tap on it reaches.
-          const plus = pc.querySelector(".buy .ibtn"), pr = plus?.getBoundingClientRect(), photo = pc.querySelector(".pc-photo")?.getBoundingClientRect();
-          const onPhoto = plus && photo && pr.width && pr.top < photo.bottom && pr.bottom > photo.top && pr.left < photo.right && pr.right > photo.left;
-          if (onPhoto && pr.top >= 0 && pr.bottom <= vh) {
+          const q = pc.querySelector(".qs"), photoEl = pc.querySelector(".pc-photo"), photo = photoEl?.getBoundingClientRect();
+          if (!q || !photo) continue;
+          // On the photo (phones at 2 or 3 per row, shelves, narrow cards): open, the pill stays on
+          // the photo and never covers the name, size or price.
+          if (getComputedStyle(q).position === "absolute") {
+            const o = q.querySelector(".qs-in").getBoundingClientRect();
+            if (o.left < photo.left - .5 || o.right > photo.right + .5 || o.top < photo.top - .5 || o.bottom > photo.bottom + .5) clipped.push(`card ${pc.dataset.card}: the open quantity pill leaves the photo`);
+            for (const el of pc.querySelectorAll(".pc-name b, .pc-name span, .pc-name .psz, .sizes, .price, .note")) {
+              if (getComputedStyle(el).display === "none") continue; const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+              if (Math.min(r.right, o.right) - Math.max(r.left, o.left) > 0 && Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) > 0) overlaps.push(`card ${pc.dataset.card}: the open quantity pill covers ${el.className || el.tagName}`);
+            }
+          }
+          // A pill placed on the photo must be what a tap on it reaches.
+          const plus = q.querySelector(q.dataset.open === "true" ? ".qs-inc" : ".qs-add"), pr = plus.getBoundingClientRect();
+          const onPhoto = pr.width && pr.top < photo.bottom && pr.bottom > photo.top && pr.left < photo.right && pr.right > photo.left;
+          // Only where it is on screen: a shelf card swiped out of view cannot be tapped.
+          const sc = pc.closest(".rail")?.getBoundingClientRect() || { left: 0, right: vw };
+          if (onPhoto && pr.top >= 0 && pr.bottom <= vh && pr.left >= Math.max(0, sc.left) && pr.right <= Math.min(vw, sc.right)) {
             const hit = document.elementFromPoint(pr.left + pr.width / 2, pr.top + pr.height / 2);
             // The fixed bars may pass over a card while scrolling; that is not the photo covering it.
-            if (!hit || (!plus.contains(hit) && !hit.closest(CHROME))) clipped.push(`card ${pc.dataset.card}: the plus on the photo is covered`);
+            if (!hit || (!q.contains(hit) && !hit.closest(CHROME))) clipped.push(`card ${pc.dataset.card}: the quantity pill on the photo is covered`);
           }
         }
         // Hero: the copy keeps 8px clear of every bottle, price tag, the arch and the ribbed panel.
