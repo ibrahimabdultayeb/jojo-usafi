@@ -9,7 +9,7 @@ import { cartQuantityLimit } from "@/lib/cart-lines";
 import type { ProductFamily } from "@/lib/catalogue/families";
 import { BADGE_LABELS } from "@/lib/catalogue/labels";
 import type { Product } from "@/lib/catalogue/types";
-import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { fill, localePath, type Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { CardStepper } from "./AddToCartControl";
 import { cardImageSizes, cardName, cardNote, packFrame, selectedSize, type CardDensity } from "./family-card";
@@ -59,9 +59,7 @@ function PackPhoto({ product, density, priority, missing }: {
 export function FamilyCard({
   family, brandName, locale, density, bestSellerTag = false, initialSku, priority = false, onSkuChange,
 }: FamilyCardProps) {
-  const context = useLocale();
-  const language = locale ?? context.locale;
-  const t = getDictionary(language);
+  const { locale: language, t } = useLocale(locale);
   const [sku, setSku] = useState(initialSku);
   const product = selectedSize(family, sku);
   const { main, type } = cardName(brandName, product);

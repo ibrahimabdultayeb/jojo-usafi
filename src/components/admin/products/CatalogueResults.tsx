@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useContext, type ReactNode } from "react";
 import { CataloguePhoto } from "./CataloguePhoto";
 import { fill } from "@/lib/i18n";
-import { useLocale } from "@/lib/i18n/client";
+import { useAdminLocaleValue as useLocale } from "@/components/admin/AdminLocale";
 import { formatTsh } from "@/lib/admin/format";
 import { can } from "@/lib/admin/permissions";
 import type { CataloguePage, CatalogueRow } from "@/lib/admin/catalogue-page";

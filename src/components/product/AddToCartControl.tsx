@@ -69,7 +69,7 @@ export function AddToCartControl({ product }: { product: Product }) {
 export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   product: Product;
   name: string;
-  t: Dictionary;
+  t: Pick<Dictionary, "product" | "mobileNav">;
   className?: string;
   noteId?: string;
   onAdd?: () => void;

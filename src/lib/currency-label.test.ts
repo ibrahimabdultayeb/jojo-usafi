@@ -180,7 +180,8 @@ const productCard = loadSource("src/components/product/ProductCard.tsx", {
   "@/lib/catalogue/format": { productName },
   "@/lib/catalogue/CatalogueContext": { useBrand: () => ({ name: "Multix" }) },
   "@/lib/format": { formatAmount },
-  "@/lib/i18n": { fill, getDictionary, localePath },
+  "@/lib/i18n": { fill, localePath },
+  "@/lib/i18n/client": { useLocale: (lang: Locale) => ({ t: getDictionary(lang) }) },
   "@/lib/i18n/content": { resolveLocalised },
   "@/lib/site": { site },
 });

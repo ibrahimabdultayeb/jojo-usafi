@@ -12,7 +12,7 @@ import { createPortal, useFormStatus } from "react-dom";
 import { Spinner } from "@/components/ui/Spinner";
 import { AdminIcon, type AdminIconName } from "@/components/admin/kit/AdminIcon";
 import { AdminState, AdminNotice } from "./AdminState";
-import { useLocale } from "@/lib/i18n/client";
+import { useAdminLocaleValue as useLocale } from "@/components/admin/AdminLocale";
 
 /**
  * The admin's small design system.

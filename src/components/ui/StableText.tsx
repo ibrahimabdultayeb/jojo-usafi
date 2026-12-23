@@ -1,4 +1,4 @@
-import { localeVariants, type Dictionary } from "@/lib/i18n";
+import { localeVariants, sharedCopy } from "@/lib/i18n";
 
 /**
  * A label that occupies the same width in every language.
@@ -36,7 +36,7 @@ interface StableTextProps {
   /** The label in the language currently on screen. */
   children: string;
   /** Where to find that same label in every dictionary. */
-  pick: (t: Dictionary) => string;
+  pick: (t: ReturnType<typeof sharedCopy>) => string;
   className?: string;
 }
 

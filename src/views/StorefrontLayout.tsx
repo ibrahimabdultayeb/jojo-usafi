@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type ComponentType, type ReactNode } from "react";
 import "@/app/globals.css";
 import "@/app/shop-tokens.css";
 import "./showroom.css";
@@ -22,7 +22,6 @@ import { CatalogueProvider } from "@/lib/catalogue/CatalogueContext";
 import { ContactProvider } from "@/lib/ContactContext";
 import { getContact } from "@/lib/contact";
 import { getCatalogue } from "@/lib/catalogue/queries";
-import { LocaleProvider } from "@/lib/i18n/client";
 import { getDictionary, localeAlternates, localeTag, type Locale } from "@/lib/i18n";
 import { isStaging } from "@/lib/environment";
 import { getSiteContent } from "@/lib/site-content";
@@ -66,9 +65,11 @@ export function storefrontMetadata(locale: Locale): Metadata {
  */
 export async function StorefrontLayout({
   locale,
+  LocaleRoot,
   children,
 }: {
   locale: Locale;
+  LocaleRoot: ComponentType<{ children: ReactNode }>;
   children: ReactNode;
 }) {
   // One fetch of the published catalogue for the whole page, handed to the
@@ -87,7 +88,7 @@ export async function StorefrontLayout({
   return (
     <html lang={localeTag[locale]}>
       <body className="jojo-storefront min-h-screen antialiased selection:bg-brand-100">
-        <LocaleProvider locale={locale}>
+        <LocaleRoot>
         <ShowroomMotion>
           <CatalogueProvider catalogue={catalogue}>
           <ContactProvider contact={contact}>
@@ -116,7 +117,7 @@ export async function StorefrontLayout({
           </ContactProvider>
           </CatalogueProvider>
         </ShowroomMotion>
-        </LocaleProvider>
+        </LocaleRoot>
       </body>
     </html>
   );

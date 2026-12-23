@@ -12,7 +12,7 @@ import { switchLocale } from "@/components/layout/LanguageSwitcher";
 import { useLocale } from "@/lib/i18n/client";
 import {
   LOCALE_STORAGE_KEY,
-  getDictionary,
+  sharedCopy,
   isLocale,
   localeName,
   locales,
@@ -150,7 +150,7 @@ export function LanguageChooser({ open, onClose, fromMenu = false }: {
   if (!open) return null;
 
   const other = locale === "en" ? "sw" : "en";
-  const secondary = getDictionary(other).language;
+  const secondary = sharedCopy(other).language;
   return createPortal(
     <div className={styles.layer}>
       <div

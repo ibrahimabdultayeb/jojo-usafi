@@ -14,7 +14,7 @@ import { Appear } from "./motion/Appear";
 import { CountTo } from "./motion/CountTo";
 import { fill } from "@/lib/i18n";
 
-import { useLocale } from "@/lib/i18n/client";
+import { useAdminLocaleValue as useLocale } from "@/components/admin/AdminLocale";
 import { CatalogueResults, useCatalogueList } from "./products/CatalogueResults";
 import paging from "./products/CatalogueResults.module.css";
 
