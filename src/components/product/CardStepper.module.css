@@ -11,6 +11,7 @@
 .pill {
   position: relative;
   height: 100%;
+  overflow: clip;
   color: var(--shop-blue);
   --spring: 300ms cubic-bezier(.34, 1.45, .64, 1);
 }
@@ -60,7 +61,7 @@
 
 /* Animate the artwork only. The opening tap point remains part of Add,
    including between frames and while reversing. The left 44px becomes Remove. */
-.pill .plus { right: 0; width: calc(100% - 44px); overflow: clip; }
+.pill .plus { right: 0; width: calc(100% - 44px); }
 .pill[data-open=false] .plus { width: 100%; }
 .pill[data-open=false] .plusIcon { left: 44px; }
 .plusIcon {

@@ -28,7 +28,7 @@
 
 .tag {
   align-self: flex-start;
-  max-width: 42%;
+  max-width: max(46px, 42%);
   margin: 7px 0 0 6px;
   padding: 3px 5px;
   background: var(--shop-tint);
@@ -175,7 +175,8 @@
 }
 
 .card[data-density=list] { flex-direction: row; }
-.card[data-density=list] .photo { width: min(31%, 136px); height: auto; }
+.card[data-density=list] .photo { flex-direction: column; width: min(31%, 136px); height: auto; }
+.card[data-density=list] .tag { max-width: calc(100% - 8px); }
 .card[data-density=list] .body { padding: 9px 10px 4px 2px; }
 .card[data-density=list] .details { --price-size: 15px; font-size: 11px; }
 
@@ -215,9 +216,12 @@
   .picker [role=combobox] { padding-left: 0; }
   .picker :global(.glide-select__label) { font-family: Arial, sans-serif; letter-spacing: -.045em; }
 }
-@container (width < 111px) {
+@container (width < 116px) {
+  .amount [data-size=regular] { transform-origin: right; transform: scaleX(.93); margin-left: -3px; }
+}
+@container (width < 109px) {
   .card[data-density=compact] .body { padding-inline: 3px; }
-  .amount [data-size=regular] { transform-origin: right; transform: scaleX(.84); margin-left: -8px; }
+  .amount [data-size=regular] { transform: scaleX(.84); margin-left: -8px; }
   .details .picker { flex-basis: 44px; }
   .details { --price-size: 11.5px; --amount-spacing: -.04em; --currency-spacing: -1.5px; }
   .details[data-wide] .amount [data-size=regular] { transform: scaleX(.8); margin-left: -11px; }

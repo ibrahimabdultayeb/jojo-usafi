@@ -72,7 +72,7 @@ function measure({ columns, stress }) {
         }
       }
       if (box(photo).bottom > box(pill).top + .5 && box(photo).right > box(pill).left + .5) fail("photo overlap");
-      if (box(tag).width && box(tag).right > box(q('[class*="frame"]')).left + .5) fail("tag overlap");
+      if (box(tag).width && box(tag).bottom > box(q('[class*="frame"]')).top + .5 && box(tag).right > box(q('[class*="frame"]')).left + .5) fail("tag overlap");
       if (box(tag).width && tag.scrollWidth > tag.clientWidth + 1) fail("tag text", tag.textContent);
       if (density !== "compact" && name.scrollHeight > name.clientHeight + 1) fail("name", name.innerText);
       if (box(amount).right > rect.right + .5) fail("price outside", box(amount).right - rect.right);
@@ -116,6 +116,8 @@ for (const engine of [chromium, webkit]) {
       await p.evaluate(() => document.fonts.ready);
       for (const width of widths) {
         await p.setViewportSize({ width, height: 910 });
+        await p.waitForFunction(w => innerWidth === w, width);
+        await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
         const columns = width < 600 ? { list:1, regular:2, compact:width < 360 ? 2 : 3 }
           : width < 1024 ? { list:2, regular:3, compact:4 } : { list:3, regular:4, compact:5 };
         const grids = [columns];
