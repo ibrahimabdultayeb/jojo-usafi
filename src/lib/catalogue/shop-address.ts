@@ -44,7 +44,7 @@ export type PagePosition = { page: number; perPage: PerPage };
 
 /** Supply the *clamped* position, even for stale links. Empty values clear filters. */
 export function shopHref(
-  path: string, params: URLSearchParams, current: PagePosition, defaultPer: PerPage, change: ShopQuery,
+  path: string, params: URLSearchParams, current: PagePosition, defaultPer: PerPage | undefined, change: ShopQuery,
 ) {
   const next = new URLSearchParams(params);
   const per = change.perPage ?? current.perPage;
