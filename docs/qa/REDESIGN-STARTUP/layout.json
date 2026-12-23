@@ -1,0 +1,794 @@
+[
+  {
+    "name": "shop",
+    "lines": 0,
+    "shifts": [
+      {
+        "ms": 3673,
+        "score": 0.0004856787787543402,
+        "sources": [
+          {
+            "node": "button.nav-search-trigger",
+            "parent": "div.showroom-wrap.showroom-header-row.flex",
+            "from": [
+              161.3125,
+              6,
+              182.6875,
+              44
+            ],
+            "to": [
+              168.65625,
+              6,
+              175.34375,
+              44
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              57,
+              19,
+              94.09375,
+              17
+            ],
+            "to": [
+              58,
+              19,
+              98.65625,
+              17
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "home",
+    "lines": 0,
+    "shifts": [
+      {
+        "ms": 3103,
+        "score": 0.0009392844306098091,
+        "sources": [
+          {
+            "node": "button.nav-search-trigger",
+            "parent": "div.showroom-wrap.showroom-header-row.flex",
+            "from": [
+              161.3125,
+              38,
+              182.6875,
+              44
+            ],
+            "to": [
+              168.65625,
+              38,
+              175.34375,
+              44
+            ]
+          },
+          {
+            "node": "a.loading-link",
+            "parent": "div.showroom-chips",
+            "from": [
+              151.46875,
+              321.25,
+              121.1875,
+              44
+            ],
+            "to": [
+              155.359375,
+              321.25,
+              123.84375,
+              44
+            ]
+          },
+          {
+            "node": "a.loading-link",
+            "parent": "div.showroom-chips",
+            "from": [
+              280.65625,
+              321.25,
+              79.34375,
+              44
+            ],
+            "to": [
+              287.203125,
+              321.25,
+              72.796875,
+              44
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              57,
+              51,
+              94.09375,
+              17
+            ],
+            "to": [
+              58,
+              51,
+              98.65625,
+              17
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "product",
+    "lines": 0,
+    "shifts": [
+      {
+        "ms": 3107,
+        "score": 0.002603479173448351,
+        "sources": [
+          {
+            "node": "button.nav-search-trigger",
+            "parent": "div.showroom-wrap.showroom-header-row.flex",
+            "from": [
+              161.3125,
+              6,
+              182.6875,
+              44
+            ],
+            "to": [
+              168.65625,
+              6,
+              175.34375,
+              44
+            ]
+          },
+          {
+            "node": "span.font-display.text-3xl.font-black",
+            "parent": "div.mt-2.flex.flex-wrap",
+            "from": [
+              220.25,
+              333,
+              113.75,
+              36
+            ],
+            "to": [
+              194.296875,
+              333,
+              139.75,
+              36
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              57,
+              19,
+              94.09375,
+              17
+            ],
+            "to": [
+              58,
+              19,
+              98.65625,
+              17
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cart",
+    "lines": 0,
+    "shifts": [
+      {
+        "ms": 2394,
+        "score": 0.0004856787787543402,
+        "sources": [
+          {
+            "node": "button.nav-search-trigger",
+            "parent": "div.showroom-wrap.showroom-header-row.flex",
+            "from": [
+              161.3125,
+              6,
+              182.6875,
+              44
+            ],
+            "to": [
+              168.65625,
+              6,
+              175.34375,
+              44
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              57,
+              19,
+              94.09375,
+              17
+            ],
+            "to": [
+              58,
+              19,
+              98.65625,
+              17
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "checkout",
+    "lines": 0,
+    "shifts": [
+      {
+        "ms": 2472,
+        "score": 0.0008869817521837023,
+        "sources": [
+          {
+            "node": "undefined.",
+            "parent": "span.text-xs.max-lg:text-sm.font-bold",
+            "from": [
+              15,
+              287.796875,
+              329,
+              19
+            ],
+            "to": [
+              16,
+              285.796875,
+              328,
+              19
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.text-xs.max-lg:text-sm.font-semibold",
+            "from": [
+              16,
+              427.796875,
+              328,
+              19
+            ],
+            "to": [
+              16,
+              425.796875,
+              328,
+              19
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "h1.",
+            "from": [
+              147.109375,
+              18.90625,
+              67,
+              22
+            ],
+            "to": [
+              142.625,
+              15.90625,
+              75,
+              22
+            ]
+          },
+          {
+            "node": "h1.",
+            "parent": "header.checkout-header.lg:hidden",
+            "from": [
+              147.109375,
+              17.90625,
+              67,
+              19.1875
+            ],
+            "to": [
+              142.625,
+              15.90625,
+              75,
+              22
+            ]
+          }
+        ]
+      },
+      {
+        "ms": 2959,
+        "score": 0.09375,
+        "sources": [
+          {
+            "node": "main.relative.z-0.flex",
+            "parent": "body.jojo-storefront.min-h-screen.antialiased",
+            "from": [
+              0,
+              0,
+              360,
+              640
+            ],
+            "to": [
+              0,
+              56,
+              360,
+              584
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shop",
+    "lines": 20,
+    "shifts": [
+      {
+        "ms": 4524,
+        "score": 0.0004856787787543402,
+        "sources": [
+          {
+            "node": "button.nav-search-trigger",
+            "parent": "div.showroom-wrap.showroom-header-row.flex",
+            "from": [
+              161.3125,
+              6,
+              182.6875,
+              44
+            ],
+            "to": [
+              168.65625,
+              6,
+              175.34375,
+              44
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              57,
+              19,
+              94.09375,
+              17
+            ],
+            "to": [
+              58,
+              19,
+              98.65625,
+              17
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "home",
+    "lines": 20,
+    "shifts": [
+      {
+        "ms": 2616,
+        "score": 0.00040438461303710934,
+        "sources": [
+          {
+            "node": "a.loading-link",
+            "parent": "div.showroom-chips",
+            "from": [
+              151.46875,
+              321.25,
+              121.1875,
+              44
+            ],
+            "to": [
+              155.359375,
+              321.25,
+              123.84375,
+              44
+            ]
+          },
+          {
+            "node": "a.loading-link",
+            "parent": "div.showroom-chips",
+            "from": [
+              280.65625,
+              321.25,
+              79.34375,
+              44
+            ],
+            "to": [
+              287.203125,
+              321.25,
+              72.796875,
+              44
+            ]
+          }
+        ]
+      },
+      {
+        "ms": 2798,
+        "score": 0.002980356004503038,
+        "sources": [
+          {
+            "node": "undefined.",
+            "parent": "h1.",
+            "from": [
+              18,
+              113.4375,
+              324,
+              35
+            ],
+            "to": [
+              18,
+              118.4375,
+              324,
+              35
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              18,
+              145.84375,
+              324,
+              35
+            ],
+            "to": [
+              18,
+              150.84375,
+              324,
+              35
+            ]
+          },
+          {
+            "node": "button.nav-search-trigger",
+            "parent": "div.showroom-wrap.showroom-header-row.flex",
+            "from": [
+              161.3125,
+              38,
+              182.6875,
+              44
+            ],
+            "to": [
+              168.65625,
+              38,
+              175.34375,
+              44
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              57,
+              51,
+              94.09375,
+              17
+            ],
+            "to": [
+              58,
+              51,
+              98.65625,
+              17
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "product",
+    "lines": 20,
+    "shifts": [
+      {
+        "ms": 2652,
+        "score": 0.002603479173448351,
+        "sources": [
+          {
+            "node": "button.nav-search-trigger",
+            "parent": "div.showroom-wrap.showroom-header-row.flex",
+            "from": [
+              161.3125,
+              6,
+              182.6875,
+              44
+            ],
+            "to": [
+              168.65625,
+              6,
+              175.34375,
+              44
+            ]
+          },
+          {
+            "node": "span.font-display.text-3xl.font-black",
+            "parent": "div.mt-2.flex.flex-wrap",
+            "from": [
+              220.25,
+              333,
+              113.75,
+              36
+            ],
+            "to": [
+              194.296875,
+              333,
+              139.75,
+              36
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              57,
+              19,
+              94.09375,
+              17
+            ],
+            "to": [
+              58,
+              19,
+              98.65625,
+              17
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cart",
+    "lines": 20,
+    "shifts": [
+      {
+        "ms": 2276,
+        "score": 0.0004856787787543402,
+        "sources": [
+          {
+            "node": "button.nav-search-trigger",
+            "parent": "div.showroom-wrap.showroom-header-row.flex",
+            "from": [
+              161.3125,
+              6,
+              182.6875,
+              44
+            ],
+            "to": [
+              168.65625,
+              6,
+              175.34375,
+              44
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.",
+            "from": [
+              57,
+              19,
+              94.09375,
+              17
+            ],
+            "to": [
+              58,
+              19,
+              98.65625,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "ms": 3524,
+        "score": 0.0071181640625,
+        "sources": [
+          {
+            "node": "a.loading-link.cart-photo.h-16",
+            "parent": "li.cart-line.flex.max-sm:grid",
+            "from": [
+              0,
+              12,
+              64,
+              72
+            ],
+            "to": [
+              16,
+              125.890625,
+              64,
+              72
+            ]
+          }
+        ]
+      },
+      {
+        "ms": 3556,
+        "score": 0.0147919921875,
+        "sources": [
+          {
+            "node": "a.loading-link.cart-photo.h-16",
+            "parent": "li.cart-line.flex.max-sm:grid",
+            "from": [
+              0,
+              12,
+              64,
+              72
+            ],
+            "to": [
+              16,
+              248.671875,
+              64,
+              72
+            ]
+          }
+        ]
+      },
+      {
+        "ms": 3584,
+        "score": 0.026007812499999998,
+        "sources": [
+          {
+            "node": "a.loading-link.cart-photo.h-16",
+            "parent": "li.cart-line.flex.max-sm:grid",
+            "from": [
+              0,
+              12,
+              64,
+              72
+            ],
+            "to": [
+              16,
+              428.125,
+              64,
+              72
+            ]
+          }
+        ]
+      },
+      {
+        "ms": 3611,
+        "score": 0.026883734809027775,
+        "sources": [
+          {
+            "node": "a.loading-link.cart-photo.h-16",
+            "parent": "li.cart-line.flex.max-sm:grid",
+            "from": [
+              0,
+              12,
+              64,
+              72
+            ],
+            "to": [
+              16,
+              607.578125,
+              64,
+              32.421875
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "checkout",
+    "lines": 20,
+    "shifts": [
+      {
+        "ms": 2401,
+        "score": 0.0008869817521837023,
+        "sources": [
+          {
+            "node": "undefined.",
+            "parent": "span.text-xs.max-lg:text-sm.font-bold",
+            "from": [
+              15,
+              287.796875,
+              329,
+              19
+            ],
+            "to": [
+              16,
+              285.796875,
+              328,
+              19
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "span.text-xs.max-lg:text-sm.font-semibold",
+            "from": [
+              16,
+              427.796875,
+              328,
+              19
+            ],
+            "to": [
+              16,
+              425.796875,
+              328,
+              19
+            ]
+          },
+          {
+            "node": "undefined.",
+            "parent": "h1.",
+            "from": [
+              147.109375,
+              18.90625,
+              67,
+              22
+            ],
+            "to": [
+              142.625,
+              15.90625,
+              75,
+              22
+            ]
+          },
+          {
+            "node": "h1.",
+            "parent": "header.checkout-header.lg:hidden",
+            "from": [
+              147.109375,
+              17.90625,
+              67,
+              19.1875
+            ],
+            "to": [
+              142.625,
+              15.90625,
+              75,
+              22
+            ]
+          }
+        ]
+      },
+      {
+        "ms": 2895,
+        "score": 0.09375,
+        "sources": [
+          {
+            "node": "main.relative.z-0.flex",
+            "parent": "body.jojo-storefront.min-h-screen.antialiased",
+            "from": [
+              0,
+              0,
+              360,
+              640
+            ],
+            "to": [
+              0,
+              56,
+              360,
+              584
+            ]
+          }
+        ]
+      },
+      {
+        "ms": 3672,
+        "score": 0.09375,
+        "sources": [
+          {
+            "node": "main.relative.z-0.flex",
+            "parent": "body.jojo-storefront.min-h-screen.antialiased",
+            "from": [
+              0,
+              56,
+              360,
+              584
+            ],
+            "to": [
+              0,
+              0,
+              360,
+              640
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

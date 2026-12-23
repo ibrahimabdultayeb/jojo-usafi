@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { Product } from "@/lib/catalogue/types";
@@ -21,7 +22,7 @@ import type { Locale } from "@/lib/i18n";
  * fifth card once there is real room for it.
  *
  * VARIANTS — what happens to a fixed-length shelf when the column count changes.
- * `grid` shows everything and is right for Shop All, where a part-full last row
+ * `grid` shows everything and is used for related products, where a part-full last row
  * is just where the catalogue ends. A homepage rail is different: it is handed
  * enough products to fill the widest row, and at narrower widths the tail is
  * trimmed by CSS to whatever completes the row, because one orphan card sitting
@@ -43,14 +44,12 @@ interface ProductGridProps {
   locale: Locale;
   /** How many cards to load eagerly — the ones likely above the fold. */
   priorityCount?: number;
-  shop?: boolean;
   variant?: keyof typeof VARIANTS;
 }
 
 export function ProductGrid({
   products,
   locale,
-  shop = false,
   priorityCount = 0,
   variant = "grid",
 }: ProductGridProps) {
@@ -58,16 +57,15 @@ export function ProductGrid({
     <AnimatedList
       data-qa="product-grid"
       data-qa-variant={variant}
-      className={`grid max-lg:auto-rows-fr grid-cols-2 gap-3 sm:gap-4 ${shop ? "" : "md:grid-cols-3"} lg:grid-cols-4 lg:gap-6 xl:grid-cols-5 ${VARIANTS[variant]}`}
+      className={`grid max-lg:auto-rows-fr grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6 xl:grid-cols-5 ${VARIANTS[variant]}`}
     >
-      {products.map((product, i) => (
-        <ProductCard
-          key={product.sku}
-          product={product}
-          locale={locale}
-          priority={i < priorityCount}
-        />
-      ))}
+      {products.map((product, index) => {
+        const priority = index < priorityCount;
+        const card = <ProductCard key={product.sku} product={product} locale={locale} priority={priority} />;
+        // The first shelf hydrates with its parent. Remaining server-rendered
+        // cards have independent hydration boundaries and retain their links.
+        return priority ? card : <Suspense key={product.sku} fallback={null}>{card}</Suspense>;
+      })}
     </AnimatedList>
   );
 }

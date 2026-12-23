@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { localeTag, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n";
 import { LocaleProvider, useLocale } from "@/lib/i18n/client";
 import { readAdminLocale } from "@/lib/admin/locale-cookie";
 
@@ -22,7 +23,7 @@ export function AdminLocaleProvider({ locale, children }: { locale: Locale; chil
   if (asked && asked !== remembered) setRemembered(asked);
   const active = asked ?? remembered;
   useEffect(() => { document.documentElement.lang = localeTag[active]; }, [active]);
-  return <LocaleProvider locale={active}>{children}</LocaleProvider>;
+  return <LocaleProvider locale={active} words={getDictionary(active)}>{children}</LocaleProvider>;
 }
 
 /** The admin's language. */
@@ -32,5 +33,11 @@ export function useAdminLocale(): Locale {
 
 /** The dictionary in the admin's language. */
 export function useAdminCopy() {
-  return useLocale().t;
+  return getDictionary(useAdminLocale());
+}
+
+/** Staff-only consumers can also read the workspace sections of the dictionary. */
+export function useAdminLocaleValue() {
+  const value = useLocale();
+  return { ...value, t: getDictionary(value.locale) };
 }

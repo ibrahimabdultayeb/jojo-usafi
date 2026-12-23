@@ -14,5 +14,8 @@ export async function shopRequest(params: ShopParams) {
   // A shared five-column link can open on a smaller screen and vice versa.
   query.page = pageKeepingFirst(query, preferences.perPage);
   query.perPage = preferences.perPage;
-  return { preferences, query };
+  // Size choices are presentation preferences only. Resolve the SKUs
+  // against the current published shelf before using any price or stock.
+  const picked = jar.get("jojo_shop_sizes")?.value.split("|").slice(-64) ?? [];
+  return { preferences, query, picked };
 }

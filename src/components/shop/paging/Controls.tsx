@@ -81,15 +81,10 @@ function Track({ active, children, compact }: { active: number; children: ReactN
 }
 
 function Columns({ n }: { n: number }) {
-  // Identical outside bounds and stroke for the list and all four grid icons.
-  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-    <rect x="2" y="3" width="20" height="18" rx="2.5" />
-    <path d="M2 12h20" />
-    {Array.from({ length: n - 1 }, (_, i) => {
-      const x = 2 + (i + 1) * 20 / n;
-      return <line key={i} x1={x} x2={x} y1="3" y2="21" />;
-    })}
+  const width = (20 - 2 * (n - 1)) / n;
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    {Array.from({ length: n * 2 }, (_, i) =>
+      <rect key={i} x={2 + (i % n) * (width + 2)} y={i < n ? 3 : 13} width={width} height="8" rx="1.5" />)}
   </svg>;
 }
 

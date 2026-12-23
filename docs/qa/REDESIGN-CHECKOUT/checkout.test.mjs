@@ -3,12 +3,12 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import test from "node:test";
 
-const site = "http://127.0.0.1:3406";
+const site = process.env.CHECKOUT_QA_PORT === "3405" ? "http://127.0.0.1:3405" : "http://127.0.0.1:3406";
 const db = "http://127.0.0.1:54321";
 const bar = "[data-checkout-bar]";
 const action = bar + " button";
 
-async function start(t, lang, width) {
+async function start(t, lang, width, hold) {
   assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, db);
   const response = await fetch(site, { redirect: "error" });
   assert.ok(response.headers.get("content-security-policy")?.includes(db));
@@ -39,8 +39,16 @@ async function start(t, lang, width) {
       sessionStorage.setItem("unexpectedSubmit", "yes");
     }, true);
   }, lang);
+  if (hold) {
+    await page.route(site + "/api/shelf?mode=packs&*", async route => {
+      assert.deepEqual(new URL(route.request().url()).searchParams.getAll("sku"), ["EP01-A02"]);
+      await hold;
+      await route.fallback();
+    });
+  }
   await page.goto((lang === "sw" ? "/sw" : "") + "/cart");
-  await page.locator(bar + " a").waitFor();
+  if (hold) await page.locator("main .section-loader").waitFor();
+  else await page.locator(bar + " a").waitFor();
   return page;
 }
 
@@ -91,8 +99,7 @@ for (const lang of ["en", "sw"]) {
   });
 }
 
-test("Cart panels release scroll. Switching language keeps every checkout step and Back history", async t => {
-  const page = await start(t, "en", 390);
+async function cartPanels(page) {
   for (const panel of ["menu", "cart"]) {
     await page.locator("[data-qa-anchor=" + panel + "]:visible").first().tap();
     await page.waitForFunction(id => history.state?.jojoPanel?.panel === id &&
@@ -101,6 +108,29 @@ test("Cart panels release scroll. Switching language keeps every checkout step a
     await page.waitForFunction(() => !history.state?.jojoPanel && document.documentElement.style.overflow !== "hidden");
     assert.equal(page.url(), site + "/cart");
   }
+}
+
+test("Loaded cart panels release scroll on a tablet", async t => {
+  await cartPanels(await start(t, "en", 768));
+});
+
+test("Cart panels release scroll. Switching language keeps every checkout step and Back history", async t => {
+  // The phone dock owns the bottom while saved prices load. The checkout
+  // action takes its place as soon as the lines have been resolved.
+  let release;
+  const hold = new Promise(resolve => { release = resolve; });
+  const page = await start(t, "en", 390, hold);
+  const dock = page.locator('[data-qa="mobile-dock"]');
+  try {
+    await dock.locator(".cart-count-feedback").waitFor();
+    assert.equal(await dock.locator(".cart-count-feedback").innerText(), "1");
+    await cartPanels(page);
+    assert.equal(await page.locator(bar).count(), 0);
+    assert.equal(await page.locator("main .section-loader").count(), 1);
+  } finally { release(); }
+  await page.locator(bar + " a").waitFor();
+  await dock.waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".cart-name").count(), 1);
   await details(page);
   const fields = ["#fullName", "#address", "#step-3 input:checked"];
   for (const [index, lang] of ["sw", "en", "sw"].entries()) {

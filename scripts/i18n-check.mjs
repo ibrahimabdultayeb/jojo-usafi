@@ -29,17 +29,24 @@ const DIR = path.join(ROOT, "src", "lib", "i18n", "dictionaries");
  * The dictionaries are plain object literals, so they can be read without a
  * TypeScript build step: strip the imports, types and `export`, then evaluate.
  */
-async function loadDictionary(file, name) {
-  const source = fs.readFileSync(path.join(DIR, file), "utf8");
-  const body = source
-    .replace(/^import[\s\S]*?;$/gm, "")
-    .replace(/export const \w+(?:\s*:\s*Dictionary)?\s*=/, "return")
-    .replace(/^export type[\s\S]*?;$/gm, "");
-  try {
-    return new Function(body)();
-  } catch (error) {
-    throw new Error(`could not read the ${name} dictionary: ${error.message}`);
+function loadDictionary(file, name) {
+  // The canonical dictionaries compose their storefront and shared labels.
+  // Load only local translation modules, with TypeScript erased in memory.
+  function loadLocal(filename) {
+    const source = fs.readFileSync(path.join(DIR, filename), "utf8");
+    const { outputText } = ts.transpileModule(source, {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+    });
+    const exports = {};
+    new Function("exports", "require", outputText)(exports, id => {
+      if (!/^\.\/[a-z-]+$/.test(id)) throw new Error("Unexpected dictionary import " + id);
+      return loadLocal(id.slice(2) + ".ts");
+    });
+    return exports;
   }
+  const dictionary = loadLocal(file)[path.basename(file, ".ts")];
+  if (!dictionary) throw new Error("Missing " + name + " dictionary");
+  return dictionary;
 }
 
 /**

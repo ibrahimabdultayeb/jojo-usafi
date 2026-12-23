@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Link from "@/components/ui/LoadingLink";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { useAdminLocale } from "../AdminLocale";
 import { AdminLoadingState } from "../AdminState";
 import { DemoChip } from "../DemoChip";
@@ -87,10 +87,10 @@ export function OrderIssues({ now }: { now:number }) {
       </Card> : board ? <Board columns={controls.columns.map(c => ({...c,...result.columns[c.id]}))}
         label={labels.board} getKey={issue => issue.id} pending={pending} more={more}>
         {render}
-      </Board> : <AnimatedList items={result.rows} getKey={row => row.id} setKey={result.page} exit reorder
+      </Board> : <AnimatedRows items={result.rows} getKey={row => row.id} setKey={result.page} exit reorder
         className="order-issue-list p-3 grid min-w-0 grid-cols-1 gap-3">
         {render}
-      </AnimatedList>}
+      </AnimatedRows>}
     </Pager>
   </div>;
 }

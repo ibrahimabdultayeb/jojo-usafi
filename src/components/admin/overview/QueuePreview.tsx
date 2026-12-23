@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, createContext, isValidElement, useContext, useId, useState, type ReactNode } from "react";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { Collapse } from "../motion/Collapse";
 import styles from "./operations.module.css";
 
@@ -14,10 +14,10 @@ export function QueueRows({ children, table, className }: {
   const open = useContext(Expanded);
   const rows = Children.toArray(children).filter(isValidElement<{ children: ReactNode; className?: string }>);
   function list(items: typeof rows) {
-    return <AnimatedList as={table ? "tbody" : "ul"} items={items} className={className}
+    return <AnimatedRows as={table ? "tbody" : "ul"} items={items} className={className}
       getKey={row => row.key!} rowClassName={row => row.props.className || ""} exit reorder>
       {row => row.props.children}
-    </AnimatedList>;
+    </AnimatedRows>;
   }
   // Keep a single table for intrinsic column sizing and header associations.
   if (table) return list(open ? rows : rows.slice(0, 5));

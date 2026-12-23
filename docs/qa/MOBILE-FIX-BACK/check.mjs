@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { chromium, webkit } from "playwright";
 
-const origin = "http://127.0.0.1:3405";
+const origin = "http://127.0.0.1:" + (process.env.JOJO_QA_PORT ?? "3405");
 const database = "http://127.0.0.1:54321";
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, database, "Local Supabase required");
 
@@ -62,7 +62,7 @@ async function back(page) {
 async function translationPosition(page, route) {
   return page.evaluate(route => {
     const rail = document.querySelector(".showroom-shelf-rail");
-    const tiles = document.querySelectorAll(".product-tile");
+    const tiles = document.querySelectorAll("[data-shop-grid]:not([inert] *) > [data-family]");
     const anchor = route === "home"
       ? Array.from(document.querySelectorAll(".showroom-shelf-card")).find(card => card.getBoundingClientRect().right > 0)
       : route === "shop"
@@ -91,7 +91,7 @@ async function openAtOffset(page, panel) {
 async function checkLanguages(page, route, locale) {
   await page.evaluate(route => {
     const rail = document.querySelector(".showroom-shelf-rail");
-    const tiles = document.querySelectorAll(".product-tile");
+    const tiles = document.querySelectorAll("[data-shop-grid]:not([inert] *) > [data-family]");
     const anchor = route === "home" ? rail : route === "shop"
       ? tiles[Math.floor(tiles.length / 2)]
       : document.querySelector(".pdp-price");
@@ -261,7 +261,7 @@ for (const engine of [chromium, webkit]) {
   const cases = [];
   for (const [width, height] of sizes) {
     for (const locale of ["en", "sw"]) {
-      for (const route of Object.keys(paths)) cases.push([route, locale, width, height]);
+      for (const route of Object.keys(paths)) if (!process.argv[3] || process.argv[3] === route) cases.push([route, locale, width, height]);
     }
   }
   async function worker() {

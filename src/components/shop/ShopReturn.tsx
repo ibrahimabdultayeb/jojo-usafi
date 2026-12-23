@@ -6,9 +6,12 @@ import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode 
 
 /** Use the server-rendered filters as the signal that results are ready.
  * On Back the URL can change a whole request before the new grid arrives. */
-export function useShopPosition(list: string, loading: boolean) {
+export function useShopPosition(filters: string, page: number, perPage: number, loading: boolean) {
+  // Next replaces the history state when a width correction refreshes
+  // this same URL. Reattach the entry after the new slice is painted.
+  const list = filters + "/" + page + "/" + perPage;
   const offsets = useRef(new Map<number, number>());
-  const previous = useRef(list);
+  const previous = useRef(filters);
   const destination = useRef<{ list: string; id: number } | undefined>(undefined);
   useLayoutEffect(() => {
     // Next may replace this state while fetching the destination. Preserve
@@ -25,7 +28,7 @@ export function useShopPosition(list: string, loading: boolean) {
     const entry = destination.current ?? history.state?.shopEntry;
     const id = entry?.list === list ? entry.id : performance.now();
     const saved = offsets.current.get(id);
-    const changed = previous.current !== list;
+    const changed = previous.current !== filters;
     const remember = () => {
       if (history.state?.shopEntry?.id === id) offsets.current.set(id, scrollY);
     };
@@ -35,7 +38,7 @@ export function useShopPosition(list: string, loading: boolean) {
     const interrupt = () => clearTimeout(timer);
     const frame = requestAnimationFrame(() => {
       destination.current = undefined;
-      previous.current = list;
+      previous.current = filters;
       history.replaceState({ ...history.state, shopEntry: { list, id } }, "");
       if (saved !== undefined) {
         const restore = () => window.scrollTo({ top: saved, behavior: "instant" });
@@ -46,7 +49,7 @@ export function useShopPosition(list: string, loading: boolean) {
         window.addEventListener("pointerdown", interrupt, { once: true });
         window.addEventListener("wheel", interrupt, { once: true, passive: true });
         window.addEventListener("keydown", interrupt, { once: true });
-      } else if (changed && matchMedia("(max-width: 1023.98px)").matches) {
+      } else if (changed) {
         window.scrollTo({ top: 0, behavior: "instant" });
       }
       remember();
@@ -60,10 +63,10 @@ export function useShopPosition(list: string, loading: boolean) {
       window.removeEventListener("keydown", interrupt);
       window.removeEventListener("scroll", remember);
     };
-  }, [list, loading]);
+  }, [filters, list, loading]);
 }
 
-type Visit = { list: string; product: string; y: number };
+type Visit = { family?: string; list: string; product: string; y: number };
 let lastVisit: Visit | undefined;
 let returning: Visit | undefined;
 
@@ -86,8 +89,9 @@ export function ShopResults({ children }: { children: ReactNode }) {
     // Wait for the actual grid to mount, then run after the router's focus handling.
     const frame = requestAnimationFrame(() => {
       window.scrollTo({ top: visit.y, behavior: "instant" });
-      const link = Array.from(grid.current?.querySelectorAll<HTMLAnchorElement>("a.product-card-title-link") ?? [])
-        .find(item => item.pathname === visit.product);
+      const link = Array.from(grid.current?.querySelectorAll<HTMLAnchorElement>("[data-family] a[aria-label]:not([aria-hidden])") ?? [])
+        .find(item => item.pathname === visit.product ||
+          (visit.family && item.closest<HTMLElement>("[data-family]")?.dataset.family === visit.family));
       link?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
@@ -97,7 +101,7 @@ export function ShopResults({ children }: { children: ReactNode }) {
     if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
     const link = event.target instanceof Element && event.target.closest("a");
     if (!(link instanceof HTMLAnchorElement) || !link.pathname.includes("/product/")) return;
-    lastVisit = { list: currentList(), product: link.pathname, y: window.scrollY };
+    lastVisit = { family: link.closest<HTMLElement>("[data-family]")?.dataset.family, list: currentList(), product: link.pathname, y: window.scrollY };
     history.replaceState({ ...history.state, shopVisit: lastVisit }, "");
   }}>{children}</div>;
 }

@@ -25,7 +25,7 @@ export function cardName(brand: string, product: Pick<Product, "family" | "varia
   return main ? { main, type } : { main: type, type: "" };
 }
 
-export function cardNote(product: Product, t: Dictionary) {
+export function cardNote(product: Product, t: Pick<Dictionary, "product">) {
   if (!cartQuantityLimit(product)) return { kind: "out", text: t.product.soldOut };
   if (product.lowStock ?? product.stockQty <= product.lowStockThreshold) {
     return { kind: "low", text: fill(t.product.onlyLeft, { count: product.stockQty }) };
@@ -57,18 +57,15 @@ export function packFrame({ image, sku }: Pick<Product, "image" | "sku">) {
 export function cardImageSizes(density: CardDensity, scale: number, priority: boolean) {
   const ratio = (scale * .9).toFixed(3);
   const size = (height: string) => `calc(${height} * ${ratio})`;
-  const sizes = density === "list" ? `(max-width: 347px) ${size("90px")}, ${size("140px")}` : density === "compact" ? [
-    // The square frame has 4px above and 38px below the measured pack.
-    `(min-width: 1280px) ${size("((min(100vw, 1320px) - 400px) / 5 - 42px)")}`,
-    `(min-width: 1000px) ${size("((min(100vw, 1180px) - 352px) / 4 - 42px)")}`,
-    `(min-width: 600px) ${size("((100vw - 96px) / 4 - 42px)")}`,
-    `(min-width: 360px) ${size("((100vw - 48px) / 3 - 42px)")}`,
-    size("((100vw - 40px) / 2 - 42px)"),
+  const sizes = density === "list" ? size("133px") : density === "compact" ? [
+    // Shop uses five columns on laptops, four on tablets and three on phones.
+    `(min-width: 1024px) ${size("clamp(98px, (min(100vw, 1320px) - 360px) * .125, 184px)")}`,
+    `(min-width: 600px) ${size("clamp(98px, (100vw - 88px) * .15625, 184px)")}`,
+    size("59px"),
   ].join(", ") : [
-    `(min-width: 1280px) ${size("165px")}`,
-    `(min-width: 1000px) ${size("clamp(100px, (min(100vw, 1180px) - 342px) * .234, 208px)")}`,
-    `(min-width: 600px) ${size("clamp(100px, (100vw - 80px) * .234, 208px)")}`,
-    size("clamp(100px, (100vw - 42px) * .35, 208px)"),
+    `(min-width: 1024px) ${size("clamp(98px, (min(100vw, 1320px) - 328px) * .21, 184px)")}`,
+    `(min-width: 600px) ${size("184px")}`,
+    size("clamp(98px, (100vw - 50px) * .3125, 184px)"),
   ].join(", ");
   return priority ? sizes : `auto, ${sizes}`;
 }

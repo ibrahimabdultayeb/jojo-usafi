@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { cartQuantityLimit } from "@/lib/cart-lines";
+import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { PhotoZoom } from "./PhotoZoom";
 import { ProductHeroPhoto, packFitStyle } from "./ProductHeroPhoto";
@@ -13,6 +15,9 @@ export interface GallerySlide {
   sku: string;
   href: string;
   size: string;
+  price: number;
+  stockQty: number;
+  inStock: boolean;
   image: { src: string; width: number; height: number } | null;
   alt: string;
   fit?: HeroPic["fit"];
@@ -36,7 +41,7 @@ export function PdpGallery({ slides, activeSku, label, photoOf, soldOutLabel, mi
   label: string;
   /** "Photo {n} Of {total}" */
   photoOf: string;
-  soldOutLabel?: string;
+  soldOutLabel: string;
   missingLabel: string;
   heroClassName: string;
 }) {
@@ -133,13 +138,14 @@ export function PdpGallery({ slides, activeSku, label, photoOf, soldOutLabel, mi
       <div className="pdp-track h-full" data-dragging={dragging} style={trackStyle}>
         {slides.map((slide, i) => {
           const current = i === activeIndex;
+          const soldOut = !cartQuantityLimit(slide);
           return (
             <div key={slide.sku} data-pdp="slide" data-current={current}
               role="group" aria-roledescription="slide" aria-hidden={i !== index || undefined}
-              aria-label={`${fill(photoOf, { n: i + 1, total: slides.length })} · ${slide.size}`}
+              aria-label={`${fill(photoOf, { n: i + 1, total: slides.length })} · ${slide.size} · ${formatPrice(slide.price)}${soldOut && !current ? " · " + soldOutLabel : ""}`}
               className={`pdp-slide relative h-full ${current ? "" : "lg:hidden"}`}>
               {current ? (
-                <ProductHeroPhoto image={slide.image} alt={slide.alt} fit={slide.fit} soldOutLabel={soldOutLabel}
+                <ProductHeroPhoto image={slide.image} alt={slide.alt} fit={slide.fit} soldOutLabel={soldOut ? soldOutLabel : undefined}
                   missingLabel={missingLabel} onFail={markCurrentBroken} className={heroClassName} />
               ) : (
                 <div data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${heroClassName}`}>
