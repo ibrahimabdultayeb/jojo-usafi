@@ -38,6 +38,28 @@ describe("support-pages.css (Track Order and Contact, mobile redesign)", () => {
   });
 });
 
+describe("folds open from #report / #returns / #delivery-areas every time", () => {
+  const fold = read("src/components/ui/MobileDisclosure.tsx");
+  it("listens to the address, back/forward AND taps on same-page links (no hashchange when the hash is unchanged)", () => {
+    expect(fold).toContain('window.addEventListener("hashchange", fromAddress)');
+    expect(fold).toContain('window.addEventListener("popstate", fromAddress)');
+    expect(fold).toContain('document.addEventListener("click", onClick)');
+    expect(fold).toMatch(/url\.pathname !== window\.location\.pathname/);
+  });
+  it("then opens, scrolls the fold into view and moves focus to it", () => {
+    expect(fold).toContain("setOpen(true)");
+    expect(fold).toContain("root.current?.scrollIntoView");
+    expect(fold).toContain("button.current?.focus({ preventScroll: true })");
+  });
+  it("the report form shows errors under each field without the browser's own bubbles", () => {
+    const report = read("src/components/checkout/ReportIssue.tsx");
+    expect(report).toContain("noValidate");
+    expect(report).toContain("issueFieldErrors(");
+    expect(report).toContain("focusField(first)");
+    expect(report).not.toMatch(/copy\[state\]\s*:\s*null\s*}\s*<\/div>/); // the old single shared line is gone
+  });
+});
+
 describe("Track Order wiring (redesign below 1024 px)", () => {
   const view = read("src/views/TrackOrderView.tsx");
 

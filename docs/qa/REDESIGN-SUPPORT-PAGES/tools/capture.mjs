@@ -14,7 +14,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
-const BASE = "http://127.0.0.1:3403";
+// [::1]: on 23 Dec another worker's dev server was bound to 127.0.0.1:3403; this build listens on
+// all addresses, so the IPv6 loopback reaches it and never the other server. Override with SUPPORT_BASE.
+const BASE = process.env.SUPPORT_BASE ?? "http://[::1]:3403";
 const DB = "http://127.0.0.1:54321";
 assert.equal((process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, ""), DB, "Run . ./scripts/dev/Use-LocalSupabase.ps1 first");
 

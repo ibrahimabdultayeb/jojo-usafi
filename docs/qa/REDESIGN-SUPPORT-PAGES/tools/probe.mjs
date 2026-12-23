@@ -9,7 +9,7 @@ const context = await browser.newContext({ viewport: { width, height }, isMobile
 await context.route("**/*", r => { const u = new URL(r.request().url()); return (u.port === "3403" || u.port === "54321") && u.pathname !== "/api/events" ? r.continue() : r.abort(); });
 await context.addInitScript(() => localStorage.setItem("jojo-usafi.locale.v1", "en"));
 const page = await context.newPage();
-await page.goto("http://127.0.0.1:3403" + route, { waitUntil: "load" });
+await page.goto((process.env.SUPPORT_BASE ?? "http://[::1]:3403") + route, { waitUntil: "load" });
 await page.waitForTimeout(800);
 console.log(await page.evaluate(([y, sels]) => {
   const out = [];
