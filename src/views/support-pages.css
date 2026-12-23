@@ -1,0 +1,182 @@
+/*
+ * Track Order and Contact on phones and tablets (mobile redesign, approved 23 Dec 2026).
+ * Copied from docs/design/mobile-redesign/src/app.css and built on src/app/shop-tokens.css.
+ * EVERY rule sits inside the query below, so laptops (1024 px and wider) keep today's layout.
+ * These rules are unlayered on purpose: they win over the Tailwind utilities that still
+ * draw the laptop layout on the same elements.
+ * Type: 26 / 20 / 16 / 14 / 12 px only. Weights: 400 / 600 / 800 only.
+ */
+@media (max-width: 1023.98px) {
+  .sp-page {
+    --sp-line-2: #c9d4e3;
+    --sp-red: #b42318;
+    --sp-red-bg: #fdecea;
+    --sp-green: #1f7a37;
+    --sp-ring: #cfe0fb;
+    flex: 1 0 auto;
+    max-width: none;
+    padding: 16px var(--shop-gutter) 32px;
+    background: var(--shop-page);
+    color: var(--shop-ink);
+    font: 400 var(--shop-text-body)/1.45 Manrope, system-ui, sans-serif;
+  }
+  /* Hide on phones and tablets. The sp- rules are unlayered and would beat Tailwind's
+     max-lg:hidden on an element that also sets display (the form is a grid), so use this. */
+  .sp-page .sp-off { display: none; }
+  .sp-col { width: 100%; max-width: 592px; margin-inline: auto; }
+  .sp-col-wide { max-width: 672px; }
+
+  /* Short, left-aligned page title; no breadcrumb, no eyebrow. */
+  .sp-head { text-align: left; }
+  .sp-title { margin: 0; color: var(--shop-ink); font: 800 var(--shop-text-title)/1.15 Archivo, sans-serif; letter-spacing: -.02em; }
+  .sp-sub { margin: 4px 0 0; color: var(--shop-muted); font: 400 var(--shop-text-body)/1.45 Manrope, sans-serif; }
+
+  /* One button style: the same values as .shop-btn in shop-tokens.css. Scoped to the page so it
+     also wins over the laptop gradient (.jojo-storefront .storefront-action) on the same button. */
+  .sp-page .sp-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px; padding: 0 24px; border: 1.5px solid var(--shop-blue); border-radius: 999px;
+    background: var(--shop-blue); color: #fff; box-shadow: none;
+    font: 600 var(--shop-text-body)/1.2 Manrope, sans-serif; letter-spacing: 0; text-align: center; text-decoration: none;
+    transition: background-color 180ms, border-color 180ms;
+  }
+  .sp-page .sp-btn:active { background: var(--shop-blue-press); border-color: var(--shop-blue-press); }
+  .sp-page .sp-btn:focus-visible { outline: 3px solid var(--shop-ink); outline-offset: 2px; }
+  .sp-page .sp-btn:is(:disabled, [aria-disabled="true"]) { opacity: .5; cursor: not-allowed; }
+  .sp-page .sp-btn-block { width: 100%; }
+  .sp-page .sp-btn-second { background: #fff; color: var(--shop-blue); }
+  .sp-page .sp-btn-second:active { background: var(--shop-tint); border-color: var(--shop-blue); }
+  .sp-page .sp-btn-third { min-height: 44px; padding: 0; border-color: transparent; background: none; color: var(--shop-blue); justify-self: start; }
+  .sp-page .sp-btn-third:active { background: none; border-color: transparent; color: var(--shop-blue-press); }
+  .sp-page .sp-btn-third svg { width: 20px; height: 20px; flex: none; }
+  @media (hover: hover) {
+    .sp-page .sp-btn:not(.sp-btn-second, .sp-btn-third, :disabled, [aria-disabled="true"]):hover { background: var(--shop-blue-press); border-color: var(--shop-blue-press); }
+    .sp-page .sp-btn-second:hover { background: var(--shop-tint); }
+    .sp-page .sp-btn-third:hover { text-decoration: underline; text-underline-offset: 4px; }
+  }
+
+  /* Fields: no box around the form; inputs sit on the page. */
+  .sp-form { display: grid; gap: 16px; margin-top: 16px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .sp-form > * { margin: 0; }
+  .sp-field { display: grid; gap: 6px; min-width: 0; margin: 0; }
+  .sp-label { display: block; margin: 0; color: var(--shop-ink); font: 600 var(--shop-text-small)/1.3 Manrope, sans-serif; }
+  .sp-input {
+    display: block; width: 100%; height: 52px; margin: 0; padding: 0 14px;
+    border: 1.5px solid var(--sp-line-2); border-radius: 12px; background: #fff;
+    color: var(--shop-ink); font: 400 var(--shop-text-body)/1.3 Manrope, sans-serif; outline: 0;
+    transition: border-color 160ms, box-shadow 160ms;
+  }
+  textarea.sp-input { height: auto; min-height: 120px; padding: 12px 14px; resize: vertical; }
+  .sp-input::placeholder { color: #6b7a93; opacity: 1; }
+  .sp-input:focus { border-color: var(--shop-blue); box-shadow: 0 0 0 3px var(--sp-ring); background: #fff; }
+  .sp-input:user-invalid, .sp-input[aria-invalid="true"] { border-color: var(--sp-red); box-shadow: 0 0 0 3px #fbd5d1; background: #fff; }
+  .sp-input:disabled { background: #eef2f7; }
+  .sp-help { margin: 0; color: var(--shop-muted); font: 400 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+  .sp-msg { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--sp-red); font: 600 var(--shop-text-small)/1.35 Manrope, sans-serif; }
+  .sp-msg svg { width: 20px; height: 20px; flex: none; }
+
+  /* A form-level problem (not found, offline): message, then Try Again and Need Help. */
+  .sp-alert { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+  .sp-alert-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; }
+
+  /* White card: the result, the list and the folds. One soft shadow, 16 px corners. */
+  .sp-card { margin-top: 16px; padding: 16px; border: 0; border-radius: var(--shop-radius); background: var(--shop-card); box-shadow: var(--shop-shadow); }
+  .sp-card-list { padding-block: 4px; }
+  .sp-card-folds { padding-block: 0; }
+  .sp-h2 { margin: 0; color: var(--shop-ink); font: 800 var(--shop-text-section)/1.2 Archivo, sans-serif; letter-spacing: -.01em; }
+  .sp-status { margin: 4px 0 16px; color: var(--shop-muted); font: 400 var(--shop-text-small)/1.45 Manrope, sans-serif; }
+  .sp-status b { color: var(--shop-blue); font-weight: 600; }
+  .sp-status[data-tone="bad"] b { color: var(--sp-red); }
+  .sp-note { margin: 0 0 16px; color: var(--shop-ink); font: 400 var(--shop-text-body)/1.45 Manrope, sans-serif; }
+
+  /* The stage timeline (the result) and the plain stage list (What The Stages Mean). The resets
+     undo the laptop card look that the same list items carry. */
+  .sp-tl { position: relative; margin: 0; padding: 0; list-style: none; }
+  .sp-tl > li { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin: 0; padding: 0 0 18px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .sp-tl > li::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--sp-line-2); }
+  .sp-tl > li:last-child { padding-bottom: 0; }
+  .sp-tl > li:last-child::before { display: none; }
+  .sp-dot { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--sp-line-2); border-radius: 50%; background: #fff; color: #fff; }
+  .sp-dot svg { width: 16px; height: 16px; }
+  .sp-tl > li[data-mark="done"] .sp-dot { border-color: var(--sp-green); background: var(--sp-green); }
+  .sp-tl > li[data-mark="now"] .sp-dot { border-color: var(--shop-blue); box-shadow: 0 0 0 4px #d7e5fb; }
+  .sp-tl > li[data-mark="now"] .sp-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--shop-blue); }
+  .sp-tl > li[data-mark="problem"] .sp-dot { border-color: var(--sp-red); background: var(--sp-red-bg); color: var(--sp-red); }
+  .sp-tl .sp-tl-label { display: block; margin: 0; color: var(--shop-ink); font: 600 var(--shop-text-body)/1.3 Manrope, sans-serif; }
+  .sp-tl .sp-tl-note { display: block; margin: 0; color: var(--shop-muted); font: 400 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+  .sp-tl > li[data-mark="now"] .sp-tl-label { color: var(--shop-blue); }
+  .sp-tl > li[data-mark="problem"] .sp-tl-label, .sp-tl > li[data-mark="problem"] .sp-tl-note { color: var(--sp-red); }
+
+  /* What was ordered, under the timeline. */
+  .sp-order { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--shop-line); }
+  .sp-h3 { margin: 0 0 4px; color: var(--shop-ink); font: 600 var(--shop-text-body)/1.3 Manrope, sans-serif; }
+  .sp-lines { margin: 0; padding: 0; border: 0; list-style: none; }
+  .sp-lines > li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--shop-line); font: 400 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+  .sp-lines .sp-line-name { min-width: 0; color: var(--shop-ink); font-weight: 600; overflow-wrap: anywhere; }
+  .sp-lines .sp-line-name > span { color: var(--shop-ink); }
+  .sp-lines .sp-line-name .sp-pack { color: var(--shop-muted); font-weight: 400; }
+  .sp-sum { display: grid; gap: 8px; margin: 12px 0 0; }
+  .sp-sum > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; }
+  .sp-sum dt { color: var(--shop-ink); font: 600 var(--shop-text-body)/1.3 Manrope, sans-serif; }
+  .sp-sum dd { margin: 0; text-align: right; }
+  .sp-sum > .sp-where { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--shop-line); }
+  .sp-sum .sp-where dt { color: var(--shop-muted); font: 400 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+  .sp-sum .sp-where dd { color: var(--shop-ink); font: 600 var(--shop-text-body)/1.4 Manrope, sans-serif; text-align: left; overflow-wrap: anywhere; }
+  .sp-sum .sp-where dd span { display: block; color: var(--shop-muted); font: 400 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+  .sp-price { color: var(--shop-ink); font: 800 var(--shop-text-body)/1 Archivo, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+  .sp-price .sp-cur { color: var(--shop-muted); font: 600 var(--shop-text-tag)/1 Manrope, sans-serif; letter-spacing: 0; }
+  .sp-price-l { font-size: var(--shop-text-section); }
+
+  /* List rows (Contact) — one style for every way to reach the shop. */
+  .sp-rows { display: grid; margin: 0; padding: 0; list-style: none; }
+  .sp-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--shop-line); color: var(--shop-ink); text-decoration: none; }
+  .sp-rows > li:last-child .sp-row { border-bottom: 0; }
+  a.sp-row:focus-visible { outline: 3px solid var(--shop-ink); outline-offset: 2px; border-radius: 8px; }
+  .sp-ic { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--shop-tint); color: var(--shop-blue); }
+  .sp-ic svg { width: 20px; height: 20px; }
+  .sp-ic-wa { background: #e3f6ea; color: #1a7f3c; }
+  .sp-ic-wait { background: #eef2f7; color: var(--shop-muted); }
+  .sp-row-tx { flex: 1; min-width: 0; }
+  .sp-row-tx > b { display: block; color: var(--shop-ink); font: 600 var(--shop-text-body)/1.3 Manrope, sans-serif; overflow-wrap: anywhere; }
+  .sp-row-tx > span { display: block; color: var(--shop-muted); font: 400 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+  .sp-row-tx > span .sp-value { color: var(--shop-ink); font-weight: 600; overflow-wrap: anywhere; }
+  .sp-row > svg:last-child { width: 20px; height: 20px; flex: none; color: var(--shop-ink); }
+
+  /* Choice pills (What Went Wrong?): native radios, drawn as the mockup's pills. */
+  .sp-pills { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .sp-pill { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; cursor: pointer; }
+  .sp-pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .sp-pill span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--shop-line); border-radius: 999px; background: #fff; color: var(--shop-ink); font: 600 var(--shop-text-small)/1 Manrope, sans-serif; white-space: nowrap; transition: background-color 160ms, color 160ms, border-color 160ms; }
+  .sp-pill input:checked + span { border-color: var(--shop-ink); background: var(--shop-ink); color: #fff; }
+  .sp-pill input:focus-visible + span { outline: 3px solid var(--shop-ink); outline-offset: 2px; }
+  .sp-pills[data-invalid] .sp-pill span { border-color: var(--sp-red); }
+  /* The report's fields: one column, the same 16 px rhythm as the rest of the form. */
+  .sp-page .sp-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .sp-page .sp-fields > * { margin: 0; }
+
+  /* Report result notes. */
+  .sp-done { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--shop-tint); color: #123e8f; font: 600 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+
+  /* A saved lookup from Order Received: a soft panel, the check button and Forget. */
+  .sp-saved { margin-top: 16px; padding: 12px; border: 0; border-radius: var(--shop-radius); background: var(--shop-tint); }
+  .sp-saved-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 4px; }
+  .sp-saved-row p { margin: 0; color: var(--shop-muted); font: 400 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+
+  /* Folds (MobileDisclosure) inside the white card: a line between folds; the body fades up 8px.
+     (Laptop-only elements between folds are hidden here, so "~" rather than "+".) */
+  .sp-card-folds > .sp-fold ~ .sp-fold { border-top: 1px solid var(--shop-line); }
+  .sp-fold-body > :first-child { margin-top: 0; }
+  .sp-text { margin: 0 0 8px; color: var(--shop-ink); font: 400 var(--shop-text-body)/1.45 Manrope, sans-serif; }
+  .sp-text.sp-text-muted { color: var(--shop-muted); font-size: var(--shop-text-small); line-height: 1.45; }
+  .sp-zones { display: block; margin: 4px 0 0; padding: 0; list-style: none; }
+  .sp-zones > li { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0; padding: 8px 0; border: 0; border-bottom: 1px solid var(--shop-line); border-radius: 0; background: none; }
+  .sp-zones > li:last-child { border-bottom: 0; }
+  .sp-zones .sp-zone-name { min-width: 0; color: var(--shop-ink); font: 600 var(--shop-text-body)/1.3 Manrope, sans-serif; overflow-wrap: anywhere; }
+  .sp-zones .sp-free { color: var(--sp-green); font: 600 var(--shop-text-small)/1 Manrope, sans-serif; white-space: nowrap; }
+  .sp-addr { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: var(--shop-ink); font: 600 var(--shop-text-small)/1.4 Manrope, sans-serif; }
+  .sp-addr svg { width: 20px; height: 20px; flex: none; color: var(--shop-blue); }
+
+  .sp-socials { margin-top: 16px; }
+  .sp-enter { animation: sp-rise 260ms cubic-bezier(.22, .75, .24, 1) both; }
+  @keyframes sp-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
