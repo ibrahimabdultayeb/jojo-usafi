@@ -148,9 +148,17 @@ function audit(opts) {
       const r = el.getBoundingClientRect();
       if (r.top < 0 || r.bottom > H || r.left < 0 || r.right > W) continue;
       if (r.width >= 43.5 && r.height >= 43.5) continue; // sub-pixel rounding of a 44px box
+      // A checkbox or radio inside its label: the label and the control together are the target.
+      if (el.labels?.length) {
+        const all = [r, ...[...el.labels].map(l => l.getBoundingClientRect())];
+        const w = Math.max(...all.map(b => b.right)) - Math.min(...all.map(b => b.left)), h = Math.max(...all.map(b => b.bottom)) - Math.min(...all.map(b => b.top));
+        if (w >= 43.5 && h >= 43.5) continue;
+      }
       const p = el.parentElement;
       if (el.tagName === "A" && p && getComputedStyle(el).display === "inline" && (p.textContent.trim().length > el.textContent.trim().length + 20)) continue; // a link inside a sentence
-      const hits = (x, y) => x >= 0 && y >= 0 && x < W && y < H && document.elementsFromPoint(x, y).some(h => h === el || el.contains(h));
+      // A control's own label (e.g. a checkbox inside a tappable row) is part of its target.
+      const parts = [el, ...(el.labels ?? [])];
+      const hits = (x, y) => x >= 0 && y >= 0 && x < W && y < H && document.elementsFromPoint(x, y).some(h => parts.some(p => p === h || p.contains(h)));
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       const okX = r.width >= 43.5 || (hits(cx - 21.5, cy) && hits(cx + 21.5, cy));
       const okY = r.height >= 43.5 || (hits(cx, cy - 21.5) && hits(cx, cy + 21.5));
@@ -176,6 +184,10 @@ function audit(opts) {
     if (svgs.length === 1 && !texts.length) box = svgs[0].getBoundingClientRect();
     else if (!svgs.length && texts.length === 1 && /^\d{1,3}$/.test(texts[0].textContent.trim())) {
       const node = texts[0], range = document.createRange();
+      // A count badge pinned to a corner is meant to be off-centre.
+      let pinned = false;
+      for (let p = node.parentElement; p && p !== el; p = p.parentElement) if (getComputedStyle(p).position === "absolute") pinned = true;
+      if (pinned) continue;
       const s = node.textContent.indexOf(node.textContent.trim());
       range.setStart(node, s); range.setEnd(node, s + node.textContent.trim().length);
       const rr = range.getClientRects()[0]; const pcs = getComputedStyle(node.parentElement);
@@ -292,7 +304,7 @@ async function screen(run, name, { end, shot }) {
     const atEnd = await page.evaluate(audit, { touch: run.touch, atEnd: true }).catch(() => null);
     if (atEnd) for (const f of atEnd.findings) if (!result.findings.some(g => g.check === f.check)) result.findings.push({ ...f, detail: f.detail + " (scrolled to the end)" });
     await page.evaluate(y => window.scrollTo({ top: y, behavior: "instant" }), y);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(650); // let a page bar hand the bottom slot back (240ms slide)
   }
   for (const f of result.findings) note(run, name, f.check, f.detail, f.severity);
   for (const b of result.buttons) if (!styleSeen.buttons.has(b.sig)) styleSeen.buttons.set(b.sig, `${name} "${b.label}" (${run.size} ${run.browser})`);
@@ -306,13 +318,21 @@ async function screen(run, name, { end, shot }) {
   await page.evaluate(() => { window.__screenStart = performance.now(); }).catch(() => {});
 }
 
-// Pop-ups: the page behind must not move while it is open.
+// Pop-ups: the page behind must not move while it is open. A real wheel over the dimmed page
+// where the browser supports it (not mobile WebKit), and the page's scroll lock in every case.
 async function behindLocked(run, name) {
   const { page } = run;
+  const locked = await page.evaluate(() => {
+    const html = document.documentElement, body = document.body;
+    const css = el => getComputedStyle(el);
+    return [css(html).overflowY, css(body).overflowY].includes("hidden") || ["fixed"].includes(body.style.position) || html.style.overflow === "hidden";
+  });
+  if (!locked) note(run, name, "page behind a pop-up is not locked", "html/body still scroll while it is open");
+  if (run.browser === "webkit" && run.touch) return;
   const before = await page.evaluate(() => scrollY);
   const vp = page.viewportSize();
   await page.mouse.move(8, Math.round(vp.height * 0.3));
-  await page.mouse.wheel(0, 500);
+  await page.mouse.wheel(0, 500).catch(() => {});
   await page.waitForTimeout(350);
   const after = await page.evaluate(() => scrollY);
   if (after !== before) note(run, name, "page behind a pop-up moved", `scrolled ${before} -> ${after}`);
@@ -698,6 +718,7 @@ async function fullCart(run) {
   await step(run, "a full cart", async () => {
     await run.goto("/cart");
     await run.screen("full cart", { shot: true });
+    await run.goto("/"); // on the cart page its checkout bar holds the slot where the dock keeps Cart
     await openPanel(run, "cart");
     await run.screen("full cart drawer", { end: false, shot: true });
     await closePanel(run);
@@ -723,9 +744,9 @@ async function reducedMotion(run) {
 }
 async function keyboardOnly(run) {
   const { page } = run;
-  const tabTo = async (test, max = 160) => {
+  const tabTo = async (test, max = 160, back = false) => {
     for (let i = 0; i < max; i++) {
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(back ? "Shift+Tab" : "Tab");
       const hit = await page.evaluate(test);
       if (hit) return true;
     }
@@ -744,7 +765,8 @@ async function keyboardOnly(run) {
     if (missing.size) note(run, "keyboard focus", "no visible focus", [...missing].slice(0, 5).join("; "));
     if (!(await tabTo(() => !!document.activeElement?.closest("article") && document.activeElement.matches("button[aria-busy]")))) throw Error("could not reach a card's Add by Tab");
     await page.keyboard.press("Enter"); await page.waitForTimeout(600);
-    if (!(await tabTo(() => document.activeElement?.matches('[data-qa-anchor="cart"]')))) throw Error("could not reach the cart button by Tab");
+    // The header's cart button sits before the cards: go back with Shift+Tab.
+    if (!(await tabTo(() => document.activeElement?.matches('[data-qa-anchor="cart"]'), 160, true))) throw Error("could not reach the cart button by Shift+Tab");
     await page.keyboard.press("Enter");
     await page.locator(".slide-over-panel[data-settled]").waitFor();
     const inside = await page.evaluate(() => !!document.activeElement?.closest(".slide-over-panel, dialog"));

@@ -183,7 +183,8 @@
 
   /* Quantity, then ONE Add To Cart in Jojo blue. The two widths still glide together. */
   .pdp-actions { margin-top: 12px; }
-  .pdp-add-row { --pdp-stp: 7.5rem; --pdp-btn: 8.5rem; }
+  /* 44px − button, a 44px typing box, 44px + button (every tap target stays 44px wide). */
+  .pdp-add-row { --pdp-stp: 8.25rem; --pdp-btn: 8.5rem; }
   .pdp-add-row > div:first-child { height: 52px; border: 0; background: #eef3f9; }
   .pdp-add-row > div:first-child > button { width: 44px; color: #1b2b48; }
   .pdp-add-row > div:first-child :is(input, span) { font-size: var(--shop-text-body); font-weight: 800; color: var(--shop-ink); }
