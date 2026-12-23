@@ -2,7 +2,6 @@
 
 import { useEffect, useLayoutEffect, useOptimistic, useRef, useState, useTransition, type MouseEvent, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FilterTabs } from "@/components/ui/FilterTabs";
 import { Icon } from "@/components/ui/Icon";
 import { countMatches, type ShopFacets } from "@/lib/catalogue/shop-facets";
 import { shopHref, type ShopQuery } from "@/lib/catalogue/shop-address";
@@ -39,6 +38,27 @@ export function ShopControls({ active, categories, selected, brands, facets, sor
   const [retry, setRetry] = useState<(() => void) | null>(null);
   const [current, choose] = useOptimistic(active);
   const shell = useRef<HTMLDivElement>(null);
+  // Ordinary category links work from the first paint. Only small screens
+  // need the draggable segment. A failed chunk leaves those links usable.
+  const [FilterTabs, setTabs] = useState<typeof import("@/components/ui/FilterTabs").FilterTabs>();
+  useEffect(() => {
+    const small = matchMedia("(width < 1024px)");
+    let live = true;
+    const enhance = () => {
+      if (small.matches) import("@/components/ui/FilterTabs").then(
+        module => { if (live) setTabs(() => module.FilterTabs); },
+        () => { /* Retry on the next online event or viewport change. */ },
+      );
+    };
+    enhance();
+    small.addEventListener("change", enhance);
+    window.addEventListener("online", enhance);
+    return () => {
+      live = false;
+      small.removeEventListener("change", enhance);
+      window.removeEventListener("online", enhance);
+    };
+  }, []);
   useShopPosition(JSON.stringify([active, selected, sort, search]), position.page, position.perPage, pending);
   useLayoutEffect(() => {
     const header = document.querySelector<HTMLElement>(".showroom-header");
@@ -105,8 +125,8 @@ export function ShopControls({ active, categories, selected, brands, facets, sor
         {choices.map(c => <a key={c.value} {...link(categoryChange(c.value), c.value)}
           aria-current={current === c.value ? "page" : undefined}>{c.label}</a>)}
       </nav>
-      <FilterTabs className="shop-filter-tabs" label={t.shop.category} items={choices} value={current}
-        busy={pending && current !== active} onChange={next => navigate(categoryChange(next), next)} />
+      {FilterTabs && <FilterTabs className="shop-filter-tabs" label={t.shop.category} items={choices} value={current}
+        busy={pending && current !== active} onChange={next => navigate(categoryChange(next), next)} />}
       <ShopSheet value={{ active, selected, sort }} options={[...options]} categories={choices}
         brands={brands} facets={facets} apply={draft => navigate({
           ...categoryChange(draft.active), sort: draft.sort, brand: draft.selected,

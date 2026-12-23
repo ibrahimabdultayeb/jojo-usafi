@@ -46,6 +46,44 @@
 }
 .shop-bar nav, .shop-side { display: none; }
 .shop-bar .shop-filter-tabs { flex: 1; margin: 0; }
+/* Match the segment footprint before enhancement. Keep a touched or
+   keyboard-focused link in place until the gesture or focus moves on. */
+@media (width < 1024px) and (scripting: enabled) {
+  .shop-bar:not(:has(.shop-filter-tabs)) nav,
+  .shop-bar nav:is(:active, :focus-within) {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    height: 50px;
+    font-size: var(--shop-text-small);
+    font-weight: 600;
+    color: var(--shop-ink);
+  }
+  .shop-bar nav:is(:active, :focus-within) + .shop-filter-tabs { display: none; }
+  .shop-bar nav a {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    padding-inline: 15px;
+    position: relative;
+    isolation: isolate;
+  }
+  .shop-bar nav a::before {
+    content: "";
+    position: absolute;
+    inset: 4px 0;
+    border-radius: 99px;
+    background: white;
+    border: 1px solid var(--shop-line);
+    z-index: -1;
+  }
+  .shop-bar nav a[aria-current] { color: white; }
+  .shop-bar nav a[aria-current]::before { background: var(--shop-ink); border-color: transparent; }
+}
 .shop-bar .rubber-segment {
   --rs-h: 50px !important;
   --rs-font: var(--shop-text-small) !important;

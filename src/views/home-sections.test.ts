@@ -247,11 +247,6 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
         useSearchParams: () => new URLSearchParams("need=kitchen"),
       },
       "@/components/ui/GlideSelect": { default: () => null },
-      "@/components/ui/FilterTabs": {
-        FilterTabs: ({ items }: { items: { value: string; label: React.ReactNode }[] }) =>
-          React.createElement("div", null, items.map(item =>
-            React.createElement("button", { key: item.value, value: item.value }, item.label))),
-      },
       "@/components/ui/StableText": { StableText: ({ children }: { children: React.ReactNode }) => React.createElement("span", null, children), WidthReserver: () => null },
       "@/lib/i18n": { localeVariants, fill },
       "@/components/ui/LoadingLink": { default: leaf("a") },
@@ -310,9 +305,9 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       const shop = renderToStaticMarkup(await view.ShopView({
         locale, searchParams: Promise.resolve({ need: "kitchen" }),
       }));
-      expect(shop.includes('value="need:kitchen"')).toBe(available);
+      expect(shop.includes('href="' + localePath(locale, "/shop") + '?need=kitchen"')).toBe(available);
       if (available) {
-        expect(shop).toContain(`value="need:kitchen">${showroomCopy(locale).categories[1][0]}</button>`);
+        expect(shop).toContain(`aria-current="page">${showroomCopy(locale).categories[1][0]}</a>`);
         expect(shop).toContain('data-testid="products"');
       } else {
         expect(shop).toContain(getDictionary(locale).shop.emptyTitle);
