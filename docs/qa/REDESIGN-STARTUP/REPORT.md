@@ -1,5 +1,17 @@
 # Storefront start-up JavaScript
 
+## Hydration investigation · 23 December 2026
+
+Compared `413fa9fa` with merged setup `0c9d48aa`. Three causes produced the same React warning.
+
+- **All seven pages during screenshot capture.** [The capture script](../../content/sw-review/capture-shopper-shots.mjs#L193) (`a8e4d10d`, merged in `0c9d48aa`) forces images to load eagerly. Running that line before hydration changed both logo `<img loading="lazy">` elements and lazy product photos on both revisions. Changing only `loading` reproduced it. Hiding the dev badge alone did not. Clean visits kept both logos lazy. Image and capture code unchanged.
+- **Shop under reduced motion.** `a3eee0c5` predates `413fa9fa`. Production left `data-reduced="true"` missing on the category `div.rubber-segment[role=radiogroup]` in all eight reduced-motion cases. CSS still stopped transitions. `12381c27` matches the server snapshot through hydration, then tracks device changes.
+- **Intermittent IDs after the start-up merge `3e8c87bd`.** `bbd6a9bd` put the early Add script before the locale provider. When that provider arrived late, React could generate different IDs for footer buttons and panels (`aria-controls`, `id`), product descriptions and form labels. Seen across Home, Shop, Product, Checkout and Contact. Production silently kept mismatched IDs in 4/21 delayed-script runs. Moving the listener inside the providers, still before every Add, reduced this to 0/21 (`6aa88ca0`). No suppression.
+
+**Final checks.** Extension-free Chromium, signed out, loopback Supabase. Home, Shop, Ozone White Breeze 1500ml, Cart, Checkout, Track Order and Contact × EN/SW × 390/1440px × empty/two units of EP20-A09 × both motion settings passed 112/112 in development and 112/112 in production. No hydration-driven rebuild or flash observed. Server nodes stayed attached during delayed hydration. Keyboard filtering passed 16/16 and [early taps](early-input.mjs) passed 24/24 in Chromium and WebKit. One extra interaction run hit a network buffer error. All 16 Contact repeats passed. [Regression](hydration.mjs) passed in both builds. Typecheck, ESLint on src and the regression, i18n, Vitest (1,939) and build (228 pages) passed.
+
+**QA handoff.** Empty Checkout showed the form for 147–157 ms before cart restoration, and 750–803 ms with scripts held for 700 ms. This post-hydration branch is unchanged since `413fa9fa`. In `CheckoutView.tsx` read `storageReady: cartStorageReady` from `useCart()`. After confirmation and recovery, before the empty branch, return `<WorkspaceLoader label={t.common.loading} />` while `!storageReady || !cartStorageReady`. Keep lookup failures and retry reachable. Left to QA.
+
 ## Combined with main
 
 **Adds saved sooner on all three pages.** Shop saved 0.72 s sooner and used 34.2% less JavaScript by Add. Blocking increased on Shop and Product. The corrected 20-line drawer opened about a second sooner with frame rates comparable to main.
