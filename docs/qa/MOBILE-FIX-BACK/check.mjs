@@ -80,6 +80,14 @@ async function translationPosition(page, route) {
   }, route);
 }
 
+// A page action can temporarily own the dock at the sampled scroll offset.
+// Exercise the same panel directly there without moving the underlying product.
+async function openAtOffset(page, panel) {
+  const buttons = page.locator(trigger[panel]);
+  const visible = buttons.filter({ visible: true });
+  await (await visible.count() ? visible : buttons).first().evaluate(el => el.click());
+}
+
 async function checkLanguages(page, route, locale) {
   await page.evaluate(route => {
     const rail = document.querySelector(".showroom-shelf-rail");
@@ -92,17 +100,24 @@ async function checkLanguages(page, route, locale) {
   }, route);
   await page.waitForTimeout(600);
   const offsets = [];
-  for (const menu of [false, true]) {
-    const dest = menu ? locale : locale === "en" ? "sw" : "en";
+  for (const returning of [false, true]) {
+    const width = page.viewportSize().width;
+    const menu = returning || width < 600;
+    const dest = returning ? locale : locale === "en" ? "sw" : "en";
     const expected = (dest === "sw" ? "/sw" : "") + paths[route] || "/";
     const before = await translationPosition(page, route);
     assert.ok(before.visible, "Start on the intended item");
     if (menu) {
-      await page.locator(trigger.menu).first().evaluate(el => el.click());
+      await openAtOffset(page, "menu");
       await page.waitForFunction(() => history.state?.jojoPanel?.panel === "menu");
       await page.waitForTimeout(450);
     }
-    const button = page.locator(`[data-language-switch=${menu ? "menu" : "bar"}] button[lang=${dest}]:visible`);
+    if (menu && width < 1024) {
+      await page.locator("[data-choose-language]").click();
+      await page.waitForFunction(() => history.state?.jojoPanel?.panel === "language");
+    }
+    const location = !menu ? "bar" : width < 1024 ? "chooser" : "menu";
+    const button = page.locator(`[data-language-switch=${location}] button[lang=${dest}]:visible`);
     await button.first().evaluate(el => el.click());
     await page.waitForURL(origin + expected, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => !sessionStorage.getItem("jojo-usafi.language-position.v1"));
@@ -142,7 +157,7 @@ async function checkPanel(page, panel, first) {
   const before = await sample(page);
   const depth = await page.evaluate(() => history.length);
   // Keep the underlying scroll position, even for a trigger above the viewport.
-  await page.locator(trigger[panel]).first().evaluate(button => button.click());
+  await openAtOffset(page, panel);
   await page.waitForFunction(id => history.state?.jojoPanel?.panel === id &&
     document.documentElement.style.overflowY === "hidden", panel);
   if (panel === "search") {
@@ -165,10 +180,17 @@ async function checkHistory(page, locale) {
   const prefix = locale === "sw" ? "/sw" : "";
   const active = id => page.waitForFunction(panel => history.state?.jojoPanel?.panel === panel &&
     document.documentElement.style.overflowY === "hidden", id);
-  await page.locator(trigger.menu).first().evaluate(button => button.click());
+  await openAtOffset(page, "menu");
   await active("menu");
   const depth = await page.evaluate(() => history.length);
-  await page.locator(".menu-tiles button").first().click();
+  await page.locator(".slide-over-panel .nav-search-trigger").click();
+  await active("search");
+  assert.equal(await page.evaluate(() => history.length), depth);
+  await back(page);
+  await page.goForward({ waitUntil: "commit" });
+  await active("search");
+  await back(page);
+  await openAtOffset(page, "cart");
   await active("cart");
   assert.equal(await page.evaluate(() => history.length), depth);
   await back(page);
@@ -178,7 +200,7 @@ async function checkHistory(page, locale) {
   await active("cart");
   assert.equal(await page.evaluate(() => history.length), depth);
   await back(page);
-  await page.locator(trigger.menu).first().evaluate(button => button.click());
+  await openAtOffset(page, "menu");
   await active("menu");
   const shop = prefix + "/shop";
   await page.locator(`dialog[open] a[href="${shop}"]`).first().click();

@@ -3,6 +3,7 @@
 import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history";
 import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import "./mobile-navigation.css";
+import { useHeaderScroll } from "./useHeaderScroll";
 import { useMobileNavigation } from "./useMobileNavigation";
 import { containModal, focusContent } from "@/lib/a11y/modal-focus";
 import { MobileSearch, rememberSearch } from "./MobileSearch";
@@ -19,6 +20,7 @@ import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
 import { restoreLanguagePosition } from "./language-position";
+import { LanguageChooser } from "./LanguageGate";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
 import type { SiteLogo } from "@/lib/site-logo";
@@ -51,11 +53,16 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const form = useRef<HTMLFormElement>(null);
   const [menuOpen, setMenuOpen] = useState<boolean | "language">(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const menuOpener = useRef<HTMLButtonElement | null>(null);
   const lastPath = useRef(pathname);
   const searchOpener = useRef<HTMLButtonElement | null>(null);
+  const [languageOpen, setLanguageOpen] = useState(false);
+  usePanelHistory("language", languageOpen, setLanguageOpen);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
   const mobile = useMobileNavigation();
+  const checkout = stripLocale(pathname) === "/checkout";
+  useHeaderScroll(pathname, checkout);
   const sheet = mobile && searchOpen;
   usePanelHistory("menu", Boolean(menuOpen), setMenuOpen);
   usePanelHistory("search", sheet, setSearchOpen);
@@ -88,7 +95,9 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       return;
     }
     return restoreLanguagePosition(() => {
-      menuButton.current?.focus({ preventScroll: true });
+      const opener = document.querySelector<HTMLButtonElement>('[data-qa="mobile-dock"] [data-qa-anchor="menu"]');
+      menuOpener.current = opener?.offsetWidth ? opener : menuButton.current;
+      menuOpener.current?.focus({ preventScroll: true });
       setMenuOpen("language");
     });
   }, [pathname]);
@@ -186,13 +195,46 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
     if (!sheet || !deferPanelNavigation(navigate)) navigate();
   }
 
+  const searchFields = <>
+    <div className="search-pill">
+      <Icon name="search" className="size-5 shrink-0 text-slate-600" />
+      <input
+        ref={input} value={term} type="search" enterKeyHint="search"
+        onFocus={() => setSearchOpen(true)}
+        onClick={() => setSearchOpen(true)}
+        onChange={event => { setTerm(event.target.value); setSearchOpen(true); }}
+        placeholder={t.header.searchPlaceholder}
+        aria-label={t.header.searchLabel}
+        aria-keyshortcuts="/"
+        className="min-w-0 flex-1 text-base placeholder:text-slate-600 md:text-sm"
+      />
+      {searching ? <Spinner /> : term ? (
+        <button type="button" aria-label={t.header.clearSearch}
+          onClick={clearSearch}
+          className="grid size-9 place-items-center rounded-full hover:bg-slate-100">
+          <Icon name="close" className="size-4" />
+        </button>
+      ) : <kbd aria-hidden="true" className="mr-2 hidden rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-600 md:block">/</kbd>}
+    </div>
+    <button type="button" onClick={dismiss} aria-label={t.header.closeDrawer}
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-100 md:hidden">
+      <Icon name="close" className="size-5" />
+    </button>
+  </>;
+
   return (
     <>
       <Suspense fallback={null}><SearchTermSync onChange={setTerm} /></Suspense>
-      <header className="showroom-header sticky top-0 z-40 w-full">
+      <header data-compact={!checkout || undefined} className="showroom-header sticky top-0 z-40 w-full">
         <div className="showroom-wrap showroom-header-row flex items-center">
           <Logo logo={logo} />
 
+          {!checkout && <button type="button" className="nav-search-trigger" aria-label={t.header.searchLabel}
+            data-qa-anchor="search-toggle" aria-haspopup="dialog" aria-expanded={sheet}
+            onClick={event => { searchOpener.current = event.currentTarget; setSearchOpen(true); }}>
+            <Icon name="search" className="size-5 shrink-0" />
+            <span dir="auto">{term || t.header.searchPlaceholder}</span>
+          </button>}
           <form
             ref={form}
             {...swipe}
@@ -200,6 +242,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             aria-modal={sheet || undefined}
             aria-label={sheet ? t.header.searchLabel : undefined}
             onSubmit={submitSearch}
+            onClick={event => { if (sheet && event.target === event.currentTarget) dismiss(); }}
             data-qa-anchor="search"
             className="showroom-header-search"
             data-open={searchOpen || undefined}
@@ -229,55 +272,37 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               (event.key === "ArrowDown" ? links[0] : links.at(-1))?.focus();
             }}
           >
-            <div className="search-pill">
-              <Icon name="search" className="size-5 shrink-0 text-slate-600" />
-              <input
-                ref={input} value={term} type="search" enterKeyHint="search"
-                onFocus={() => setSearchOpen(true)}
-                onClick={() => setSearchOpen(true)}
-                onChange={event => { setTerm(event.target.value); setSearchOpen(true); }}
-                placeholder={t.header.searchPlaceholder}
-                aria-label={t.header.searchLabel}
-                aria-keyshortcuts="/"
-                className="min-w-0 flex-1 text-base placeholder:text-slate-600 md:text-sm"
-              />
-              {searching ? <Spinner /> : term ? (
-                <button type="button" aria-label={t.header.clearSearch}
-                  onClick={clearSearch}
-                  className="grid size-9 place-items-center rounded-full hover:bg-slate-100">
-                  <Icon name="close" className="size-4" />
-                </button>
-              ) : <kbd aria-hidden="true" className="mr-2 hidden rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-600 md:block">/</kbd>}
-            </div>
-            <button type="button" onClick={dismiss} aria-label={t.header.closeDrawer}
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-100 md:hidden">
-              <Icon name="close" className="size-5" />
-            </button>
             {sheet ? (
-              <MobileSearch key={query} query={query} categories={links} close={dismiss}
-                choose={value => { setTerm(value); input.current?.focus(); }} />
-            ) : links.length > 0 && (
-              <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
-                {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
-                <AnimatedList stationary navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
-                  {links.map(({ key, href, label }) => (
-                    <Link key={key} href={href}
-                      onClick={() => setSearchOpen(false)}
-                      className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2">
-                      {label}
-                    </Link>
-                  ))}
-                </AnimatedList>
-              </nav>
-            )}
+              <div className="nav-search-surface">
+                {searchFields}
+                <MobileSearch key={query} query={query} categories={links} close={dismiss}
+                  choose={value => { setTerm(value); input.current?.focus(); }} />
+              </div>
+            ) : <>
+              {searchFields}
+              {links.length > 0 && (
+                <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
+                  {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
+                  <AnimatedList stationary navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
+                    {links.map(({ key, href, label }) => (
+                      <Link key={key} href={href}
+                        onClick={() => setSearchOpen(false)}
+                        className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2">
+                        {label}
+                      </Link>
+                    ))}
+                  </AnimatedList>
+                </nav>
+              )}
+            </>}
           </form>
 
-          <div className="flex-1 md:hidden" />
+          {checkout && <div className="flex-1 md:hidden" />}
 
           <div className="showroom-header-actions flex shrink-0 items-center gap-1 sm:gap-2">
             <LanguageSwitcher className="showroom-language inline-flex" anchor="language" />
 
-            <button
+            {checkout && <button
               type="button"
               ref={toggle}
               onClick={event => { searchOpener.current = event.currentTarget; setSearchOpen(v => !v); }}
@@ -287,11 +312,18 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 md:hidden"
             >
               <Icon name={searchOpen ? "close" : "search"} className="h-5 w-5" />
-            </button>
+            </button>}
 
             <button
               type="button"
-              onClick={openCart}
+              aria-haspopup="dialog"
+              aria-expanded={isOpen}
+              onClick={event => {
+                // WebKit leaves clicked buttons unfocused. Give the dialog a
+                // return target even when the opener was tapped on a tablet.
+                if (mobile) event.currentTarget.focus({ preventScroll: true });
+                openCart();
+              }}
               aria-label={t.meta.cartTitle + ", " + fill(count === 1 ? t.cart.itemsOne : t.cart.itemsMany, { count })}
               data-qa-anchor="cart"
               className="showroom-cart-button relative flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors"
@@ -306,7 +338,11 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
+              onClick={event => {
+                menuOpener.current = event.currentTarget;
+                if (mobile) menuOpener.current.focus({ preventScroll: true });
+                setMenuOpen(true);
+              }}
               aria-label={t.header.openMenu}
               ref={menuButton}
               aria-expanded={Boolean(menuOpen)}
@@ -320,9 +356,10 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
         </div>
       </header>
 
-      <MobileDock onSearch={button => { searchOpener.current = button; setSearchOpen(true); }} />
-      <StaggeredMenu key={sheet || isOpen ? "transferred" : "menu"} mobile={mobile}
-        onSearch={() => { searchOpener.current = menuButton.current; setSearchOpen(true); }} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
+      <MobileDock onMenu={button => { menuOpener.current = button; setMenuOpen(true); }} />
+      <LanguageChooser fromMenu open={languageOpen} onClose={() => setLanguageOpen(false)} />
+      <StaggeredMenu onLanguage={() => setLanguageOpen(true)} key={sheet || languageOpen || isOpen ? "transferred" : "menu"} mobile={mobile}
+        onSearch={() => { searchOpener.current = menuOpener.current; setSearchOpen(true); }} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
     </>
   );
 }
