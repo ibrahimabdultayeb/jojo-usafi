@@ -52,6 +52,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const form = useRef<HTMLFormElement>(null);
   const [menuOpen, setMenuOpen] = useState<boolean | "language">(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const menuOpener = useRef<HTMLButtonElement | null>(null);
   const lastPath = useRef(pathname);
   const searchOpener = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -91,7 +92,9 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       return;
     }
     return restoreLanguagePosition(() => {
-      menuButton.current?.focus({ preventScroll: true });
+      const opener = document.querySelector<HTMLButtonElement>('[data-qa="mobile-dock"] [data-qa-anchor="menu"]');
+      menuOpener.current = opener?.offsetWidth ? opener : menuButton.current;
+      menuOpener.current?.focus({ preventScroll: true });
       setMenuOpen("language");
     });
   }, [pathname]);
@@ -315,7 +318,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
+              onClick={event => { menuOpener.current = event.currentTarget; setMenuOpen(true); }}
               aria-label={t.header.openMenu}
               ref={menuButton}
               aria-expanded={Boolean(menuOpen)}
@@ -329,9 +332,9 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
         </div>
       </header>
 
-      <MobileDock onSearch={button => { searchOpener.current = button; setSearchOpen(true); }} />
+      <MobileDock onMenu={button => { menuOpener.current = button; setMenuOpen(true); }} />
       <StaggeredMenu key={sheet || isOpen ? "transferred" : "menu"} mobile={mobile}
-        onSearch={() => { searchOpener.current = menuButton.current; setSearchOpen(true); }} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
+        onSearch={() => { searchOpener.current = menuOpener.current; setSearchOpen(true); }} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
     </>
   );
 }
