@@ -50,10 +50,26 @@ The stepped header held at 56px, progress at y=72 and first field at y=217.8. Th
 
 ### Remaining movement and ownership
 
-- **479/480 paired journeys passed the strict test.** One slow 768px Chromium return to Cart moved Lattice 38px between the outgoing overlay and shared loading screen. [Focused repeats](evidence/back-to-cart.csv) reproduced 34–38px movement in 5/36. Four tablet traces caught the shared screen before Cart markup or canonical links existed. The start-up owner can have `WorkspaceLoader.tsx` read `stripLocale(usePathname())`, mark the route loader with `data-purchase-route` on Cart and Checkout and use that attribute in `purchase.css` instead of the canonical selector. The test still flags this.
-- Font swaps widened the centred English Checkout title by 9px and moved shared search 7.34px. In `mobile-navigation.css`, the Header owner can reserve `min-inline-size: 6.167em` for the visible compact `.showroom-logo > span` (98.66px at 16px). Keep it hidden below 360px. The largest sum of pre-input shift scores per cold visit fell from 0.212399 to 0.000293.
+**Both follow-ups are closed in `e5b6a550`.** Merging setup reported that the branch was up to date at `26164357`. The empty Checkout fix was present.
 
-### Verification
+- **Lattice on Back.** The earlier strict run caught a 38px jump and [5 of 36 focused returns](evidence/back-to-cart.csv) moved 34–38px. In this pass I reproduced two jumps in 72 returns. Both came before the canonical link existed. `WorkspaceLoader` now marks Cart and Checkout with the locale-independent path on the first render. Their styles use that marker. Link overlays and other pages get no marker.
+- **Compact header.** At 360–1023px the compact wordmark now reserves 6.167em. The wordmark stays hidden below 360px. Laptop styling keeps its existing 6.016em. Checkout uses its own centred title, so I also reserved the measured Manrope width for each translation and aligned the text to the start of that space.
+
+| Font swap | Horizontal movement before | After |
+|---|---:|---:|
+| [Search, English](evidence/fixed-cart-header-360-en.png) and [Kiswahili](evidence/fixed-cart-header-360-sw.png) | 7.34px | 0px |
+| [Checkout, English](evidence/fixed-checkout-header-320-en.png) | 4.48px | 0px |
+| [Checkout, Kiswahili](evidence/fixed-checkout-header-320-sw.png) | 3.20px | 0px |
+
+[904 font comparisons](evidence/compact-fonts.csv) covered every integer width from 320 through 430px, plus 768 and 820px, in both languages and engines. I held the fonts back, then loaded them. The control and title boxes held position and size. The font swap still changes the shape of the letters. Both prompts fit before and after. The smallest space left inside the loaded search field was 13.66px in English and 34.14px in Kiswahili.
+
+[Strict measurements](evidence/route-loader.csv) include 72/72 slow returns to Cart (320, 768, 820px) and 480/480 paired journeys across the full matrix. Lattice and the destination main region moved 0px. Eight of the focused returns caught the original timing with no canonical link yet. A network change interrupted stylesheet requests in one earlier run. The full repeat used the same assertions.
+
+Header passed 36/36. Both delayed hydration cases passed. The old desktop check timed out because Shop now imports draggable tabs only below 1024px. The updated test verifies the category links at 1440px, then resizes to 820px for the original motion assertions. It also checks for stray purchase markers. Separate delayed starts on Cart, Checkout, Contact and Shop in both languages and engines found no hydration warnings. No Shop code changed.
+
+The Header and hydration runs used in-memory port overrides for 3406. Run `tests/qa/cart-checkout-loading.mjs` with a new output path and `12 12 --back-to-cart` for one set of 36 returns. Typecheck, ESLint on src and the changed tests, i18n (2,560 keys), Vitest (1,939 tests) and build passed. Local Supabase only. No migrations, orders, push or deployment. Port 3406 stopped.
+
+### Original loading checks
 
 [All 320 combinations](evidence/loading.csv) had three repeats per build, 960 page visits each. Fresh starts and both link directions, EN/SW, 1 and 20 saved lines, normal and slow. Slow used 150ms and 200KB/s with 4× CPU slowdown in Chromium. WebKit used per-response delays and native CPU. WebKit clicked the same links after 93 baseline tap attempts reported cancelled navigation. Mobile Chromium tapped.
 
