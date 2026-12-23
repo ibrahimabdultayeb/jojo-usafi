@@ -1,6 +1,7 @@
 "use server";
 
 import { checkoutLinesSchema, checkoutSchema, placeOrder, quoteCart, type CartLine, type Quote } from "./checkout";
+import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { getPublicSupabase } from "@/lib/supabase/public";
 import type { CheckoutState, TrackState, TrackedOrder } from "./state";
 import { emptyCheckoutState } from "./state";
@@ -36,6 +37,31 @@ function readLines(formData: FormData) {
 /** What the basket costs, for the summary beside the form. */
 export async function quoteAction(lines: CartLine[], zoneSlug: string | null): Promise<Quote> {
   return quoteCart(lines, zoneSlug);
+}
+
+// Neither RPC includes the brand or variant. Read only the saved labels for
+// the unique order number returned by a successful placement or verified
+// phone + order lookup. Never accept a browser-supplied number or use today's
+// catalogue as a substitute for the order snapshot.
+async function withItemLabels<T extends { sku: string }>(order: { order_number: string; items: T[] }) {
+  try {
+    const { data, error } = await getServiceRoleSupabase()
+      .from("orders")
+      .select("order_items(sku, brand_name, variant_label)")
+      .eq("order_number", order.order_number)
+      .abortSignal(AbortSignal.timeout(2500))
+      .single();
+    if (error) throw error;
+    const labels = new Map(data.order_items.map(line => [line.sku, line]));
+    return order.items.map(item => {
+      const line = labels.get(item.sku);
+      return { ...item, brandName: line?.brand_name, variant: line?.variant_label };
+    });
+  } catch {
+    // A label read must never turn an already committed order into a retry.
+    console.warn("Could not read the saved order item labels.");
+    return order.items;
+  }
 }
 
 export async function placeOrderAction(
@@ -103,7 +129,7 @@ export async function placeOrderAction(
       zoneName: result.order.zone_name,
       address: result.order.address,
       paymentPreference: result.order.payment_preference,
-      items: result.order.items,
+      items: await withItemLabels(result.order),
     },
   };
 }
@@ -148,7 +174,8 @@ export async function trackOrderAction(
     if (error) return { error: t.track.unavailable, order: null };
     // Deliberately identical for an unknown order and a mismatched phone.
     if (!data) return { error: t.track.notFound, order: null };
-    return { error: null, order: data as unknown as TrackedOrder };
+    const order = data as unknown as TrackedOrder;
+    return { error: null, order: { ...order, items: await withItemLabels(order) } };
   } catch {
     return { error: t.track.unavailable, order: null };
   }

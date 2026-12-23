@@ -800,8 +800,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     value={details.instructions}
                     onChange={(event) => changeDetail("instructions", event.target.value)}
                     className={field}
-                    placeholder={t.checkout.notesPlaceholder}
+                    aria-describedby={errors.instructions ? "instructions-hint instructions-error" : "instructions-hint"}
                   />
+                  <p id="instructions-hint" className="mt-1.5 text-sm text-balance text-slate-600">
+                    {t.checkout.notesPlaceholder}
+                  </p>
                   {fieldError("instructions")}
                   <input type="hidden" name="instructions" value={withDeliveryTime(details.instructions, time)} />
                 </div>

@@ -15,6 +15,16 @@ export interface CheckoutProblem {
   readonly message: string;
 }
 
+// Older receipts in the same tab predate these snapshot fields.
+interface OrderItemLabel {
+  brandName?: string | null;
+  variant?: string | null;
+}
+
+export function orderItemName(name: string, { brandName, variant }: OrderItemLabel) {
+  return [brandName, name, variant].filter(Boolean).join(" ");
+}
+
 export interface PlacedOrderSummary {
   readonly orderId?: string;
   readonly orderNumber: string;
@@ -24,13 +34,13 @@ export interface PlacedOrderSummary {
   readonly zoneName: string;
   readonly address: string;
   readonly paymentPreference: string;
-  readonly items: {
+  readonly items: (OrderItemLabel & {
     sku: string;
     name: string;
     packSize: string | null;
     quantity: number;
     lineTotal: number;
-  }[];
+  })[];
 }
 
 export type CheckoutErrorCode =
@@ -64,13 +74,13 @@ export interface TrackedOrder {
   payment_preference: string;
   payment_status: string;
   customer_name: string;
-  items: {
+  items: (OrderItemLabel & {
     sku: string;
     product_name: string;
     pack_size: string | null;
     quantity: number;
     line_total_tzs: number;
-  }[];
+  })[];
 }
 
 export interface TrackState {

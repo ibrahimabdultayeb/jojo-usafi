@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { useWhatsAppLink } from "@/lib/ContactContext";
+import { orderItemName } from "@/lib/commerce/state";
 import type { Receipt } from "@/lib/commerce/checkout-receipt";
 
 /** Preserve the formatted value, including the space used for copying amounts. */
@@ -101,8 +102,8 @@ export function OrderReceived({ order, name, phone }: Receipt) {
           <AnimatedList as="ul" className="purchase-items mt-4 space-y-2.5 border-b border-slate-100 pb-4">
             {order.items.map((item) => (
               <li key={item.sku} className="flex justify-between gap-3 text-sm">
-                <span className="min-w-0 font-semibold text-slate-600">
-                  <span className="max-lg:hidden text-slate-900">{item.quantity}×</span> {item.name}{" "}
+                <span className="min-w-0 wrap-anywhere font-semibold text-slate-600">
+                  <span className="max-lg:hidden text-slate-900">{item.quantity}×</span> {orderItemName(item.name, item)}{" "}
                   <span className="purchase-size text-slate-600">{item.packSize}<span className="lg:hidden"> × {item.quantity}</span></span>
                 </span>
                 <span className="shrink-0 font-black whitespace-nowrap text-slate-900">

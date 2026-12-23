@@ -17,7 +17,7 @@ import { useWhatsAppLink } from "@/lib/ContactContext";
 import { fill } from "@/lib/i18n";
 import { trackOrderAction } from "@/lib/commerce/actions";
 import { LAST_ORDER_KEY, RECEIPT_KEY, trackFromTab } from "@/lib/commerce/checkout-receipt";
-import { emptyTrackState } from "@/lib/commerce/state";
+import { emptyTrackState, orderItemName } from "@/lib/commerce/state";
 import { withUnavailableFallback } from "@/lib/commerce/track-lookup";
 import { trackStages, type StageMark } from "@/lib/commerce/track-stages";
 import { firstTrackField, trackFieldErrors, type TrackErrors } from "@/lib/commerce/track-fields";
@@ -347,8 +347,8 @@ export function TrackOrderView() {
               <AnimatedList as="ul" className="sp-lines mt-5 space-y-2.5 border-b border-slate-100 pb-4">
                 {order.items.map((item) => (
                   <li key={item.sku} className="flex justify-between gap-3 text-sm">
-                    <span className="sp-line-name min-w-0 font-semibold text-slate-600">
-                      <span className="text-slate-900">{item.quantity}×</span> {item.product_name}{" "}
+                    <span className="sp-line-name min-w-0 wrap-anywhere font-semibold text-slate-600">
+                      <span className="text-slate-900">{item.quantity}×</span> {orderItemName(item.product_name, item)}{" "}
                       <span className="sp-pack text-slate-600">{item.pack_size}</span>
                     </span>
                     <span className="shrink-0 font-black whitespace-nowrap text-slate-900">
