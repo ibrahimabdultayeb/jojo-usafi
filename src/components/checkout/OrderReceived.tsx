@@ -148,7 +148,7 @@ export function OrderReceived({ order, name, phone }: Receipt) {
           <p className="mt-2 text-sm font-medium text-slate-600"><Link href={path("/contact") + "#report"} className="underline max-lg:inline-block max-lg:py-2.5">{t.returns.contact}</Link></p>
         </section>
 
-        <div className="receipt-actions mt-6 space-y-3">
+        <div className="receipt-actions mt-6 lg:flex lg:flex-col lg:gap-3">
           <Link
             href={path("/track-order") + "?order=" + encodeURIComponent(order.orderNumber)}
             className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 text-base font-bold text-white transition hover:bg-slate-800"

@@ -194,7 +194,7 @@ export function CartView() {
               </div>
             </dl>
 
-            <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-slate-100 pt-4">
+            <div className="cart-total mt-4 flex items-baseline justify-between gap-3 border-t border-slate-100 pt-4">
               <span className="font-display text-base font-bold text-slate-900">
                 {t.cart.totalSoFar}
               </span>
@@ -230,7 +230,7 @@ export function CartView() {
       <CheckoutBar
         visible={hydrated && items.length > 0}
         totalLabel={t.cart.subtotal}
-        total=<PriceText value={formatPrice(subtotal)} />
+        total={formatPrice(subtotal)}
         label={t.cart.checkout}
         href={path("/checkout")}
       />

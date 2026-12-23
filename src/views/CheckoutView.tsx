@@ -1,6 +1,7 @@
 "use client";
 
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { PriceText } from "@/components/checkout/PriceText";
 import { KeepFieldVisible } from "@/components/checkout/KeepFieldVisible";
@@ -61,6 +62,7 @@ interface CheckoutViewProps {
 export function CheckoutView({ zones }: CheckoutViewProps) {
   const { items, count, subtotal, hydrated, clear } = useCart();
   const { t, path, locale } = useLocale();
+  const { brandsById } = useCatalogue();
 
   const { reduced } = useShowroomMotion();
   const errorRef = useRef<HTMLDivElement>(null);
@@ -390,7 +392,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   const field =
     "h-14 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 aria-invalid:border-red-600! aria-invalid:ring-1 aria-invalid:ring-red-600";
-  const label = "mb-1.5 block text-sm font-bold text-slate-900";
+  const label = "checkout-field-label mb-1.5 block text-sm font-bold text-slate-900";
 
   const feedback = checkoutAttemptFeedback(state.code, t.checkout);
   const notesTooLong = details.instructions.length > notesWithTimeLimit;
@@ -907,6 +909,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     <li key={product.sku} className="flex justify-between gap-3 text-sm">
                       <span className="min-w-0 font-semibold text-slate-600">
                         <span className="max-lg:hidden text-slate-900">{quantity}×</span>{" "}
+                        <span className="lg:hidden">{brandsById.get(product.brandId)?.name} </span>
                         {productName(product)}{" "}
                         <span className="purchase-size text-slate-600">{product.packSize}<span className="lg:hidden"> × {quantity}</span></span>
                         {short && (

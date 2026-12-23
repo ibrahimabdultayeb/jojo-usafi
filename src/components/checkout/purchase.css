@@ -103,16 +103,16 @@
     border-radius: 0;
   }
   .cart-photo > div { height: 100%; }
-  .cart-photo img { padding: 0; }
+  .cart-photo img { padding: 0; transform: scale(1.22); }
   .cart-name {
     display: block;
-    min-height: 0;
-    padding-bottom: 24px;
-    margin-bottom: -24px;
+    padding-bottom: 25px;
+    margin-bottom: -25px;
     position: relative;
     color: var(--shop-ink);
     font: 600 var(--shop-text-small)/1.35 var(--font-inter);
   }
+  .cart-name::after { content: ""; position: absolute; inset: 0; min-height: 44px; }
   .cart-unit {
     font-size: var(--shop-text-small);
     font-weight: 400;
@@ -147,10 +147,15 @@
     font-weight: 400;
   }
   .purchase-panel dl > div:last-child { margin-bottom: 0; }
-  .cart-layout dl > div:last-child dd { color: var(--shop-muted); font-weight: 400; }
-  .cart-layout .purchase-panel > div:first-of-type { padding-top: 8px; margin-top: 8px; border-color: var(--shop-line); }
-  .cart-layout .purchase-panel > div:first-of-type > span:first-child { font: 600 var(--shop-text-body)/1.25 var(--font-inter); }
-  .cart-layout .purchase-panel > div .purchase-price { font-size: var(--shop-text-section); }
+  .cart-layout dl > div:last-child dd {
+    color: var(--shop-muted);
+    font-weight: 400;
+    flex-basis: auto;
+    text-align: right;
+  }
+  .cart-total { padding-top: 8px; margin-top: 8px; line-height: 1; border-color: var(--shop-line); }
+  .cart-total > span:first-child { font: 600 var(--shop-text-body)/1.25 var(--font-inter); }
+  .cart-total .purchase-price { font-size: var(--shop-text-section); }
 }
 @media (width < 360px) {
   .cart-photo { grid-row: 1; }
@@ -160,13 +165,21 @@
 }
 @media (width >= 1024px) {
   .cart-continue.shop-btn { display: none; }
+  .purchase-price, .purchase-price > span { display: contents; }
 }
 
 /* The hook exists only while the form owns the page. A keyboard-opened
    search can still use the shared header. No global state survives navigation. */
 @media (width < 1024px) {
-  .jojo-storefront:has(.checkout-header) :is(.showroom-utility, .showroom-header:not(:has([data-open]))) {
-    display: none;
+  .jojo-storefront:has(.checkout-header) { --checkout-head: 56px; }
+  .jojo-storefront:has(.checkout-header) .showroom-utility { display: none; }
+  /* Glide Select and language restoration measure the first header's bottom.
+     Keep that measurement correct without reserving space or accepting input. */
+  .jojo-storefront:has(.checkout-header) .showroom-header:not(:has([data-open])) {
+    visibility: hidden;
+    position: fixed;
+    height: var(--checkout-head);
+    pointer-events: none;
   }
   html:has(.checkout-header):has(#zoneSlug-options) { overflow: hidden; }
   .checkout-page.shell {
@@ -177,7 +190,7 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    height: 56px;
+    height: var(--checkout-head);
     display: grid;
     grid-template-columns: 44px 1fr 44px;
     align-items: center;
@@ -226,7 +239,7 @@
     margin: 0;
     padding: 16px var(--shop-gutter);
     box-shadow: none;
-    scroll-margin-top: 136px;
+    scroll-margin-top: 210px;
   }
   .checkout-layout [data-step][data-active=false] { padding-block: 0; }
   .checkout-done { padding-block: 12px; border-bottom: 1px solid var(--shop-line); }
@@ -245,11 +258,11 @@
     background: #e4f4e9;
     color: #157b38;
   }
-  .checkout-layout :is(label[for], p.mb-1\.5) {
+  .checkout-layout .checkout-field-label {
     font: 600 var(--shop-text-small)/1.3 var(--font-inter);
     color: var(--shop-ink);
   }
-  .checkout-layout :is(label[for], p.mb-1\.5) > span,
+  .checkout-layout .checkout-field-label > span,
   .checkout-remember span span, .checkout-layout #step-1 p:not([role]) {
     color: var(--shop-muted);
     font-weight: 400;
@@ -267,6 +280,25 @@
   .checkout-layout :is(input, textarea)::placeholder { color: var(--shop-muted); }
   .checkout-layout :is(input, textarea):focus-visible { box-shadow: 0 0 0 3px var(--shop-tint); }
   .checkout-layout #zoneSlug { border-radius: 12px; }
+  .checkout-remember input {
+    appearance: none;
+    border: 2px solid var(--color-slate-300);
+    border-radius: 6px;
+    display: grid;
+    place-content: center;
+  }
+  .checkout-remember input:checked { background: var(--shop-blue); border-color: var(--shop-blue); }
+  .checkout-remember input:checked::after {
+    content: "";
+    width: 8px;
+    height: 14px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  @media (forced-colors: active) {
+    .checkout-remember input { appearance: auto; }
+  }
   .checkout-layout [role=radiogroup] button {
     border-width: 1px;
     border-radius: 24px;
@@ -284,6 +316,9 @@
     border-radius: 12px;
     margin-bottom: 8px;
   }
+  .checkout-payment > span:first-of-type { margin-top: 0; width: 22px; height: 22px; }
+  .checkout-payment:has(:checked) > span:first-of-type { background: var(--shop-blue); }
+  .checkout-payment:has(:checked) > span:first-of-type > span { background: white; width: 8px; height: 8px; }
   .checkout-payment > span:last-of-type { flex: 1; }
   .checkout-payment > span:last-of-type > span:first-child {
     font-size: var(--shop-text-body);
@@ -341,6 +376,7 @@
 }
 @media (height < 540px) and (width < 1024px) {
   .checkout-layout form > [data-step] { scroll-margin-top: 64px; }
+  .checkout-layout form > #step-2 { scroll-margin-top: 56px; }
 }
 
 @media (width >= 1024px) {
