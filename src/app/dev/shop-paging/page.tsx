@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { groupFamilies } from "@/lib/catalogue/families";
 import { productName } from "@/lib/catalogue/format";
@@ -24,13 +23,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sho
   const [{ query, preferences }, catalogue] = await Promise.all([shopRequest(params), getCatalogue()]);
   const shelf = groupFamilies(catalogue.products);
   // Layout stress case only. Repeat the local cards in memory, never write catalogue rows.
-  const sample = params.fixture === "long" && shelf.length
-    ? Array.from({ length: 201 }, (_, index) => {
+  const length = params.fixture === "pages" ? 1501 : params.fixture === "long" ? 201 : 0;
+  const sample = length && shelf.length
+    ? Array.from({ length }, (_, index) => {
       const original = shelf[index % shelf.length];
       return { ...original, id: "sample-" + index, sizes: original.sizes.map(size => ({ ...size })) };
     })
     : shelf;
-  const { families, bestSellerEnd, total, page, pages, from, to, perPage } =
+  const { families, total, page, pages, from, to, perPage } =
     shopPage(sample, catalogue, query);
   const brands = new Map(catalogue.brands.map(b => [b.id, b.name]));
 
@@ -42,24 +42,20 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sho
       </div>
       <a className="shop-btn shop-btn-third" href={"?" + other}>{locale === "sw" ? "English" : "Kiswahili"}</a>
     </header>
-    <ShopPaging locale={locale} preferences={preferences} narrowPhoneMax={params.narrow === "2" ? 2 : 3}
+    <ShopPaging locale={locale} preferences={preferences}
       position={{ total, page, pages, from, to, perPage }}>
       {!total && <p>{t.shop.emptyTitle} <a href={"?lang=" + locale}>{t.shop.clearResults}</a></p>}
-      {families.map((family, i) => {
+      {families.map(family => {
         const size = family.sizes.find(p => p.sku === family.defaultSku)!;
-        return <Fragment key={family.id}>
-          {bestSellerEnd !== null && (i === 0 || i === bestSellerEnd) &&
-            <h2>{i < bestSellerEnd ? t.home.bestSellers : t.shop.paging.more}</h2>}
-          <article data-family={family.id} className={styles.card}>
-            {size.image && <Image alt="" src={size.image.src} width={160} height={160} unoptimized />}
-            <div>
-              <p>{brands.get(size.brandId)}</p>
-              <h3>{productName(size)}</h3>
-              <p>{size.packSize}</p>
-              <strong><small>TZS</small> {formatAmount(size.price)}</strong>
-            </div>
-          </article>
-        </Fragment>;
+        return <article key={family.id} data-family={family.id} className={styles.card}>
+          {size.image && <Image alt="" src={size.image.src} width={160} height={160} unoptimized />}
+          <div>
+            <p>{brands.get(size.brandId)}</p>
+            <h3>{productName(size)}</h3>
+            <p>{size.packSize}</p>
+            <strong><small>TZS</small> {formatAmount(size.price)}</strong>
+          </div>
+        </article>;
       })}
     </ShopPaging>
   </main>;
