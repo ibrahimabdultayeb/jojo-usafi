@@ -102,6 +102,8 @@ export interface Product {
   itf14: string | null;
   stockQty: number;
   lowStockThreshold: number;
+  /** Public shelf decision. The threshold itself is private. */
+  lowStock?: boolean;
   /** Blank for 200 of 201 master rows. Never invented. */
   description: string;
   descriptions?: { en?: string | null; sw?: string | null };

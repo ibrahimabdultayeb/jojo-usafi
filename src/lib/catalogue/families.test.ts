@@ -12,6 +12,14 @@ describe("groupFamilies", () => {
     expect(families[0].sizes.map(item => item.sku)).toEqual(["A-750", "A-5L"]);
   });
 
+  it("compares labelled packs only when the whole family lacks size ranks", () => {
+    const large = size("L", "A", 0, { packSize: "5LT" });
+    const small = size("S", "A", 0, { packSize: "750ML" });
+    expect(groupFamilies([large, small])[0].defaultSku).toBe("S");
+    expect(groupFamilies([large, { ...small, packSize: "Bag" }])[0].defaultSku).toBe("L");
+    expect(groupFamilies([{ ...large, sizeRank: 1 }, { ...small, sizeRank: 2 }])[0].defaultSku).toBe("L");
+  });
+
   it("opens on the best seller in stock, then any size in stock, then the smallest", () => {
     const open = (small: Partial<Product>, large: Partial<Product>) =>
       groupFamilies([size("S", "A", 1, small), size("L", "A", 2, large)])[0].defaultSku;
