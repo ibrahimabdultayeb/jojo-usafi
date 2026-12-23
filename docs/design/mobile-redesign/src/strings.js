@@ -40,6 +40,7 @@ const STR = {
     resultsFor: "Results For “{q}”", // new (S20)
     emptyTitle: "No Match For “{q}”", emptyBody: "We could not find a product for that. Try another search, or browse the full shelf.", emptyCta: "Browse All Products",
     addToCart: "Add To Cart", add: "Add", addAria: "Add {name} to cart", soldOut: "Sold Out", outOfStock: "Out Of Stock",
+    viewCart: "View Cart", viewCartWithCount: "View Cart · {items}", // the site's own wording (dictionaries/en.ts)
     onlyLeft: "Only {count} left", inStock: "In Stock", inCart: "{count} In Cart", chooseSize: "Choose A Size",
     quantity: "Quantity", decrease: "Decrease Quantity", increase: "Increase Quantity", remove: "Remove {name} from cart",
     backTo: "Back To {category}", zoomPhoto: "Zoom Photo", closePhoto: "Close Photo", pinch: "Pinch to zoom", photoOf: "Photo {n} Of {total}", // pinch, photoOf new
@@ -116,6 +117,7 @@ const STR = {
     resultsFor: "Matokeo Ya “{q}”", // new
     emptyTitle: "Hakuna Matokeo Ya “{q}”", emptyBody: "Hatukupata bidhaa kwa hilo. Jaribu utafutaji mwingine, au vinjari rafu nzima.", emptyCta: "Vinjari Bidhaa Zote",
     addToCart: "Weka Kikapuni", add: "Weka", addAria: "Weka {name} kikapuni", soldOut: "Imeisha", outOfStock: "Haipatikani", // add new (short form)
+    viewCart: "Ona Kikapu", viewCartWithCount: "Ona Kikapu · {items}", // the site's own wording (dictionaries/sw.ts)
     onlyLeft: "Zimebaki {count} tu", inStock: "Inapatikana", inCart: "{count} Kikapuni", chooseSize: "Chagua Ukubwa",
     quantity: "Idadi", decrease: "Punguza Idadi", increase: "Ongeza Idadi", remove: "Ondoa {name} kikapuni",
     backTo: "Rudi Kwenye {category}", zoomPhoto: "Kuza Picha", closePhoto: "Funga Picha", pinch: "Tumia vidole viwili kukuza", photoOf: "Picha {n} Kati Ya {total}", // new

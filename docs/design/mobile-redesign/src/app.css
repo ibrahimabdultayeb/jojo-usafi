@@ -717,6 +717,36 @@ html.app { --sliver: clamp(40px, 12vw, 64px); --dw: min(464px, calc(100vw - var(
 .psizes .chip > span { height: 44px; padding: 0 18px; font-size: 16px; }
 .addrow { display: flex; gap: 10px; margin-top: 12px; }
 .addrow .btn { flex: 1; min-height: 52px; }
+/* Product page add to cart (AddToCartButton): one row whose two widths glide together, 380ms
+   cubic-bezier(.32,.72,0,1). Before adding: stepper 10rem + Add To Cart; in the cart: the
+   stepper takes the rest and View Cart is 8rem. Narrow phones and the narrow tablet column use
+   8.4rem and 7rem (pdp-mobile.css). Labels and icons cross-fade (200ms) in fixed boxes. */
+.pdp-add { --stp: 10rem; --pbtn: 8rem; flex-wrap: nowrap; gap: 12px; }
+@media (max-width: 389px), (min-width: 640px) and (max-width: 899px) { .pdp-add { --stp: 8.4rem; --pbtn: 7rem; } .pdp-add .pa-stp > button { width: 44px; } .pdp-add .pa-l { font-size: 14px; padding-inline: 6px; } }
+@media (min-width: 1024px) { .pdp-add { --stp: 9rem; } }
+.pa-stp { flex: none; display: flex; align-items: center; width: var(--stp); height: 52px; border-radius: 999px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--tint-2); overflow: hidden; transition: width 380ms cubic-bezier(.32, .72, 0, 1); }
+.pdp-add[data-in-cart="true"] .pa-stp { width: calc(100% - var(--pbtn) - 12px); }
+.pa-stp > button { position: relative; flex: none; display: grid; place-items: center; width: 48px; height: 100%; color: var(--blue); }
+.pa-stp > button[disabled] { color: #a3afc2; cursor: not-allowed; }
+.pa-ic { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 200ms ease-out; }
+.pa-bin, .pdp-add[data-bin="true"] .pa-minus { opacity: 0; }
+.pdp-add[data-bin="true"] .pa-bin { opacity: 1; }
+.pa-n { position: relative; flex: 1; min-width: 0; height: 100%; }
+.pa-n > span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 20px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; transition: opacity 200ms ease-out; }
+.pa-cart, .pdp-add[data-in-cart="true"] .pa-req { opacity: 0; }
+.pdp-add[data-in-cart="true"] .pa-cart { opacity: 1; }
+.pdp-add .pa-btn { flex: none; position: relative; overflow: hidden; width: calc(100% - var(--stp) - 12px); padding: 0; white-space: nowrap; transition: width 380ms cubic-bezier(.32, .72, 0, 1), background-color var(--fast); }
+.pdp-add[data-in-cart="true"] .pa-btn { width: var(--pbtn); }
+.pa-l { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; overflow: hidden; transition: opacity 200ms ease-out; }
+[data-in-cart="true"] .pa-add, [data-in-cart="false"] .pa-view { opacity: 0; }
+.pa-still, .pa-still * { transition: none !important; }
+html.reduce .pa-stp, html.reduce .pa-btn, html.reduce .pa-l, html.reduce .pa-ic, html.reduce .pa-n > span { transition: none; }
+/* The photo cross-fade on a size change (ProductHeroPhoto): a layer over the swipe row. */
+.gal-ghost { position: absolute; top: 0; left: 0; z-index: 1; width: 100%; pointer-events: none; }
+.gal-load { position: absolute; top: 0; left: 0; z-index: 2; display: grid; place-items: center; width: 100%; color: var(--blue); pointer-events: none; }
+/* A card's new photo on a size change (FamilyCard): 160ms fade. */
+.fadein { animation: fadein 160ms ease-out; }
+@keyframes fadein { from { opacity: .2; } }
 .qty { display: inline-flex; align-items: center; height: 52px; border-radius: 999px; background: var(--wash); flex: none; }
 .qty button { display: grid; place-items: center; width: 44px; height: 52px; border-radius: 999px; }
 .qty button[disabled] { color: #a3afc2; cursor: not-allowed; }
@@ -725,10 +755,15 @@ html.app { --sliver: clamp(40px, 12vw, 64px); --dw: min(464px, calc(100vw - var(
 .promises { padding: 4px var(--pad); background: #fff; margin-top: 8px; }
 .acc { background: #fff; margin-top: 8px; padding: 0 var(--pad); }
 .acc > button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; font: 600 16px/1.3 var(--sans); border-bottom: 1px solid var(--line); }
-.acc > button svg { transition: transform var(--fast); }
+/* Folds (ProductAccordion): height and opacity open together in 300ms ease-out; the chevron turns. */
+.acc > button svg { transition: transform 300ms ease-out; }
 .acc > button[aria-expanded="true"] svg { transform: rotate(180deg); }
-.acc .ab { padding: 12px 0 16px; border-bottom: 1px solid var(--line); color: var(--text); font-size: 16px; }
-.acc .ab[hidden] { display: none; }
+.acc .ab { display: grid; grid-template-rows: 0fr; opacity: 0; color: var(--text); font-size: 16px; transition: grid-template-rows 300ms ease-out, opacity 300ms ease-out; }
+.acc .ab[data-open="true"] { grid-template-rows: 1fr; opacity: 1; border-bottom: 1px solid var(--line); }
+.acc .ab-in { min-height: 0; overflow: hidden; }
+.acc .ab[data-open="true"] .ab-in { padding: 12px 0 16px; }
+.acc .ab-in { transition: padding 300ms ease-out; }
+html.reduce .acc .ab, html.reduce .acc .ab-in, html.reduce .acc > button svg { transition: none; }
 .dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 16px; }
 .dl dt { color: var(--muted); } .dl dd { margin: 0; font-weight: 600; }
 .pbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 44; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 10px var(--pad); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgb(10 27 61 / 8%); transform: translateY(110%); transition: transform var(--med) var(--ease); }
@@ -736,6 +771,16 @@ html.app { --sliver: clamp(40px, 12vw, 64px); --dw: min(464px, calc(100vw - var(
 .pbar .tx { flex: 1; min-width: 0; }
 .pbar .tx > b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 14px/1.3 var(--sans); }
 .pbar .btn { flex: none; }
+/* PdpAddBar: the price (or the cart total) over the pack size (or the item count); a 48px pill
+   gliding between Add To Cart (9.5rem) and View Cart · N items (12rem), 380ms. Under 390px it
+   keeps 9.5rem and says View Cart. */
+.pbar .pb-2 { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font: 600 14px/1.3 var(--sans); }
+.pbar .pb-btn { position: relative; overflow: hidden; width: 9.5rem; min-height: 48px; height: 48px; padding: 0; white-space: nowrap; transition: width 380ms cubic-bezier(.32, .72, 0, 1), background-color var(--fast); }
+.pbar[data-in-cart="true"] .pb-btn { width: 12rem; }
+.pbar .pb-btn .pa-view { font-size: 14px; }
+.pb-short { display: none; }
+@media (max-width: 389px) { .pbar[data-in-cart="true"] .pb-btn { width: 9.5rem; } .pb-long { display: none; } .pb-short { display: inline; } }
+html.reduce .pbar .pb-btn { transition: none; }
 html.has-dock .pbar { bottom: var(--dock); }
 @media (min-width: 600px) {
   .pdp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 8px var(--pad) 0; max-width: var(--maxw); margin: 0 auto; }

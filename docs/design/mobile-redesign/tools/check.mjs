@@ -76,6 +76,8 @@ for (const size of sizes) {
           if (!visible(el) || inScroller(el) || !el.textContent.trim() || el.closest(".mclip, .tart") || el.matches(".tile")) continue;
           { const vr = el.getBoundingClientRect(); if (vr.width <= 1 && vr.height <= 1) continue; } // visually hidden on purpose (for screen readers)
           const cs = getComputedStyle(el);
+          // A label faded out on purpose (the other half of a cross-fade) cannot be seen, so it cannot look cut.
+          if (+cs.opacity === 0) continue;
           if (cs.textOverflow === "ellipsis" || el.closest(".note, .srow, .mini .nm, .pbar, .abar, .hsearch")) continue;
           if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== "visible") clipped.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${el.textContent.trim().slice(0, 30)}"`);
         }

@@ -722,10 +722,7 @@
             <h1 class="h-page">${esc(f.name)}</h1>
             <div class="pprice" data-pprice>${P(s.price, "price-l")}<span class="note ${nc || "ok"}">${nt || t("inStock")}</span></div>
             ${f.sizes.length > 1 ? `<div class="psizes"><span class="k">${t("chooseSize")}</span><div class="sizes" role="group" aria-label="${t("chooseSize")}">${f.sizes.map(z => `<button class="chip ${z.inStock ? "" : "out"}" data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-pressed="${z.sku === sku}"><span>${z.size}</span></button>`).join("")}</div></div>` : `<p class="t14 muted" style="margin-top:8px">${t("packSize")}: ${s.size}</p>`}
-            <div class="addrow" data-addrow>
-              <div class="qty"><button data-act="pq" data-d="-1" aria-label="${t("decrease")}" ${pq <= 1 ? "disabled" : ""}>${I("minus", "ic-s")}</button><output aria-live="polite">${pq}</output><button data-act="pq" data-d="1" aria-label="${t("increase")}" ${!s.inStock || pq >= s.available ? "disabled" : ""}>${I("plus", "ic-s")}</button></div>
-              <button class="btn btn-p" data-act="addq" data-sku="${sku}" ${s.inStock ? "" : "disabled"}>${s.inStock ? t("addToCart") : t("soldOut")}</button>
-            </div>
+            ${pdpAddHTML(f, s)}
           </section>
           <section class="promises">
             <div class="lrow"><span class="ic-c">${I("wallet", "ic-s")}</span><div class="tx"><b>${t("promisePay")}</b></div></div>
@@ -734,16 +731,126 @@
           </section>
           <section class="acc">
             ${acc("desc", t("description"), `<p class="muted">${t("noDescription")}</p>`)}
-            ${acc("det", t("details"), `<dl class="dl"><dt>${t("brand")}</dt><dd>${esc(f.brandName)}</dd><dt>${t("packSize")}</dt><dd>${s.size}</dd><dt>${t("category")}</dt><dd>${catName(f.category)}</dd><dt>${t("packType")}</dt><dd>${esc((s.pack || "").replace(/^./, c => c.toUpperCase()))}</dd></dl>`)}
+            ${acc("det", t("details"), detHTML(f, s))}
             ${acc("ret", t("returnsTitle"), t("returns").map(x => `<p style="margin-bottom:8px">${x}</p>`).join(""))}
           </section>
         </div>
       </div>
       ${related.length ? `<section class="sec"><div class="wrap sec-h"><h2 class="h-sec">${t("goesWith")}</h2><a class="tlink" href="#/shop?cat=${f.category}">${t("viewAll")}${I("arrowRight", "ic-s")}</a></div>${rail(related, { label: t("goesWith") })}</section>` : ""}
       ${footer()}</main>
-      <div class="pbar" data-pbar aria-hidden="true"><div class="tx"><b>${esc(parts(f).main)} · ${s.size}</b>${P(s.price)}${q ? ` <span class="note ok">✓ ${t("inCart", { count: q })}</span>` : ""}</div><button class="btn btn-p" data-act="addq" data-sku="${sku}" ${s.inStock ? "" : "disabled"} tabindex="-1">${s.inStock ? t("addToCart") : t("soldOut")}</button></div>`;
+      ${pbarHTML(f, s)}`;
   }
-  const acc = (k, title, body) => `<button data-act="acc" data-k="${k}" aria-expanded="${!!S.open[k]}">${title}${I("chevronDown", "ic-s")}</button><div class="ab" ${S.open[k] ? "" : "hidden"}>${body}</div>`;
+
+  /* ---------- Product page add to cart (brain/ANIMATIONS.md) ----------
+     = AddToCartButton (src/components/product/AddToCartControl.tsx): ONE persistent row. Before
+     adding, a quantity stepper (10rem on phones and tablets) and Add To Cart share the width; once
+     in the cart the stepper widens to show the cart quantity (the bin at 1) and the button narrows
+     to View Cart (8rem). Both widths glide together, 380ms cubic-bezier(.32,.72,0,1); labels and
+     icons cross-fade in fixed boxes (200ms), so nothing below moves. Patched in place (pdpSync). */
+  function pdpAddHTML(f, s) {
+    if (!s.inStock) return `<div class="addrow" data-addrow><button class="btn btn-block pa-out" disabled>${t("outOfStock")}</button></div>`;
+    return `<div class="addrow pdp-add" data-addrow data-sku="${s.sku}">
+      <div class="pa-stp"><button class="pa-dec" data-act="padec"><span class="pa-ic pa-minus">${I("minus", "ic-s")}</span><span class="pa-ic pa-bin">${I("trash", "ic-s")}</span></button><span class="pa-n"><span class="pa-req"></span><span class="pa-cart"></span></span><button class="pa-inc" data-act="painc">${I("plus", "ic-s")}</button></div>
+      <button class="btn btn-p pa-btn" data-act="paadd"><span class="pa-l pa-add">${I("cart", "ic-s")}${t("addToCart")}</span><span class="pa-l pa-view">${t("viewCart")}</span></button></div>`;
+  }
+  /* The phone's bottom bar (PdpAddBar): price or cart total, and a 48px pill that glides between
+     Add To Cart (9.5rem) and View Cart · N items (12rem; under 390px it keeps 9.5rem). */
+  function pbarHTML(f, s) {
+    return `<div class="pbar" data-pbar data-sku="${s.sku}" aria-hidden="true"><div class="tx"><b class="pb-1"></b><span class="pb-2"></span></div>
+      <button class="btn btn-p pa-btn pb-btn" data-act="paadd" tabindex="-1" ${s.inStock ? "" : "disabled"}>${s.inStock ? `<span class="pa-l pa-add">${t("addToCart")}</span><span class="pa-l pa-view"><span class="pb-long"></span><span class="pb-short">${t("viewCart")}</span></span>` : `<span class="pa-l">${t("outOfStock")}</span>`}</button></div>`;
+  }
+  /* ---------- Changing size on the product page (brain/ANIMATIONS.md) ----------
+     = variant-switch.ts, ProductHeroPhoto.tsx and VariantScroll (ProductVariants.tsx): nothing is
+     redrawn and nothing snaps to the top. The new photo fades in over the old one (300ms ease-out);
+     if it takes more than 150ms the Lattice loader shows in the centre. The price, stock note, size
+     choice and details change in place. If the top of the product has scrolled away, the page
+     glides back up to it (380-700ms, an ease-in-out curve) and any wheel, touch or key stops the
+     glide. Reduced motion: an instant change and an instant scroll. */
+  function pdpSize(f, how) {
+    const sku = selSku(f), s = bySku.get(sku).s, main = root.querySelector("main"); if (!main) return;
+    history.replaceState(null, "", `#/p/${f.id}?s=${sku}`); S.route = parse(); S.pdpQty = 1;
+    const i = f.sizes.findIndex(z => z.sku === sku), gal = main.querySelector("[data-gal]");
+    if (gal && how !== "swipe") pdpPhoto(gal, i);
+    main.querySelectorAll(".psizes .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.sku === sku));
+    main.querySelectorAll(".thumbs button").forEach(b => b.setAttribute("aria-current", b.dataset.sku === sku));
+    main.querySelectorAll("[data-dotsfor=gal] i").forEach((d, j) => d.classList.toggle("on", j === i));
+    const pp = main.querySelector("[data-pprice]");
+    pp.innerHTML = `${P(s.price, "price-l")}<span class="note"></span>`; pp.querySelector(".price").classList.add("swap");
+    const det = main.querySelector('#ab-det .ab-in'); if (det) det.innerHTML = detHTML(f, s);
+    // A different item: its own row and bar, at rest (as the site's next page mounts them).
+    const row = main.querySelector("[data-addrow]"), nr = document.createElement("div"); nr.innerHTML = pdpAddHTML(f, s);
+    row.className = nr.firstElementChild.className; row.innerHTML = nr.firstElementChild.innerHTML;
+    if (nr.firstElementChild.dataset.sku) row.dataset.sku = sku; else delete row.dataset.sku;
+    const bar = root.querySelector("[data-pbar]");
+    if (bar) { const shown = bar.classList.contains("show"), nb = document.createElement("div"); nb.innerHTML = pbarHTML(f, s); bar.innerHTML = nb.firstElementChild.innerHTML; bar.dataset.sku = sku; bar.querySelector("button").tabIndex = shown ? 0 : -1; }
+    [row, bar].forEach(x => x?.classList.add("pa-still"));
+    pdpSync();
+    requestAnimationFrame(() => requestAnimationFrame(() => [row, bar].forEach(x => x?.classList.remove("pa-still"))));
+    if (how !== "swipe") pdpGlide(main.querySelector(".pdp"));
+    tell();
+  }
+  function pdpPhoto(gal, i) {
+    const box = gal.parentElement, k = Math.round(gal.scrollLeft / gal.clientWidth), slide = gal.children[i];
+    box.querySelectorAll(".gal-ghost, .gal-load").forEach(n => n.remove());
+    if (!slide || k === i) return;
+    if (S.reduce) { gal.scrollLeft = gal.clientWidth * i; return; }
+    // The new photo is laid over the old one at opacity 0 and fades in once it has loaded; then the
+    // swipe row moves under it and the copy goes. The frame is never empty.
+    const ghost = slide.cloneNode(true);
+    ghost.className = "gal-slide gal-ghost"; ghost.setAttribute("aria-hidden", "true"); ghost.removeAttribute("role"); ghost.style.opacity = 0;
+    box.append(ghost);
+    const img = ghost.querySelector("img");
+    let loader = null;
+    const slow = setTimeout(() => { loader = Object.assign(document.createElement("span"), { className: "gal-load", innerHTML: latt("l") }); loader.style.height = gal.clientHeight + "px"; box.append(loader); }, 150);
+    const show = () => {
+      clearTimeout(slow); loader?.remove();
+      ghost.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out", fill: "forwards" }).onfinish = () => { gal.scrollLeft = gal.clientWidth * i; setTimeout(() => ghost.remove(), 60); };
+    };
+    if (img.complete && img.naturalWidth) show(); else img.onload = img.onerror = show;
+  }
+  function pdpGlide(area) {
+    if (!area) return;
+    const head = document.querySelector(".hdr"), offset = (head && document.documentElement.dataset.head !== "hidden" ? head.offsetHeight : 0) + 12;
+    const target = Math.max(0, area.getBoundingClientRect().top + scrollY - offset);
+    if (scrollY <= target + 4) return;
+    if (S.reduce) return scrollTo({ top: target, behavior: "instant" });
+    const from = scrollY, d = target - from, ms = Math.min(700, Math.max(380, Math.abs(d) * .45)), t0 = performance.now();
+    let live = true;
+    const stop = () => { live = false; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(ty => addEventListener(ty, stop, { passive: true, once: true }));
+    const step = now => { if (!live) return; const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; scrollTo(0, from + d * e); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const detHTML = (f, s) => `<dl class="dl"><dt>${t("brand")}</dt><dd>${esc(f.brandName)}</dd><dt>${t("packSize")}</dt><dd>${s.size}</dd><dt>${t("category")}</dt><dd>${catName(f.category)}</dd><dt>${t("packType")}</dt><dd>${esc((s.pack || "").replace(/^./, c => c.toUpperCase()))}</dd></dl>`;
+
+  /* Bring the row and bar to the current state (and the price note). Called after every change. */
+  function pdpSync() {
+    const row = root.querySelector(".pdp-add"), bar = root.querySelector("[data-pbar]");
+    const sku = (row || bar)?.dataset.sku; if (!sku) return;
+    const { f, s } = bySku.get(sku), q = qtyOf(sku), inCart = q > 0, pq = Math.min(S.pdpQty || 1, Math.max(1, Math.min(s.available, 20))), name = `${full(f)} ${s.size}`;
+    if (row) {
+      row.dataset.inCart = inCart; row.dataset.bin = inCart && q === 1;
+      const dec = row.querySelector(".pa-dec"), inc = row.querySelector(".pa-inc");
+      row.querySelector(".pa-req").textContent = pq; row.querySelector(".pa-cart").textContent = q || "";
+      dec.setAttribute("aria-label", inCart ? qsLabel(q, name) : t("decrease"));
+      dec.disabled = !inCart && pq <= 1;
+      inc.setAttribute("aria-label", inCart ? `${t("increase")} · ${name}` : t("increase"));
+      inc.disabled = inCart ? q >= s.available : pq >= Math.min(s.available, 20);
+      row.querySelector(".pa-add").setAttribute("aria-hidden", inCart); row.querySelector(".pa-view").setAttribute("aria-hidden", !inCart);
+    }
+    if (bar) {
+      bar.dataset.inCart = inCart;
+      const n = cartCount(), items = t(n === 1 ? "itemsOne" : "itemsMany", { count: n });
+      bar.querySelector(".pb-1").innerHTML = inCart ? P(cartTotal()) : P(s.price * (s.inStock ? pq : 1));
+      bar.querySelector(".pb-2").textContent = inCart ? items : pq > 1 && s.inStock ? `${s.size} × ${pq}` : s.size;
+      const long = bar.querySelector(".pb-long"); if (long) long.textContent = t("viewCartWithCount", { items });
+    }
+    const pp = root.querySelector("[data-pprice] .note"), [nc, nt] = noteFor(s);
+    if (pp) { pp.className = `note ${nc || "ok"}`; pp.textContent = nt || t("inStock"); }
+  }
+  /* Folds (ProductAccordion.tsx): the body opens by height (grid rows 0fr → 1fr) and opacity in
+     300ms ease-out and the chevron turns; a closed body is inert. Never a pop that jumps the page. */
+  const acc = (k, title, body) => { const open = !!S.open[k]; return `<button data-act="acc" data-k="${k}" aria-expanded="${open}" aria-controls="ab-${k}">${title}${I("chevronDown", "ic-s")}</button><div class="ab" id="ab-${k}" role="region" data-open="${open}"${open ? "" : " inert"}><div class="ab-in">${body}</div></div>`; };
 
   /* ---------- Cart ---------- */
   function line(l) {
@@ -932,9 +1039,10 @@
       gal.addEventListener("scroll", () => {
         const k = Math.round(gal.scrollLeft / gal.clientWidth), z = f.sizes[k];
         root.querySelectorAll("[data-dotsfor=gal] i").forEach((d, j) => d.classList.toggle("on", j === k));
-        clearTimeout(gal._t); gal._t = setTimeout(() => { if (z && z.sku !== selSku(f)) { S.sel[f.id] = z.sku; S.pdpQty = 1; refreshPdp(); } }, 140);
+        clearTimeout(gal._t); gal._t = setTimeout(() => { if (z && z.sku !== selSku(f) && !gal.parentElement.querySelector(".gal-ghost")) { S.sel[f.id] = z.sku; pdpSize(f, "swipe"); } }, 140);
       }, { passive: true });
     }
+    pdpSync();
     pbarObs?.disconnect();
     const add = root.querySelector("[data-addrow]"), bar = root.querySelector("[data-pbar]");
     if (add && bar) { pbarObs = new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", !show); bar.querySelector("button").tabIndex = show ? 0 : -1; }); pbarObs.observe(add); }
@@ -949,7 +1057,9 @@
       const badgeOn = !!el.querySelector(".tag-best");
       const tmp = document.createElement("div"); tmp.innerHTML = card(f, { badge: badgeOn });
       const fresh = tmp.firstElementChild; el.replaceWith(fresh);
+      // FamilyCard: the price slides up into place (200ms) and the new photo fades in (160ms).
       fresh.querySelector(".pr .price")?.classList.add("swap");
+      fresh.querySelector(".pc-photo img")?.classList.add("fadein");
     });
   }
   function updateBadges(pop) {
@@ -1042,7 +1152,11 @@
     e.preventDefault();
     switch (act) {
       case "open": openOv(d.ov, el); break;
-      case "size": { const f = byId.get(d.f); S.sel[f.id] = d.sku; if (S.route.name === "p" && S.route.id === f.id && !el.closest(".pc")) { S.pdpQty = 1; refreshPdp(); } else updateCards(f.id); break; }
+      case "size": { const f = byId.get(d.f); if (S.sel[f.id] === d.sku && selSku(f) === d.sku) break; S.sel[f.id] = d.sku; if (S.route.name === "p" && S.route.id === f.id && !el.closest(".pc")) pdpSize(f, "chip"); else updateCards(f.id); break; }
+      // The product page's add row and bottom bar (AddToCartButton, PdpAddBar): patched in place.
+      case "painc": { const sku = el.closest("[data-sku]").dataset.sku, { s } = bySku.get(sku), q = qtyOf(sku); if (q) { if (q < s.available) addToCart(sku); } else S.pdpQty = Math.min(s.available, 20, (S.pdpQty || 1) + 1); pdpSync(); syncQty(sku); break; }
+      case "padec": { const sku = el.closest("[data-sku]").dataset.sku, l = S.cart.find(x => x.sku === sku); if (l) { l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); announce(t("inCart", { count: l.qty })); pdpSync(); syncQty(sku); if (!qtyOf(sku)) el.closest("[data-addrow]")?.querySelector(".pa-btn")?.focus({ preventScroll: true }); } else { S.pdpQty = Math.max(1, (S.pdpQty || 1) - 1); pdpSync(); } break; }
+      case "paadd": { const sku = el.closest("[data-sku]").dataset.sku; if (qtyOf(sku)) { openOv("cart", el); break; } addToCart(sku, S.pdpQty || 1); S.pdpQty = 1; pdpSync(); syncQty(sku); break; }
       // The quantity pill: patched in place (never re-rendered), so its width can animate.
       case "add": addToCart(d.sku); syncQty(d.sku); break;
       case "dec": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); syncQty(d.sku); announce(t("inCart", { count: l.qty })); break; }
@@ -1067,7 +1181,7 @@
       case "dapply": { S.shop = { ...S.draft, page: 1 }; closeOv(); history.replaceState(null, "", shopHash()); S.route = parse(); setTimeout(shopSoft, S.reduce ? 170 : 290); break; }
       case "sclear": S.search = ""; refreshOv(); document.querySelector("[data-search]")?.focus(); break;
       case "sall": { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); break; }
-      case "acc": S.open[d.k] = !S.open[d.k]; { const btn = el, body = btn.nextElementSibling; btn.setAttribute("aria-expanded", S.open[d.k]); body.hidden = !S.open[d.k]; } break;
+      case "acc": S.open[d.k] = !S.open[d.k]; { const body = el.nextElementSibling, open = S.open[d.k]; el.setAttribute("aria-expanded", open); body.dataset.open = open; body.inert = !open; } break;
       case "video": { const v = document.createElement("video"); v.src = "assets/s/surfex-demo.mp4"; v.controls = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.setAttribute("aria-label", t("surfexVideo")); el.replaceWith(Object.assign(document.createElement("div"), { className: "video" })); document.querySelector(".video:not(button)").append(v); break; }
       case "remember": S.co.remember = !S.co.remember; render(true); break;
       case "zone": S.co.zone = d.z; S.co.err.zone = null; render(true); break;
