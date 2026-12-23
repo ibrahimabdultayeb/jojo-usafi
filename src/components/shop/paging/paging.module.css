@@ -46,14 +46,13 @@
 .range {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   white-space: nowrap;
   color: var(--shop-muted);
   line-height: 1.3;
 }
 .tools .range { height: 44px; font-size: var(--shop-text-body); }
 .short { display: none; }
-.of { display: var(--range-words, inline); }
-.slash { display: var(--range-slash, none); }
 .roll { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; font-weight: 600; color: var(--shop-ink); }
 .roll > span { display: block; }
 .roll > span + span { position: absolute; right: 0; top: 0; opacity: 0; }
@@ -71,6 +70,7 @@
   box-shadow: var(--outline);
 }
 .density {
+  padding-inline: 4px;
   background: var(--shop-card);
   box-shadow: var(--outline);
   border-radius: 999px;
@@ -89,9 +89,10 @@
 .track { position: relative; isolation: isolate; }
 .track :is(button,a), .step {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  width: 44px;
   min-width: 44px;
   height: 44px;
   padding: 0;
@@ -100,7 +101,7 @@
   text-decoration: none;
   transition: color 200ms, background-color 180ms;
 }
-.track button { width: 44px; color: var(--shop-muted); }
+.track button { color: var(--shop-muted); }
 .track [aria-pressed="true"] { color: var(--shop-blue); }
 .track [data-pill] {
   position: absolute;
@@ -117,7 +118,7 @@
 }
 .mini { gap: 2px; }
 .counter { min-width: 40px; line-height: 20px; text-align: center; white-space: nowrap; color: var(--shop-muted); }
-.step { gap: 4px; background: var(--shop-card); }
+.step { background: var(--shop-card); }
 .step[aria-disabled] { color: var(--shop-muted); opacity: .5; cursor: default; }
 @media (hover:hover) {
   .step[href]:hover, .track a:not([aria-current]):hover, .track button[aria-pressed="false"]:hover {
@@ -133,9 +134,9 @@
   gap: 8px;
   padding: 24px 0 4px;
 }
-.full .range { grid-column: 1 / -1; justify-self: center; font-weight: 400; }
-.full .step { width: 140px; box-shadow: var(--outline); }
-.full .track { gap: 4px; font-size: var(--shop-text-body); }
+.full .range { line-height: 20px; grid-column: 1 / -1; justify-self: center; font-weight: 400; }
+.full .step { box-shadow: var(--outline); }
+.full .track { gap: 4px; font-variant-numeric: normal; }
 .full [aria-current] { color: var(--shop-card); }
 .full [data-pill] { inset: 0; background: var(--shop-blue); box-shadow: var(--shop-shadow); }
 .gap { width: 16px; color: var(--shop-muted); text-align: center; }
@@ -154,8 +155,7 @@
   .counter > span { display: none; }
 }
 @container paging (width < 632px) {
-  .full [data-compact="false"], .step span { display: none; }
-  .full .step { width: 44px; }
+  .full [data-compact="false"] { display: none; }
   .tools { gap: 8px; }
   .tools .range { font-size: var(--shop-text-small); }
   /* Shorten only the trigger. The listbox lives outside .select. */
@@ -165,32 +165,22 @@
   .select [role="combobox"] { padding: 0 7px; gap: 3px; }
   .select :global(.glide-select__label) { text-align: center; }
 }
-@container paging (width < 344px) {
+@container paging (width < 364px) {
   .full, .full .track { column-gap: 2px; }
   .tools { gap: 4px; }
   .tools .select { width: 48px; }
   .select [role="combobox"] { padding: 0 5px; gap: 2px; }
-  .tools .range { letter-spacing: -.25px; }
+  .tools .range { gap: 3px; }
+  .tools .range:is([data-digits="8"],[data-digits="9"]) { gap: 3px; font-size: 13px; }
+  .tools .range:is([data-digits="10"],[data-digits="11"],[data-digits="12"]) { gap: 2px; font-size: 12px; letter-spacing: -.3px; }
 }
-@container paging (width < 318px) {
+@container paging (width < 336px) {
   .tools { gap: 3px; }
+  .tools .range:is([data-digits="8"],[data-digits="9"]) { gap: 3px; letter-spacing: -.25px; }
   .tools .select { width: 44px; }
   .select [role="combobox"] { padding: 0 4px; }
-  .tools .range:is([data-digits="6"],[data-digits="7"],[data-digits="8"],[data-digits="9"]) {
-    letter-spacing: -.45px;
-    word-spacing: -1px;
-  }
-  /* Keep the full spoken range and footer when three-digit counts are tight. */
-  .results[data-narrow-max="3"] .tools .range:lang(sw):is([data-digits="7"],[data-digits="8"],[data-digits="9"]) {
-    --range-words: none;
-    --range-slash: inline;
-  }
 }
 @container paging (width < 280px) {
-  .tools .range:not([data-digits="5"]) {
-    --range-words: none;
-    --range-slash: inline;
-  }
   .full, .full .track { column-gap: 1px; }
 }
 

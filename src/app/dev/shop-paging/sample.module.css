@@ -10,7 +10,7 @@
 .sample h1 span { color: var(--shop-muted); font-size: var(--shop-text-body); font-weight: 600; }
 .sample p { color: var(--shop-muted); }
 .sample header p { font-weight: 600; margin-bottom: 4px; }
-.sample a { color: var(--shop-blue); }
+.sample :is(header,p) a { color: var(--shop-blue); }
 .card {
   display: flex;
   flex-direction: column;

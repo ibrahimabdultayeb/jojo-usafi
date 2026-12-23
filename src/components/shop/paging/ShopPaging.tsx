@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { fitPageSize, shopHref, type PerPage, type ShopQuery } from "@/lib/catalogue/shop-address";
@@ -19,12 +19,19 @@ export function ShopPaging({ locale, position, preferences, children }: {
   const router = useRouter();
   const path = usePathname();
   const params = useSearchParams();
-  const [rows, setRows] = useState(preferences.rows);
+  const [savedRows, setRows] = useState(preferences.rows);
   const [pending, start] = useTransition();
   const [defaultPer, setDefaultPer] = useState(preferences.defaultPer);
   const top = useRef<HTMLDivElement>(null);
   const landing = useRef<"top" | "bottom" | null>(null);
   const { page, pages, from, to, total, perPage } = position;
+  // Back/forward can restore a server slice from before a density change.
+  // Keep its columns compatible until the next request uses the saved choice.
+  const rows = useMemo(() => {
+    if (perPage !== fitPageSize(perPage, false)) return { ...savedRows, laptop: 5 };
+    if (preferences.defaultPer === 24 && savedRows.laptop === 5) return { ...savedRows, laptop: 4 };
+    return savedRows;
+  }, [perPage, preferences.defaultPer, savedRows]);
   const current = new URLSearchParams(params.toString());
   // An explicit shared size wins over a different device preference, even
   // when that size happens to be the breakpoint default.
