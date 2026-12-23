@@ -11,16 +11,19 @@ const response=await fetch(api+"/rest/v1/product_shelf?select=family_id,sku",{
 assert.equal(response.status,200);
 const shelf=await response.json();
 const summary=[];
-for(const width of [390,820,1023,1024,1180,1440]) {
-  const res=await fetch(base+"/shop",{headers:{"sec-ch-viewport-width":String(width)},redirect:"error"});
+const pages=[390,820,1023,1024,1180,1440].map(width=>[width,"/shop",width<1024?12:24]);
+pages.push([390,"/sw/shop?page=4",12],[1440,"/shop?page=2",24],[820,"/shop?need=kitchen",9],
+  [390,"/shop?q=EP01-A06",1],[1440,"/sw/shop?brand=multix",4],[390,"/shop?q=zero-xxyy-938472",0]);
+for(const [width,path,total] of pages) {
+  const res=await fetch(base+path,{headers:{"sec-ch-viewport-width":String(width)},redirect:"error"});
   assert.equal(res.status,200);
   const html=await res.text();
   const shown=new Set([...html.matchAll(/data-family="([^"]+)"/g)].map(m=>m[1]));
   const received=new Set([...html.replaceAll('\\"','"').matchAll(/"sku":"([^"]+)"/g)].map(m=>m[1]));
   const expected=new Set(shelf.filter(p=>shown.has(p.family_id)).map(p=>p.sku));
-  summary.push({width,htmlBytes:Buffer.byteLength(html),families:shown.size,skus:received.size,
+  summary.push({width,path,htmlBytes:Buffer.byteLength(html),families:shown.size,skus:received.size,
     expected:expected.size,unrelated:[...received].filter(sku=>!expected.has(sku)).length});
-  assert.equal(shown.size,width<1024?12:24);
+  assert.equal(shown.size,total);
 }
 console.table(summary);
 const browser=await chromium.launch();
