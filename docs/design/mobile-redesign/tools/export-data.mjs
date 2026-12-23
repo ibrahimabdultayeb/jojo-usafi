@@ -113,7 +113,7 @@ for (const font of ["archivo.woff2", "manrope.woff2"]) fs.copyFileSync(S(font), 
 const data = {
   exported: new Date().toISOString(),
   source: "local Supabase product_shelf / brands / categories / delivery_zones",
-  currency: "TSh",
+  currency: "TZS", // owner, 23 Dec 2026: money is written TZS, never "TSh"
   brands: brands.map(b => ({ slug: b.slug, name: b.name })),
   categories: categories.map(c => ({ slug: c.slug, name: c.name })),
   zones: zones.map(z => ({ slug: z.slug, name: z.name, fee: z.free_delivery ? 0 : z.fee_tzs, free: z.free_delivery })),

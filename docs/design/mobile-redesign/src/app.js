@@ -28,7 +28,9 @@
   const t = (k, v = {}) => { let s = STR[S.lang][k] ?? STR.en[k] ?? k; if (typeof s === "string") for (const [a, b] of Object.entries(v)) s = s.replaceAll(`{${a}}`, b); return s; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const fmt = n => Number(n).toLocaleString("en-US");
-  const P = (n, cls = "") => `<span class="price ${cls}"><span class="cur">TSh</span>${fmt(n)}</span>`;
+  // Money is written TZS (owner, 23 Dec 2026), never "TSh".
+  const CUR = "TZS";
+  const P = (n, cls = "") => `<span class="price ${cls}"><span class="cur">${CUR}</span>${fmt(n)}</span>`;
   const catName = slug => t("cats")[slug] ?? slug;
   const parts = f => { const m = TYPES.exec(f.name); return m ? { main: `${f.brandName} ${m[2]}`, sub: m[1] } : { main: f.brandName, sub: f.name }; };
   const full = f => `${f.brandName} ${f.name}`;
@@ -178,8 +180,8 @@
         <div class="actions"><a class="btn btn-p btn-hero" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink hero-alt" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a></div>
       </div>
       <div class="hero-stage"><div class="hero-canvas"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
-        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size} · TZS ${fmt(s.price)}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
-        ${b ? "" : stand.map(([k, sku, , x, y]) => { const { f, s } = bySku.get(sku); return `<a class="ptag ptag-${k}" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true"><span class="cur">TZS</span>${fmt(s.price)}</a>`; }).join("")}
+        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size} · ${CUR} ${fmt(s.price)}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
+        ${b ? "" : stand.map(([k, sku, , x, y]) => { const { f, s } = bySku.get(sku); return `<a class="ptag ptag-${k}" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true"><span class="cur">${CUR}</span>${fmt(s.price)}</a>`; }).join("")}
       </div></div></section>`;
   }
   function standStrip() {
@@ -484,7 +486,7 @@
       <h2 class="h-sec" style="margin:20px 0 4px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
       <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${P(z?.fee || 0)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (z?.fee || 0))}</div></div></section>`;
     const fee = z ? z.fee : null;
-    const action = step === 1 ? t("toDelivery") : step === 2 ? t("toPayment") : t("placeOrder", { total: "TSh " + fmt(cartTotal() + (fee || 0)) });
+    const action = step === 1 ? t("toDelivery") : step === 2 ? t("toPayment") : t("placeOrder", { total: `${CUR} ${fmt(cartTotal() + (fee || 0))}` });
     const aside = `<aside class="co-aside panel" style="padding:16px"><h2 class="h-sec" style="margin-bottom:8px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><img src="${s.image}" alt="" style="width:40px;height:48px;object-fit:contain"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
       <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${fee == null ? `<span class="muted t14">${t("calculated")}</span>` : P(fee)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (fee || 0))}</div></div>
       <button class="btn btn-p btn-block" data-act="conext" style="margin-top:16px">${action}</button></aside>`;

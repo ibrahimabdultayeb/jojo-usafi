@@ -147,6 +147,8 @@ for (const size of sizes) {
           }
         }
         overlaps.push(...new Set(heroHits));
+        // Money is written TZS everywhere (owner, 23 Dec); "TSh" anywhere on screen is a fault.
+        if (/TSh/.test(document.body.innerText + [...document.querySelectorAll("[aria-label]")].map(e => e.getAttribute("aria-label")).join(" "))) clipped.push('"TSh" on screen (should be TZS)');
         const fontset = {};
         for (const el of scope.querySelectorAll("*")) {
           if (!visible(el)) continue;
