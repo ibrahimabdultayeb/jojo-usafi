@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront motion · Jojo Usafi</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #102c53; background: #f3f7fc; font: 16px/1.5 system-ui, sans-serif }
+  main { max-width: 1500px; margin: auto; padding: clamp(16px, 3vw, 44px) }
+  header, nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+  header { justify-content: space-between; gap: 16px; margin-bottom: 22px }
+  h1 { margin: 0; font-size: clamp(25px, 3vw, 38px); letter-spacing: -.04em }
+  small { color: #315a96; font-weight: 700; letter-spacing: .12em }
+  button { border: 1px solid #bdcde2; border-radius: 24px; padding: 9px 16px; min-height: 44px;
+    background: white; font: inherit; font-weight: 650; color: inherit; cursor: pointer }
+  button[aria-pressed=true] { background: #174b98; border-color: #174b98; color: white }
+  :focus-visible { outline: 3px solid #2375f2; outline-offset: 3px }
+  section { display: grid; gap: 18px; grid-template-columns: minmax(220px, 1fr) 2.6fr; align-items: start }
+  section.wide { grid-template-columns: 1fr }
+  figure { margin: 0; padding: 12px; background: white; border: 1px solid #d9e4f1; border-radius: 16px }
+  figcaption { margin: 0 6px 10px; font-size: 14px; font-weight: 700 }
+  img { width: 100%; height: auto; border-radius: 7px; display: block }
+  p { margin: 8px 0 20px; color: #435975 }
+  @media (max-width: 750px) {
+    section { grid-template-columns: 1fr }
+    section:not(.wide) figure:first-child { max-width: 380px; justify-self: center }
+    nav { gap: 5px }
+    button { padding-inline: 10px; font-size: 14px }
+  }
+</style>
+<main>
+  <header>
+    <div><small>JOJO USAFI · 23 DECEMBER</small><h1>Storefront motion</h1></div>
+    <nav aria-label="Recorded viewport"></nav>
+  </header>
+  <strong id="context" aria-live="polite"></strong>
+  <p>Read each row from left to right. The first four frames show opening and the last shows closing. Select any image for the full-size capture.</p>
+  <section>
+    <figure>
+      <figcaption>Hero · bottle links</figcaption>
+      <a><img alt="Storefront hero with the three linked bottles"></a>
+    </figure>
+    <figure>
+      <figcaption>Menu, cart and 620 ms arrow</figcaption>
+      <a><img alt="Menu and cart sliding from the right above nine enlarged frames of the arrow swap"></a>
+    </figure>
+  </section>
+  <p>Local production build · Signed-out session · Browser-local cart</p>
+</main>
+<script>
+  const views = [
+    [320, 568, "Chromium", "Kiswahili", "sw"],
+    [390, 844, "WebKit", "English", "en"],
+    [768, 1024, "WebKit", "Kiswahili", "sw"],
+    [1440, 900, "Chromium", "English", "en"]
+  ];
+  const nav = document.querySelector("nav");
+  const links = document.querySelectorAll("figure a");
+  function show(index) {
+    const [width, height, engine, language, code] = views[index];
+    const name = [engine.toLowerCase(), code, width].join("-");
+    document.querySelector("#context").textContent = [width + " × " + height, engine, language].join("  ·  ");
+    document.querySelector("section").classList.toggle("wide", width === 1440);
+    [...nav.children].forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+    ["hero", "motion"].forEach((kind, i) => {
+      links[i].href = name + "-" + kind + ".webp";
+      links[i].firstElementChild.src = links[i].href;
+    });
+  }
+  views.forEach(([width], i) => {
+    const button = document.createElement("button");
+    button.textContent = width + " px";
+    button.addEventListener("click", () => show(i));
+    nav.appendChild(button);
+  });
+  show(1);
+</script>
+</html>
