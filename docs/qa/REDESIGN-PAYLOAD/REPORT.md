@@ -1,5 +1,49 @@
 # Storefront payload review
 
+## Product page integration · 23 December 2026
+
+I fast-forwarded the frontend branch from `f9c5454a` to the local setup tip `3a05d883` before editing. The implementation is `157a0896` and the regression tests are `7fb15c3e`. The newer Shop arrived on setup during this run. The browser results below cover the starting merge plus these changes. The Shop comparison is a source review of `5266ca26`.
+
+### What changed
+
+- **Size data.** A swipe to 750 ml had a photo and link, but the slide lacked its own price and stock. [Product selection](../../../src/lib/catalogue/product-selection.ts) now uses one published catalogue snapshot for the chips, gallery and recommendations. An item without a family code stands alone. Each slide carries its own image, price, stock quantity and availability. The slide label includes the price.
+- **Goes Well With.** [PdpRelated](../../../src/components/product/PdpRelated.tsx) sends each recommended size once. The regular FamilyCard below 1024 px can select every published size, including sold-out packs. The laptop ProductGrid still opens on the original recommended packs in order, with their descriptions. On the English 5 L Multix Lemon Fresh page, the React response went from **85,130 to 78,530 bytes** with the same eight distinct SKUs.
+- **Saved quantity.** With a 20-line cart paused, the bar and picker showed 3 and then 4 while the note still read “In Stock”. [PdpStockNote](../../../src/components/product/PdpStockNote.tsx) now reads the same local quantity as the controls. [AddToCartControl](../../../src/components/product/AddToCartControl.tsx) keeps the draft input blank until storage is ready and while the saved count is shown. The bar still displays the unit price. The saved details response cannot overwrite the edited quantities.
+- **Shared GET.** No route, database or cache changes. [Route tests](../../../src/app/api/shelf/route.test.ts) cover the 2,048-character and 32-parameter limits, duplicates, control characters, unknown parameters, the 24-SKU boundary, invalid and absent SKUs, unpublished items in all modes, 503 and conditional requests. The real local server returned 405 for POST, PUT, PATCH and DELETE, a bodyless 200 for HEAD and 204 for OPTIONS. The public view still uses the `catalogue` tag and 300-second refresh. HTTP uses `public, max-age=0, must-revalidate`. A matching ETag returned 304. Isolated catalogue changes to price, stock and publication returned 200 with the updated data. Errors were uncached.
+
+### Local verification
+
+The production build ran on `127.0.0.1:3405` with loopback Supabase. QA used isolated browser storage and public catalogue reads. No authenticated flow, live site, order submission, reset, push or deployment. WebKit used the existing document-only exception for HTTPS upgrades on loopback. The product tools used `BASE=http://127.0.0.1:3405`. Browser commands below use Node and paths relative to `docs/qa/`.
+
+| Check | Result |
+|---|---|
+| [REDESIGN-PAYLOAD/product.mjs](product.mjs) | All 95 published SKUs matched the anonymous view. 190/190 EN and SW route responses matched the exact family and suggestion sets, with photo, price and stock for every size. During one repeat the local stock of EP01-A02 changed from 478 to 474. The test fetches again on an explicit Next STALE response, then compares values. |
+| Delayed product interactions | 24/24 combinations of Chromium and WebKit, EN and SW, 390, 768 and 1440 px, empty and 20-line carts. Each request waited 150 ms. Saved pack requests stayed on hold through the first edit, the size switch and the second Add. Checked the initial number frame by frame, both Add locations on phones, swipe or keyboard navigation, size taps, confirmation after restore, 96 related Adds and laptop links. |
+| [REDESIGN-PAYLOAD/measure.mjs](measure.mjs) after product | Six Chromium runs at 360 × 640, 1.6 Mbps, 150 ms and 4× CPU slowdown, both languages with 0, 1 and 20 lines. The Ozone 1500 ml page carried six SKUs. A click increased the stored quantity in 4.53–4.66 s from navigation. Output stayed in the local scratch folder. |
+| REDESIGN-PRODUCT/tools | `interactions.mjs` 42/42 and `navigation.mjs` 15/15. `laptop-diff.mjs capture` on both builds and `compare` found zero differing pixels by its threshold across 30 full-page Chromium screenshots, five products × two languages × 1024, 1440 and 1920 px. |
+| REDESIGN-NAV/check.mjs matrix and detail, SCROLL-LOCK/check.mjs | 168/168 route checks, 28/28 interactions and 4/4 scroll locks. |
+| REDESIGN-PAYLOAD/check.mjs | 32/33 on the repeat run. The WebKit SW search peaked at 239 ms against a 200 ms limit and passed at 35–62 ms on the focused rerun. An earlier Chromium Shop check counted 48 links during startup. It now waits for one grid and checks exactly 24 before any continuation request. All four Show More cases passed on the repeat run. |
+| MOBILE-FIX-BACK/check.mjs | 59/60 on the full run. Chromium SW Home at 768 px returned to the wrong card once. The unchanged case passed all three focused repeats, including horizontal position. |
+| OWNER-DEC23-MOTION/check.mjs matrix, cues and pace | 15/16 on the full run. WebKit SW at 768 px triggered an arrow on a quick pass. Its first retry saw an out-of-order keyboard event. The same case then passed twice in isolation. All five extra widths passed. At 4× CPU slowdown the drawers ran at 26–54 fps during parallel checks and 38–59 fps separately, with a 16.7 ms median on the separate run. |
+| Offline gates | `npm run build` passed on the implementation, 228 static pages. With the regression tests included, `npm run typecheck`, `npm run lint` (15 warnings, zero errors), `npm run i18n:check` (2,565 keys) and `npm test -- --maxWorkers=3` (1,922 tests in 178 files) passed. |
+
+The timing and position failures were intermittent. Focused repeats kept the same assertions. Browser results describe emulation on this machine. The local server is stopped and port 3405 was checked for listeners. After integration, repeat the focused product and navigation checks against the new Shop before retiring the old GET mode.
+
+### Shop handoff after server paging
+
+Compared the old callers with Backend `5266ca26`. The first four replacements are already in that commit. Resolve any merge overlap in favour of the new paging interfaces. No Shop file or shelf mode was removed here.
+
+| Area | Old code to leave behind or remove once callers have switched |
+|---|---|
+| ShopView | Full pack list from `shopPacks`, `shopCounts`, manual continuation URL with offset, first `SKU_BATCH` slice, pack totals and `resultsKey`. The replacement uses `shopRequest`, `shopPage`, family totals, position, facets and only the current page’s sizes. |
+| ShopGrid | Initial/total/continuation props, desktop load-all subscription, cumulative page limit, `remaining`, `useShelf`, per-SKU merge, Show More, its focus target, progress/retry and batch-based rotation/history updates. Keep the new FamilyCard grid, remembered sizes, empty state and paging rotation. |
+| ShopControls | `ShopCounts` and counts passthrough, old category/brand input props, standalone results key and pack navigation helpers. Keep the replacement’s facet counts, URL handling, loading, retry and `useShopPosition`. |
+| ShopSheet | Counts map and reduction over brand pack totals, catalogue lookup and manual URL assembly. The new sheet uses draft selection, supplied brands and `countMatches` on family facets. Keep the sheet and its Back behaviour. |
+| shelf-request | After confirming no old clients, retire the `shop` union branch, filter validation, ShopQuery parsing, `shopPacks`, `ShopCounts`, `shopCounts`, Shop offsets/batch selection and Shop-only imports. Reject retired requests explicitly. Keep publication filtering, strict shared validation, pack limits, search pagination and suggestions. |
+| use-shelf | No remaining caller at `5266ca26` passes a finite target. The target argument, prior-page accumulation across calls, loaded reference and partial completion checks can go. Keep the loop across search pages, atomic SKU batches, cancellation, failure, retry and online recovery for Header, Cart, catalogue lookups and suggestions. |
+
+Update the Shop-mode assertions in `shelf-request.test.ts`, `route.test.ts` and [check.mjs](check.mjs) at removal. Replace the old 24 → 48 Show More test and pack-tile measurement selector with the server pager’s family, Back and focus checks. Keep the pack batch constant for saved carts.
+
 ## Setup integration · 23 December 2026
 
 Merged `76060c85` preserving both test suites. Home sends **13 of 95 packs** in EN and SW. Six cards offer 12 sizes, including two sold out. The hero reuses three prices and Surfex sends its one displayed size. Selecting another size and adding worked during saved-cart recovery.
