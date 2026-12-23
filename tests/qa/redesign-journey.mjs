@@ -157,7 +157,8 @@ function audit(opts) {
     if (cs.clip !== "auto" || cs.clipPath.includes("inset(50%)")) continue;
     const hidX = ["hidden", "clip"].includes(cs.overflowX), hidY = ["hidden", "clip"].includes(cs.overflowY);
     const cutX = hidX && el.scrollWidth > el.clientWidth + 1, cutY = hidY && el.scrollHeight > el.clientHeight + 2;
-    const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    // The exact (fractional) inner width: clientWidth is rounded to whole pixels.
+    const room = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
     const ellipsis = cs.textOverflow === "ellipsis" && (el.scrollWidth > el.clientWidth + 1
       || (el.children.length === 0 && cs.whiteSpace.includes("nowrap") && naturalWidth(el) > room + 0.01));
     if (cutX || cutY || ellipsis || (cs.webkitLineClamp !== "none" && el.scrollHeight > el.clientHeight + 2)) clipped.push(`${name(el)}${ellipsis ? " (…)" : ""}`);
@@ -585,7 +586,7 @@ function cardFacts() {
       Object.assign(copy.style, { position: "absolute", visibility: "hidden", whiteSpace: "nowrap", font: cs.font, letterSpacing: cs.letterSpacing });
       copy.textContent = label.textContent; document.body.append(copy);
       const need = copy.getBoundingClientRect().width; copy.remove();
-      const room = label.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const room = label.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (need > room + 0.01) fail("card: size button cuts the size", `"${label.textContent.trim()}" needs ${need.toFixed(2)}px, has ${room.toFixed(2)}px (shows "…")`);
     }
 

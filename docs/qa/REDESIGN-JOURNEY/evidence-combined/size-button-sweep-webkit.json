@@ -1,0 +1,234 @@
+[
+ {
+  "browser": "webkit",
+  "size": "320x568",
+  "perRow": "1",
+  "en": "0/46",
+  "sw": "0/46",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "320x568",
+  "perRow": "2",
+  "en": "0/46",
+  "sw": "0/46",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "360x800",
+  "perRow": "1",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "360x800",
+  "perRow": "2",
+  "en": "0/46",
+  "sw": "0/46",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "360x800",
+  "perRow": "3",
+  "en": "0/46",
+  "sw": "0/46",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "390x844",
+  "perRow": "1",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "390x844",
+  "perRow": "2",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "390x844",
+  "perRow": "3",
+  "en": "0/46",
+  "sw": "0/46",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "430x932",
+  "perRow": "1",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "430x932",
+  "perRow": "2",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "430x932",
+  "perRow": "3",
+  "en": "0/46",
+  "sw": "0/46",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "844x390",
+  "perRow": "2",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "844x390",
+  "perRow": "3",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "844x390",
+  "perRow": "4",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "768x1024",
+  "perRow": "2",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "768x1024",
+  "perRow": "3",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "768x1024",
+  "perRow": "4",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "820x1180",
+  "perRow": "2",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "820x1180",
+  "perRow": "3",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "820x1180",
+  "perRow": "4",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "1024x768",
+  "perRow": "3",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "1024x768",
+  "perRow": "4",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "1024x768",
+  "perRow": "5",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px compact"
+ },
+ {
+  "browser": "webkit",
+  "size": "1440x900",
+  "perRow": "3",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "1440x900",
+  "perRow": "4",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "1440x900",
+  "perRow": "5",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ },
+ {
+  "browser": "webkit",
+  "size": "1920x1080",
+  "perRow": "3",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "1920x1080",
+  "perRow": "4",
+  "en": "7/8",
+  "sw": "7/8",
+  "cut": "1500ML 42.19/42px regular"
+ },
+ {
+  "browser": "webkit",
+  "size": "1920x1080",
+  "perRow": "5",
+  "en": "0/8",
+  "sw": "0/8",
+  "cut": ""
+ }
+]

@@ -1,5 +1,93 @@
 # Redesign journey · 23 December 2026
 
+## Combined version
+
+*Run in progress — sections fill in as results arrive.*
+
+### What was run
+(pending)
+
+### The new Shop and product card in the suite
+The 60 "pending" checks now run for real, and more were added. In every journey:
+
+- **Products per row:** every choice the screen offers (1–3 on phones, 1–2 at 320px, 2–4 on tablets, 3–5 on laptops). Each one checks that the first row really shows that many cards and that the cards match the "1–12 of 48" range. Every card on the page is measured as the page is scrolled, and one card's quantity bar is used by hand. Then the default comes back, and the suite checks the owner's 12 per page on phones and tablets and 24 on laptops.
+- **Products per page:** opens the Glide Select, picks the next size, counts the cards, then restores it.
+- **Next page:** the range moves on (13–24, or 25–48), the products change, and the shopper lands where the new products start.
+- **Filter:** Filter sheet → a brand → "Show N" on phones and tablets; the sidebar's brand link on laptops. The results must change.
+- **Change size on a card:** both kinds, chips and the one size button that opens Glide Select.
+
+**Card rules, measured on every card on screen (any Shop screen):**
+1. *Photo never covered:* the bar, size row and name never overlap the photo. Sampling 16 points over the photo must find only the photo (page chrome passing over a scrolled card is ignored).
+2. *Size and price in one row:* the text centres are within 4px, side by side, inside the card.
+3. *Chips, or one size button:*
+   - never both;
+   - chips must fit without scrolling and without cutting a label;
+   - the size picker must be the Glide Select button.
+4. *Full-width quantity bar:* the bar spans the card's inner width, sits below the price, is 44px tall and stays inside the card.
+5. *Rows line up:* cards in a row have the same height, price row and bar position (within 1px).
+
+**Quantity bar by hand** (one card per screen, both kinds), sampled every frame for any change in height:
+1. 0 → 1, then 1 → 2 by tapping **the same point twice**.
+2. Change size: the new size shows 0. Add one.
+3. Back to the first size shows 2; the second shows 1 (**remembered per size**, checked against the saved cart).
+4. Remove both, ending at 0, so the cart is left as it was.
+
+At each step the card, the bar, the photo and the page below must not move by more than 0.5px.
+
+**Also new:**
+- a sold-out size chosen on a card must say so and disable Add;
+- the header search must show no old query;
+- placeholders must fit their field;
+- the size list must close with Escape;
+- every link tap is confirmed by the address it reaches (see "To check on a real iPhone").
+
+### Earlier findings 1–7, rechecked
+Each was rechecked twice: by the full suite on every screen, and by [`tools/recheck-evidence.mjs`](tools/recheck-evidence.mjs) at the exact size, language and browser where it was first seen. Results are in [`evidence-combined/recheck.json`](evidence-combined/recheck.json).
+
+| # | Earlier finding | Now | Evidence |
+|---|---|---|---|
+| 1 | Search results cut names ("Chap Chap Lemon Fr…") | **Fixed.** All four Chap Chap names are whole, and nothing is cut on any search screen. | [320 SW](evidence-combined/1-search-names-320x568-sw-chromium.jpg) · [390 EN WebKit](evidence-combined/1-search-names-390x844-en-webkit.jpg) |
+| 2 | Header search 42px tall, clear button 36×36 | **Fixed.** Field 44px tall, Clear 44×44 at 768. No small tap target anywhere in the run. | [768 EN](evidence-combined/2-header-search-768x1024-en-chromium.jpg) · [844×390 SW](evidence-combined/2-header-search-844x390-sw-webkit.jpg) |
+| 3 | Checkout's finished-step summary cut name and address | **Fixed.** The summary uses the full width. Nothing is cut at 320 in Kiswahili, or anywhere else. | [320 SW Chromium](evidence-combined/3-checkout-summary-320x568-sw-chromium.jpg) · [WebKit](evidence-combined/3-checkout-summary-320x568-sw-webkit.jpg) |
+| 4 | Header search kept "chap chap" on later pages | **Fixed.** The header is empty on Cart, Checkout and Order Received. The new check found no old query on any screen. | [Cart 768](evidence-combined/4-header-on-cart-768x1024-en-chromium.jpg) · [Checkout 844×390 SW](evidence-combined/4-header-on-checkout-844x390-sw-webkit.jpg) |
+| 5 | Header placeholder cut at 360 | **Fixed.** "Search products..." fits exactly (118 of 118px) in both browsers. | [360 EN](evidence-combined/5-header-placeholder-360x800-en-webkit.jpg) |
+| 6 | WebKit "ResizeObserver loop" console error (820 EN checkout) | **Fixed.** No console error in any WebKit checkout, including 820 in English after the wrong phone number. | [`findings-grouped.txt`](evidence-combined/findings-grouped.txt) (no console-error group) |
+| 7 | Small layout shifts: checkout delivery 320 SW (0.037), laptop Home 1024 EN (0.029) | **Checkout fixed** (no shift above 0.02). **Laptop Home:** the header search form no longer moves. A different small shift remains in Kiswahili only, below the 0.1 limit: 1024 SW 0.031–0.032 (category links) and 1920 SW 0.032 (hero overlay text). Listed under Minor. | [`findings-grouped.txt`](evidence-combined/findings-grouped.txt) |
+
+Earlier item 8 (laptop pages keep the old navy buttons and other price styles) was out of scope then and is unchanged. It is listed again under Minor.
+
+### Must fix before release
+
+**1. The size button cuts the pack size to "1500…" on tablets and laptops** (the owner's card rule: the size must be readable; DESIGN.md: never cut important business information).
+
+- **Steps:** open Shop. On any card with three sizes (the Ozone, Krystal and other 1500ML families), read the size button next to the price. It shows "1500…" instead of "1500ML".
+- **Where:** 7 of the 8 size buttons on the page, in both languages and both browsers, at every tablet and laptop size. This includes the default views: 3 per row on tablets, 4 per row on laptops.
+  - Also cut: 2 per row on tablets; 3 per row on laptops; 2 and 3 per row on a landscape phone (844×390).
+  - Fine: all phone sizes; 5 per row on laptops; 4 per row on tablets.
+- **Why:** "1500ML" needs **42.19px** and the label gets **42.00px**, so the browser adds "…". The overflow is 0.2px: invisible to the eye in the layout, but enough to cut the text.
+- **File:** `src/components/product/FamilyCard.module.css`. Cards 210px and wider set the size text to 12px, while `.details .picker` stays at `flex: 0 1 68px` (68px minus 26px padding leaves 42px). One more pixel for the button, or no "…" on this label, would fix it. Not changed here (not the product page).
+- **Pictures:** [laptop 1440, Chromium](evidence-combined/size-button-before-1440x900-en-chromium.jpg) · [same in WebKit](evidence-combined/size-button-before-1440x900-en-webkit.jpg) · full sweep: [`size-button-sweep-chromium.json`](evidence-combined/size-button-sweep-chromium.json), [`size-button-sweep-webkit.json`](evidence-combined/size-button-sweep-webkit.json) (by [`tools/probe-size-label.mjs`](tools/probe-size-label.mjs)).
+
+![The size button reads "1500…" on the default laptop Shop](evidence-combined/size-button-before-1440x900-en-chromium.jpg)
+
+My first full run missed this. Its "…" check compared whole-pixel widths, so a 0.2px overflow rounded away; WebKit also reports the already-cut width. I found it by looking at the pictures. The suite now measures a free copy of the text against the exact box, and has a card rule for it ("size button cuts the size"); the final run below uses both.
+
+### Minor
+(pending)
+
+### To check on a real iPhone
+(pending)
+
+### Clean everywhere it was checked
+(pending)
+
+### Checks
+(pending)
+
+---
+
+## Earlier run (merged setup before the Shop, card and fixes)
+
 Setup `setup/granular-workspace-2026-12-09` merged first (fast-forward to `184f9c93`). Local only: local Supabase, production build on 127.0.0.1:3403, stopped at the end. No live site, push, deploy or migration.
 
 > Note: the brief says the photo swipe and Add bar are now in `brain/ANIMATIONS.md`; the merged setup's copy of that file does not list them yet (the product-page row still covers only the cross-fade and gentle scroll).

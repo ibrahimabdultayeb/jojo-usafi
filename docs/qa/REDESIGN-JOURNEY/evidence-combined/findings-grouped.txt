@@ -1,0 +1,13 @@
+﻿fail | placeholder cut | checkout, delivery | x6 | 320x568 390x844 820x1180 360x800 768x1024 844x390 | sw | chromium/webkit | "Rangi ya geti, ghorofa, muda mzuri wa kupiga simu" needs 367px, has 258px | docs\qa\REDESIGN-JOURNEY\combined\shots\017-chromium-320x568-sw-checkout-delivery.jpg
+fail | Escape did not close the list | change size on a card | x6 | 1440x900 1920x1080 1024x768 | sw/en | webkit | size list opened by click stayed open (focus on MAIN ) | 
+fail | step failed | search and add | x1 | 1024x768 | sw | webkit | locator.waitFor: Timeout 12000ms exceeded. | docs\qa\REDESIGN-JOURNEY\combined-rerun\shots\006-webkit-1024x768-sw-FAILED-search-and-add.jpg
+warn | Escape did not close the list | change size on a card | x10 | 320x568 360x800 430x932 768x1024 820x1180 844x390 | sw/en | webkit | size list opened by tap stayed open (focus on MAIN ) | 
+warn | Escape did not close the list | shop, 3 per row | x3 | 360x800 390x844 430x932 | en/sw | webkit | size list opened by tap stayed open (focus on MAIN ) | 
+warn | Escape did not close the list | card size changed (regular, chips) | x2 | 390x844 | sw | webkit | size list opened by tap stayed open (focus on MAIN ) | 
+warn | layout shift | home | x1 | 1920x1080 | sw | chromium | 0.032 (div.showroom-hero-overlay, #text, #text) | 
+warn | Escape did not close the list | shop, 1 per row | x1 | 320x568 | sw | webkit | size list opened by tap stayed open (focus on MAIN ) | 
+warn | layout shift | home | x1 | 1024x768 | sw | chromium | 0.032 (#text, a.loading-link, a.loading-link) | 
+warn | per-row choices | shop, products per row | x1 | 1024x768 | en | webkit | offers 2, 3, 4; expected 3, 4, 5 | 
+info | card kind not on this screen | card size and quantity (chips) | x5 | 320x568 360x800 1024x768 | en/sw | chromium/webkit | no chips card with two sizes in stock here | 
+
+37 findings in 11 groups
