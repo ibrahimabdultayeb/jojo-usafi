@@ -131,7 +131,8 @@ for (const engine of [chromium,webkit]) {
       p.setDefaultTimeout(10000);
       await localOnly(p,engine);
       await p.goto(origin+"/dev/family-card?lang="+lang,{waitUntil:"domcontentloaded",timeout:60000});
-      await p.locator("#regular article [data-open] > button:enabled").first().waitFor({timeout:30000});
+      // Busy buttons now accept queued taps. Sample the actual transition after attachment.
+      await p.locator("#regular article [data-open] > button:enabled[aria-busy=false]").first().waitFor({timeout:30000});
       await p.addStyleTag({content:"nextjs-portal {display:none!important}"});
       await p.evaluate(()=>document.fonts.ready);
       console.log(engine.name(),lang);

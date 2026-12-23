@@ -104,4 +104,12 @@
     transition: opacity 200ms 100ms, transform 200ms cubic-bezier(.34,1.45,.64,1) 100ms;
   }
   .contents[inert] :is(svg, .count) { opacity: 0; transform: translateX(-9px); }
+  /* The first Add mounts these two children directly into the open bar.
+     Give them the same start as a re-open, without painting a saved cart. */
+  @starting-style {
+    :global(html:not([data-showroom-reduced])) .pill[data-motion][data-open=true] .contents :is(svg, .count) {
+      opacity: 0;
+      transform: translateX(-9px);
+    }
+  }
 }
