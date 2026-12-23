@@ -6,6 +6,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 import './LatticeLoader.css';
+import { latticeStepMs, orbitCells, orbitSteps } from './lattice-orbit';
 
 export type LatticeStatus = 'working' | 'done' | 'error';
 export type LatticePatternName =
@@ -110,7 +111,7 @@ const LatticeLoader: React.FC<LatticeLoaderProps> = ({
   cellSize = 6,
   gap = 2,
   fontSize = 14,
-  step = 90,
+  step = latticeStepMs,
   idleOpacity = 0.15,
   glow = false,
   glowColor = '',
