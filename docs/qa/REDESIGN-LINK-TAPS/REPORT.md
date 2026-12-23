@@ -43,3 +43,26 @@ node docs/qa/REDESIGN-LINK-TAPS/taps.mjs series old,pre,main 10 tap
 node docs/qa/REDESIGN-LINK-TAPS/taps.mjs trace main,long 2 trace
 node docs/qa/REDESIGN-LINK-TAPS/taps.mjs cold main 2 cold
 ```
+
+## Back follow-up on merged `be4baf6c`
+
+**The missing direct marker did not recur.** The original 1440 × 900 WebKit case opened `/sw/shop?brand=multix&sort=price-asc` in a fresh context, scrolled halfway, exercised Menu and Cart, pushed the second visit and opened Cart again. One Back closed Cart. The next Back had to return to the exact Shop URL with `history.state.testPage === "direct"`. All 144 visits also completed both language switches and the item, scroll visibility and cart checks.
+
+| Local build | No added workers | 10 CPU workers | Lost markers |
+| --- | ---: | ---: | ---: |
+| Merged `be4baf6c` | 36/36 | 36/36 | 0/72 |
+| Earlier `413fa9fa` | 36/36 | 36/36 | 0/72 |
+
+The comparison used the original suite before the search edit. Each of 24 rounds ran three cases per build together, alternating load and varying which build started first. Half of each group recorded history calls and popstate events for diagnosis on failure. The earlier single loss remains unexplained. No navigation code changed.
+
+The [Back suite](../MOBILE-FIX-BACK/check.mjs) now checks the [approved Header behaviour](../REDESIGN-HEADER-FIXES/REPORT.md). It confirms the draft is `multix` before closing, then checks the active query or an empty field and the mobile prompt. In each Shop case, `chap chap` must appear on results, clear on Cart and return with the results after one Back. On mobile it must also reappear after dismissing a different draft. The direct marker and other existing assertions remain in place.
+
+### Full suite and separate Home issue
+
+With the local environment and `JOJO_QA_PORT=3402`, I ran `node docs/qa/MOBILE-FIX-BACK/check.mjs chromium` and the same command with `webkit`. At `fe1d2425`, **Chromium passed 29/30 and WebKit 30/30**. All 48 prior draft checks and all 20 Shop-to-Cart-to-Back checks passed. The first parallel run at `ef992be3` passed 28/30 and 29/30 respectively. It had two Home visibility failures and one new results check that matched two inputs. That duplicate did not recur in 15 focused visits. The new check now waits for the grid, cart count and exactly one search input before asserting the value.
+
+**Still failing intermittently on Home.** At 1440 × 900 with touch enabled, switch from Kiswahili to English at the product shelf, switch back through Menu and press Back to close it. In Chromium the shelf item moved from 106px to 3,473px below the viewport top and stayed offscreen for a further 3.1 seconds. This was separate from the Shop marker. WebKit also showed the Home issue during focused repeats.
+
+The language switch restored scroll Y to 3,907. The scrollbar disappearing and returning changed the root width from 1,432 to 1,440 and back. The window stayed 1,440px wide. [Rotation handling](../../../src/lib/a11y/rotation.ts) treated this as a turn. [HomeMotion](../../../src/components/home/HomeMotion.tsx) then restored an earlier position at Y 575. In five paired Chromium trials, the current logic kept the product visible 3/5 times. A browser-only substitution using `window.innerWidth` for all eight width reads in `keepOnRotation` passed 5/5. Keep the overflow lock checks on the root element. This candidate needs real rotation and panel regression tests before adoption. No storefront changes were made.
+
+Follow-up checks passed for `npm run typecheck`, `eslint src`, `npm run i18n:check` (2,560 keys), `npm test -- --maxWorkers=3` (1,939 tests) and `npm run build`. Only local Supabase on 127.0.0.1:54321 was used. Both test servers stopped. Port 3000 was untouched.
