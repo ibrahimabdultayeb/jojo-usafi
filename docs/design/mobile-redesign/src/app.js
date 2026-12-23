@@ -8,7 +8,7 @@
   FAMS.forEach(f => f.sizes.forEach(s => bySku.set(s.sku, { f, s })));
   const zones = D.zones.filter(z => !/qa/i.test(z.slug));
   const CAT_ORDER = ["laundry-care", "kitchen", "washroom-and-surface-care", "housekeeping", "personal-care", "vehicle-care"];
-  const TILE = { "laundry-care": ["laundry", "ozone-15l.webp"], kitchen: ["kitchen", "chap-chap-750ml.webp"], "washroom-and-surface-care": ["washroom", "quack-750ml.webp"], housekeeping: ["housekeeping", "multix-5l.webp"], "personal-care": ["personal", "softi-500ml.webp"], "vehicle-care": ["vehicle", "cut-vehicle.webp"] };
+  const TILE = { "laundry-care": "laundry", kitchen: "kitchen", "washroom-and-surface-care": "washroom", housekeeping: "housekeeping", "personal-care": "personal", "vehicle-care": "vehicle" };
   const TYPES = /^(Multipurpose Detergent|Dishwashing Liquid|Floor Disinfectant|Toilet Cleaner|Liquid Laundry Detergent|Fabric Softener|Bleach|Handwash|Shower Gel|Hand Sanitizer)\s+(.+)$/;
   const SAMPLE = { name: "Asha Juma", phone: "0712 884 210", order: "JU-10428", directions: "Mikocheni B, near the market" };
 
@@ -60,6 +60,13 @@
   const I = (n, c = "ic") => n === "whatsapp"
     ? `<svg class="${c}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01ZM12.05 20.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>`
     : `<svg class="${c}" viewBox="0 0 24 24" fill="${n === "play" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(PATHS[n] || []).map(d => `<path d="${d}"/>`).join("")}</svg>`;
+  /* The site's ArrowSwap (src/components/ui/ArrowSwap.tsx): two copies of the arrow in a clipped
+     box; the group travels one box, so the first arrow leaves as the second takes its place.
+     The span is the hover area: the arrow plus 9px on every side. */
+  const AS = (h = false) => {
+    const d = h ? "M3 12H21M14 5L21 12L14 19" : "M5 19 19 5M6 5h13v13";
+    return `<span class="aswap${h ? " h" : ""}" data-swap aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><g><path d="${d}"/><path transform="${h ? "translate(-24 0)" : "translate(-24 24)"}" d="${d}"/></g></svg></span>`;
+  };
 
   /* ---------- shared pieces ---------- */
   const logo = (light = false) => `<a class="logo" href="#/home" aria-label="${t("homeLabel")}"><img src="assets/s/jojo-usafi.webp" alt="" width="36" height="36"><span${light ? ' style="color:#fff"' : ""}>JOJO <i>USAFI</i></span></a>`;
@@ -131,8 +138,9 @@
     return `<ul class="rail" data-rail data-drag aria-label="${esc(o.label || "")}">${fams.map(f => `<li>${card(f, o)}</li>`).join("")}</ul>${o.bar ? `<div class="sbar" data-sbar aria-hidden="true"><i></i></div>` : ""}`;
   }
 
-  function tiles(cls = "tiles", arrow = "arrowRight") {
-    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const [k, img] = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}"><span class="num">${String(i + 1).padStart(2, "0")}</span><img src="assets/s/${img}" alt="" loading="lazy"><span class="lbl">${catName(c)}${I(arrow)}</span></a>`; }).join("")}</div>`;
+  /* Category tiles: no product photo. Number, ArrowSwap and the name, each in its own grid cell. */
+  function tiles(cls = "tiles") {
+    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost><span class="num">${String(i + 1).padStart(2, "0")}</span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
   }
 
   /* ---------- Home ---------- */
@@ -158,8 +166,8 @@
   function needsSec() {
     const cards = t("needCards");
     return `<section class="sec" aria-labelledby="need-t"><div class="wrap sec-h"><div><h2 class="h-sec" id="need-t">${t("needs")}</h2><p class="t14 muted">${t("needsTitle")}</p></div></div>
-      <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}">
-        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${I("arrowRight", "ic-s")}</span><img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></a></li>`).join("")}</ul>
+      <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}" data-swaphost>
+        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${AS(true)}</span><img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></a></li>`).join("")}</ul>
       <div class="dots" data-dotsfor="need">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></section>`;
   }
   function logosSec() {
@@ -380,7 +388,7 @@
     if (o === "menu") return `<div class="scrim" data-act="close"></div><div class="sheet side-panel pop" role="dialog" aria-modal="true" aria-label="${t("menu")}"><div class="grab"></div>
       <div class="sh-h">${logo()}<span style="flex:1"></span><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
       <div class="sh-b"><button class="hsearch" style="width:100%;margin-bottom:14px" data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
-        <span class="sk">${t("byCategory")}</span>${tiles("mtiles", "arrowUpRight")}
+        <span class="sk">${t("byCategory")}</span>${tiles("mtiles")}
         <nav class="mlist" style="margin-top:12px"><a href="#/shop" data-act="close">${I("store")}${t("allProducts")}${I("chevronRight", "ic-s end")}</a><a href="#/track" data-act="close">${I("truck")}${t("trackOrder")}${I("chevronRight", "ic-s end")}</a><a href="#/contact" data-act="close">${I("message")}${t("contactUs")}${I("chevronRight", "ic-s end")}</a>
         <button data-act="open" data-ov="lang">${I("globe")}${t("language")}<span class="end">${t("langName")}${I("chevronRight", "ic-s")}</span></button></nav>
         <p class="mnote">${t("announcements")[1]}</p></div></div>`;
@@ -637,6 +645,46 @@
     addEventListener("pointerup", () => { if (!down) return; down = false; el.style.scrollSnapType = ""; });
     el.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
+
+  /* ArrowSwap motion. Plays once, forward only, 620ms, cubic-bezier(.45,0,.2,1).
+     Never on leave or on load, and it cannot restart while it plays.
+     Mouse or pen: only a real move into the arrow's own area (arrow + 9px), held for 80ms.
+     Touch: once per tap on the tile (a touch that turns into a scroll does nothing).
+     Keyboard: once when the tile receives visible focus. Reduced motion: no movement. */
+  const SWAP = { ms: 620, ease: "cubic-bezier(.45,0,.2,1)", intent: 80 };
+  function playSwap(el) {
+    if (!el || !el.isConnected || el.dataset.playing || S.reduce) return;
+    const g = el.querySelector("g"); if (!g?.animate) return;
+    el.dataset.playing = "1";
+    (window.__swaps ||= []).push({ at: Math.round(performance.now()), label: el.closest("[data-swaphost]")?.textContent.trim() }); // read by tools/motion.mjs
+    const to = el.classList.contains("h") ? "translate(24px, 0px)" : "translate(24px, -24px)";
+    const a = g.animate([{ transform: "translate(0px, 0px)" }, { transform: to }], { duration: SWAP.ms, easing: SWAP.ease });
+    const done = () => { delete el.dataset.playing; el.dataset.plays = (+el.dataset.plays || 0) + 1; };
+    a.onfinish = done; a.oncancel = done;
+  }
+  let hoverSwap = null, hoverT = 0, tap = null;
+  document.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") {
+      if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) { clearTimeout(tap.t); tap = null; }
+      return;
+    }
+    // Content scrolling or re-rendering under a still pointer sends moves with no movement: not a hover.
+    if (!e.movementX && !e.movementY) return;
+    const hit = e.target.closest?.("[data-swap]") || null;
+    if (hit === hoverSwap) return;
+    clearTimeout(hoverT); hoverSwap = hit;
+    if (hit) hoverT = setTimeout(() => { if (hoverSwap === hit) playSwap(hit); }, SWAP.intent);
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { clearTimeout(hoverT); hoverSwap = null; });
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "touch") return;
+    const el = e.target.closest?.("[data-swaphost]")?.querySelector("[data-swap]"); if (!el) return;
+    tap = { el, x: e.clientX, y: e.clientY, played: false };
+    tap.t = setTimeout(() => { if (tap?.el === el) { tap.played = true; playSwap(el); } }, SWAP.intent);
+  }, { passive: true });
+  document.addEventListener("pointerup", e => { if (e.pointerType === "touch" && tap) { clearTimeout(tap.t); if (!tap.played) playSwap(tap.el); tap = null; } });
+  document.addEventListener("pointercancel", () => { if (tap) { clearTimeout(tap.t); tap = null; } });
+  document.addEventListener("focusin", e => { const host = e.target.closest?.("[data-swaphost]"); if (host && host.matches(":focus-visible")) playSwap(host.querySelector("[data-swap]")); });
 
   /* Header gets out of the way while browsing on phones; returns on the way up. */
   addEventListener("scroll", () => {
