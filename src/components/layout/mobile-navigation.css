@@ -161,6 +161,9 @@
     font: 600 var(--shop-text-small)/1.2 Manrope, sans-serif;
   }
   .nav-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (width >= 600px) {
+    .mobile-results .nav-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .nav-categories a {
     display: grid;
     grid-template-rows: auto 1fr;

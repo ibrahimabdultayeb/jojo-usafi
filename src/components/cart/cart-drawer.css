@@ -30,6 +30,7 @@
   }
   .cart-pack {
     display: grid;
+    min-height: 44px;
     grid-template-columns: 64px 1fr;
     gap: 12px;
     font-size: var(--shop-text-small);
