@@ -103,9 +103,8 @@ export function FamilyCard({
               const label = out ? `${size.packSize} · ${t.product.soldOut}` : size.packSize;
               const chip = <span className={styles.chip} data-out={out || undefined}>{size.packSize}</span>;
               if (family.sizes.length === 1) return <span key={size.sku}>{chip}</span>;
-              // Keep native links until both the cart and the card are ready.
-              // Restoring the cart need not replace every offscreen chip.
-              if (!hydrated || standby) {
+              // Before hydration every size is a usable deep link.
+              if (!hydrated) {
                 return <a key={size.sku} aria-label={label} aria-current={size.sku === product.sku}
                   href={localePath(language, `/product/${size.slug}`)}>{chip}</a>;
               }

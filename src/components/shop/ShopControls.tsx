@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useEffect, useLayoutEffect, useOptimistic, useRef, useState, useTransition, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useOptimistic, useRef, useState, useTransition, type MouseEvent, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { countMatches, type ShopFacets } from "@/lib/catalogue/shop-facets";
@@ -46,9 +46,7 @@ export function ShopControls({ active, categories, selected, brands, facets, sor
     let live = true;
     const enhance = () => {
       if (small.matches) import("@/components/ui/FilterTabs").then(
-        // The links already work. Let the first cart interaction interrupt
-        // the segment's measuring and setup if the chunk arrives mid-tap.
-        module => { if (live) startTransition(() => setTabs(() => module.FilterTabs)); },
+        module => { if (live) setTabs(() => module.FilterTabs); },
         () => { /* Retry on the next online event or viewport change. */ },
       );
     };
