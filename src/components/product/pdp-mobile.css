@@ -1,33 +1,276 @@
 /*
- * Product page — phone and tablet rules ONLY. Everything here sits inside a media query
- * that cannot match at 1024px and wider, so laptops and desktops are untouched.
+ * Product page - phone and tablet rules ONLY (the approved redesign, 23 December 2026:
+ * docs/design/mobile-redesign/NOTES.md "Product page"). Every rule sits inside a media
+ * query that cannot match at 1024px and wider, so laptops and desktops are untouched.
+ * Colours, sizes and spacing come from src/app/shop-tokens.css and the mockup's type scale
+ * (12 / 14 / 16 / 20 / 26px; weights 400 / 600 / 800).
  */
 
-/* Phones and tablets: the stepper is wide enough for a 44px typing box between 48px buttons. */
+/* ---------- Phones and tablets ---------- */
 @media (max-width: 1023.98px) {
-  .pdp-add-row { --pdp-stp: 10rem; }
-}
+  /* The light page colour with white sections. */
+  .pdp-page, .pdp-related { background: var(--shop-page); }
 
-/*
- * Compact add-to-cart row: very narrow phones, and the narrow right-hand column of the
- * two-column tablet / landscape layout. Smaller label and a slimmer stepper (44px buttons
- * and a 44px typing box) so "Add To Cart" / "Weka Kikapuni" is never clipped.
- */
-@media (max-width: 389.98px), (min-width: 640px) and (max-width: 899.98px) {
-  .pdp-add-row { --pdp-stp: 8.4rem; --pdp-btn: 7rem; }
-  .pdp-add-row > div > button { width: 2.75rem; }
-  .pdp-add-row .pdp-label { font-size: 0.875rem; padding-inline: 0.375rem; }
-}
+  .pdp-back {
+    margin: 0;
+    gap: 4px;
+    padding: 4px 0 0;
+    min-height: 44px;
+    border-radius: 0;
+    font-size: var(--shop-text-small);
+    font-weight: 600;
+    line-height: 1;
+    color: #1b2b48;
+  }
+  .pdp-back svg { width: 20px; height: 20px; }
 
-@media (max-width: 1023.98px) {
-  /* Breadcrumb links: 44px tap area on touch screens. */
-  .pdp-page .storefront-breadcrumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  /* Photo: one per size in a sliding row; the pack fills it (measured bounds). */
+  [data-pdp="frame"] {
+    aspect-ratio: auto;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+  }
+  .pdp-gallery { overflow: hidden; touch-action: pan-y; }
+  .pdp-track {
+    display: flex;
+    transform: translate3d(calc(var(--i, 0) * -100% + var(--dx, 0px)), 0, 0);
+    transition: transform 320ms cubic-bezier(0.22, 0.75, 0.24, 1);
+  }
+  .pdp-track[data-dragging="true"] { transition: none; }
+  .pdp-slide { flex: 0 0 100%; min-width: 0; }
+  /* The pack's box leaves a strip at the bottom for the dots and the Zoom label. */
+  .pdp-slide > [data-pdp="hero"] {
+    position: absolute;
+    inset: -4px 0 28px;
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+    container-type: size;
+    background: transparent;
+  }
+  .pdp-pack { inset: 5%; width: 90%; height: 90%; padding: 0; }
+  .pdp-pack[style*="--pf-w"] {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: var(--pf-w);
+    height: auto;
+    max-width: none;
+    translate: var(--pf-t);
+    object-fit: fill;
+  }
+  .pdp-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .pdp-dots i { width: 8px; height: 8px; border-radius: 999px; background: #c5d1e2; transition: width 160ms, background-color 160ms; }
+  .pdp-dots i[data-on="true"] { width: 22px; background: var(--shop-blue); }
+  .pdp-zoom-label { right: 12px; bottom: 8px; }
+  [data-pdp="frame"] [data-pdp="zoom"] { border-radius: 0; }
+
+  /* Brand · category · Best Seller, name, price ONCE. */
+  .pdp-brandline { gap: 8px; background: #fff; }
+  .pdp-brandline > a {
+    min-height: 44px;
+    margin-block: -10px;
+    font-size: var(--shop-text-small);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--shop-blue);
+  }
+  .pdp-category { font-size: var(--shop-text-small); color: var(--shop-muted); }
+  .pdp-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--shop-tint);
+    color: #123e8f;
+    font-size: var(--shop-text-tag);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .pdp-page h1 {
+    margin: 0;
+    background: #fff;
+    font-size: var(--shop-text-title);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--shop-ink);
+    overflow-wrap: anywhere;
+  }
+  .pdp-price { margin: 0; border: 0; border-radius: 0; background: #fff; }
+  .pdp-price-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pdp-price-row { margin: 0; align-items: center; column-gap: 10px; min-height: 32px; }
+  .pdp-amount {
+    font-size: var(--shop-text-title);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    word-spacing: -0.2em;
+    white-space: nowrap;
+    color: var(--shop-ink);
+  }
+  .pdp-currency {
+    margin-right: 2px;
+    font-family: var(--font-sans);
+    font-size: var(--shop-text-small);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--shop-muted);
+  }
+  .pdp-note { font-size: var(--shop-text-tag); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  .pdp-note[data-kind="ok"], .pdp-note[data-kind="cart"] { color: #1f7a37; }
+  .pdp-note[data-kind="low"] { color: #8a5200; }
+  .pdp-note[data-kind="out"] { color: #5d6c85; }
+  .pdp-pack-line { margin-top: 8px; font-size: var(--shop-text-small); line-height: 1.45; color: var(--shop-muted); }
+
+  /* Size chips: the size only (the price is shown once, above). */
+  .pdp-price fieldset { margin-top: 14px; }
+  .pdp-price legend {
+    margin-bottom: 8px;
+    font-size: var(--shop-text-small);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--shop-muted);
+  }
+  .pdp-price fieldset > div { gap: 8px; }
+  .pdp-chip {
+    order: var(--m-order, 0);
+    height: 44px;
+    min-height: 44px;
+    min-width: 64px;
+    padding: 0 18px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #c9d4e3;
+    border-radius: 999px;
+    background: #fff;
+  }
+  .pdp-chip[aria-current="true"] { border-color: var(--shop-blue); background: var(--shop-tint); }
+  .pdp-chip-size { font-family: var(--font-sans); font-size: var(--shop-text-body); font-weight: 600; line-height: 1; color: #1b2b48; }
+  .pdp-chip[aria-current="true"] .pdp-chip-size { color: #123e8f; }
+  .pdp-chip-out { border-style: dashed; }
+  .pdp-chip-out .pdp-chip-size { color: #7b889e; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .pdp-chip-out[aria-current="true"] { border-color: #8a97ad; background: #f2f4f8; }
+  .pdp-chip-out[aria-current="true"] .pdp-chip-size { color: #5d6c85; }
+  .pdp-chip-sold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Quantity, then ONE Add To Cart in Jojo blue. The two widths still glide together. */
+  .pdp-actions { margin-top: 12px; }
+  .pdp-add-row { --pdp-stp: 7.5rem; --pdp-btn: 8.5rem; }
+  .pdp-add-row > div:first-child { height: 52px; border: 0; background: #eef3f9; }
+  .pdp-add-row > div:first-child > button { width: 44px; color: #1b2b48; }
+  .pdp-add-row > div:first-child :is(input, span) { font-size: var(--shop-text-body); font-weight: 800; color: var(--shop-ink); }
+  .pdp-add-row > button {
+    height: 52px;
+    background: var(--shop-blue);
+    box-shadow: none;
+    font-family: var(--font-sans);
+    font-size: var(--shop-text-body);
+    font-weight: 600;
+  }
+  .pdp-add-row > button:is(:hover, :active) { background: var(--shop-blue-press); }
+  .pdp-add-row > button:disabled { background: #e6ebf2; color: #5d6c85; }
+  .pdp-actions > button:disabled { min-height: 52px; border-radius: 999px; background: #e6ebf2; color: #5d6c85; font-weight: 600; }
+  /* The stock note sits beside the price instead. */
+  .pdp-actions > p { display: none; }
+
+  /* Plain rows: payment, delivery, genuine stock. */
+  [data-pdp="promises"] { margin-top: 8px; background: #fff; }
+  [data-pdp="promises"] li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--shop-line);
+  }
+  [data-pdp="promises"] li:last-child { border-bottom: 0; }
+  .pdp-promise-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--shop-tint);
+    color: var(--shop-blue);
+  }
+  [data-pdp="promises"] b { display: block; font-size: var(--shop-text-body); font-weight: 600; line-height: 1.3; color: var(--shop-ink); }
+  [data-pdp="promises"] li > span > span { display: block; font-size: var(--shop-text-small); line-height: 1.4; color: var(--shop-muted); }
+
+  /* Description, details and returns fold open. */
+  [data-pdp="folds"] { margin-top: 8px; border: 0; border-radius: 0; background: #fff; }
+  [data-pdp="folds"] > div { border-color: var(--shop-line); }
+  [data-pdp="folds"] h2 button {
+    min-height: 56px;
+    padding-block: 0;
+    font-family: var(--font-sans);
+    font-size: var(--shop-text-body);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--shop-ink);
+  }
+  [data-pdp="folds"] h2 button svg { color: var(--shop-ink); }
+  [data-pdp="folds"] [role="region"] p { font-size: var(--shop-text-body); }
+  .pdp-facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: var(--shop-text-body); }
+  .pdp-facts > div { display: contents; }
+  .pdp-facts dt { color: var(--shop-muted); }
+  .pdp-facts dd { margin: 0; font-weight: 600; color: var(--shop-ink); }
+
   /* "View all" on the related products rail: readable size. */
   .pdp-related a[class*="min-h-11"] { font-size: 0.875rem; }
+
+  /* Preserve the observed rectangle while the sticky action owns the slot.
+     A focused quantity field stays usable when the keyboard resizes the page. */
+  html[data-bottom-bar="pdp-add"] .pdp-actions:not(:focus-within) > :is(.pdp-add-row, button) { visibility: hidden; }
+  [data-pdp-bar][data-visible="false"] { display: none; }
+  .pdp-bar-price [data-kind="cart"] { color: #1f7a37; }
+  .pdp-bar-price [data-kind="out"] { color: #5d6c85; }
+
+  html[data-showroom-reduced] .pdp-track { transition: none; }
+}
+@media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
+  .pdp-track, .pdp-dots i { transition: none; }
 }
 
-/* Phones: the sticky Add bar owns the bottom edge, the page reserves room for it, and the dock steps aside. */
+/* ---------- Phones (upright) ---------- */
 @media (max-width: 639.98px) {
+  .pdp-page { padding: 0 0 8px; }
+  .pdp-back { padding-inline: var(--shop-gutter); }
+  [data-pdp="area"] { display: block; }
+  [data-pdp="frame"] { height: 340px; }
+  .pdp-brandline { padding: 16px var(--shop-gutter) 0; }
+  .pdp-page h1 { padding: 6px var(--shop-gutter) 0; }
+  .pdp-price { padding: 10px var(--shop-gutter) 16px; border-bottom: 1px solid var(--shop-line); }
+  [data-pdp="promises"] { padding: 4px var(--shop-gutter); }
+  [data-pdp="folds"] { padding: 0 var(--shop-gutter); }
+
+  /* The sticky Add bar owns the bottom edge while it shows; the dock steps aside. */
   html[data-bottom-bar="pdp-add"] [data-qa="mobile-dock"] { display: none; }
 
   /* "Goes Well With": a swipeable rail, about 2.3 cards in view, snapping to each card. */
@@ -39,180 +282,45 @@
   .pdp-related [data-qa="product-grid"] > * { flex: 0 0 calc((100% + 0.5rem) / 2.3); scroll-snap-align: start; min-width: 0; }
 }
 
-/* The storefront supplies the single bottom reserve. */
-@media (max-width: 1023.98px) {
-  [data-pdp-bar][data-visible="false"] { display: none; }
-}
-@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
-  [data-pdp-bar][data-visible="true"] { display: block; }
-}
-
-@media (max-width: 639.98px) {
-  [data-pdp="frame"] { max-height: clamp(104px, 100svh - 536px, 32svh); }
-  [data-pdp="area"] { row-gap: 4px; }
-  .pdp-page { padding-top: 0; }
-  .pdp-page h1 { font-size: 1.5rem; line-height: 1.15; }
-  .pdp-page h1 + div { margin-top: 4px; }
-  .pdp-price { margin-top: 8px; padding: 12px; }
-  .pdp-price fieldset { margin-top: 8px; }
-  .pdp-price legend { margin-bottom: 4px; }
-
-  .pdp-price fieldset > div:has(> a:nth-child(3)) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-  }
-  .pdp-price fieldset a { min-width: 0; flex: 1; padding-inline: 8px; }
-  .pdp-price fieldset > div:has(> a:nth-child(3)) a {
-    padding-inline: 2px;
-    align-items: center;
-  }
-
-  /* Size prices (TZS-LABEL): the unit and the amount never split from each other, and
-     never inside the number. A slightly smaller unit, as in the main price above, keeps
-     five-digit prices on one line in a third of a 320px screen; a longer amount breaks
-     cleanly between unit and number, centred like the rest of the chip. */
-  .pdp-size-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.25em; }
-  .pdp-size-price > span { white-space: nowrap; }
-  .pdp-size-currency { font-size: 0.8em; }
-  .pdp-price fieldset > div:has(> a:nth-child(3)) .pdp-size-price { justify-content: center; }
-}
-
-@media (max-width: 639.98px) and (max-height: 740px) {
-  .pdp-price:has(fieldset) {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    padding: 8px 10px;
-  }
-  .pdp-price:has(fieldset) > div:first-child {
-    flex-direction: column;
-    align-items: start;
-    gap: 0;
-  }
-  .pdp-price:has(fieldset) > div:nth-child(2) { margin-top: 0; justify-content: end; }
-  .pdp-price fieldset, .pdp-price fieldset + div { grid-column: 1 / -1; }
-}
-
-@media (max-width: 639.98px) and (max-height: 740px) {
-  /* Keep the whole pack in the frame. Reclaim the photo's 24px padding. */
-  [data-pdp="frame"] img { padding: 2px; }
-}
-
-@media (max-width: 1023.98px) {
-  /* Preserve the observed rectangle while the sticky action owns the slot.
-     A focused quantity field stays usable when the keyboard resizes the page. */
-  html[data-bottom-bar="pdp-add"] .pdp-actions:not(:focus-within) > :is(.pdp-add-row, button) { visibility: hidden; }
-}
-
-@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
-  .pdp-page { padding-top: 0; }
-  .pdp-trail { display: none; }
-  .pdp-back { display: inline-flex; position: absolute; max-width: 30%; }
-  [data-pdp="area"] { grid-template-columns: 32% minmax(0, 1fr); column-gap: 16px; }
-  [data-pdp="frame"] {
-    margin-top: 44px;
-    width: 100%;
-    max-height: max(120px, 100svh - 224px);
-  }
-  [data-pdp="frame"] img { padding: 4px; }
-
-  [data-pdp="info"] {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-content: start;
-  }
-  [data-pdp="info"] > :first-child { grid-area: 1 / 1; }
-  .pdp-page h1 + div {
-    grid-area: 1 / 2;
-    justify-self: end;
-    align-self: center;
-    margin-top: 0;
-    margin-left: 8px;
-  }
-  .pdp-page h1, .pdp-price, .pdp-price ~ * { grid-column: 1 / -1; }
-  .pdp-page h1 { font-size: 1.375rem; line-height: 1.1; margin-top: 0; }
-
-  .pdp-price {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 4px 12px;
-    margin-top: 6px;
-    padding: 6px 12px;
-    border-radius: 16px;
-  }
-  .pdp-price > div:nth-child(2) { margin-top: 0; }
-  .pdp-price > div:nth-child(2) > span:first-child { font-size: 1.375rem; line-height: 28px; }
-  .pdp-price fieldset, .pdp-actions { grid-column: 1 / -1; margin-top: 0; }
-  .pdp-price legend { margin-bottom: 2px; }
-  .pdp-price fieldset a {
-    min-width: 0;
-    min-height: 48px;
-    flex: 1;
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    padding: 2px 4px;
-  }
-  .pdp-actions { margin-block: 8px 4px; }
-}
-
-/* The full photo remains the tap target. Keep the label inside its frame. */
-@media (max-width: 767.98px), (max-width: 1023.98px) and (orientation: landscape) and (max-height: 500px) {
-  .pdp-zoom-label {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 10px;
-    border-radius: 24px;
-    background: #eff6ff;
-    color: #1e3a8a;
-    font-size: 13px;
-    line-height: 20px;
-    font-weight: 700;
-  }
-  /* The catalogue's square 750ML shots have at least 9% clear space on each edge. */
-  [data-pdp="frame"][data-pack="750ML"] img[width="800"][height="800"] { scale: 1.16; }
-}
-
-/* Spend the short phone's vertical space on the pack and title side by side. */
-@media (max-width: 639.98px) and (max-height: 740px) {
-  [data-pdp="area"] {
-    grid-template-columns: 40% minmax(0, 1fr);
-    column-gap: 12px;
-    row-gap: 0;
-    grid-template-rows: auto auto auto;
-  }
-  [data-pdp="info"] { display: contents; }
-  [data-pdp="info"] > :first-child { grid-area: 1 / 2; align-self: end; gap: 2px; }
-  .pdp-page h1 { grid-area: 2 / 2; font-size: 1.25rem; align-self: center; margin-top: 0; }
-  .pdp-page h1 + div { grid-area: 3 / 2; align-self: start; }
-  .pdp-price, .pdp-price ~ * { grid-column: 1 / -1; }
-  [data-pdp="frame"] {
-    grid-area: 1 / 1 / 4;
-    min-height: 206px;
-    max-height: none;
-    aspect-ratio: auto;
+/* ---------- Tablets: photo with thumbnails beneath on the left, details on the right ---------- */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .pdp-page { padding-top: 0; padding-bottom: 16px; }
+  [data-pdp="area"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  [data-pdp="media"] {
+    position: sticky;
+    top: 88px;
+    overflow: hidden;
     border-radius: 20px;
+    background: #fff;
   }
-  [data-pdp="frame"] img { height: calc(100% - 38px); padding: 0; }
-  .pdp-zoom-label { right: 50%; translate: 50% 0; bottom: 5px; white-space: nowrap; }
+  [data-pdp="frame"] { position: relative; top: auto; height: clamp(320px, 50vw, 440px); }
+  [data-pdp="thumbs"] { display: flex; gap: 8px; padding: 0 12px 12px; }
+  [data-pdp="thumbs"] li { order: var(--m-order, 0); }
+  [data-pdp="thumbs"] a { width: 64px; height: 64px; padding: 4px; border-width: 1.5px; border-radius: 12px; border-color: var(--shop-line); }
+  [data-pdp="thumbs"] a[aria-current="true"] { border-color: var(--shop-blue); }
+  [data-pdp="thumbs"] a > div { height: 100%; }
+
+  /* One white card for brand, name, price, sizes and Add; then the rows; then the folds. */
+  .pdp-brandline { padding: 20px 20px 0; border-radius: 20px 20px 0 0; }
+  .pdp-page h1 { padding: 6px 20px 0; }
+  .pdp-price { padding: 10px 20px 20px; border-radius: 0 0 20px 20px; }
+  [data-pdp="promises"] { padding: 4px 20px; border-radius: 20px; }
+  [data-pdp="folds"] { padding: 0 20px; border-radius: 20px; }
 }
 
-/* In a shallow frame, give the label its own space beside the pack. */
-@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
-  [data-pdp="frame"] img { width: calc(100% - 80px); }
-  .pdp-zoom-label {
-    width: 68px;
-    flex-direction: column;
-    bottom: 50%;
-    translate: 0 50%;
-    line-height: 16px;
-    padding-block: 12px;
-  }
+/* ---------- Sideways phones: photo and price visible together ---------- */
+@media (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
+  .pdp-page { padding: 0 var(--shop-gutter) 8px; }
+  .pdp-back { padding-inline: 0; }
+  [data-pdp="area"] { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  [data-pdp="media"] { position: sticky; top: 76px; overflow: hidden; border-radius: 16px; background: #fff; }
+  /* Fits under the header (and the announcement line, when shown) with the back link. */
+  [data-pdp="frame"] { height: max(180px, 100svh - 168px); }
+  [data-pdp="thumbs"] { display: none; }
+  .pdp-brandline { padding: 12px 16px 0; border-radius: 16px 16px 0 0; }
+  .pdp-page h1 { padding: 4px 16px 0; font-size: var(--shop-text-section); }
+  .pdp-price { padding: 6px 16px 16px; border-bottom: 0; border-radius: 0 0 16px 16px; }
+  [data-pdp="promises"] { padding: 4px 16px; border-radius: 16px; }
+  [data-pdp="folds"] { padding: 0 16px; border-radius: 16px; }
+  [data-pdp-bar][data-visible="true"] { display: block; }
 }

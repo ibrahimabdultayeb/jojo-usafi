@@ -16,11 +16,15 @@ export interface AccordionItem {
  * chevron that turns. Closed bodies are `inert`, so hidden text cannot be tabbed
  * to or read. Reduced motion (system or the site toggle) makes it instant.
  */
-export function ProductAccordion({ items, label }: { items: AccordionItem[]; label: string }) {
+export function ProductAccordion({ items, label, className = "", marker }: {
+  items: AccordionItem[]; label: string; className?: string;
+  /** Hook for the phone/tablet styles (`data-pdp`). */
+  marker?: string;
+}) {
   const base = useId();
   const [open, setOpen] = useState<Record<string, boolean>>(() => Object.fromEntries(items.map(item => [item.id, !!item.defaultOpen])));
   return (
-    <section aria-label={label} className="mt-8 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-5 sm:px-7">
+    <section aria-label={label} data-pdp={marker} className={`mt-8 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-5 sm:px-7 ${className}`}>
       {items.map(item => {
         const expanded = !!open[item.id];
         const panel = `${base}-${item.id}`;

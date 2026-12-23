@@ -13,9 +13,10 @@ type View = { s: number; x: number; y: number };
 const MAX_SCALE = 5;
 
 /**
- * Phones and tablets only (the button is `lg:hidden`): tap the product photo to open it
- * full screen. Pinch to zoom, drag to pan, double-tap toggles 2.5x. Close with the 44 px
- * button, Escape or the phone's Back button. Reduced motion: no transitions.
+ * Phones, tablets and every touch screen (the button is `lg:hidden` for mouse laptops only):
+ * tap the product photo, or its "Zoom Photo" label, to open it full screen. Pinch to zoom,
+ * drag to pan, double-tap toggles 2.5x. Close with the 44 px button, Escape or the phone's
+ * Back button. Reduced motion: no transitions. The page behind never scrolls.
  */
 export function PhotoZoom({ image, alt }: { image: { src: string; width: number; height: number } | null; alt: string }) {
   const { t } = useLocale();
@@ -102,10 +103,12 @@ export function PhotoZoom({ image, alt }: { image: { src: string; width: number;
 
   return (
     <>
-      <button type="button" aria-label={t.product.zoomPhoto} onClick={() => { setView({ s: 1, x: 0, y: 0 }); setOpen(true); }}
-        className="absolute inset-0 z-10 cursor-zoom-in rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-600 lg:hidden">
-        <span className="pdp-zoom-label hidden">
-          <Icon name="search" className="size-4" />
+      <button type="button" data-pdp="zoom" aria-label={t.product.zoomPhoto} onClick={() => { setView({ s: 1, x: 0, y: 0 }); setOpen(true); }}
+        className="absolute inset-0 z-10 cursor-zoom-in rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-600 lg:hidden lg:pointer-coarse:block">
+        <span className="pdp-zoom-label absolute right-3 bottom-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-[#eef3f9] px-3 text-sm leading-none font-semibold text-[#0a1b3d]">
+          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-[18px] shrink-0">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4M11 8v6M8 11h6" />
+          </svg>
           {t.product.zoomPhoto}
         </span>
       </button>

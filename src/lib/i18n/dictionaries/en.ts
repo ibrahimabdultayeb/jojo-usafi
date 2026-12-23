@@ -2379,6 +2379,8 @@ export const en = {
     promisePay: "Lipa ukipokea — pay when it arrives",
     promiseGenuine: "Genuine stock, sealed from the manufacturer",
     photoAlt: "{name}, {size}",
+    photoOf: "Photo {n} Of {total}",
+    noDescription: "The shop has not added a description for this product yet. This space shows it when it does.",
   },
 
   cart: {

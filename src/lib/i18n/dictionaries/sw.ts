@@ -2388,6 +2388,8 @@ export const sw: Dictionary = {
     promisePay: "Lipa ukipokea — lipa inapowasili",
     promiseGenuine: "Bidhaa halisi, zimefungwa kutoka kiwandani",
     photoAlt: "{name}, {size}",
+    photoOf: "Picha {n} Kati Ya {total}",
+    noDescription: "Duka bado halijaweka maelezo ya bidhaa hii. Yataonekana hapa yakiwekwa.",
   },
 
   cart: {
