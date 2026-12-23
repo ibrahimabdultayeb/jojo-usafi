@@ -39,11 +39,11 @@ function measure() {
     return { error: error(drawn.x-cx(button),drawn.y-cy(button)),
       size: [box.width,box.height,getComputedStyle(svg).strokeWidth].join("/") };
   });
-  const name = range.innerText.replaceAll("\n","");
+  const name = [...range.children].map(el=>el.innerText).join(" ");
   return {
     range:name, trigger:label.innerText, barHeight:rect(bar).height, topPager:!!mini,
     centres:error(spread(items.map(cy))), edges:error(rect(range).left-rect(grid).left,
-      rect(mini ?? icons.at(-1)).right-rect(grid).right),
+      rect(mini ?? bar.querySelector("[role=group]")).right-rect(grid).right),
     iconError: Math.max(...everyIcon.map(i=>i.error)), iconSizes:[...new Set(everyIcon.map(i=>i.size))],
     pillError:error(cx(pill)-cx(icons.find(el=>el.contains(pill))),cy(pill)-cy(pill.parentElement)),
     labelError:error(cy(label)-cy(select),cy(select.querySelector("svg"))-cy(select)),
@@ -74,7 +74,7 @@ async function run(width,lang) {
     await p.evaluate(()=>document.fonts.ready);
     const record = {width,lang,long,...await p.evaluate(measure)};
     const density = p.locator("button[aria-pressed]:visible");
-    assert.equal(await density.count(),3);
+    assert.equal(await density.count(),width<360 ? 2 : 3);
     assert.equal(await density.nth(1).getAttribute("aria-pressed"),"true");
     records.push(record);
     const bar = await p.locator("section > [role=group]").boundingBox();
@@ -92,10 +92,10 @@ async function run(width,lang) {
       if (record.footerError>.5 || !record.above) fail("bottom");
       if (record.clearance<2 || record.overflow>0 || record.minTarget<44) fail("fit");
       if (record.topPager!==(width>=600)) fail("mini");
-      if (long && (!record.range.includes("121–144") || !record.range.includes("201"))) fail("long");
+      if (long && (!record.range.includes("121 – 144") || !record.range.includes("201"))) fail("long");
       const full = (long ? "121–144" : width >= 1024 ? "1–24" : "1–12") +
         (lang === "sw" ? " kati ya " : " of ") + (long ? 201 : 48);
-      if (!record.range.includes("/") && record.range.replaceAll("\u00a0"," ") !== full) fail("range");
+      if (record.range !== full.replace("–"," – ")) fail("range");
       if (!(await p.getByRole("status").first().textContent()).includes(full)) fail("spoken range");
       if ((await p.locator("section > nav > span").innerText()).replace(/\s+/g,"") !== full.replaceAll(" ","")) fail("footer range");
       const button = p.getByRole("combobox");
@@ -108,6 +108,8 @@ async function run(width,lang) {
       await p.keyboard.press("Escape");
       for (const row of [density.first(),density.last(),density.nth(1)]) {
         await row.click();
+        await p.locator('[aria-busy="false"]').waitFor();
+        assert.equal(await row.getAttribute("aria-pressed"),"true");
         const stats=await p.evaluate(measure);
         if(stats.pillError>.5 || stats.iconError>.5 || stats.edges>.5 || stats.centres>.5) fail("choice");
       }
@@ -126,9 +128,10 @@ async function run(width,lang) {
     }
   }
   if (!before && width === 320) {
-    // Start with three saved, then apply the optional limit across a resize.
+    // Save three on a wider phone and verify the automatic cap across a resize.
+    await p.setViewportSize({width:360,height:820});
     await p.locator("button[aria-pressed]:visible").last().click();
-    await p.goto("http://127.0.0.1:3404/dev/shop-paging?lang="+lang+"&narrow=2&page=2");
+    await p.goto("http://127.0.0.1:3404/dev/shop-paging?lang="+lang+"&page=2");
     for (const w of [320,360,320]) {
       await p.setViewportSize({width:w,height:820});
       const expected=w===320 ? 2 : 3;
@@ -137,7 +140,7 @@ async function run(width,lang) {
       assert(actual.pillError<=.5 && actual.edges<=.5 && actual.centres<=.5);
       assert.equal(await p.locator("[data-shop-grid]").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length),expected);
     }
-    console.log("Narrow option OK",lang);
+    console.log("Narrow cap OK",lang);
   }
   await p.close();
   console.log(phase,width,lang);

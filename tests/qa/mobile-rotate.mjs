@@ -161,7 +161,7 @@ async function check([width, height], locale, reducedMotion) {
     const kitchen = page.locator(".need-bars button").nth(1);
     await kitchen.tap();
     await pause(1100);
-    const current = page.locator('.need-slide[aria-hidden="false"] a').first();
+    const current = page.locator('.need-slide[data-active] a').first();
     const link = await current.getAttribute("href");
     assert.match(link, /kitchen/);
     for (const side of [true, false]) {

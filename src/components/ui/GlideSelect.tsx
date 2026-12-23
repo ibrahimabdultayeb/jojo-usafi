@@ -3,6 +3,7 @@
 // Adapted from React Bits Glide Select by David Haz. See THIRD_PARTY_NOTICES.md.
 // Keeps the corner pop and gliding highlight; adds form validation, scrollable
 // options and a viewport-positioned portal so menus cannot be clipped by cards.
+import { lockPageScroll } from "@/lib/a11y/scroll-lock";
 import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
@@ -18,6 +19,7 @@ interface Props {
   size?: "sm" | "md" | "lg" | "checkout" | "shop";
   radius?: number;
   menuWidth?: number;
+  menuBounds?: () => { bars: NodeListOf<HTMLElement>; top: number; bottom: number };
   placement?: "top" | "bottom";
   align?: "left" | "right";
   rememberPosition?: boolean;
@@ -51,7 +53,7 @@ const popOut = Math.round(pop * 2 / 3);
 export default function GlideSelect({
   animateOptions, options, value, onChange, ariaLabel, id, name, required, disabled, busy,
   placeholder = "Select…", className = "", "aria-describedby": describedBy, "aria-invalid": fieldInvalid,
-  size = "md", radius = 12, menuWidth = 176, placement = "bottom", align = "left",
+  size = "md", radius = 12, menuWidth = 176, menuBounds, placement = "bottom", align = "left",
   rememberPosition = true, showTags = true,
 }: Props) {
   const { chip, row, font } = sizes[size];
@@ -75,7 +77,9 @@ export default function GlideSelect({
   const [invalid, setInvalid] = useState(false);
   const drag = useRef<number | null>(null);
   const revealActive = useRef(false);
-  const [swapped, setSwapped] = useState(false);
+  // Server-backed choices such as page size may arrive after the close.
+  // Animate the new label once it renders, never the previous value.
+  const [swapValue, setSwapValue] = useState<string>();
   const selected = options.findIndex(option => option.value === value);
   const blocked = disabled || busy;
   const optionsKey = options.map(option => `${option.value}:${!!option.disabled}`).join("|");
@@ -85,9 +89,12 @@ export default function GlideSelect({
     drag.current = null;
     typed.current = { text: "", at: 0 };
     clearTimeout(closeTimer.current);
-    setPhase(immediate ? "closed" : "closing");
-    if (!immediate) closeTimer.current = setTimeout(() => setPhase("closed"), popOut + 20);
-  }, [phase]);
+    // Both the system and storefront motion preferences disable the pop.
+    // Release the page lock immediately when there is no exit to play.
+    const instant = immediate || (size === "shop" && menu.current && getComputedStyle(menu.current).animationName === "none");
+    setPhase(instant ? "closed" : "closing");
+    if (!instant) closeTimer.current = setTimeout(() => setPhase("closed"), popOut + 20);
+  }, [phase, size]);
   function open(last = false) {
     if (blocked || !options.length) return;
     clearTimeout(closeTimer.current);
@@ -102,8 +109,15 @@ export default function GlideSelect({
     setInvalid(false);
     close();
     trigger.current?.focus({ preventScroll: true });
-    if (option.value !== value) { restoreAfterBusy.current = true; setSwapped(true); onChange(option.value); }
+    if (option.value !== value) { restoreAfterBusy.current = true; setSwapValue(option.value); onChange(option.value); }
   }
+
+  // Shop paging opens directly over the page. Keep the list scrollable
+  // and the grid still for the entire pop, including the closing frames.
+  const present = phase !== "closed";
+  useLayoutEffect(() => {
+    if (size === "shop" && present && menu.current) return lockPageScroll(menu.current);
+  }, [present, size]);
 
   useLayoutEffect(() => {
     if (phase === "closed") return;
@@ -126,6 +140,11 @@ export default function GlideSelect({
         if (bar?.height) bottom = Math.min(bottom, bar.top);
         if (header?.height) ceiling = Math.max(top, header.bottom);
       }
+      if (menuBounds) {
+        const bounds = menuBounds();
+        ceiling = Math.max(ceiling, bounds.top);
+        bottom = Math.min(bottom, bounds.bottom);
+      }
       const below = bottom - rect.bottom - 14;
       const above = rect.top - ceiling - 14;
       const width = Math.min(Math.max(rect.width, menuWidth), available - 24);
@@ -133,12 +152,16 @@ export default function GlideSelect({
       // Measure the actual list. Long translated options can wrap onto two lines.
       const desired = Math.min(320, viewport.scrollHeight + 8);
       const onTop = placement === "top" ? above >= desired || above > below : below < desired && above > below;
-      const height = Math.min(desired, Math.max(0, onTop ? above : below));
+      // A short landscape viewport may have less than one row on either
+      // side. Allow the menu to cover the chip before losing the last row.
+      const minimum = menuBounds ? Math.min(row + 8, bottom - ceiling - 16) : 0;
+      const height = Math.min(desired, Math.max(0, minimum, onTop ? above : below));
       const x = align === "right" ? rect.right - width : rect.left;
       popup.dataset.side = onTop ? "top" : "bottom";
       popup.style.transformOrigin = (onTop ? "bottom " : "top ") + align;
       popup.style.left = Math.max(left + 12, Math.min(x, left + available - width - 12)) + "px";
-      popup.style.top = (onTop ? rect.top - height - 6 : rect.bottom + 6) + "px";
+      const y = onTop ? rect.top - height - 6 : rect.bottom + 6;
+      popup.style.top = (menuBounds ? Math.max(ceiling + 8, Math.min(y, bottom - height - 8)) : y) + "px";
       popup.style.maxHeight = height + "px";
     };
     const styles = getComputedStyle(button);
@@ -154,6 +177,7 @@ export default function GlideSelect({
     window.visualViewport?.addEventListener("scroll", place);
     const observer = new ResizeObserver(place);
     observer.observe(button);
+    menuBounds?.().bars.forEach(bar => observer.observe(bar));
     observer.observe(viewport);
     const stop = afterFontsReady(place);
     return () => {
@@ -164,7 +188,7 @@ export default function GlideSelect({
       stop();
       observer.disconnect();
     };
-  }, [phase, optionsKey, size, placement, align, menuWidth]);
+  }, [phase, optionsKey, size, placement, align, menuWidth, menuBounds, row]);
 
   useLayoutEffect(() => {
     if (phase !== "open") return;
@@ -173,12 +197,17 @@ export default function GlideSelect({
     const pill = viewport?.querySelector<HTMLElement>(".glide-select__pill");
     if (!viewport || !pill) return;
     if (!option) { pill.style.opacity = "0"; return; }
+    let previousHeight = viewport.clientHeight;
     const align = () => {
       pill.style.transitionDuration = pill.style.opacity === "1" ? "" : "0ms, 150ms";
       pill.style.transform = `translateY(${option.offsetTop}px)`;
       pill.style.height = `${option.offsetHeight}px`;
       pill.style.opacity = "1";
-      if (!revealActive.current) return;
+      // A wrapping filter bar can shrink an open list. Keep keyboard focus
+      // in view without fighting ordinary touch scrolling or hover.
+      const shrank = viewport.clientHeight < previousHeight;
+      previousHeight = viewport.clientHeight;
+      if (!revealActive.current && !(menuBounds && shrank)) return;
       revealActive.current = false;
       if (option.offsetTop < viewport.scrollTop) viewport.scrollTop = option.offsetTop;
       else if (option.offsetTop + option.offsetHeight > viewport.scrollTop + viewport.clientHeight) viewport.scrollTop = option.offsetTop + option.offsetHeight - viewport.clientHeight;
@@ -188,7 +217,7 @@ export default function GlideSelect({
     const observer = new ResizeObserver(align);
     observer.observe(viewport);
     return () => { stop(); observer.disconnect(); };
-  }, [active, phase, optionsKey]);
+  }, [active, phase, optionsKey, menuBounds]);
 
   useEffect(() => {
     if (phase === "closed") return;
@@ -265,9 +294,9 @@ export default function GlideSelect({
       disabled={blocked} className="glide-select__trigger" onClick={() => phase === "open" ? close() : open()} onKeyDown={onKeyDown}>
       <span className="glide-select__width">
         <WidthReserver variants={options.map(textOf)}/>
-        <span className="glide-select__label" key={value} data-swap={swapped || undefined}
+        <span className="glide-select__label" key={value} data-swap={swapValue === value || undefined}
           data-empty={selected < 0 || (required && !value) || undefined}
-          onAnimationEnd={() => setSwapped(false)}>
+          onAnimationEnd={() => setSwapValue(undefined)}>
           {selected >= 0 ? options[selected].label : placeholder}
         </span>
       </span>

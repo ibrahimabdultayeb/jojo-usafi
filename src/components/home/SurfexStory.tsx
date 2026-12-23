@@ -2,14 +2,26 @@
 
 import Link from "@/components/ui/LoadingLink";
 import { useEffect, useRef, useState } from "react";
+import { useMobileNavigation } from "@/components/layout/useMobileNavigation";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
+import Image from "next/image";
+import { AddToCartControl } from "@/components/product/AddToCartControl";
+import { Price } from "@/components/product/Price";
+import type { Product } from "@/lib/catalogue/types";
 import { Icon } from "@/components/ui/Icon";
 import { localePath, type Locale } from "@/lib/i18n";
 import { ShowroomLabel, showroomAsset } from "./Showroom";
 import { showroomCopy } from "./showroom-copy";
+import { SurfexPlayer } from "./SurfexPlayer";
 
-export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; slug: string; name?: string; packSize?: string }) {
+// The supplied demonstration has one H.264 stream, no audio or captions.
+const demonstration = { src: "/showroom/surfex-demo.mp4", hasAudio: false };
+
+export function SurfexStory({ locale, slug, name, packSize, product }: {
+  locale: Locale; slug: string; name?: string; packSize?: string; product?: Product;
+}) {
   const copy = showroomCopy(locale);
+  const mobile = useMobileNavigation();
   const { reduced } = useShowroomMotion();
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -18,7 +30,7 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
   const [nearby, setNearby] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 900px) and (min-height: 610px)");
+    const media = window.matchMedia("(min-width: 1024px) and (min-height: 610px)");
     const update = () => setCanScrub(media.matches);
     update();
     media.addEventListener("change", update);
@@ -91,10 +103,26 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
             </div>
           </div>
           <figure>
-            <video ref={video} preload={nearby && scrub ? "auto" : "none"} poster={showroomAsset("surfex-poster")}
-              src="/showroom/surfex-demo.mp4" muted playsInline controls={!scrub} aria-label={copy.surfexVideo} />
+            {mobile ? (
+              <SurfexPlayer clip={demonstration} locale={locale} poster={nearby ? showroomAsset("surfex-poster") : undefined} />
+            ) : (
+              <video ref={video} preload={nearby && scrub ? "auto" : "none"} poster={nearby ? showroomAsset("surfex-poster") : undefined}
+                src={demonstration.src} muted playsInline controls={!scrub} aria-label={copy.surfexVideo} />
+            )}
             {name && packSize ? <figcaption>{name} <span>· {packSize}</span></figcaption> : null}
           </figure>
+          {product && (
+            <div className="surfex-buy">
+              <Link href={localePath(locale, `/product/${slug}`)} prefetch={false}>
+                {product.image && <Image src={product.image.src} width={44} height={56} alt="" />}
+                <span>{name}<small>{packSize}</small></span>
+              </Link>
+              <div>
+                <Price amount={product.price} />
+                <AddToCartControl product={product} />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

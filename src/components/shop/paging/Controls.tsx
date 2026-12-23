@@ -1,13 +1,15 @@
 "use client";
 
 import { useLayoutEffect, useRef, type ReactNode, type MouseEvent } from "react";
+import { InlineLoader } from "@/components/ui/Loader";
 import { Icon } from "@/components/ui/Icon";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { fill, type Dictionary } from "@/lib/i18n";
 import { pageLinks, type pageRange } from "@/lib/pagination";
-import { perPageOptions, readPerPage, type PerPage } from "@/lib/catalogue/shop-address";
+import { pageSizes, readPerPage, type PerPage } from "@/lib/catalogue/shop-address";
 import { bands, choices, type Rows } from "./preferences";
 import { easing, fade, reducedMotion } from "./motion";
+import { shopViewport } from "./viewport";
 import styles from "./paging.module.css";
 
 type Copy = Dictionary["shop"]["paging"];
@@ -37,7 +39,7 @@ function Roll({ value }: { value: number }) {
     const exit = old.animate([{ opacity: 1, transform: "none" },
       { opacity: 0, transform: `translateY(${sign * -100}%)` }], options);
     const width = node.parentElement!.animate([
-      { width: String(before).length + "ch" }, { width: String(value).length + "ch" },
+      { width: old.getBoundingClientRect().width + "px" }, { width: node.getBoundingClientRect().width + "px" },
     ], options);
     exit.onfinish = () => { old.textContent = ""; };
     return () => { enter.cancel(); exit.cancel(); width.cancel(); old.textContent = ""; };
@@ -47,12 +49,12 @@ function Roll({ value }: { value: number }) {
   </b>;
 }
 
-export function Range({ position: { from, to, total }, t }: Props) {
-  return <span className={styles.range} data-digits={String(from).length + String(to).length + String(total).length}>
-    <Roll value={from} />–<Roll value={to} />
-    <span className={styles.of}>&nbsp;{t.of}&nbsp;</span>
-    <span className={styles.slash}>/</span>
+export function Range({ position: { from, to, total }, t, pending }: Props & { pending: boolean }) {
+  return <span className={styles.range} data-pending={pending || undefined} data-digits={String(from).length + String(to).length + String(total).length}>
+    <Roll value={from} /><span>–</span><Roll value={to} />
+    <span>{t.of}</span>
     <Roll value={total} />
+    {pending && <InlineLoader className={styles.progress} />}
   </span>;
 }
 
@@ -62,14 +64,18 @@ function Track({ active, children, compact }: { active: number; children: ReactN
   const previous = useRef<number | null>(null);
   useLayoutEffect(() => {
     const pill = track.current!.querySelector<HTMLElement>("[data-pill]")!;
+    // A breakpoint can reveal a different set of links. Keep the next
+    // animation's origin current even if this track started out hidden.
+    const observer = new ResizeObserver(() => { previous.current = pill.parentElement?.offsetLeft ?? null; });
+    observer.observe(track.current!);
     const left = pill.parentElement!.offsetLeft;
     const before = previous.current;
     previous.current = left;
-    if (before === null) return;
+    if (before === null || !pill.offsetWidth) return () => observer.disconnect();
     const animation = reducedMotion() ? fade(pill) : pill.animate([
       { transform: `translateX(${before - left}px)` }, { transform: "none" },
     ], { duration: 380, easing });
-    return () => animation.cancel();
+    return () => { observer.disconnect(); animation.cancel(); };
   }, [active]);
   return <div className={styles.track} ref={track} data-compact={compact}>{children}</div>;
 }
@@ -87,8 +93,8 @@ function Columns({ n }: { n: number }) {
   </svg>;
 }
 
-export function RowPicker({ rows, t, onChange, narrowPhoneMax }: {
-  rows: Rows; t: Copy; onChange: (rows: Rows) => void; narrowPhoneMax: 2 | 3;
+export function RowPicker({ rows, t, onChange }: {
+  rows: Rows; t: Copy; onChange: (rows: Rows) => void;
 }) {
   function group(band: keyof Rows, narrow = false) {
     const active = narrow ? Math.min(2, rows.phone) : rows[band];
@@ -106,15 +112,15 @@ export function RowPicker({ rows, t, onChange, narrowPhoneMax }: {
     </div>;
   }
   return <div className={styles.density} role="group" aria-label={t.perRow}>
-    {narrowPhoneMax === 2 && group("phone", true)}
+    {group("phone", true)}
     {bands.map(band => group(band))}
   </div>;
 }
 
 export function PageSize({ position, t, onChange }: Props & { onChange: (n: PerPage) => void }) {
   const wording = (n: number) => fill(t.pageSize, { n });
-  return <GlideSelect size="shop" className={styles.select} value={String(position.perPage)}
-    options={perPageOptions.map(n => ({
+  return <GlideSelect animateOptions size="shop" menuBounds={shopViewport} className={styles.select} value={String(position.perPage)}
+    options={pageSizes(position.perPage).map(n => ({
       value: String(n), textValue: wording(n),
       label: <><span className={styles.short}>{n}</span><span className={styles.wording}>{wording(n)}</span></>,
     }))}
@@ -122,6 +128,35 @@ export function PageSize({ position, t, onChange }: Props & { onChange: (n: PerP
       const per = readPerPage(value);
       if (per) onChange(per);
     }} />;
+}
+
+let numberMetrics: CanvasRenderingContext2D | null = null;
+
+// A centred text advance still leaves the ink of e.g. “1” off-centre.
+// Measure the font at 10× to avoid integer rounding at the native size.
+// SVG keeps a fractional baseline and remains readable without scripting.
+function PageNumber({ value }: { value: number }) {
+  const ref = useRef<SVGTextElement>(null);
+  useLayoutEffect(() => {
+    const text = ref.current!;
+    const context = numberMetrics ??= document.createElement("canvas").getContext("2d");
+    if (!context) return;
+    const centre = () => {
+      const style = getComputedStyle(text);
+      context.font = style.fontWeight + " 160px " + style.fontFamily;
+      context.textAlign = "center";
+      const ink = context.measureText(String(value));
+      text.setAttribute("x", String(22 + (ink.actualBoundingBoxLeft - ink.actualBoundingBoxRight) / 20));
+      text.setAttribute("y", String(22 + (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 20));
+    };
+    centre();
+    document.fonts.addEventListener("loadingdone", centre);
+    return () => document.fonts.removeEventListener("loadingdone", centre);
+  }, [value]);
+  return <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+    <text ref={ref} x="22" y="27.75" textAnchor="middle" fill="currentColor"
+      fontSize="16" textRendering="geometricPrecision">{value}</text>
+  </svg>;
 }
 
 // Three numbers plus two gaps leave room for both 44px arrows at 320px.
@@ -133,11 +168,12 @@ function phonePages(page: number, pages: number) {
 
 type PagerProps = Props & {
   compact?: boolean;
+  pending: boolean;
   href: (page: number) => string;
   onPage: (url: string, bottom: boolean) => void;
 };
 
-export function Pager({ position, t, compact = false, href, onPage }: PagerProps) {
+export function Pager({ position, t, pending, compact = false, href, onPage }: PagerProps) {
   const { page, pages } = position;
   if (pages < 2) return null;
   function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -153,9 +189,7 @@ export function Pager({ position, t, compact = false, href, onPage }: PagerProps
     return <a className={styles.step} href={disabled ? undefined : href(n)}
       onClick={disabled ? undefined : follow} role="link" aria-disabled={disabled || undefined}
       aria-label={forward ? t.nextPage : t.previousPage} rel={forward ? "next" : "prev"}>
-      {!forward && <Icon name="chevronRight" width="20" height="20" style={{ transform: "rotate(180deg)" }} />}
-      {!compact && <span>{forward ? t.next : t.prev}</span>}
-      {forward && <Icon name="chevronRight" width="20" height="20" />}
+      <Icon name="chevronRight" width="20" height="20" style={forward ? undefined : { transform: "rotate(180deg)" }} />
     </a>;
   }
   function numbers(narrow: boolean) {
@@ -165,16 +199,16 @@ export function Pager({ position, t, compact = false, href, onPage }: PagerProps
         ? <span className={styles.gap} aria-hidden="true" key={"gap" + i}>…</span>
         : <a key={n} href={href(n)} onClick={follow}
           aria-current={page === n ? "page" : undefined} aria-label={t.page + " " + n}>
-          {page === n && <span data-pill="" />}{n}
+          {page === n && <span data-pill="" />}<PageNumber value={n} />
         </a>)}
     </Track>;
   }
   return <nav className={compact ? styles.mini : styles.full}
     aria-label={compact ? t.top : t.bottom} data-pages={pages}>
-    {!compact && <Range position={position} t={t} />}
+    {!compact && <Range position={position} t={t} pending={pending} />}
     {step(false)}
     {compact ? <span className={styles.counter}>
-      <span>{t.page} </span><Roll value={page} /> / {pages}
+      <span>{t.page} </span><Roll value={page} /> / <Roll value={pages} />
     </span> : <>{numbers(false)}{numbers(true)}</>}
     {step(true)}
   </nav>;

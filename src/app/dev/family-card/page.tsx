@@ -5,6 +5,7 @@ import { CatalogueProvider } from "@/lib/catalogue/CatalogueContext";
 import { groupFamilies } from "@/lib/catalogue/families";
 import { getCatalogue } from "@/lib/catalogue/queries";
 import { LocaleProvider } from "@/lib/i18n/client";
+import { StepperExamples } from "./StepperExamples";
 import styles from "./review.module.css";
 
 const densities = ["regular", "compact", "list"] as const;
@@ -18,6 +19,7 @@ export default async function CardReview({ searchParams }: {
   const catalogue = await getCatalogue();
   const brands = new Map(catalogue.brands.map(b => [b.id, b.name]));
   const families = groupFamilies(catalogue.products);
+  const example = catalogue.products.find(p => p.inStock && p.stockQty >= 99);
   const sample = families.find(f => f.sizes.length === 3) ?? families[0];
   const soldOut = sample && {
     ...sample,
@@ -72,6 +74,7 @@ export default async function CardReview({ searchParams }: {
                   brandName={brands.get(soldOut.brandId) ?? ""} density={density} />)}
               </div>}
             </section>
+            {example && <StepperExamples product={example} />}
           </main>
         </CartProvider>
       </CatalogueProvider>
