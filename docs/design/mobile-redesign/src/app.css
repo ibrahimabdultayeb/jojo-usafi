@@ -79,7 +79,7 @@ html[data-head="hidden"] .hdr { transform: translateY(-100%); }
 .hsearch span { overflow: hidden; text-overflow: ellipsis; }
 .hact { display: none; align-items: center; gap: 8px; }
 .lang { display: inline-flex; border-radius: 999px; background: var(--wash); }
-.lang button { min-width: 48px; height: 44px; padding: 0 10px; border-radius: 999px; font: 600 14px/1 var(--sans); color: var(--muted); }
+.lang button { text-align: center; min-width: 48px; height: 44px; padding: 0 10px; border-radius: 999px; font: 600 14px/1 var(--sans); color: var(--muted); }
 .lang button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(10 27 61 / 14%); }
 .cartbtn { position: relative; }
 .badge { position: absolute; top: -2px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--blue-press); color: #fff; font: 600 12px/22px var(--sans); text-align: center; box-shadow: 0 0 0 2px #fff; }
@@ -207,21 +207,23 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 /* Three per row on a phone (cards ~90-127px): its own compact layout. Name in full, the chosen
    size as a line (the other sizes are on the product page), price above a full-width Add. */
 @container (max-width: 132px) {
-  .pc-photo { height: 92px; padding: 6px 4px 0; }
+  .pc-photo { height: 92cqw; padding: 8px 8px 6px; }
   .pc-photo .tag { top: 4px; left: 4px; max-width: calc(100% - 8px); height: auto; min-height: 20px; padding: 2px 6px; white-space: normal; line-height: 1.2; }
   .pc-body { padding: 6px 7px 8px; }
-  .pc-name { min-height: 0; padding-block: 2px 6px; }
+  .pc-name { min-height: 0; padding-block: 2px 2px; }
+  .pc-name b { min-height: 38px; }
   .pc-name span { display: none; }
   .pc-name .psz { display: block; }
   .pc .sizes { display: none; }
-  .pc .buy { flex-direction: column; align-items: stretch; gap: 6px; margin-top: auto; }
+  /* A round plus on the photo's corner replaces the wide button; the price stays on one line. */
+  .pc .buy { display: block; min-height: 0; margin-top: auto; }
   .pc .buy .pr { min-height: 0; }
-  .pc .pr .price .cur { display: block; margin: 0 0 2px; }
-  .pc .note { white-space: normal; }
-  .pc .note:empty { display: block; height: 14px; } /* the stock-note slot is kept, so prices line up */
-  .pc .buy .ibtn { display: flex; gap: 4px; width: 100%; border-radius: 999px; font: 600 14px/1 var(--sans); }
+  .pc .pr .price { font-size: 14px; white-space: nowrap; }
+  .pc .note { min-height: 16px; font-size: 12px; line-height: 16px; white-space: nowrap; }
+  .pc .note:empty { display: block; }
+  .pc .buy .ibtn { position: absolute; top: calc(92cqw - 38px); right: 4px; width: 36px; height: 36px; }
+  .pc .buy .ibtn::after { content: ""; position: absolute; inset: -4px; }
   .pc .buy .ibtn .ic { width: 20px; height: 20px; }
-  .pc .addtx { display: inline; }
 }
 /* One per row on a phone: a list row, photo beside the details. */
 .grid.d1 .pc { flex-direction: row; }
@@ -370,16 +372,14 @@ html[data-head="hidden"] .stb { top: 0; }
 .results { position: relative; width: 100%; padding-top: 4px; overflow-x: clip; overflow-clip-margin: 16px; }
 .results > .grid[data-grid] { position: relative; z-index: 1; }
 .results > .grid.ghost { z-index: 0; pointer-events: none; }
-/* Phones: range + compact pager, then per page + per row. Tablets and laptops: one row. */
-.ptools { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "range mini" "per dens"; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
-.ptools:not(:has(.pmini)) { grid-template-areas: "range range" "per dens"; }
-.ptools .range { grid-area: range; }
-.ptools .perpage { grid-area: per; justify-self: start; }
-.ptools .seg { grid-area: dens; justify-self: end; }
-.ptools .pmini { grid-area: mini; }
-@media (min-width: 600px) { .ptools { display: flex; flex-wrap: wrap; gap: 8px 12px; } .ptools .range { margin-right: auto; } }
+/* One row at every width. On phones the page switcher is below the products only. */
+.ptools { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.ptools .range { margin-right: auto; }
+@media (max-width: 599px) { .ptools .pmini { display: none; } }
+@media (max-width: 359px) { .ptools { gap: 4px; } .ptools .range { font-size: 14px; } }
+@media (min-width: 600px) { .ptools { gap: 12px; } }
 .range { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.range b { margin: 0 .12em; color: var(--ink); font-weight: 600; }
+.range b { margin: 0 .28em; color: var(--ink); font-weight: 600; }
 .range b:first-child { margin-left: 0; }
 .range:focus { outline: 0; }
 .perpage { position: relative; display: inline-flex; align-items: center; }
@@ -387,7 +387,7 @@ html[data-head="hidden"] .stb { top: 0; }
 .perpage select:focus-visible { outline: 3px solid #8fb2f0; outline-offset: 2px; }
 .perpage .ic-s { position: absolute; right: 12px; z-index: 1; color: var(--muted); pointer-events: none; }
 /* Segmented choice with a gliding highlight (also used for the page numbers). */
-.seg { position: relative; display: inline-flex; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
+.seg { position: relative; display: inline-flex; padding: 0 4px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
 .seg button { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #5d6c85; transition: color 200ms; }
 .seg button[aria-pressed="true"] { color: var(--blue); }
 .glide { position: absolute; left: 0; top: 4px; bottom: 4px; width: 44px; border-radius: 999px; background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--blue); pointer-events: none; }
@@ -400,7 +400,7 @@ html[data-head="hidden"] .stb { top: 0; }
 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 24px 0 4px; }
 .pg-step { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); font: 600 14px/1 var(--sans); color: var(--ink); }
 .pg-nums { position: relative; display: inline-flex; gap: 4px; }
-.pg-nums button { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 999px; font: 600 16px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; transition: color 200ms; }
+.pg-nums button { position: relative; z-index: 1; display: grid; place-items: center; text-align: center; width: 44px; height: 44px; border-radius: 999px; font: 600 16px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; transition: color 200ms; }
 .pg-nums button[aria-current="page"] { color: #fff; }
 .pg-nums .glide { top: 0; bottom: 0; background: var(--blue); box-shadow: 0 4px 10px -6px rgb(10 27 61 / 45%); }
 .pg-gap { display: grid; place-items: center; width: 20px; color: var(--muted); }
