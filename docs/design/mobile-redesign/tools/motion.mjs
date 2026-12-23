@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Motion checks for the mockup: a still image does not prove motion, so this freezes each
  * animation at set moments, lays the frames side by side, and asserts the behaviour rules.
  *
@@ -27,9 +27,9 @@ const ok = (name, pass, detail = "") => results.push([pass ? "PASS" : "FAIL", na
 const browser = await chromium.launch();
 
 /* Lays PNG frames side by side with their labels, as one image. */
-async function strip(frames, file, title) {
+async function strip(frames, file, title, width = 0) {
   const page = await browser.newPage({ viewport: { width: 1600, height: 400 } });
-  const cells = frames.map(f => `<figure><img src="data:image/png;base64,${f.buf.toString("base64")}"><figcaption>${f.label}</figcaption></figure>`).join("");
+  const cells = frames.map(f => `<figure><img src="data:image/png;base64,${f.buf.toString("base64")}"${width ? ` style="width:${width}px"` : ""}><figcaption>${f.label}</figcaption></figure>`).join("");
   await page.setContent(`<style>body{display:inline-block;margin:0;padding:12px;font:13px system-ui;background:#e9edf3;color:#0f1b33}h1{font-size:14px;margin:0 0 8px}div{display:flex;gap:10px;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #c9d4e3;background:#fff}figcaption{margin-top:4px}</style><h1>${title}</h1><div>${cells}</div>`);
   const size = await page.evaluate(() => ({ w: document.body.scrollWidth, h: document.body.scrollHeight }));
   await page.setViewportSize({ width: Math.min(size.w, 4000), height: size.h });
@@ -125,6 +125,60 @@ if (want("arrow")) {
   await tp.waitForTimeout(100);
   ok("A tap plays it once", await swaps(tp) === 1, `${await swaps(tp)} plays`);
   await tctx.close();
+}
+
+if (want("drawer")) {
+  const timingOf = (page, sel) => page.evaluate(sel => document.querySelector(sel)?.getAnimations().map(a => { const t = a.effect.getComputedTiming(); return { prop: a.transitionProperty || a.animationName, duration: t.duration, delay: t.delay, easing: t.easing }; }) || [], sel);
+  for (const [w, h] of [[390, 844], [820, 1180]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, userAgent: devices[w < 600 ? "iPhone 14 Pro" : "iPad Pro 11"].userAgent });
+    await ctx.addInitScript(() => localStorage.setItem("jojo-mockup", JSON.stringify({ lang: "en", cart: [{ sku: "EP01-A02", qty: 1 }, { sku: "EP05-A03", qty: 2 }, { sku: "EP09-A07", qty: 1 }], top: "a", reduce: false })));
+    const page = await ctx.newPage();
+    const errors = []; page.on("pageerror", e => errors.push(String(e)));
+    await page.goto(url + "#/shop"); await page.waitForTimeout(600);
+    await page.evaluate(() => scrollTo(0, 500)); await page.waitForTimeout(300);
+    const y0 = await page.evaluate(() => scrollY);
+    for (const which of ["menu", "cart"]) {
+      const opener = w < 600 ? `.dock [data-ov=${which}]` : `.hdr [data-ov=${which}]`;
+      // Click where it is, as a person would. (locator.click() first scrolls a sticky header button
+      // "into view", which on the tablet scrolls the page to the top before the drawer even opens.)
+      const ob = await page.locator(opener).boundingBox();
+      await page.mouse.click(ob.x + ob.width / 2, ob.y + ob.height / 2);
+      await page.waitForSelector(".ov.open", { state: "attached" });
+      await freeze(page, ".ov");
+      const t = { panel: await timingOf(page, ".drawer"), blue: await timingOf(page, ".dl-blue"), green: await timingOf(page, ".dl-green") };
+      const pt = t.panel.find(x => x.prop === "transform"), bt = t.blue[0], gt = t.green[0];
+      ok(`${w}: ${which} drawer enters like SlideOver (panel 630ms after 180ms; blue 510ms; green +95ms)`, pt?.duration === 630 && pt?.delay === 180 && /0\.22, 0\.75, 0\.24, 1/.test(pt?.easing) && bt?.duration === 510 && gt?.delay === 95, JSON.stringify({ pt, bt, gt }));
+      const frames = [];
+      for (const ms of [0, 120, 240, 360, 480, 640, 820, 1100]) {
+        await seek(page, ms);
+        frames.push({ label: `${ms} ms`, buf: await page.screenshot({ scale: "css", clip: { x: 0, y: 0, width: w, height: h } }) });
+      }
+      await finish(page);
+      await page.evaluate(() => document.querySelector(".ov")?.classList.add("settled"));
+      await page.waitForTimeout(150);
+      const box = await page.locator(".drawer").boundingBox();
+      if (w < 600) ok(`${w}: a dimmed sliver of page stays visible beside the ${which}`, box.x >= 40 && box.x <= 64, `drawer starts at x=${Math.round(box.x)}`);
+      else ok(`${w}: ${which} drawer is the desktop width (464px)`, Math.round(box.width) === 464, `${Math.round(box.width)}px`);
+      // Wheel and drag on the dimmed sliver must not move the page.
+      await page.mouse.move(12, h / 2); await page.mouse.wheel(0, 500); await page.waitForTimeout(150);
+      ok(`${w}: page behind the ${which} does not scroll`, await page.evaluate(() => scrollY) === y0, `${y0} -> ${await page.evaluate(() => scrollY)}`);
+      // Close: hold back the removal timer so the leaving frames can be photographed.
+      await page.evaluate(() => { const st = window.setTimeout; window.__st = st; window.setTimeout = (f, ms, ...a) => ms === 440 ? 0 : st(f, ms, ...a); });
+      await page.locator(".dclose").click();
+      await page.waitForSelector(".ov:not(.open)", { state: "attached" });
+      await freeze(page, ".ov");
+      const leave = (await timingOf(page, ".drawer")).find(x => x.prop === "transform");
+      ok(`${w}: ${which} drawer leaves in 420ms, accelerating`, leave?.duration === 420 && /0\.4, 0, 1, 1/.test(leave?.easing), JSON.stringify(leave));
+      const out2 = [];
+      for (const ms of [0, 100, 200, 300, 419]) { await seek(page, ms); out2.push({ label: `${ms} ms`, buf: await page.screenshot({ scale: "css" }) }); }
+      await finish(page);
+      await page.evaluate(() => { window.setTimeout = window.__st; document.getElementById("ov").innerHTML = ""; document.documentElement.classList.remove("locked"); });
+      await strip([...frames.map(f => ({ ...f, label: "open " + f.label })), ...out2.map(f => ({ ...f, label: "close " + f.label }))].map(f => f), `drawer-${which}-${w}.jpg`, `${which === "menu" ? "Menu" : "Cart"} drawer at ${w}x${h}: opening (blue, green, drawer, stagger), then closing`, w < 600 ? 190 : 250);
+      await page.waitForTimeout(200);
+    }
+    ok(`${w}: no page errors with the drawers`, errors.length === 0, errors.join("; "));
+    await ctx.close();
+  }
 }
 
 await browser.close();

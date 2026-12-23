@@ -392,11 +392,38 @@ html[data-head="hidden"] .stb { top: 0; }
 .mtiles .tile .num { display: none; }
 .mtiles .tile .aswap { grid-row: 1; grid-column: 2; }
 .mtiles .tile .lbl { grid-row: 2; grid-column: 1 / -1; align-self: end; font-size: 14px; line-height: 1.3; }
-@media (min-width: 600px) { .mtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .side-panel .mtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Tablet menu: a panel as tall as its content, not a half-empty column. */
-@media (min-width: 600px) {
-  .sheet.side-panel.pop { top: 12px; right: 12px; bottom: auto; max-height: calc(100% - 24px); border-radius: 20px; transform: translateY(-10px); opacity: 0; transition: transform var(--med) var(--ease), opacity var(--med) var(--ease); }
-  .ov.open .sheet.side-panel.pop { transform: none; opacity: 1; }
+@media (min-width: 600px) { .mtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Side drawer: menu and cart, on every device ----------
+   The desktop SlideOver (src/components/ui/SlideOver.tsx, src/app/globals.css .slide-over…):
+   blue panel 510ms, green 95ms later, then the drawer 630ms after 180ms, all
+   cubic-bezier(.22,.75,.24,1); contents rise 26px in a stagger (540ms, quint-out, from 370ms,
+   80ms apart, capped at the 7th); the close icon turns in from -135deg. Leaving: the drawer
+   420ms cubic-bezier(.4,0,1,1), the backdrop fades 320ms ease-in. Phones keep a dimmed sliver. */
+html.app { --sliver: clamp(40px, 12vw, 64px); --dw: min(464px, calc(100vw - var(--sliver))); }
+.dscrim { background: rgb(15 23 42 / 40%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: opacity 320ms ease-in; }
+.ov.open .dscrim { transition: opacity 390ms ease-out; }
+.dlayer { position: fixed; top: 0; bottom: 0; right: 0; z-index: 61; width: var(--dw); transform: translateX(100%); }
+.dl-blue { background: #1e5fd0; }
+.dl-green { background: #78c030; }
+.ov.open .dlayer { transform: none; transition: transform 510ms cubic-bezier(.22, .75, .24, 1); }
+.ov.open .dl-green { transition-delay: 95ms; }
+.drawer { position: fixed; top: 0; bottom: 0; right: 0; z-index: 62; display: flex; flex-direction: column; width: var(--dw); background: #fff; box-shadow: -12px 0 48px rgb(10 27 61 / 18%); transform: translateX(105%); transition: transform 420ms cubic-bezier(.4, 0, 1, 1); }
+.ov.open .drawer { transform: none; transition: transform 630ms cubic-bezier(.22, .75, .24, 1) 180ms; }
+.ov.open:not(.settled) .drawer [data-di] { animation: di-in 540ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(370ms + var(--i, 0) * 80ms); }
+@keyframes di-in { from { opacity: 0; transform: translateY(26px); } }
+.dclose svg { transform: rotate(-135deg); transition: transform 350ms; }
+.ov.open .dclose svg { transform: none; }
+.drawer .hsearch { width: 100%; margin-bottom: 14px; }
+.drawer .mtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.drawer .mlist { margin-top: 12px; }
+.cfoot { display: grid; gap: 6px; }
+/* Narrow drawers (the 320 phone): the stepper and line total take their own full-width row. */
+.drawer .sh-b { container-type: inline-size; }
+@container (max-width: 290px) {
+  .line { grid-template-columns: 56px minmax(0, 1fr); }
+  .line img { grid-row: 1; width: 56px; height: 64px; }
+  .line .ctl { grid-column: 1 / -1; }
 }
 .sk { display: block; margin: 16px 0 8px; color: var(--muted); font: 600 14px/1.2 var(--sans); }
 .sk:first-child { margin-top: 4px; }
@@ -584,6 +611,11 @@ html.reduce .enter { animation: fade 160ms ease-out both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 html.reduce .sheet, html.reduce .sheet.side-panel, html.reduce .sheet.center, html.reduce .sheet.full.top { transition: opacity 160ms ease-out; transform: none !important; opacity: 0; }
 html.reduce .ov.open .sheet { opacity: 1; }
+html.reduce .drawer { transition: opacity 160ms ease-out; transform: none !important; opacity: 0; }
+html.reduce .ov.open .drawer { opacity: 1; }
+html.reduce .dscrim { transition: opacity 160ms ease-out; }
+html.reduce .drawer [data-di] { animation: none !important; }
+html.reduce .dclose svg { transform: none; transition: none; }
 @media (min-width: 600px) {
   html.reduce .sheet.center { transform: translate(-50%, -50%) !important; }
   html.reduce .sheet.full.top { transform: translate(-50%, 0) !important; }
@@ -1219,19 +1251,25 @@ if (document.documentElement.classList.contains("app")) {
         <div class="sh-b" data-sres>${q ? (res.length ? res.slice(0, 8).map(row).join("") + `<button class="btn btn-s btn-block" style="margin-top:14px" data-act="sall">${t(res.length === 1 ? "seeOne" : "seeAll", { count: res.length })}</button>` : `<div class="empty" style="padding:32px 8px"><h2 class="h-sec">${t("none", { q: esc(S.search) })}</h2><p class="muted">${t("emptyBody")}</p></div>`)
           : `<span class="sk">${t("popular")}</span>${popular.map(row).join("")}<span class="sk">${t("byCategory")}</span>${tiles("mtiles")}`}</div></div>`;
     }
-    if (o === "menu") return `<div class="scrim" data-act="close"></div><div class="sheet side-panel pop" role="dialog" aria-modal="true" aria-label="${t("menu")}"><div class="grab"></div>
-      <div class="sh-h">${logo()}<span style="flex:1"></span><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
-      <div class="sh-b"><button class="hsearch" style="width:100%;margin-bottom:14px" data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
-        <span class="sk">${t("byCategory")}</span>${tiles("mtiles")}
-        <nav class="mlist" style="margin-top:12px"><a href="#/shop" data-act="close">${I("store")}${t("allProducts")}${I("chevronRight", "ic-s end")}</a><a href="#/track" data-act="close">${I("truck")}${t("trackOrder")}${I("chevronRight", "ic-s end")}</a><a href="#/contact" data-act="close">${I("message")}${t("contactUs")}${I("chevronRight", "ic-s end")}</a>
-        <button data-act="open" data-ov="lang">${I("globe")}${t("language")}<span class="end">${t("langName")}${I("chevronRight", "ic-s")}</span></button></nav>
-        <p class="mnote">${t("announcements")[1]}</p></div></div>`;
+    /* Menu and cart: the desktop side drawer (src/components/ui/SlideOver.tsx), from the right on
+       every device: blue then green colour panels, then the drawer, then its contents in a stagger.
+       [data-di] marks the staggered items; --i is their order, capped at 6 as on the site. */
+    const di = (() => { let n = 0; return () => `data-di style="--i:${Math.min(n++, 6)}"`; })();
+    const drawer = (label, inner) => `<div class="scrim dscrim" data-act="close"></div>${S.reduce ? "" : `<div class="dlayer dl-blue" aria-hidden="true"></div><div class="dlayer dl-green" aria-hidden="true"></div>`}<div class="drawer" role="dialog" aria-modal="true" aria-label="${label}" data-swipe>${inner}</div>`;
+    const closeBtn = `<button class="ibtn ibtn-soft dclose" data-act="close" aria-label="${t("close")}">${I("close")}</button>`;
+    if (o === "menu") return drawer(t("menu"), `
+      <div class="sh-h">${logo()}<span style="flex:1"></span>${closeBtn}</div>
+      <div class="sh-b"><button class="hsearch" ${di()} data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
+        <span class="sk" ${di()}>${t("byCategory")}</span><div ${di()}>${tiles("mtiles")}</div>
+        <nav class="mlist"><a href="#/shop" data-act="close" ${di()}>${I("store")}${t("allProducts")}${I("chevronRight", "ic-s end")}</a><a href="#/track" data-act="close" ${di()}>${I("truck")}${t("trackOrder")}${I("chevronRight", "ic-s end")}</a><a href="#/contact" data-act="close" ${di()}>${I("message")}${t("contactUs")}${I("chevronRight", "ic-s end")}</a>
+        <button data-act="open" data-ov="lang" ${di()}>${I("globe")}${t("language")}<span class="end">${t("langName")}${I("chevronRight", "ic-s")}</span></button></nav>
+        <p class="mnote" ${di()}>${t("announcements")[1]}</p></div>`);
     if (o === "cart") {
       const n = cartCount();
-      return `<div class="scrim" data-act="close"></div><div class="sheet side-panel" role="dialog" aria-modal="true" aria-label="${t("yourCart")}"><div class="grab"></div>
-        <div class="sh-h"><h2 class="h-sec">${t("yourCart")} <span class="t14 muted" style="font-family:var(--sans);font-weight:400">${t(n === 1 ? "itemsOne" : "itemsMany", { count: n })}</span></h2><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
-        <div class="sh-b" style="padding-top:0">${n ? S.cart.map(line).join("") : emptyCart()}</div>
-        ${n ? `<div class="sh-f" style="flex-direction:column;gap:6px"><div class="sum"><div><span class="w6">${t("subtotal")}</span>${P(cartTotal())}</div></div><p class="t14 muted">${t("feeNote")}</p><a class="btn btn-p btn-block" href="#/checkout/1" data-act="close">${t("checkout")}${I("arrowRight", "ic-s")}</a><a class="tlink" style="justify-content:center" href="#/cart" data-act="close">${t("viewFullCart")}</a></div>` : ""}</div>`;
+      return drawer(t("yourCart"), `
+        <div class="sh-h"><h2 class="h-sec">${t("yourCart")} <span class="t14 muted" style="font-family:var(--sans);font-weight:400">${t(n === 1 ? "itemsOne" : "itemsMany", { count: n })}</span></h2>${closeBtn}</div>
+        <div class="sh-b" style="padding-top:0">${n ? S.cart.map(l => line(l).replace('<div class="line"', `<div class="line" ${di()}`)).join("") : `<div ${di()}>${emptyCart()}</div>`}</div>
+        ${n ? `<div class="sh-f" style="flex-direction:column;gap:6px"><div class="cfoot" data-di style="--i:${Math.min(S.cart.length, 6)}"><div class="sum"><div><span class="w6">${t("subtotal")}</span>${P(cartTotal())}</div></div><p class="t14 muted">${t("feeNote")}</p><a class="btn btn-p btn-block" href="#/checkout/1" data-act="close">${t("checkout")}${I("arrowRight", "ic-s")}</a><a class="tlink" style="justify-content:center" href="#/cart" data-act="close">${t("viewFullCart")}</a></div></div>` : ""}`);
     }
     if (o === "filter") {
       const d = S.draft, n = shopList(d).length;
@@ -1324,9 +1362,11 @@ if (document.documentElement.classList.contains("app")) {
     if (name === "filter") { S.draft = JSON.parse(JSON.stringify(S.shop)); S.allBrands = false; }
     if (name === "search") S.search = S.shop.q && S.route.name === "shop" ? S.shop.q : "";
     opener = from || document.activeElement; S.ov = name; lock(true);
-    ovRoot.innerHTML = `<div class="ov">${ovHTML()}</div>`;
+    ovRoot.innerHTML = `<div class="ov${isDrawer(name) ? " ov-drawer" : ""}">${ovHTML()}</div>`;
     const ov = ovRoot.firstElementChild;
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add("open")));
+    // After the opening has played, updates (a quantity change in the cart) must not replay the stagger.
+    clearTimeout(ov._settle); ov._settle = setTimeout(() => ov.classList.add("settled"), S.reduce ? 200 : 1500);
     setTimeout(() => {
       const box = ov.querySelector("[role=dialog]");
       const target = ov.querySelector("[data-search]") || box;
@@ -1341,12 +1381,14 @@ if (document.documentElement.classList.contains("app")) {
     const body = ov.querySelector(".sh-b"), y = body?.scrollTop || 0;
     ov.innerHTML = ovHTML(); const b2 = ov.querySelector(".sh-b"); if (b2) b2.scrollTop = y;
   }
+  const isDrawer = name => name === "menu" || name === "cart";
   function closeOv(instant) {
     const ov = ovRoot.firstElementChild; const was = S.ov; S.ov = null;
     if (!ov) { lock(false); return; }
     ov.classList.remove("open");
-    const done = () => { if (!S.ov) { ovRoot.innerHTML = ""; lock(false); } };
-    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : 250);
+    const done = () => { if (!S.ov && ovRoot.firstElementChild === ov) { ovRoot.innerHTML = ""; lock(false); } };
+    // Drawer leave: 420ms accelerating (globals.css .slide-over-panel); other panels 240ms.
+    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : isDrawer(was) ? 440 : 250);
     if (!instant) { opener?.focus?.({ preventScroll: true }); tell(); }
     return was;
   }
@@ -1381,9 +1423,10 @@ if (document.documentElement.classList.contains("app")) {
     const a = e.target.closest("a[href^='#']");
     const el = e.target.closest("[data-act]");
     if (a && a.getAttribute("href") === "#categories") { e.preventDefault(); document.getElementById("categories")?.scrollIntoView({ behavior: S.reduce ? "instant" : "smooth" }); return; }
-    if (!el) { if (a && S.ov) { closeOv(true); lock(false); } return; }
+    // A link inside a drawer: the drawer slides away while the page changes behind it.
+    if (!el) { if (a && S.ov) { if (isDrawer(S.ov)) closeOv(); else { closeOv(true); lock(false); } } return; }
     const act = el.dataset.act, d = el.dataset;
-    if (act === "close") { if (a) { closeOv(true); lock(false); return; } e.preventDefault(); closeOv(); return; }
+    if (act === "close") { if (a) { if (isDrawer(S.ov)) closeOv(); else { closeOv(true); lock(false); } return; } e.preventDefault(); closeOv(); return; }
     e.preventDefault();
     switch (act) {
       case "open": openOv(d.ov, el); break;
@@ -1432,6 +1475,19 @@ if (document.documentElement.classList.contains("app")) {
     if (e.key === "Escape" && S.ov) { e.preventDefault(); closeOv(); }
     if (e.key === "Enter" && e.target.matches("[data-search]") && S.search.trim()) { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); }
     if (e.key === "Tab" && S.ov) { const box = ovRoot.querySelector("[role=dialog]"); if (!box) return; const f = [...box.querySelectorAll("button, a, input, textarea")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
+  });
+  // Drawers follow a rightward swipe and close past 80px (as useSwipeClose on the site); otherwise spring back.
+  let sw = null;
+  document.addEventListener("touchstart", e => { const d = e.target.closest?.("[data-swipe]"); if (!d || !S.ov || S.reduce) return; const p = e.touches[0]; sw = { d, x: p.clientX, y: p.clientY, dx: 0, on: false }; }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (!sw) return; const p = e.touches[0], dx = p.clientX - sw.x, dy = p.clientY - sw.y;
+    if (!sw.on) { if (dx > 10 && dx > Math.abs(dy) * 1.4) sw.on = true; else if (Math.abs(dy) > 10 || dx < -10) { sw = null; return; } }
+    if (sw.on) { sw.dx = Math.max(0, dx); sw.d.style.transition = "none"; sw.d.style.transform = `translateX(${sw.dx}px)`; }
+  }, { passive: true });
+  document.addEventListener("touchend", () => {
+    if (!sw) return; const { d, dx, on } = sw; sw = null; if (!on) return;
+    if (dx > 80) { d.style.transition = ""; d.style.transform = ""; closeOv(); return; }
+    d.style.transition = "transform 240ms cubic-bezier(.2,.8,.2,1)"; d.style.transform = ""; setTimeout(() => { d.style.transition = ""; }, 260);
   });
   // Touches on the dimmed page are absorbed, so the page behind cannot scroll.
   document.addEventListener("touchmove", e => { if (S.ov && !e.target.closest(".sh-b, .zi, [data-drag]")) e.preventDefault(); }, { passive: false });

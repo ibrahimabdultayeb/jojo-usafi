@@ -21,6 +21,7 @@ const out = args.find(a => !a.startsWith("--")) || path.join(os.tmpdir(), "jojo-
 const only = (args.find(a => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 const sizes = ((args.find(a => a.startsWith("--sizes=")) || "").slice(8) || "320x568,360x800,390x844,430x932,820x1180,1180x820").split(",");
 const langs = ((args.find(a => a.startsWith("--langs=")) || "").slice(8) || "en,sw").split(",");
+const extraCss = (args.find(a => a.startsWith("--css=")) || "").slice(6); // e.g. to prove a check catches a known fault
 fs.mkdirSync(out, { recursive: true });
 const SCREENS = ["home", "shop", "filter", "product", "search", "menu", "drawer", "cart", "checkout1", "checkout2", "checkout3", "order", "track", "contact", "homeB", "lang"].filter(s => !only.length || only.includes(s));
 
@@ -36,6 +37,7 @@ for (const size of sizes) {
     const errors = [];
     page.on("pageerror", e => errors.push(String(e)));
     await page.goto(url + "#/home");
+    if (extraCss) await page.addStyleTag({ content: extraCss });
     await page.waitForTimeout(500);
     for (const screen of SCREENS) {
       const cmd = screen === "homeB" ? { jojo: "cmd", top: "b", screen: "home" } : screen === "lang" ? { jojo: "cmd", screen: "menu" } : { jojo: "cmd", top: "a", screen };
@@ -51,10 +53,14 @@ for (const size of sizes) {
         const overlay = document.querySelector(".ov [role=dialog], .ov .zoom");
         const scope = overlay || document.body;
         const offscreen = [];
+        // Sideways scrollers may run past the edge; a panel body (.sh-b) scrolls only up and down,
+        // so anything in it must stay inside the panel's own left and right edges.
+        const hScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .v-now");
         for (const el of scope.querySelectorAll("*")) {
-          if (!visible(el) || inScroller(el) || el.closest(".hero-canvas, .mclip")) continue; // decorative layers clipped by their tile
+          if (!visible(el) || hScroller(el) || el.closest(".hero-canvas, .mclip")) continue; // decorative layers clipped by their tile
           const r = el.getBoundingClientRect();
-          if (r.right > vw + 0.5 || r.left < -0.5) offscreen.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${Math.round(r.left)}..${Math.round(r.right)}`);
+          const box = el.parentElement?.closest(".sh-b"), lim = box ? box.getBoundingClientRect() : { left: 0, right: vw };
+          if (r.right > lim.right + 0.5 || r.left < lim.left - 0.5) offscreen.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${Math.round(r.left)}..${Math.round(r.right)}${box ? " (panel)" : ""}`);
         }
         const clipped = [];
         for (const el of scope.querySelectorAll("b, span, p, h1, h2, h3, a, button, label")) {

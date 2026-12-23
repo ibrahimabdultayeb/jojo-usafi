@@ -384,11 +384,38 @@ html[data-head="hidden"] .stb { top: 0; }
 .mtiles .tile .num { display: none; }
 .mtiles .tile .aswap { grid-row: 1; grid-column: 2; }
 .mtiles .tile .lbl { grid-row: 2; grid-column: 1 / -1; align-self: end; font-size: 14px; line-height: 1.3; }
-@media (min-width: 600px) { .mtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .side-panel .mtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Tablet menu: a panel as tall as its content, not a half-empty column. */
-@media (min-width: 600px) {
-  .sheet.side-panel.pop { top: 12px; right: 12px; bottom: auto; max-height: calc(100% - 24px); border-radius: 20px; transform: translateY(-10px); opacity: 0; transition: transform var(--med) var(--ease), opacity var(--med) var(--ease); }
-  .ov.open .sheet.side-panel.pop { transform: none; opacity: 1; }
+@media (min-width: 600px) { .mtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Side drawer: menu and cart, on every device ----------
+   The desktop SlideOver (src/components/ui/SlideOver.tsx, src/app/globals.css .slide-over…):
+   blue panel 510ms, green 95ms later, then the drawer 630ms after 180ms, all
+   cubic-bezier(.22,.75,.24,1); contents rise 26px in a stagger (540ms, quint-out, from 370ms,
+   80ms apart, capped at the 7th); the close icon turns in from -135deg. Leaving: the drawer
+   420ms cubic-bezier(.4,0,1,1), the backdrop fades 320ms ease-in. Phones keep a dimmed sliver. */
+html.app { --sliver: clamp(40px, 12vw, 64px); --dw: min(464px, calc(100vw - var(--sliver))); }
+.dscrim { background: rgb(15 23 42 / 40%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: opacity 320ms ease-in; }
+.ov.open .dscrim { transition: opacity 390ms ease-out; }
+.dlayer { position: fixed; top: 0; bottom: 0; right: 0; z-index: 61; width: var(--dw); transform: translateX(100%); }
+.dl-blue { background: #1e5fd0; }
+.dl-green { background: #78c030; }
+.ov.open .dlayer { transform: none; transition: transform 510ms cubic-bezier(.22, .75, .24, 1); }
+.ov.open .dl-green { transition-delay: 95ms; }
+.drawer { position: fixed; top: 0; bottom: 0; right: 0; z-index: 62; display: flex; flex-direction: column; width: var(--dw); background: #fff; box-shadow: -12px 0 48px rgb(10 27 61 / 18%); transform: translateX(105%); transition: transform 420ms cubic-bezier(.4, 0, 1, 1); }
+.ov.open .drawer { transform: none; transition: transform 630ms cubic-bezier(.22, .75, .24, 1) 180ms; }
+.ov.open:not(.settled) .drawer [data-di] { animation: di-in 540ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(370ms + var(--i, 0) * 80ms); }
+@keyframes di-in { from { opacity: 0; transform: translateY(26px); } }
+.dclose svg { transform: rotate(-135deg); transition: transform 350ms; }
+.ov.open .dclose svg { transform: none; }
+.drawer .hsearch { width: 100%; margin-bottom: 14px; }
+.drawer .mtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.drawer .mlist { margin-top: 12px; }
+.cfoot { display: grid; gap: 6px; }
+/* Narrow drawers (the 320 phone): the stepper and line total take their own full-width row. */
+.drawer .sh-b { container-type: inline-size; }
+@container (max-width: 290px) {
+  .line { grid-template-columns: 56px minmax(0, 1fr); }
+  .line img { grid-row: 1; width: 56px; height: 64px; }
+  .line .ctl { grid-column: 1 / -1; }
 }
 .sk { display: block; margin: 16px 0 8px; color: var(--muted); font: 600 14px/1.2 var(--sans); }
 .sk:first-child { margin-top: 4px; }
@@ -576,6 +603,11 @@ html.reduce .enter { animation: fade 160ms ease-out both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 html.reduce .sheet, html.reduce .sheet.side-panel, html.reduce .sheet.center, html.reduce .sheet.full.top { transition: opacity 160ms ease-out; transform: none !important; opacity: 0; }
 html.reduce .ov.open .sheet { opacity: 1; }
+html.reduce .drawer { transition: opacity 160ms ease-out; transform: none !important; opacity: 0; }
+html.reduce .ov.open .drawer { opacity: 1; }
+html.reduce .dscrim { transition: opacity 160ms ease-out; }
+html.reduce .drawer [data-di] { animation: none !important; }
+html.reduce .dclose svg { transform: none; transition: none; }
 @media (min-width: 600px) {
   html.reduce .sheet.center { transform: translate(-50%, -50%) !important; }
   html.reduce .sheet.full.top { transform: translate(-50%, 0) !important; }
