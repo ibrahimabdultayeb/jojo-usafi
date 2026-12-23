@@ -8,7 +8,8 @@ const origin = "http://127.0.0.1:3405";
 const database = "http://127.0.0.1:54321";
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, database);
 const sizes = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
-const here = name => new URL(name, import.meta.url);
+// Keep the earlier owner review intact when recording the redesigned navigation.
+const evidence = name => new URL("../REDESIGN-NAV/" + name, import.meta.url);
 const rows = ["case,action,ms,x,y,blueX,greenX,firstOpacity,secondOpacity"];
 
 async function prepare(page, engine, locale) {
@@ -309,7 +310,7 @@ async function illustrate(page, name) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${sheetWidth - 40}" height="29">
       <text x="0" y="20" fill="#15365e" font-family="Arial,sans-serif" font-weight="bold" font-size="17">${text}</text>
     </svg>`) });
-  const output = async (img, suffix) => writeFileSync(here(name + "-" + suffix + ".webp"),
+  const output = async (img, suffix) => writeFileSync(evidence(name + "-" + suffix + ".webp"),
     await img.webp({ quality: 89 }).toBuffer());
   await output(sharp(await page.screenshot()), "hero");
   label(name.replaceAll("-", "  /  ") + " x " + height + "     Menu     /     opening to close", 10);
@@ -450,4 +451,4 @@ for (const engine of throttled || extra ? [chromium] : [chromium, webkit]) {
     await browser.close();
   }
 }
-if (!process.exitCode && mode === "matrix") writeFileSync(here("../REDESIGN-NAV/frames.csv"), rows.join("\n") + "\n");
+if (!process.exitCode && mode === "matrix") writeFileSync(evidence("frames.csv"), rows.join("\n") + "\n");
