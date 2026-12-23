@@ -1,0 +1,90 @@
+/* A rectangular slot also shields the underlying photo link at rounded
+   corners and during reversals. The rightmost button stays put at all times. */
+.slot {
+  position: relative;
+  flex: none;
+  width: 120px;
+  max-width: 100%;
+  height: 44px;
+  margin-left: auto;
+  touch-action: manipulation;
+}
+
+.pill, .contents { transition-property: none; }
+
+.pill {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+  border-radius: 999px;
+  color: var(--shop-blue);
+}
+
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: var(--pill-inset, 0px);
+  border-radius: inherit;
+  background: var(--shop-blue);
+}
+
+.pill[data-open="true"] { width: 100%; }
+.pill[data-open="true"]::before { background: var(--shop-tint); }
+.pill[data-open="false"]:has(.plus:disabled)::before { background: var(--shop-line); }
+.pill[data-open="false"] .plus { color: var(--shop-card); }
+.pill[data-open="false"] .plus:disabled { color: var(--shop-muted); }
+.pill[data-open="true"] .plus:disabled { opacity: .45; }
+
+.contents {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.contents[inert] { opacity: 0; pointer-events: none; }
+
+.pill button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+.pill .plus { left: auto; right: 0; }
+.pill button:active { scale: 1 !important; }
+.pill button:disabled { cursor: not-allowed; }
+.pill button:focus-visible { outline: 3px solid var(--shop-ink); outline-offset: -4px; }
+
+.count {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  pointer-events: none;
+  color: var(--shop-ink);
+  font: 800 var(--shop-text-small)/1 var(--font-display, Archivo), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .pill[data-open="false"]:has(.plus:enabled:hover)::before { background: var(--shop-blue-press); }
+  .pill[data-open="true"] button:enabled:hover { color: var(--shop-blue-press); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-showroom-reduced])) .pill[data-motion] {
+    transition: width 300ms cubic-bezier(.34, 1.45, .64, 1);
+  }
+  :global(html:not([data-showroom-reduced])) .pill[data-motion] .contents {
+    /* Clear the count before the shrinking pill reaches the plus. */
+    transition: opacity 50ms ease-out;
+  }
+  :global(html:not([data-showroom-reduced])) .pill[data-motion][data-open="true"] .contents {
+    transition: opacity 200ms 100ms;
+  }
+}

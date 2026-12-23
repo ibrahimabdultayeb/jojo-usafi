@@ -1,8 +1,25 @@
 # Family card review · 23 December 2026
 
-[Before and after at 390px](compact-comparison.png) · [Stock and cart states in Kiswahili](after-compact-360-sw.png)
+[All three cards with quantities](quantity-controls.png) · [Before and after at 390px](compact-comparison.png) · [Stock states in Kiswahili](after-compact-360-sw.png)
 
-The first three rows at 390px take **231px less space**. The compact photo is square. The 36px plus has a 44px target and opens the existing quantity control. Shoppers can change the count in place. At one, the minus becomes a bin so removal is explicit. The card keeps its height. Compact names reserve two lines and show an ellipsis when necessary. The link retains the full name and size.
+Regular and list cards used to show a cart note after Add. All three now use the desktop quantity control. The blue plus stays under the thumb while the pill grows to the left. At one, a bin replaces minus. Removing the last item restores the plus. Each size remembers its own quantity. There is no extra cart note or pop-up.
+
+## Motion
+
+Each sheet shows three cards before opening, at 75, 170 and 300ms, then at 50 and 300ms while closing. English shows a regular stock item. Kiswahili shows low stock.
+
+| Viewport | English | Kiswahili |
+|---|---|---|
+| 360px | [Frames](frames/stepper-360-en.png) | [Frames](frames/stepper-360-sw.png) |
+| 390px | [Frames](frames/stepper-390-en.png) | [Frames](frames/stepper-390-sw.png) |
+| 820px | [Frames](frames/stepper-820-en.png) | [Frames](frames/stepper-820-sw.png) |
+| 1440px | [Frames](frames/stepper-1440-en.png) | [Frames](frames/stepper-1440-sw.png) |
+
+The 300ms spring uses `cubic-bezier(0.34,1.45,0.64,1)`. The count and bin fade in after 100ms. On removal the count clears in 50ms, before the plus reaches it. The compact stock tag returns after 160ms. Reduced motion skips the spring. Only the card being operated animates.
+
+The plus and minus each have a 44 × 44px target. The whole strip blocks taps through to the photo. Two and three column phone grids use the photo corner. The control fits beside the price on list cards from 316px wide and other tablet or laptop cards from 232px wide. Narrower cards use the photo.
+
+## Grid
 
 | Viewport | Columns | Compact card | Height ÷ width | Screenshots |
 |---|---:|---:|---:|---|
@@ -11,16 +28,24 @@ The first three rows at 390px take **231px less space**. The compact photo is sq
 | 390px | 3 | 114 × 192 | 1.68 | [Before](before-compact-390.png) · [After](after-compact-390.png) |
 | 1440px | 5 | 184 × 263 | 1.43 | [Before](before-compact-1440.png) · [After](after-compact-1440.png) |
 
-The phone measurements use touch emulation. At 320px, three columns left only 91px per card. Two 44px targets would leave 3px for the quantity. The parent grid should cap the choice at two columns below 360px, as in the review page.
+At 320px three columns would leave just 3px between the two targets for the quantity. The review grid uses two columns below 360px.
 
-[Regular before](before-regular-390.png) · [Regular after](after-regular-390.png) · [List before](before-list-390.png) · [List after](after-list-390.png). Two visual revisions moved the quantity control clear of pack labels and the compact stock tags clear of bottle caps.
+[Regular before](before-regular-390.png) · [Regular after](after-regular-390.png) · [List before](before-list-390.png) · [List after](after-list-390.png).
 
-## Local evidence
+The first three rows at 390px save 231px. Compact names reserve two lines and use an ellipsis when necessary. The link retains the full name and size.
 
-Merged setup `02fbb5ea` at `e1531947`. Implementation `97d17174`, tested revision `02a13730`. Ran `. ./scripts/dev/Use-LocalSupabase.ps1` and used port 3402 with the real 48 families and 95 sizes. No database writes.
+## Local checks
 
-- `node docs/qa/REDESIGN-CARD/check.mjs` at 320, 360, 390, 430, 820, 1180 and 1440px, then `--touch` through 1180px. All three densities, EN and SW, opening sizes, low and sold-out sizes, mixed carts and carts at stock limits. **14,976 card measurements across 7,728 rows** including singletons. Maximum vertical difference **0.029px** against 0.5px allowed for photo and pack bottoms, first name line, sizes, prices, controls and card edges.
-- `node docs/qa/REDESIGN-CARD/interactions.mjs` passed keyboard focus, quantity changes, live-region text, stock limits, motion samples, reduced motion and 95 no-JavaScript destinations per language.
-- `npm run typecheck`, `npm run i18n:check` (2,532 keys), `npm test` (1,813 tests) and `npm run lint` passed. All 17 lint warnings were outside the changed files. `npm run build` passed. Both local production requests to `/dev/family-card` (default and `?lang=sw&stock=1`) returned 404 with noindex and no cards. Port 3402 was stopped.
+Merged setup through `0c58a227`. Code checkpoints `c3f8c251` and `e665a2cc`. Used `. ./scripts/dev/Use-LocalSupabase.ps1` and port 3402 with 48 real families and 95 sizes.
 
-Shop and Home are unchanged. Integration remains with their owners. Chromium emulation only. No physical device, screen reader, authenticated checkout or analytics delivery test. No push or deployment.
+- `check.mjs` at 320, 360, 390, 430, 820, 1180 and 1440px, then `--touch` through 1180px. All three densities, EN and SW, defaults, low stock, sold out, mixed carts and stock limits. **14,976 measurements across 7,728 rows** including singletons. Maximum difference **0.029px** against 0.5px allowed across photos, pack bottoms, names, sizes, prices, buttons and card edges.
+- `motion.mjs` captured 144 browser frames. One mounted pill, zero measured movement of cards, text or plus buttons during transitions and rapid taps. No bounce on saved-cart load or another card showing the same size. Adding from 98 reached 99 and disabled the plus.
+- `interactions.mjs` passed keyboard focus, size changes, live-region text, stock limits, sold-out selection, reduced motion and all 95 product destinations without JavaScript in both languages.
+- Typecheck, 2,547 translation keys, 1,824 unit tests, ESLint and the production build passed. All 17 lint warnings were outside the changed files. The Home test also logged a warning about `prefetch` on its mock link.
+- Both local production requests to `/dev/family-card` (default and Kiswahili stock view) returned 404 with noindex and no card markup. Port 3402 stopped.
+
+## Reuse
+
+Home’s existing `AddToCartControl` inherits the pill. The development examples exercised that wrapper and standalone `CardStepper` controls for search and cart suggestions on one SKU. Search can pass its history callback as `onAdd`. Its current `QuickProduct` still uses its own button. Cart suggestions were tested as an example only. No FamilyCard placement on Shop or Home.
+
+Local Chromium emulation only. No physical device, screen reader, authenticated checkout or analytics delivery check. No database writes, push or deployment.
