@@ -271,6 +271,23 @@
     color: var(--shop-blue);
   }
   .pdp-related a[class*="min-h-11"] svg { width: 18px; height: 18px; }
+  /* FamilyCards in a swipe row (the mockup's rail): 172px cards on phones, 220px on tablets,
+     snapping to each card, equal heights. It never holds the page's vertical scroll. */
+  [data-pdp="rail"] {
+    display: flex;
+    gap: 10px;
+    margin: 0 calc(-1 * var(--shop-gutter));
+    padding: 4px var(--shop-gutter) 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--shop-gutter);
+    scrollbar-width: none;
+    list-style: none;
+  }
+  [data-pdp="rail"]::-webkit-scrollbar { display: none; }
+  [data-pdp="rail"] > li { display: flex; flex: 0 0 172px; min-width: 0; scroll-snap-align: start; }
+  [data-pdp="rail"] > li > * { flex: 1; }
 
   /* Preserve the observed rectangle while the sticky action owns the slot.
      A focused quantity field stays usable when the keyboard resizes the page. */
@@ -307,13 +324,6 @@
   /* The sticky Add bar owns the bottom edge while it shows; the dock steps aside. */
   html[data-bottom-bar="pdp-add"] [data-qa="mobile-dock"] { display: none; }
 
-  /* "Goes Well With": a swipeable rail, about 2.3 cards in view, snapping to each card. */
-  .pdp-related [data-qa="product-grid"] {
-    display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-    margin-inline: -1rem; padding: 0.25rem 1rem 1rem; scroll-padding-inline: 1rem; scrollbar-width: none;
-  }
-  .pdp-related [data-qa="product-grid"]::-webkit-scrollbar { display: none; }
-  .pdp-related [data-qa="product-grid"] > * { flex: 0 0 calc((100% + 0.5rem) / 2.3); scroll-snap-align: start; min-width: 0; }
 }
 
 /* ---------- Tablets: photo with thumbnails beneath on the left, details on the right ---------- */
@@ -340,6 +350,8 @@
   .pdp-price { padding: 10px 20px 20px; border-radius: 0 0 20px 20px; }
   [data-pdp="promises"] { padding: 4px 20px; border-radius: 20px; }
   [data-pdp="folds"] { padding: 0 20px; border-radius: 20px; }
+  [data-pdp="rail"] { gap: 16px; }
+  [data-pdp="rail"] > li { flex-basis: 220px; }
 }
 
 /* ---------- Sideways phones: photo and price visible together ---------- */

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { AddToCartButton } from "@/components/product/AddToCartControl";
 import { ProductAccordion } from "@/components/product/ProductAccordion";
+import { FamilyCard } from "@/components/product/FamilyCard";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import "@/components/product/pdp-mobile.css";
 import { PdpBarName } from "@/components/product/PdpAddBar";
@@ -17,7 +18,9 @@ import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   getBrand,
+  getBrands,
   getGuidance,
+  getProducts,
   getCategories,
   getFamilySizes,
   getProduct,
@@ -37,13 +40,22 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
   const product = await getProduct(slug);
   if (!product) notFound();
 
-  const [brand, categories, sizes, related, guidance] = await Promise.all([
+  const [brand, categories, sizes, related, guidance, allProducts, brands] = await Promise.all([
     getBrand(product.brandId),
     getCategories(),
     getFamilySizes(product.familyId),
     getRelatedProducts(product, 5),
     getGuidance(product.id),
+    getProducts(),
+    getBrands(),
   ]);
+  // "Goes Well With" below 1024px: one FamilyCard per related product, with all its sizes,
+  // opening on the suggested size. Laptops keep today's cards.
+  const allFamilies = groupFamilies(allProducts);
+  const relatedFamilies = related.flatMap((p) => {
+    const f = allFamilies.find((x) => x.sizes.some((s) => s.sku === p.sku));
+    return f ? [{ family: f, sku: p.sku, brandName: brands.find((b) => b.id === f.brandId)?.name ?? "" }] : [];
+  }).filter((item, index, list) => list.findIndex((other) => other.family.id === item.family.id) === index);
   const category = categories.find((c) => c.id === product.categoryId);
   const categoryName = category ? categoryLabel(category, locale) : undefined;
   const shop = localePath(locale, "/shop");
@@ -359,7 +371,18 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
       {related.length > 0 && (
         <section className="pdp-related shell pt-4 pb-14 md:pb-20">
           <SectionHeading title={t.product.goesWith} action={{ label: t.product.viewAll, href: shop }} />
-          <ProductGrid products={related} locale={locale} variant="grid" />
+          {relatedFamilies.length > 0 && (
+            <ul data-pdp="rail" aria-label={t.product.goesWith} className="lg:hidden">
+              {relatedFamilies.map(({ family: f, sku, brandName }) => (
+                <li key={f.id}>
+                  <FamilyCard family={f} initialSku={sku} brandName={brandName} locale={locale} density="regular" />
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="max-lg:hidden">
+            <ProductGrid products={related} locale={locale} variant="grid" />
+          </div>
         </section>
       )}
     </>
