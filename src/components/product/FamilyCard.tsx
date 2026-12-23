@@ -103,7 +103,7 @@ export function FamilyCard({
       <div className={styles.body}>
         <Link href={href} prefetch={false} className={styles.name} aria-label={name}
           aria-describedby={tag ? noteId : undefined} title={compact ? name : undefined}>
-          <strong>{main}</strong>
+          <strong data-long={main.length >= 23 || undefined}>{main}</strong>
           <span data-essential={main === brandName || undefined}>{type}</span>
         </Link>
         <div className={styles.details} data-pair={paired || undefined} data-wide={widePrice || undefined}>
