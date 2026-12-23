@@ -36,24 +36,30 @@ try {
       await page.goto(origin+(lang==="sw"?"/sw":"")+"/shop");
       await page.waitForSelector(".product-tile button[aria-busy=false]:enabled");
       await page.evaluate(()=>document.fonts.ready);
+      await page.waitForTimeout(700);
       const trigger=page.locator('[data-qa-anchor="'+(id==="menu"?"menu":"cart")+'"]:visible').first();
       const box=await trigger.boundingBox();
       assert.ok(box);
       await page.evaluate(()=>{
         document.addEventListener("pointerdown",()=>{
           const start=performance.now();
-          const data={shellMs:null,ticks:[]};
+          const data={shellMs:null,openedAt:null,done:false,ticks:[],transition:[]};
           window.openSample=data;
           const observer=new MutationObserver(()=>{
             if(document.querySelector("dialog[open]")) {
-              data.shellMs=performance.now()-start;
+              data.openedAt=performance.now();
+              data.shellMs=data.openedAt-start;
               observer.disconnect();
             }
           });
           observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["open"]});
           function tick(t) {
-            if(document.querySelector("dialog[open]")) data.ticks.push(t);
-            if(t-start<800) requestAnimationFrame(tick);
+            if(data.openedAt!==null && t>=data.openedAt) {
+              data.ticks.push(t);
+              if(document.querySelector("dialog[data-entered] .slide-over-panel:not([data-settled])")) data.transition.push(t);
+              if(t-data.openedAt>=800) {data.done=true;return;}
+            }
+            requestAnimationFrame(tick);
           }
           requestAnimationFrame(tick);
         },{once:true,capture:true});
@@ -76,12 +82,13 @@ try {
         await dialog.locator(lines?".cart-drawer-items li":'a[href$="/shop"]').first().waitFor();
         assert.equal(await dialog.locator(".cart-drawer-items li").count(),lines);
       }
-      await page.waitForTimeout(850);
-      const {shellMs,ticks}=await page.evaluate(()=>window.openSample);
-      assert.ok(shellMs>=0 && ticks.length>2);
-      const gaps=ticks.slice(1).map((time,i)=>time-ticks[i]);
-      const fps=1000*gaps.length/(ticks.at(-1)-ticks[0]);
-      const result={lang,lines,id,shellMs:Math.round(shellMs),fps:+fps.toFixed(1),longestFrameMs:+Math.max(...gaps).toFixed(1)};
+      await page.waitForFunction(()=>window.openSample?.done);
+      const {shellMs,openedAt,ticks,transition}=await page.evaluate(()=>window.openSample);
+      assert.ok(shellMs>=0 && ticks.length);
+      const gaps=ticks.map((time,i)=>time-(i?ticks[i-1]:openedAt));
+      const fps=1000*ticks.length/(ticks.at(-1)-openedAt);
+      const transitionFps=transition.length>1?+(1000*(transition.length-1)/(transition.at(-1)-transition[0])).toFixed(1):null;
+      const result={lang,lines,id,shellMs:Math.round(shellMs),fps:+fps.toFixed(1),transitionFps,longestFrameMs:+Math.max(...gaps).toFixed(1)};
       console.log(result);
       results.push(result);
       await page.goBack({waitUntil:"commit"});
