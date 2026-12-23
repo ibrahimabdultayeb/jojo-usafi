@@ -62,7 +62,7 @@ Thank you for checking the new words a shopper will read in the Jojo Usafi shop.
 
 | # | English | Our Kiswahili | Where you see it | OK, or your correction |
 |---|---|---|---|---|
-| 1 | **3** left | **3** tu | Small product cards on phones (3 in a row): the orange note on the photo when only a few are left. It must stay very short (question 1). |  |
+| 1 | **3** left | **3** tu | Small product cards on phones (3 in a row): the orange note in the top-left corner of the photo when only a few are left. It must stay very short (question 1). |  |
 | 2 | No photo | Hakuna picha | On a product card when we have no photo of that size. |  |
 | 3 | **1**–**12** of **48** | **1**–**12** kati ya **48** | Above and below the products: which ones you are looking at. |  |
 | 4 | Page **1** / **4** | Ukurasa **1** / **4** | Top of the list on phones: the page you are on. |  |

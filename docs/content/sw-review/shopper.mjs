@@ -55,7 +55,7 @@ export const PLACES = [
     note: "Built, not on the live site yet. The pictures are from the shop's test pages.",
     rows: [
       { ref: "app:product.leftShort", example: { count: 3 }, shot: "card-low",
-        where: "Small product cards on phones (3 in a row): the orange note on the photo when only a few are left. It must stay very short (question 1)." },
+        where: "Small product cards on phones (3 in a row): the orange note in the top-left corner of the photo when only a few are left. It must stay very short (question 1)." },
       { ref: "app:product.noPhoto", shot: "card-nophoto", where: "On a product card when we have no photo of that size." },
       { ref: "app:shop.paging.of", around: "{from}–{to} {phrase} {total}", example: { from: 1, to: 12, total: 48 }, shot: "shop-top",
         where: "Above and below the products: which ones you are looking at." },

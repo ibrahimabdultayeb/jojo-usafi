@@ -183,7 +183,7 @@ html.push(`<!doctype html>
   .answer textarea { flex: 1 1 100%; }
   .ref { grid-column: 2; font-size: .75rem; margin: 6px 0 0; }
   .heard { font-size: .9rem; color: var(--muted); }
-  .actions { position: sticky; bottom: 0; padding: 10px 0; background: linear-gradient(transparent, #f4f6fa 30%); }
+  .actions { position: sticky; bottom: 0; margin: 16px -14px 0; padding: 10px 14px; background: #f4f6fa; border-top: 1px solid var(--line); }
   button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--blue); color: #fff; }
   #copied { margin: 8px 0 0; color: var(--muted); }
   #all { display: none; margin-top: 8px; min-height: 10em; }
@@ -255,12 +255,14 @@ html.push(`<div class="actions">
     if (!(id(el) in saved)) continue;
     if (el.type === "checkbox") el.checked = !!saved[id(el)]; else el.value = saved[id(el)];
   }
-  document.addEventListener("input", event => {
+  const save = event => {
     if (!fields.includes(event.target)) return;
     const el = event.target;
     saved[id(el)] = el.type === "checkbox" ? el.checked : el.value;
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
-  });
+  };
+  document.addEventListener("input", save);
+  document.addEventListener("change", save);
   document.getElementById("copy").addEventListener("click", async () => {
     const lines = [];
     for (const el of document.querySelectorAll("[data-answer]")) {
