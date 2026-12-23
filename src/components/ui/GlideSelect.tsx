@@ -68,7 +68,7 @@ export default function GlideSelect({
   const root = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const restoreAfterBusy = useRef(false);
-  const restoreAfterEscape = useRef(false);
+  const restoreAfterEscape = useRef<Element | null>(null);
   const [portal, setPortal] = useState<HTMLElement | null>(null);
   const menu = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -231,13 +231,13 @@ export default function GlideSelect({
   // open, before a parent sheet or native dialog can consume the same Escape.
   useLayoutEffect(() => {
     if (phase !== "open") return;
-    restoreAfterEscape.current = false;
+    restoreAfterEscape.current = null;
     function escape(event: globalThis.KeyboardEvent) {
       if (event.key !== "Escape" || event.isComposing) return;
       event.preventDefault();
       event.stopPropagation();
-      restoreAfterEscape.current = true;
       trigger.current?.focus({ preventScroll: true });
+      restoreAfterEscape.current = document.activeElement;
       close();
     }
     document.addEventListener("keydown", escape, true);
@@ -260,8 +260,11 @@ export default function GlideSelect({
   useLayoutEffect(() => {
     // Unlocking the page can restore a trigger hidden at a scrollbar breakpoint.
     if (phase === "closed" && restoreAfterEscape.current) {
-      restoreAfterEscape.current = false;
-      if (document.activeElement === document.body) trigger.current?.focus({ preventScroll: true });
+      const previous = restoreAfterEscape.current;
+      restoreAfterEscape.current = null;
+      if (document.activeElement === previous || document.activeElement === document.body) {
+        trigger.current?.focus({ preventScroll: true });
+      }
     }
     if (blocked || !restoreAfterBusy.current) return;
     restoreAfterBusy.current = false;
