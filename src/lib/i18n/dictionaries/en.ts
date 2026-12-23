@@ -2295,6 +2295,12 @@ export const en = {
   },
 
   shop: {
+    paging: {
+      of: "of", page: "Page", perPage: "Products Per Page", perRow: "Products Per Row",
+      pageSize: "{n} per page", rowSize: "{n} per row", prev: "Previous", next: "Next",
+      previousPage: "Previous page", nextPage: "Next page", top: "Pages, top", bottom: "Pages, bottom",
+      results: "Results", more: "More Products", loading: "Loading products…",
+    },
     offline: "No connection.",
     retry: "Try Again",
     filters: "Filter & Sort",
@@ -2332,6 +2338,8 @@ export const en = {
   },
 
   product: {
+    addShort: "Add",
+    noPhoto: "No photo",
     priceSize: "Price & Size",
     inStock: "In Stock",
     deliveryPayment: "Delivery & Payment",
@@ -2343,6 +2351,7 @@ export const en = {
     brand: "Brand",
     originalPrice: "Original Price",
     quantity: "Quantity",
+    leftShort: "{count} left",
     onlyLeft: "Only {count} left",
     qtyDecrease: "Decrease Quantity",
     qtyIncrease: "Increase Quantity",

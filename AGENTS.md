@@ -1,3 +1,5 @@
+Read brain/BRAIN.md first: it is this project's front door.
+
 # Jojo Usafi — shared agent instructions
 
 Read `brain/BRAIN.md` first, then only the notes needed for the current task.
@@ -43,7 +45,8 @@ The user's current request takes precedence over historical reference documents.
 ## Verification and design
 
 - Reproduce the issue first. Inspect the shared component before adding page-level
-  CSS overrides. Follow `brain/DESIGN.md` for visual requirements.
+  CSS overrides. Follow `brain/DESIGN.md` for visual requirements and use the approved
+  animations in `brain/ANIMATIONS.md`, never a plain browser control or a new effect.
 - Check loading, slow, empty, filtered-empty, error/retry, success and permission
   states where relevant. Failed requests must not become fake empty/zero data.
 - Use real product images where available; never fabricate customer/order data

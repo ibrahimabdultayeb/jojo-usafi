@@ -13,6 +13,7 @@ import type { SVGProps } from "react";
  */
 
 const paths = {
+  globe: ["M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0", "M2 12h20", "M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"],
   panelCollapse: ["M3 4h18v16H3z", "M9 4v16", "m16 9-3 3 3 3"],
   panelExpand: ["M3 4h18v16H3z", "M9 4v16", "m14 9 3 3-3 3"],
   dashboard: ["M3 3h7v7H3z", "M14 3h7v7h-7z", "M3 14h7v7H3z", "M14 14h7v7h-7z"],

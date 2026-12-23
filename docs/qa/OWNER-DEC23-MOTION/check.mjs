@@ -8,7 +8,8 @@ const origin = "http://127.0.0.1:3405";
 const database = "http://127.0.0.1:54321";
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, database);
 const sizes = [[320, 568], [390, 844], [768, 1024], [1440, 900]];
-const here = name => new URL(name, import.meta.url);
+// Keep the earlier owner review intact when recording the redesigned navigation.
+const evidence = name => new URL("../REDESIGN-NAV/" + name, import.meta.url);
 const rows = ["case,action,ms,x,y,blueX,greenX,firstOpacity,secondOpacity"];
 
 async function prepare(page, engine, locale) {
@@ -106,6 +107,10 @@ async function arrowCheck(page, name) {
   const away = () => page.mouse.move(x + 34, y);
   const enter = () => page.mouse.move(x, y);
   const events = () => page.evaluate(() => window.arrowEvents);
+  // A delayed compositor event can arrive after a fixed timeout on a busy runner.
+  // Still assert the exact event sequence and the CSS elapsed time below.
+  const ended = (expected = 1) => page.waitForFunction(n =>
+    window.arrowEvents.filter(([type]) => type === "animationend").length >= n, expected);
   await away();
   await page.waitForTimeout(125);
   await enter();
@@ -120,7 +125,7 @@ async function arrowCheck(page, name) {
     await page.waitForTimeout(20);
     await enter();
   }
-  await page.waitForTimeout(800);
+  await ended();
   await finish(page, name, "arrow", 1);
   const one = [["animationstart", 0], ["animationend", 0.62]];
   assert.deepEqual(await events(), one, "pointer jitter replayed swap");
@@ -129,7 +134,7 @@ async function arrowCheck(page, name) {
   await page.waitForTimeout(130);
   assert.deepEqual(await events(), one, "leave replayed swap");
   await enter();
-  await page.waitForTimeout(850);
+  await ended(2);
   assert.deepEqual(await events(), [...one, ...one], "did not rearm");
   await away();
 
@@ -142,7 +147,7 @@ async function arrowCheck(page, name) {
     window.arrowEvents = [];
   }, webkitList);
   await page.keyboard.press(webkitList ? "ArrowLeft" : "Tab");
-  await page.waitForTimeout(750);
+  await ended();
   assert.equal(await arrow.evaluate(el => el.closest("a") === document.activeElement), true);
   assert.deepEqual(await events(), one, "keyboard");
   // Simulate a scroll cancellation. Keep the tap target mounted for this single
@@ -164,7 +169,7 @@ async function arrowCheck(page, name) {
   assert.deepEqual(await events(), []);
   const tap = await arrow.boundingBox();
   await page.touchscreen.tap(tap.x + tap.width / 2, tap.y + tap.height / 2);
-  await page.waitForTimeout(780);
+  await ended();
   assert.equal(await page.evaluate(() => window.tapPrevented), false);
   assert.deepEqual(await events(), one, "touch");
 }
@@ -200,7 +205,7 @@ async function hero(page, width) {
   }
 }
 
-const trigger = (page, id) => page.locator("[data-qa-anchor=" + id + "]").first()
+const trigger = (page, id) => page.locator("[data-qa-anchor=" + id + "]:visible").first()
   .evaluate(el => el.click());
 const panel = ".slide-over-panel";
 
@@ -214,7 +219,7 @@ async function drawer(page, name, id, width) {
     const { x, width } = el.getBoundingClientRect();
     const controls = [...el.querySelectorAll("button, a[href], summary")].filter(c => c.getClientRects().length);
     const small = controls.filter(c => c.offsetHeight < 44 || c.offsetWidth < 44);
-    const overflow = [el, ...el.querySelectorAll("nav, .menu-tiles, .cart-drawer-summary, ul, li, a, button")]
+    const overflow = [el, ...el.querySelectorAll("nav, .nav-categories, .cart-drawer-summary, ul, li, a, button")]
       .filter(c => c.scrollWidth > c.clientWidth + 1 && c.clientWidth > 0);
     return { x, width, small: small.map(c => [c.outerHTML.slice(0, 55), c.offsetWidth, c.offsetHeight]),
       overflow: overflow.map(c => [c.className.slice(0, 30), c.scrollWidth, c.clientWidth]),
@@ -227,14 +232,17 @@ async function drawer(page, name, id, width) {
   if (width < 1024) assert.deepEqual(info.small, []);
   assert.deepEqual(info.overflow, []);
   if (id === "cart") assert.equal(await page.locator(".cart-drawer-items li:has(> a)").count(), 2);
-  const suggestions = page.locator(".cart-drawer-items .quick-product");
-  const count = await suggestions.count();
-  if (id === "cart" && width < 1024) assert.ok(count > 0, "cart suggestions not exercised");
+  const controls = page.locator(".cart-drawer-items li button, .cart-drawer-summary a");
+  const count = await controls.count();
+  if (id === "cart" && width < 1024) {
+    assert.equal(count, 6, "two controls per row and two footer links");
+    assert.equal(await page.locator('.cart-drawer-summary a[href$="/checkout"]').count(), 1);
+  }
   if (id === "menu") await arrowCheck(page, name);
   await record(page, id);
   await page.touchscreen.tap(18, 230);
   await page.waitForSelector("dialog[open]:not([data-entered])", { state: "attached" });
-  assert.equal(await suggestions.count(), count, "suggestions disappeared at start of exit");
+  assert.equal(await controls.count(), count, "cart controls disappeared at start of exit");
   await page.waitForSelector(panel, { state: "detached" });
   await finish(page, name, id + "-out", 1);
   await page.waitForFunction(() => !history.state?.jojoPanel && document.documentElement.style.overflowY !== "hidden");
@@ -302,7 +310,7 @@ async function illustrate(page, name) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${sheetWidth - 40}" height="29">
       <text x="0" y="20" fill="#15365e" font-family="Arial,sans-serif" font-weight="bold" font-size="17">${text}</text>
     </svg>`) });
-  const output = async (img, suffix) => writeFileSync(here(name + "-" + suffix + ".webp"),
+  const output = async (img, suffix) => writeFileSync(evidence(name + "-" + suffix + ".webp"),
     await img.webp({ quality: 89 }).toBuffer());
   await output(sharp(await page.screenshot()), "hero");
   label(name.replaceAll("-", "  /  ") + " x " + height + "     Menu     /     opening to close", 10);
@@ -443,4 +451,4 @@ for (const engine of throttled || extra ? [chromium] : [chromium, webkit]) {
     await browser.close();
   }
 }
-if (!process.exitCode && mode === "matrix") writeFileSync(here("frames.csv"), rows.join("\n") + "\n");
+if (!process.exitCode && mode === "matrix") writeFileSync(evidence("frames.csv"), rows.join("\n") + "\n");

@@ -1,0 +1,276 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  container-type: inline-size;
+  min-width: 0;
+  height: 100%;
+  border-radius: var(--shop-radius);
+  box-shadow: var(--shop-shadow);
+  background: var(--shop-card);
+  color: var(--shop-ink);
+  font: 400 var(--shop-text-small)/17px var(--font-inter, Manrope), sans-serif;
+}
+
+.card :is(a, button):focus-visible {
+  outline: 3px solid var(--shop-ink);
+  outline-offset: 1px;
+  border-radius: 8px;
+}
+
+.photo {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  height: clamp(100px, 70cqw, 208px);
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--shop-card);
+}
+
+.tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--shop-tint);
+  color: var(--shop-blue-press);
+  font-size: var(--shop-text-tag);
+  font-weight: 600;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+.tag:empty { display: none; }
+.tag[data-note="low"] { background: #fff1d6; color: #8a5200; }
+.tag[data-note="out"] { background: var(--shop-page); color: var(--shop-muted); }
+.tag[data-note="cart"] { background: #e5f4e8; color: #1f7a37; }
+
+/* The frame owns the geometry before the image arrives. Only the measured
+   white margin of a known photo may extend beyond this box. */
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  container-type: size;
+  overflow: hidden;
+}
+
+.pack, .contained {
+  position: absolute;
+  max-width: none;
+  animation: fade 160ms ease-out;
+}
+
+.pack { left: 50%; top: 50%; height: auto; }
+.contained { width: 90%; height: 90%; object-fit: contain; }
+
+.missing {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  color: var(--shop-muted);
+  overflow-wrap: anywhere;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  padding: 0 8px 8px;
+}
+
+.name {
+  display: block;
+  padding-block: 4px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  color: var(--shop-muted);
+}
+
+.name strong { display: block; font-weight: 600; color: var(--shop-ink); }
+.name span { display: block; }
+
+.sizes {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sizes > * {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+}
+
+.card .sizes > :focus-visible { outline-offset: -3px; }
+
+.chip {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding-inline: 8px;
+  border: 1.5px solid var(--shop-line);
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  transition: background-color 160ms, color 160ms, border-color 160ms;
+}
+
+.sizes :is([aria-pressed="true"], [aria-current="true"]) .chip {
+  border-color: var(--shop-blue);
+  background: var(--shop-tint);
+  color: var(--shop-blue-press);
+}
+
+.chip[data-out] {
+  color: var(--shop-muted);
+  border-style: dashed;
+  border-color: var(--shop-muted);
+  text-decoration: line-through;
+}
+
+@container (max-width: 340px) {
+  .card[data-density="list"] .sizes[data-count="3"] .chip { padding-inline: 1px; letter-spacing: -.03em; }
+}
+
+@container (max-width: 192px) {
+  .sizes[data-count="3"] { gap: 2px; }
+  .sizes[data-count="3"] .chip { padding-inline: 1px; letter-spacing: -.025em; }
+}
+
+@container (max-width: 156px) {
+  .sizes[data-count="3"] { margin-inline: -8px; gap: 1px; justify-content: safe center; }
+  .sizes[data-count="3"] .chip { padding: 0; letter-spacing: -.05em; }
+  .buy { --price-size: var(--shop-text-small); }
+}
+
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  line-height: 1;
+}
+
+.swap { display: block; animation: swap 200ms cubic-bezier(.2,.8,.2,1); }
+
+.add {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--shop-blue);
+  color: var(--shop-card);
+  font-weight: 600;
+}
+
+.add:disabled { background: var(--shop-line); color: var(--shop-muted); cursor: not-allowed; }
+.add:active:not(:disabled) { background: var(--shop-blue-press); }
+@media (hover: hover) {
+  .add:hover:not(:disabled) { background: var(--shop-blue-press); }
+  .name:hover strong { color: var(--shop-blue-press); }
+}
+
+.card[data-density="list"] { flex-direction: row; }
+.card[data-density="list"] .photo { width: 112px; height: 140px; align-self: center; }
+.card[data-density="list"] .body { padding: 6px 12px 8px 4px; }
+
+/* Compact cards keep the same square and text tracks regardless of stock. */
+.card[data-density="compact"] .photo { height: 100cqw; }
+.card[data-density="compact"] .frame { margin-block: 4px 32px; }
+.card[data-density="compact"] .body { padding: 6px 8px 8px; }
+.card[data-density="compact"] .name { padding: 0; line-height: 16px; }
+.card[data-density="compact"] strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 32px;
+  overflow: hidden;
+  letter-spacing: -.015em;
+}
+
+.card[data-density="compact"] .buy { margin-top: 1px; --price-label: var(--shop-ink); }
+/* Keep availability alongside the plus, clear of the pack. In the cart the
+   stepper itself shows the count, with the full status still announced. */
+.card[data-density="compact"] .tag:is([data-note="low"], [data-note="out"]) {
+  top: calc(100cqw - 26px);
+  max-width: calc(100% - 52px);
+  padding-inline: 2px;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.card[data-density="compact"] .tag[data-note="cart"] { display: none; }
+
+/* The hit area stays 44px. The painted circle sits four pixels inside it.
+   The expanded pill uses two 44px targets and the centre for the count. */
+.stepper {
+  position: absolute;
+  top: calc(100cqw - 38px);
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  color: var(--shop-card);
+  border-radius: 999px;
+  overflow: hidden;
+  max-width: 100%;
+  transition: width 300ms cubic-bezier(.34,1.45,.64,1), right 300ms;
+}
+
+.stepper::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: var(--shop-blue);
+  border-radius: inherit;
+  transition: background-color 180ms;
+}
+
+.stepper[data-open="true"] { width: min(120px, 100%); right: 0; }
+.stepper[data-open="true"]::before { background: var(--shop-tint); }
+.stepper[data-open="false"]:has(> :disabled)::before { background: var(--shop-line); }
+.stepper > button:disabled { color: var(--shop-muted); }
+.stepper > button svg { width: 20px; height: 20px; }
+.stepper > div > span { min-width: 0; display: grid; place-items: center; font-weight: 600; color: var(--shop-ink); font-variant-numeric: tabular-nums; line-height: 44px; white-space: nowrap; }
+.stepper[data-open="false"] > button:not(:disabled):hover { background: transparent !important; }
+.stepper[data-open="false"]:has(> button:not(:disabled):hover)::before { background: var(--shop-blue-press); }
+.stepper > div button svg { width: 16px; height: 16px; }
+.stepper > div button { color: var(--shop-blue); border-radius: 50%; }
+.card .stepper button:focus-visible { outline-offset: -3px; border-radius: 50%; }
+
+/* Classic scrollbars take a few pixels from the narrowest three-column grid. */
+@container (max-width: 106px) {
+  .card[data-density="compact"] .tag[data-note="out"] { left: 4px; }
+  .stepper > div > span { font: 800 var(--shop-text-tag)/1 var(--font-display), sans-serif; letter-spacing: -.035em; }
+}
+@container (max-width: 103.99px) {
+  .card[data-density="compact"] .body { padding-top: 4px; }
+  .card[data-density="compact"] .buy { margin-top: 0; }
+  .card[data-density="compact"] .frame { margin-bottom: 34px; }
+  .stepper { top: calc(100cqw - 40px); }
+}
+
+@keyframes swap { from { opacity: .2; transform: translateY(3px); } }
+@keyframes fade { from { opacity: .2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card .swap, .card .pack, .card .contained {
+    animation: fade 150ms ease-out !important;
+  }
+  .card button:active { scale: 1 !important; }
+}

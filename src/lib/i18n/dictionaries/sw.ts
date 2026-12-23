@@ -2304,6 +2304,12 @@ export const sw: Dictionary = {
   },
 
   shop: {
+    paging: {
+      of: "kati ya", page: "Ukurasa", perPage: "Bidhaa Kwa Ukurasa", perRow: "Bidhaa Kwa Mstari",
+      pageSize: "{n} kwa ukurasa", rowSize: "{n} kwa mstari", prev: "Iliyotangulia", next: "Inayofuata",
+      previousPage: "Ukurasa uliotangulia", nextPage: "Ukurasa unaofuata", top: "Kurasa, juu", bottom: "Kurasa, chini",
+      results: "Matokeo", more: "Bidhaa Zaidi", loading: "Inapakia bidhaa…",
+    },
     offline: "Hakuna intaneti.",
     retry: "Jaribu Tena",
     filters: "Chuja Na Panga",
@@ -2341,6 +2347,8 @@ export const sw: Dictionary = {
   },
 
   product: {
+    addShort: "Weka",
+    noPhoto: "Hakuna picha",
     priceSize: "Bei Na Ukubwa",
     inStock: "Inapatikana",
     deliveryPayment: "Usafirishaji Na Malipo",
@@ -2352,6 +2360,7 @@ export const sw: Dictionary = {
     brand: "Chapa",
     originalPrice: "Bei Ya Awali",
     quantity: "Idadi",
+    leftShort: "Zipo {count}",
     onlyLeft: "Zimebaki {count} tu",
     qtyDecrease: "Punguza Idadi",
     qtyIncrease: "Ongeza Idadi",

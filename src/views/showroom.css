@@ -818,11 +818,10 @@
   }
 }
 
-/* A changing document height at the end of a scroll would look like
-   an upward gesture and immediately bring the dock back. */
-@media (max-width: 767.98px) {
+/* Keep the footer reserve stable while typing hides the phone dock. */
+@media (width < 600px) {
   .jojo-storefront:has([data-qa="mobile-dock"]) .showroom-footer {
-    padding-bottom: calc(max(56px, var(--bottom-bar-h, 0px)) + env(safe-area-inset-bottom));
+    padding-bottom: calc(max(60px, var(--bottom-bar-h, 0px)) + env(safe-area-inset-bottom));
   }
 }
 

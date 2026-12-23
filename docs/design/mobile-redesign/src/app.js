@@ -238,7 +238,8 @@
   const PER = [12, 24, 48];
   const DENS = { phone: [1, 2, 3], tablet: [2, 3, 4], laptop: [3, 4, 5] };
   const devClass = () => innerWidth < 600 ? "phone" : innerWidth < 1280 ? "tablet" : "laptop";
-  const dens = () => { const c = devClass(), v = S.view.dens[c]; return DENS[c].includes(v) ? v : c === "phone" ? 2 : c === "laptop" ? 4 : innerWidth >= 1000 ? 4 : 3; };
+  const rowChoices = () => innerWidth < 360 ? [1, 2] : DENS[devClass()];
+  const dens = () => { const c = devClass(), v = S.view.dens[c]; return rowChoices().includes(v) ? v : c === "phone" ? 2 : c === "laptop" ? 4 : innerWidth >= 1000 ? 4 : 3; };
   function pageInfo(total) {
     const per = S.view.per, pages = Math.max(1, Math.ceil(total / per));
     const page = S.shop.page = Math.min(Math.max(1, S.shop.page || 1), pages);
@@ -257,8 +258,8 @@
     const d = dens(), c = devClass();
     return `<div class="ptools" data-ptools>
       <p class="range" tabindex="-1" aria-live="polite">${rangeTxt(pi, "t")}</p>
-      <label class="perpage">${I("chevronDown", "ic-s")}<select data-per aria-label="${t("perPage")}">${PER.map(n => `<option value="${n}" ${n === pi.per ? "selected" : ""}>${t("nPerPage", { n })}</option>`).join("")}</select></label>
-      <div class="seg" role="group" aria-label="${t("perRow")}" data-glide="dens"><span class="glide" aria-hidden="true"></span>${DENS[c].map(n => `<button data-act="dens" data-n="${n}" aria-pressed="${n === d}" aria-label="${t("nPerRow", { n })}">${densIcon(n)}</button>`).join("")}</div>
+      <label class="perpage">${I("chevronDown", "ic-s")}<select data-per aria-label="${t("perPage")}">${PER.map(n => `<option value="${n}" ${n === pi.per ? "selected" : ""}>${c === "phone" ? n : t("nPerPage", { n })}</option>`).join("")}</select></label>
+      <div class="seg" role="group" aria-label="${t("perRow")}" data-glide="dens"><span class="glide" aria-hidden="true"></span>${rowChoices().map(n => `<button data-act="dens" data-n="${n}" aria-pressed="${n === d}" aria-label="${t("nPerRow", { n })}">${densIcon(n)}</button>`).join("")}</div>
       ${pi.pages > 1 ? `<div class="pmini" role="group" aria-label="${t("pages")}">${stepBtn(pi, -1)}<span class="pm-t" aria-label="${t("page", { n: pi.page })} / ${pi.pages}"><span class="pm-w" aria-hidden="true">${t("page", { n: "" }).trim()} </span><b data-roll="mpage" aria-hidden="true">${pi.page}</b><span aria-hidden="true"> / ${pi.pages}</span></span>${stepBtn(pi, 1)}</div>` : ""}
     </div>`;
   }
@@ -272,8 +273,7 @@
   }
   function cardsHTML(list, pi) {
     const sh = S.shop, grouped = sh.sort === "best" && !sh.q, shown = list.slice(pi.from - 1, pi.to);
-    // Grouped order: every page opens with the name of the group it starts in.
-    return shown.map((f, i) => ((grouped && (i === 0 || shown[i - 1].bestSeller !== f.bestSeller)) ? `<p class="gsplit">${t(f.bestSeller ? "bestSellers" : "moreProducts")}</p>` : "") + card(f, { badge: !grouped })).join("");
+    return shown.map(f => card(f, { badge: !grouped })).join("");
   }
   const shopHash = () => { const q = new URLSearchParams(); const sh = S.shop; if (sh.cat) q.set("cat", sh.cat); if (sh.q) q.set("q", sh.q); if (sh.brands.length === 1) q.set("brand", sh.brands[0]); if (sh.page > 1) q.set("page", sh.page); const s = q.toString(); return `#/shop${s ? "?" + s : ""}`; };
 

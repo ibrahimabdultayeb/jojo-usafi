@@ -1,0 +1,52 @@
+.review {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 16px var(--shop-gutter) 32px;
+  background: var(--shop-page);
+}
+
+.review h1, .review h2 {
+  font: 800 var(--shop-text-section)/1.25 var(--font-display), sans-serif;
+  text-transform: capitalize;
+}
+
+.review h2 { margin: 24px 0 12px; }
+.review nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.review nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--shop-blue); text-decoration: underline; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 16px;
+}
+
+.grid[data-grid="list"], .grid[data-fixture] { --columns: 1; }
+.grid[data-grid="compact"] { --columns: 2; gap: 8px; }
+/* Keep room for the two 44px quantity controls and a two-digit count. */
+@media (min-width: 360px) {
+  .grid[data-grid="compact"] { --columns: 3; }
+}
+.grid[data-fixture] { max-width: 340px; }
+.grid[data-fixture] > [data-density="compact"] { width: 114px; }
+.grid[data-fixture] > [data-density="regular"] { width: 160px; }
+
+@media (min-width: 600px) {
+  .grid { --columns: 3; }
+  .grid[data-grid="list"] { --columns: 2; }
+  .grid[data-grid="compact"] { --columns: 4; }
+  .grid, .grid[data-grid="compact"] { gap: 16px; }
+}
+
+@media (min-width: 1000px) {
+  /* Match the shop's results width after the sidebar and gap. */
+  .review { width: calc(min(100%, 1180px) - 256px); }
+}
+
+@media (min-width: 1280px) {
+  .review { width: calc(min(100%, 1320px) - 256px); max-width: none; }
+  .grid { --columns: 4; }
+  .grid[data-grid="list"] { --columns: 3; }
+  .grid[data-grid="compact"] { --columns: 5; }
+  .grid, .grid[data-grid="compact"] { gap: 20px; }
+}
