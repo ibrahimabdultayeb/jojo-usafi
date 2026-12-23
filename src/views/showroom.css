@@ -914,3 +914,19 @@
   .showroom-shelf-rail { gap: 16px; }
   .showroom-shelf .showroom-shelf-card { flex-basis: 220px; }
 }
+
+@media (width >= 1024px) {
+  .home-categories { display: none; }
+}
+@media (width < 1024px) {
+  .home-categories { order: 2; padding-block: 24px 8px; }
+  .home-categories > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .showroom-needs { order: 3; }
+  .showroom-brands { order: 4; }
+  .showroom-surfex { order: 5; }
+  .showroom-ordering { order: 6; }
+  .showroom-closing { display: none; }
+}
+@media (600px <= width < 1024px) {
+  .home-categories > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}

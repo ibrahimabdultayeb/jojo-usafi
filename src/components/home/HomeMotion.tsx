@@ -14,7 +14,11 @@ function keepHomePosition(root: HTMLElement) {
   return keepOnRotation(() => {
     if (!scrollY) return null;
     const readingLine = innerHeight * 0.36;
-    const section = sections.find(node => node.getBoundingClientRect().bottom > readingLine);
+    // Below 1024 the visual order differs from the desktop slide sequence.
+    const section = sections.find(node => {
+      const { top, bottom } = node.getBoundingClientRect();
+      return top <= readingLine && bottom > readingLine;
+    });
     if (!section) return null;
     const rect = section.getBoundingClientRect();
     const fraction = (readingLine - rect.top) / rect.height;

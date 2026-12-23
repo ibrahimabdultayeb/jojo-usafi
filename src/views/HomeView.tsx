@@ -5,12 +5,17 @@ import { SurfexStory } from "@/components/home/SurfexStory";
 import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { productName } from "@/lib/catalogue/format";
 import { getCatalogue } from "@/lib/catalogue/queries";
-import type { Locale } from "@/lib/i18n";
+import { CategoryTile, categoryTileLinks } from "@/components/ui/CategoryTile";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { getSiteContent } from "@/lib/site-content";
 
 export async function HomeView({ locale }: { locale: Locale }) {
   const [content, { categories, brands, products }] = await Promise.all([getSiteContent(locale), getCatalogue()]);
   const kitchenAvailable = hasKitchenCollection({ products, brands });
+  const tiles = content.sections.categories ? categoryTileLinks(
+    categories.filter(category => products.some(product => product.categoryId === category.id)),
+    locale, kitchenAvailable, localePath(locale, "/shop"), content.categoryOrder,
+  ) : [];
   const surfex = products.find((product) => product.sku === "EP18-A07");
 
   return (
@@ -18,6 +23,16 @@ export async function HomeView({ locale }: { locale: Locale }) {
       <ShowroomHero locale={locale} content={content} products={products} />
       {content.showPromo && content.promo && <p className="showroom-promo">{content.promo}</p>}
       {content.sections.brands && <BrandMarquee locale={locale} brands={brands} />}
+      {tiles.length > 0 && (
+        <section id="categories" className="home-categories showroom-wrap" aria-labelledby="home-categories-title">
+          <h2 id="home-categories-title">{getDictionary(locale).categories.title}</h2>
+          <div>
+            {tiles.map(({ category, label, href }) => (
+              <CategoryTile key={category} category={category} label={label} href={href} />
+            ))}
+          </div>
+        </section>
+      )}
       {content.sections.categories && (
         <ShopByNeed locale={locale} categories={categories} order={content.categoryOrder} kitchenAvailable={kitchenAvailable} />
       )}

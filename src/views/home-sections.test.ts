@@ -104,6 +104,13 @@ function catalogueFor(test: CatalogueCase) {
 }
 async function home(content: SiteContent, catalogue: ReturnType<typeof catalogueFor>, locale: Locale) {
   const view = loadSource("src/views/HomeView.tsx", {
+    "@/lib/i18n": { getDictionary, localePath },
+    "@/components/ui/CategoryTile": loadSource("src/components/ui/CategoryTile.tsx", {
+      "next/link": { default: leaf("a") }, "./ArrowSwap": { ArrowSwap: () => null },
+      "@/components/home/NeedMotif": { NeedMotif: () => null },
+      "@/components/shop/shop-categories": { shopCategories },
+      "@/components/home/need-themes.css": {}, "./CategoryTile.module.css": { default: {} },
+    }),
     "@/components/home/HomeMotion": { HomeMotion: leaf("main") },
     "@/components/home/FeaturedShelf": shelf,
     "@/components/home/Showroom": showroom,
@@ -119,7 +126,9 @@ const sections = (html: string) => [...html.matchAll(/<(?:section|p) class="show
 describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
   for (const test of settings.cases) it(test.id + " section order", async () => {
     const content = resolveContent(test.row === null ? null : { ...settings.baseRow, ...test.over }, locale);
-    expect(sections(await home(content, catalogueFor(catalogues.cases[0]), locale))).toEqual(test.expect.proposed.filter((name: string) => !["proof", "why"].includes(name)));
+    const html = await home(content, catalogueFor(catalogues.cases[0]), locale);
+    expect(html.includes('id="categories"')).toBe(content.sections.categories);
+    expect(sections(html)).toEqual(test.expect.proposed.filter((name: string) => !["proof", "why"].includes(name)));
   });
   for (const test of catalogues.cases.filter(c => ["C-01","C-02","C-03","C-04","C-05","C-08"].includes(c.id))) {
     it(test.id + " curated shelf selection and order", async () => {
