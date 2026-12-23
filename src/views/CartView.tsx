@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { CheckoutBar } from "@/components/checkout/CheckoutBar";
+import { OrderPrice } from "@/components/checkout/OrderReceived";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
-import { PriceText } from "@/components/checkout/PriceText";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionLoader } from "@/components/ui/Loader";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -114,7 +114,7 @@ export function CartView() {
                           <span>{brand && <span className="lg:hidden">{brand} </span>}{name}</span>
                         </Link>
                         <p className="cart-unit text-xs max-lg:text-sm font-semibold text-slate-500">
-                          {product.packSize} · <PriceText value={formatPrice(product.price)} /> {t.cart.each}
+                          {product.packSize} · <OrderPrice value={formatPrice(product.price)} /> {t.cart.each}
                         </p>
                       </div>
                       <button
@@ -163,7 +163,7 @@ export function CartView() {
                       )}
                       <span className={`cart-amount ml-auto font-display text-base font-black whitespace-nowrap ${updated ? "text-brand-700" : "text-slate-900"}`}>
                         {updated && <Icon name="check" className="mr-1 inline-block size-4" />}
-                        <PriceText value={formatPrice(lineTotal)} />
+                        <OrderPrice value={formatPrice(lineTotal)} />
                       </span>
                     </div>
                   </div>
@@ -183,7 +183,7 @@ export function CartView() {
               <div className="flex justify-between gap-3 font-semibold text-slate-600">
                 <dt><span className="max-lg:hidden">{fill(t.cart.subtotalWithCount, { items: itemsLabel })}</span><span className="lg:hidden">{t.cart.subtotal}</span></dt>
                 <dd className="font-black whitespace-nowrap text-slate-900">
-                  <PriceText value={formatPrice(subtotal)} />
+                  <OrderPrice value={formatPrice(subtotal)} />
                 </dd>
               </div>
               <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-semibold text-slate-600">
@@ -199,7 +199,7 @@ export function CartView() {
                 {t.cart.totalSoFar}
               </span>
               <span className="font-display text-2xl font-black whitespace-nowrap text-slate-900">
-                <PriceText value={formatPrice(subtotal)} />
+                <OrderPrice value={formatPrice(subtotal)} />
               </span>
             </div>
 

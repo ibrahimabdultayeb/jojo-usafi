@@ -1,10 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { PriceText } from "./PriceText";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-
-
 import Link from "@/components/ui/LoadingLink";
 import { Icon } from "@/components/ui/Icon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -13,6 +10,17 @@ import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { useWhatsAppLink } from "@/lib/ContactContext";
 import type { Receipt } from "@/lib/commerce/checkout-receipt";
+
+/** Preserve the formatted value, including the space used for copying amounts. */
+export function OrderPrice({ value }: { value: string }) {
+  if (!value.startsWith("TZS ")) return value;
+  return (
+    <>
+      <span className="max-lg:hidden">{value}</span>
+      <span className="purchase-price lg:hidden"><span>TZS</span>{value.slice(3)}</span>
+    </>
+  );
+}
 
 /**
  * The order already exists before this screen renders.
@@ -60,7 +68,8 @@ export function OrderReceived({ order, name, phone }: Receipt) {
             {t.confirmation.title}
           </h1>
           <p className="mt-2 wrap-anywhere text-base font-semibold text-slate-900">
-            {fill(beforePhone, { name })}<span className="max-lg:font-semibold">{phone}</span>{afterPhone}
+            <span className="max-lg:hidden">{fill(t.confirmation.subtitle, { name, phone })}</span>
+            <span className="lg:hidden">{fill(beforePhone, { name })}<strong className="font-semibold">{phone}</strong>{afterPhone}</span>
           </p>
 
           <div className="receipt-number">
@@ -97,7 +106,7 @@ export function OrderReceived({ order, name, phone }: Receipt) {
                   <span className="purchase-size text-slate-600">{item.packSize}<span className="lg:hidden"> × {item.quantity}</span></span>
                 </span>
                 <span className="shrink-0 font-black whitespace-nowrap text-slate-900">
-                  <PriceText value={formatPrice(item.lineTotal)} />
+                  <OrderPrice value={formatPrice(item.lineTotal)} />
                 </span>
               </li>
             ))}
@@ -106,19 +115,19 @@ export function OrderReceived({ order, name, phone }: Receipt) {
           <dl className="mt-4 space-y-2.5 text-sm">
             <div className="flex justify-between gap-3 font-semibold text-slate-600">
               <dt>{t.confirmation.subtotal}</dt>
-              <dd className="font-black text-slate-900"><PriceText value={formatPrice(order.subtotalTzs)} /></dd>
+              <dd className="font-black text-slate-900"><OrderPrice value={formatPrice(order.subtotalTzs)} /></dd>
             </div>
             <div className="flex justify-between gap-3 font-semibold text-slate-600">
               <dt>{t.confirmation.delivery}</dt>
               <dd className="font-black text-slate-900">
                 {order.deliveryFeeTzs === 0
                   ? t.checkout.free
-                  : <PriceText value={formatPrice(order.deliveryFeeTzs)} />}
+                  : <OrderPrice value={formatPrice(order.deliveryFeeTzs)} />}
               </dd>
             </div>
             <div className="flex justify-between gap-3 border-t border-slate-100 pt-2.5 text-base">
               <dt className="font-bold text-slate-900">{t.confirmation.total}</dt>
-              <dd className="font-black text-slate-900"><PriceText value={formatPrice(order.totalTzs)} /></dd>
+              <dd className="font-black text-slate-900"><OrderPrice value={formatPrice(order.totalTzs)} /></dd>
             </div>
           </dl>
 

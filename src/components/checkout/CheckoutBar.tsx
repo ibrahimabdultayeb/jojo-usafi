@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useBottomBarSlot } from "@/components/layout/bottom-bar";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { PendingContent } from "@/components/ui/Loader";
-import { PriceText } from "./PriceText";
+import { OrderPrice } from "./OrderReceived";
 import "./purchase.css";
 import Link from "@/components/ui/LoadingLink";
 
@@ -76,7 +76,7 @@ export function CheckoutBar({
       <div className="purchase-bar-row">
         <div className="purchase-bar-total">
           <p>{totalLabel}</p>
-          <PriceText value={total} />
+          <OrderPrice value={total} />
           {note && <p>{note}</p>}
         </div>
         {href ? (

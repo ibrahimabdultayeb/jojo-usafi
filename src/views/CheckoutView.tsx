@@ -4,14 +4,11 @@ import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
-import { PriceText } from "@/components/checkout/PriceText";
 import { KeepFieldVisible } from "@/components/checkout/KeepFieldVisible";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TimeWheel } from "@/components/ui/TimeWheel";
 import { notesWithTimeLimit, splitDeliveryTime, withDeliveryTime } from "@/lib/commerce/delivery-time";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-
-
 import Link from "@/components/ui/LoadingLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
@@ -37,7 +34,7 @@ import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import { deliveryCheckIssue } from "@/lib/commerce/delivery-check";
 import { OrderRecovery } from "@/components/checkout/OrderRecovery";
 import { canRecover, rememberSubmission, submittedTotal, SUBMITTED_KEY } from "@/lib/commerce/checkout-recovery";
-import { OrderReceived } from "@/components/checkout/OrderReceived";
+import { OrderPrice, OrderReceived } from "@/components/checkout/OrderReceived";
 import { CheckoutBar } from "@/components/checkout/CheckoutBar";
 import { TimeChips } from "@/components/checkout/TimeChips";
 
@@ -930,7 +927,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                         )}
                       </span>
                       <span className="shrink-0 font-black whitespace-nowrap text-slate-900">
-                        {lineTotal === null ? "—" : <PriceText value={formatPrice(lineTotal)} />}
+                        {lineTotal === null ? "—" : <OrderPrice value={formatPrice(lineTotal)} />}
                       </span>
                     </li>
                   );
@@ -955,7 +952,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 <div className="flex justify-between gap-3 border-t border-slate-100 pt-2.5 text-base">
                   <dt className="font-bold text-slate-900">{t.checkout.total}</dt>
                   <dd className="font-black whitespace-nowrap text-slate-900">
-                    {canOrder && quote ? <PriceText value={formatPrice(quote.total_tzs)} /> : "—"}
+                    {canOrder && quote ? <OrderPrice value={formatPrice(quote.total_tzs)} /> : "—"}
                   </dd>
                 </div>
               </dl>
@@ -1022,7 +1019,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3 font-semibold text-slate-600">
       <dt>{label}</dt>
-      <dd className="text-right font-black whitespace-nowrap text-slate-900 max-lg:min-w-0 max-lg:whitespace-normal"><PriceText value={value} /></dd>
+      <dd className="text-right font-black whitespace-nowrap text-slate-900 max-lg:min-w-0 max-lg:whitespace-normal"><OrderPrice value={value} /></dd>
     </div>
   );
 }
