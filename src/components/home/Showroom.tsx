@@ -48,9 +48,10 @@ export function ShowroomLabel({ children }: { children: string }) {
   return <p className="showroom-label">{children}</p>;
 }
 
-export function ShowroomHero({ locale, content, products }: {
+export function ShowroomHero({ locale, content, products, hasTiles }: {
   locale: Locale;
   content: SiteContent;
+  hasTiles: boolean;
   products: Product[];
 }) {
   const copy = showroomCopy(locale);
@@ -113,7 +114,7 @@ export function ShowroomHero({ locale, content, products }: {
               <Link className="shop-btn" href={shopHref}>
                 {content.heroCtaLabel ?? copy.shopAll}<Icon name="arrowRight" />
               </Link>
-              {content.sections.categories && (
+              {hasTiles && (
                 <a className="shop-btn shop-btn-third" href="#categories">{copy.browseCategories}<Icon name="arrowUpRight" /></a>
               )}
               <Link className="showroom-button" href={shopHref}>

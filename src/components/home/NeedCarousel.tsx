@@ -146,13 +146,13 @@ export function NeedCarousel({ children, intro, labels, locale }: {
 
   return (
     <section className="showroom-needs" ref={section} style={{ "--steps": count - 1 } as CSSProperties}
-      data-pin={!mobile && !reduced && count > 1} id="shop-by-need" aria-labelledby="showroom-needs-title">
+      data-pin={!mobile && !reduced && count > 1} id="shop-by-need" aria-labelledby={mobile ? "mobile-need-title" : "showroom-needs-title"}>
       <div className="need-pin">
         <div className="need-layout">
           <div className="need-intro">
-            <div className="sr-only">{intro}</div>
+            <div className="sr-only" aria-hidden={mobile}>{intro}</div>
             <div className="need-title">
-              <h2>{copy.needs}</h2>
+              <h2 id="mobile-need-title">{copy.needs}</h2>
               <p>{copy.needsTitle.join(" ")}</p>
             </div>
           </div>

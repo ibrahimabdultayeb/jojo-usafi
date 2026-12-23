@@ -49,6 +49,28 @@ export function HomeMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const mobile = useMobileNavigation();
   const { reduced, systemReduced } = useShowroomMotion();
+
+  // The browser restores window.scrollY on Back, but both native rails
+  // remount at zero. Keep their offsets on this history entry only.
+  function rememberRails() {
+    if (!mobile || !root.current) return;
+    const shelf = root.current.querySelector(".showroom-shelf-rail")?.scrollLeft;
+    const needs = root.current.querySelector(".need-stage")?.scrollLeft;
+    history.replaceState({ ...history.state, homeRails: { shelf, needs } }, "");
+  }
+
+  useEffect(() => {
+    const saved = history.state?.homeRails;
+    if (!mobile || !saved || !root.current) return;
+    const home = root.current;
+    const frame = requestAnimationFrame(() => {
+      home.querySelector(".showroom-shelf-rail")?.scrollTo({ left: saved.shelf, behavior: "instant" });
+      home.querySelector(".need-stage")?.scrollTo({ left: saved.needs, behavior: "instant" });
+      history.replaceState({ ...history.state, homeRails: undefined }, "");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [mobile]);
+
   useEffect(() => {
     if (root.current) return keepHomePosition(root.current);
   }, []);
@@ -133,5 +155,11 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       sections.forEach((section) => delete section.dataset.reveal);
     };
   }, [mobile, reduced]);
-  return <div ref={root} className="showroom-home">{children}</div>;
+  return (
+    <div ref={root} className="showroom-home" onClickCapture={event => {
+      if (event.target instanceof Element && event.target.closest(".showroom-shelf a, .need-slide a")) rememberRails();
+    }}>
+      {children}
+    </div>
+  );
 }
