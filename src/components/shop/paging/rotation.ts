@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { keepOnRotation } from "@/lib/a11y/rotation";
 import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
+import { laptopQuery } from "./preferences";
 import { shopViewport } from "./viewport";
 
 type Anchor = { id: string; index: number };
@@ -12,6 +13,7 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
   useLayoutEffect(() => {
     const root = top.current?.parentElement;
     if (!root) return;
+    const defaultSize = root.dataset.default;
     const cards = () => Array.from(root.querySelectorAll<HTMLElement>("[data-shop-grid]:not([inert] *) > [data-family]"));
     function read() {
       if (!scrollY) return null;
@@ -26,8 +28,9 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
     function place(saved: Anchor) {
       const item = cards().find(el => el.dataset.family === saved.id);
       if (!item || !item.offsetWidth || anchor.current?.id !== saved.id) return;
-      // A slow 24-to-12 (or 12-to-24) request leaves the old grid in
-      // layout but hidden. Keep the anchor for the incoming server page.
+      // React may run its resize callback before the previous grid becomes
+      // hidden. Do not spend the reading position on that outgoing page.
+      if (defaultSize && defaultSize !== (matchMedia(laptopQuery).matches ? "24" : "12")) return;
       if (getComputedStyle(item).visibility === "hidden") return;
       const { top, height } = item.getBoundingClientRect();
       const y = Math.max(shopViewport().top + 8, (innerHeight - height) / 2);
@@ -38,16 +41,19 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
     const inputs = ["pointerdown", "touchmove", "wheel", "keydown"];
     inputs.forEach(type => window.addEventListener(type, cancel, { capture: true, passive: true }));
     const stop = keepOnRotation(read, place, saved => { anchor.current = saved; });
-    let timer = 0;
+    let frame = 0;
     let live = true;
-    // The original slice may unmount before keepOnRotation's timer fires.
+    // A new server slice replaces the original observer. Allow the new
+    // grid to paint before placing the saved family, respecting new input.
     const saved = anchor.current;
     if (saved) afterPageUnlock(() => {
-      if (live) timer = window.setTimeout(() => place(saved), 120);
+      if (live) frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => place(saved));
+      });
     });
     return () => {
       live = false;
-      clearTimeout(timer);
+      cancelAnimationFrame(frame);
       stop?.();
       inputs.forEach(type => window.removeEventListener(type, cancel, true));
     };

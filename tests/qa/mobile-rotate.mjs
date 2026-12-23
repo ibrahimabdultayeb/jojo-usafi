@@ -43,7 +43,16 @@ async function check([width, height], locale, reducedMotion) {
       let previous = "", stable = 0;
       while (stable < 3) {
         await new Promise(requestAnimationFrame);
+        // Shop can keep the outgoing grid for several stable frames during
+        // the server's 12/24 change. Wait for the actual layout, never an SKU.
+        const grid = document.querySelector("[data-shop-grid]:not([inert] *)");
+        const pageSize = grid?.closest("[data-default]")?.dataset.default;
+        // The filter sheet intentionally postpones that request until unlock.
+        const changingPage = pageSize && document.documentElement.style.overflow !== "hidden" &&
+          pageSize !== (width >= 1024 ? "24" : "12");
         const layout = JSON.stringify([scrollY, document.documentElement.scrollHeight,
+          grid?.childElementCount, grid?.getBoundingClientRect().top,
+          document.querySelector(".shop-sheet-trigger")?.getBoundingClientRect().top,
           document.querySelector(".need-stage")?.scrollLeft,
           document.querySelector(".showroom-shelf-rail")?.scrollLeft,
           document.querySelector(".need-slide[data-active] a")?.getAttribute("href"),
@@ -51,7 +60,8 @@ async function check([width, height], locale, reducedMotion) {
         // A visual viewport can still be scaled after turning a phone.
         // Compare the CSS layout viewport used by the breakpoints.
         const root = document.documentElement;
-        stable = root.clientWidth === width && root.clientHeight === height && layout === previous ? stable + 1 : 0;
+        stable = !changingPage && root.clientWidth === width && root.clientHeight === height &&
+          layout === previous ? stable + 1 : 0;
         previous = layout;
         if (performance.now() - start > 10000) throw new Error("Viewport did not settle: " + layout);
       }
