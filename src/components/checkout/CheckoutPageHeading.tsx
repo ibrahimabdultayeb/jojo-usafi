@@ -12,21 +12,26 @@ import "./purchase.css";
 
 export const checkoutPageClass = "shell purchase-page checkout-page py-8 md:py-12";
 
-export function CheckoutPageHeading({ step = 1, onBack }: { step?: CheckoutStep; onBack?: () => void }) {
+export function CheckoutHeader({ backLabel, onBack, empty = false }: {
+  backLabel?: string;
+  onBack?: () => void;
+  empty?: boolean;
+}) {
   const { t, path } = useLocale();
-  const stepTitle = [t.checkout.yourDetails, t.checkout.delivery, t.checkout.stepPayment];
-  return <>
+  // On the empty page the message itself is the main heading.
+  const Title = empty ? "span" : "h1";
+  return (
     <header className="checkout-header lg:hidden">
-      {step === 1 ? (
+      {!backLabel ? (
         <Link href={path("/cart")} aria-label={t.checkout.breadcrumbCart}>
           <ArrowSwap size={22} horizontal className="rotate-180" />
         </Link>
       ) : (
-        <button type="button" onClick={onBack} aria-label={stepTitle[step - 2]}>
+        <button type="button" onClick={onBack} aria-label={backLabel}>
           <ArrowSwap size={22} horizontal className="rotate-180" />
         </button>
       )}
-      <h1>{t.checkout.title}</h1>
+      <Title>{t.checkout.title}</Title>
       <div className="checkout-help">
         <LanguageSwitcher className="checkout-language" />
         <Link href={path("/contact")} aria-label={t.mobileNav.help}>
@@ -34,6 +39,14 @@ export function CheckoutPageHeading({ step = 1, onBack }: { step?: CheckoutStep;
         </Link>
       </div>
     </header>
+  );
+}
+
+export function CheckoutPageHeading({ step = 1, onBack }: { step?: CheckoutStep; onBack?: () => void }) {
+  const { t, path } = useLocale();
+  const stepTitle = [t.checkout.yourDetails, t.checkout.delivery, t.checkout.stepPayment];
+  return <>
+    <CheckoutHeader backLabel={step > 1 ? stepTitle[step - 2] : undefined} onBack={onBack} />
     <Breadcrumbs label={t.a11y.breadcrumb} links={[
       { href: path("/"), label: t.shop.breadcrumbHome },
       { href: path("/cart"), label: t.checkout.breadcrumbCart },
@@ -62,7 +75,8 @@ export function CheckoutLoading() {
   const { t } = useLocale();
   return (
     <div className={checkoutPageClass}>
-      <CheckoutPageHeading />
+      {/* The basket may be empty. Only show the steps once we know. */}
+      <CheckoutHeader />
       <WorkspaceLoader label={t.common.loading} />
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { checkoutPageClass, CheckoutLoading, CheckoutPageHeading } from "@/components/checkout/CheckoutPageHeading";
+import { checkoutPageClass, CheckoutHeader, CheckoutLoading, CheckoutPageHeading } from "@/components/checkout/CheckoutPageHeading";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { KeepFieldVisible } from "@/components/checkout/KeepFieldVisible";
@@ -58,7 +58,7 @@ interface CheckoutViewProps {
 }
 
 export function CheckoutView({ zones }: CheckoutViewProps) {
-  const { items, count, subtotal, hydrated, clear } = useCart();
+  const { items, count, subtotal, hydrated, storageReady: cartStorageReady, clear } = useCart();
   const { t, path, locale } = useLocale();
   const { brandsById } = useCatalogue();
 
@@ -363,8 +363,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.placed]);
 
-  if (!storageReady && !storageError) return <CheckoutLoading />;
-
   const confirmed = state.placed && attempt
     ? { order: state.placed, name: attempt.intent.fullName.trim(), phone: attempt.intent.phone.trim() }
     : receipt;
@@ -380,17 +378,25 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     );
   }
 
-  if (storageReady && hydrated && items.length === 0 && !attempt) {
-    return <div className="shell flex min-h-[60dvh] flex-col items-center justify-center gap-4 py-12 text-center">
-      <Breadcrumbs label={t.a11y.breadcrumb} links={[
-        { href: path("/"), label: t.shop.breadcrumbHome },
-        { href: path("/cart"), label: t.checkout.breadcrumbCart },
-      ]} current={t.checkout.breadcrumbCheckout} />
-      <Icon name="cart" className="h-12 w-12 text-slate-600" />
-      <h1 className="font-display text-3xl font-bold text-slate-900">{t.cart.emptyTitle}</h1>
-      <p className="max-w-sm text-slate-600">{t.cart.emptyBody}</p>
-      <Link href={path("/shop")} className="storefront-action inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</Link>
-    </div>;
+  // Receipts and pending orders have their own snapshot. Wait only for the
+  // storage reads here: a failed product lookup needs CartNotice and Retry.
+  if (!cartStorageReady || (!storageReady && !storageError)) return <CheckoutLoading />;
+
+  if (hydrated && items.length === 0 && !attempt) {
+    return <>
+      <CheckoutHeader empty />
+      <div className="checkout-empty shell flex min-h-[60dvh] flex-col items-center justify-center gap-4 py-12 text-center">
+        <Breadcrumbs label={t.a11y.breadcrumb} links={[
+          { href: path("/"), label: t.shop.breadcrumbHome },
+          { href: path("/cart"), label: t.checkout.breadcrumbCart },
+        ]} current={t.checkout.breadcrumbCheckout} />
+        {storageError && <p role="alert" className="text-red-900">{t.checkout.attempt.storageUnavailable}</p>}
+        <Icon name="cart" className="h-12 w-12 text-slate-600" />
+        <h1 className="font-display text-3xl font-bold text-slate-900">{t.cart.emptyTitle}</h1>
+        <p className="max-w-sm text-slate-600">{t.cart.emptyBody}</p>
+        <Link href={path("/shop")} className="storefront-action inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</Link>
+      </div>
+    </>;
   }
 
   const field =

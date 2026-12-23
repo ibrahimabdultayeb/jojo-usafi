@@ -194,11 +194,11 @@
 
 /* Only Checkout omits data-compact. The parent route loader can paint before
    the local loading boundary arrives. Keep the same header geometry throughout
-   that interval, but restore the site header for receipts and empty carts. */
+   that interval, but restore the site header for receipts and recovery. */
 @media (width < 1024px) {
   .jojo-storefront:is(:has(.checkout-header), :has(.showroom-header:not([data-compact])):has(#main .workspace-loader-route)) {
     --checkout-head: 56px;
-    & #main:has(.workspace-loader-route) { min-height: 100svh; }
+    & #main:has(.workspace-loader-route, .checkout-empty) { min-height: 100svh; }
     & .showroom-utility { display: none; }
     /* The area picker still measures the first header's bottom edge. */
     & .showroom-header:not(:has([data-open])) {
@@ -225,7 +225,8 @@
     background: var(--shop-card);
     border-bottom: 1px solid var(--shop-line);
   }
-  .checkout-header h1 {
+  .checkout-empty .storefront-breadcrumbs { display: none; }
+  .checkout-header > :is(h1, span) {
     text-align: center;
     font: 600 var(--shop-text-body)/1.2 var(--font-inter);
     letter-spacing: normal;
