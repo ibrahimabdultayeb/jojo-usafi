@@ -88,7 +88,31 @@ async function run([width,height],lang) {
     await page.waitForFunction(n => document.querySelectorAll("[data-shop-grid]:not([inert] *) > [data-family]").length===n,expected);
     await page.waitForSelector("[data-family] button[aria-busy=false]");
     await page.waitForTimeout(260);
+    // Visit each row in turn. An eager decoder alone cannot exercise the
+    // transition from the server links to an observed photo and stepper.
+    const delta=await page.evaluate(async cols=>{
+      await document.fonts.ready;
+      const grid=document.querySelector("[data-shop-grid]:not([inert] *)");
+      const items=[...grid.children];
+      const track=()=>items.flatMap(el=>{
+        const b=el.getBoundingClientRect();
+        return [b.top-grid.getBoundingClientRect().top,b.left,b.width,b.height];
+      });
+      const before=track();
+      for(let i=0;i<items.length;i+=cols){
+        const row=items.slice(i,i+cols);
+        if(row.every(el=>el.querySelector("img"))) continue;
+        items[i].scrollIntoView({behavior:"instant",block:"center"});
+        for(let j=0;j<60&&!row.every(el=>el.querySelector("img"));j++)
+          await new Promise(requestAnimationFrame);
+      }
+      window.scrollTo({top:0,behavior:"instant"});
+      return Math.max(...track().map((n,i)=>Math.abs(n-before[i])));
+    },cols);
+    await page.waitForFunction(n=>document.querySelectorAll("[data-shop-grid]:not([inert] *) > [data-family] button[aria-busy=false]").length===n,expected);
     const result = await page.evaluate(measure,{cols,frames});
+    result.activationDelta=delta;
+    if(delta>.5) result.issues.push(["card moved on activation",delta]);
     results.push({width,lang,state,cols,...result});
     if(result.issues.length) errors.push([width,lang,state,cols,...result.issues.slice(0,4)]);
     if ((lang==="sw" && [320,844,1180,1920].includes(width) && state==="default") ||
@@ -119,7 +143,8 @@ async function worker() { while(tasks.length) await run(...tasks.shift()); }
 try { await Promise.all([worker(),worker(),worker()]); }
 finally { await browser.close(); }
 const summary = {checks:results.length,rows:results.reduce((n,r)=>n+r.rows,0),
-  cards:results.reduce((n,r)=>n+r.count,0),worst:Math.max(...results.flatMap(r=>Object.values(r.spread))),
+  cards:results.reduce((n,r)=>n+r.count,0),activationDelta:Math.max(...results.map(r=>r.activationDelta)),
+  worst:Math.max(...results.flatMap(r=>Object.values(r.spread))),
   states:Object.fromEntries(["cart","low","out"].map(key=>[key,results.reduce((n,r)=>n+r.states[key],0)]))};
 console.log(summary,errors.slice(0,8));
 writeFileSync(out("measurements.json"),JSON.stringify({summary,errors,results},null,2));

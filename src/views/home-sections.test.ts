@@ -305,9 +305,11 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       const shop = renderToStaticMarkup(await view.ShopView({
         locale, searchParams: Promise.resolve({ need: "kitchen" }),
       }));
-      expect(shop.includes('href="' + localePath(locale, "/shop") + '?need=kitchen"')).toBe(available);
+      // Sort links also retain the incoming filter, even for an empty collection.
+      const categoryRow = shop.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+      expect(categoryRow?.includes('href="' + localePath(locale, "/shop") + '?need=kitchen"')).toBe(available);
       if (available) {
-        expect(shop).toContain(`aria-current="page">${showroomCopy(locale).categories[1][0]}</a>`);
+        expect(categoryRow).toContain(`aria-current="page">${showroomCopy(locale).categories[1][0]}</a>`);
         expect(shop).toContain('data-testid="products"');
       } else {
         expect(shop).toContain(getDictionary(locale).shop.emptyTitle);
