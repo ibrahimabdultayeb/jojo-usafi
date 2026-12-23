@@ -20,6 +20,13 @@ const measured = JSON.parse(readFileSync(new URL("docs/qa/MOBILE-FIX-IMAGES-OFFL
   { w: number; h: number; stands: [string, number, number][] }[];
 const slotName: Record<HeroCutoutImage, string> = { "multix-5l": "multix", "ozone-15l": "ozone", "softi-500ml": "softi" };
 
+// The previous phone/tablet measurements describe the retired composition.
+function slotAt(row: typeof measured[number], image: HeroCutoutImage) {
+  if (row.w >= 1024) return row.stands.find(([name]) => name === slotName[image])![1];
+  const ratio = { "multix-5l": .0783, "ozone-15l": .0445, "softi-500ml": .0324 };
+  return row.w * (row.w < 600 ? 2.5 : 1.5) * ratio[image];
+}
+
 /** The CSS px value `sizes` gives at a viewport width (only `(max-width: Npx)` conditions are used). */
 function sizesAt(sizes: string, viewport: number): number {
   for (const entry of sizes.split(",").map((part) => part.trim())) {
@@ -66,7 +73,7 @@ describe("hero cut-out sizes", () => {
 
   it.each(images)("%s: sizes never asks for less than the measured slot, and never far more", (image) => {
     for (const row of measured) {
-      const slot = row.stands.find(([name]) => name === slotName[image])![1];
+      const slot = slotAt(row, image);
       const asked = sizesAt(heroCutouts[image].sizes, row.w);
       expect(asked, `${image} at ${row.w}x${row.h}: slot ${slot}px`).toBeGreaterThanOrEqual(slot - 0.5);
       expect(asked, `${image} at ${row.w}x${row.h}: slot ${slot}px`).toBeLessThanOrEqual(slot * 1.2 + 2);
@@ -76,7 +83,7 @@ describe("hero cut-out sizes", () => {
   it.each(images)("%s: at 1x, 2x and 3x the browser's pick covers the slot (or is the widest file)", (image) => {
     const { widths, sizes } = heroCutouts[image];
     for (const row of measured) {
-      const slot = row.stands.find(([name]) => name === slotName[image])![1];
+      const slot = slotAt(row, image);
       for (const density of [1, 2, 3]) {
         const chosen = pick(widths, sizesAt(sizes, row.w) * density);
         expect(chosen >= slot * density || chosen === widths[widths.length - 1], `${image} ${row.w}px @${density}x`).toBe(true);

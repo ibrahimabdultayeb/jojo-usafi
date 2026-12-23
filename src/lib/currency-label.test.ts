@@ -11,6 +11,7 @@
  * sheets/plan.test.ts — and their patterns are regex literals, which the source
  * scan below does not read. Comments are not read either.
  */
+import { groupFamilies } from "@/lib/catalogue/families";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
@@ -186,13 +187,15 @@ const productCard = loadSource("src/components/product/ProductCard.tsx", {
 });
 
 const featuredShelf = loadSource("src/components/home/FeaturedShelf.tsx", {
+  "@/components/product/FamilyCard": { FamilyCard: nothing },
+  "@/lib/catalogue/families": { groupFamilies },
   react: React,
   "@/components/ui/LoadingLink": { default: leaf("a") },
   "@/components/product/AddToCartControl": { AddToCartControl: nothing },
   "@/components/ui/Icon": { Icon: nothing },
   "@/lib/catalogue/format": { productName },
   "@/lib/format": { formatPrice },
-  "@/lib/i18n": { localePath },
+  "@/lib/i18n": { getDictionary, localePath },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
   "./Showroom": { ShowroomLabel: leaf("p") },
   "./cutout-files": cutoutFiles,
@@ -215,7 +218,6 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   "@/lib/format": { formatPrice },
   "@/lib/i18n": { getDictionary, localePath },
   "./NeedMotif": { NeedMotif: nothing },
-  "./CategoryStrip": { CategoryStrip: leaf("nav") },
   "./NeedCarousel": { NeedCarousel: nothing },
   "./showroom-copy": { showroomCopy },
 });

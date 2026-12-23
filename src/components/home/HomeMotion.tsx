@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { keepOnRotation } from "@/lib/a11y/rotation";
 import { needStop, restoreNeed } from "./NeedCarousel";
+import { useMobileNavigation } from "@/components/layout/useMobileNavigation";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
 function keepHomePosition(root: HTMLElement) {
@@ -14,7 +15,11 @@ function keepHomePosition(root: HTMLElement) {
   return keepOnRotation(() => {
     if (!scrollY) return null;
     const readingLine = innerHeight * 0.36;
-    const section = sections.find(node => node.getBoundingClientRect().bottom > readingLine);
+    // Below 1024 the visual order differs from the desktop slide sequence.
+    const section = sections.find(node => {
+      const { top, bottom } = node.getBoundingClientRect();
+      return top <= readingLine && bottom > readingLine;
+    });
     if (!section) return null;
     const rect = section.getBoundingClientRect();
     const fraction = (readingLine - rect.top) / rect.height;
@@ -42,15 +47,51 @@ function keepHomePosition(root: HTMLElement) {
 /** Progressive enhancement: content is visible before hydration and without JS. */
 export function HomeMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+  const mobile = useMobileNavigation();
   const { reduced, systemReduced } = useShowroomMotion();
+
+  // The browser restores window.scrollY on Back, but both native rails
+  // remount at zero. Keep their offsets on this history entry only.
+  function rememberRails() {
+    if (!mobile || !root.current) return;
+    const shelf = root.current.querySelector(".showroom-shelf-rail")?.scrollLeft;
+    const needs = root.current.querySelector(".need-stage")?.scrollLeft;
+    history.replaceState({ ...history.state, homeRails: { shelf, needs } }, "");
+  }
+
+  useEffect(() => {
+    const saved = history.state?.homeRails;
+    if (!mobile || !saved || !root.current) return;
+    const home = root.current;
+    const frame = requestAnimationFrame(() => {
+      home.querySelector(".showroom-shelf-rail")?.scrollTo({ left: saved.shelf, behavior: "instant" });
+      home.querySelector(".need-stage")?.scrollTo({ left: saved.needs, behavior: "instant" });
+      history.replaceState({ ...history.state, homeRails: undefined }, "");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [mobile]);
+
   useEffect(() => {
     if (root.current) return keepHomePosition(root.current);
   }, []);
   useEffect(() => {
+    const home = root.current;
+    if (!home || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute("data-in-view", "");
+        observer.unobserve(target);
+      }
+    });
+    home.querySelectorAll("[data-family], .need-slide, .showroom-brands, .surfex-buy")
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
     const list = root.current?.querySelector<HTMLOListElement>(".showroom-order-steps");
-    if (!list || reduced || systemReduced) return;
+    if (mobile || !list || reduced || systemReduced) return;
     const steps = Array.from(list.querySelectorAll("li"));
-    // The PAINTED track (the 2px bar, horizontal on desktop, vertical on phones), not its taller wrapper.
     const line = list.querySelector<HTMLElement>(".showroom-step-line i") ?? list;
     const VISIBLE_MARGIN = 24;
     const section = list.closest("section") ?? list;
@@ -58,7 +99,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
      * 0% when the progress line's top edge enters the bottom of the viewport,
      * 100% when the section's bottom edge reaches the bottom of the viewport
      * (the blue closing band then starts just below). Measured live, so it holds
-     * at any viewport size and when the layout stacks on phones.
+     * at any viewport size.
      */
     let frame = 0;
     const render = () => {
@@ -75,23 +116,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
         step.style.setProperty("--fill", String(Math.min(1, Math.max(0, position - index))));
       });
       list.style.setProperty("--order-progress", progress.toFixed(4));
-      // Phone stepper: the step whose text is shown. A tap pins a step until scrolling moves on.
-      const derived = Math.min(steps.length - 1, Math.floor(position + 1e-6));
-      derivedIndex = derived;
-      if (pin !== null && pin.base !== derived) pin = null;
-      const current = pin ? pin.index : derived;
-      steps.forEach((step, index) => step.toggleAttribute("data-current", index === current));
     };
-    let pin: { index: number; base: number } | null = null;
-    let derivedIndex = 0;
-    const onTap = (event: Event) => {
-      const item = (event.target as HTMLElement).closest("li");
-      const index = item ? steps.indexOf(item) : -1;
-      if (index < 0 || !(event.target as HTMLElement).closest(".showroom-step-icon, .showroom-step-line")) return;
-      pin = { index, base: derivedIndex };
-      steps.forEach((step, i) => step.toggleAttribute("data-current", i === index));
-    };
-    list.addEventListener("click", onTap);
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(render); };
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -101,19 +126,17 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
       list.style.removeProperty("--order-progress");
-      list.removeEventListener("click", onTap);
     };
     return () => {
       stop();
-      steps.forEach((step, index) => {
-        step.toggleAttribute("data-current", index === 0);
+      steps.forEach(step => {
         step.removeAttribute("data-upcoming");
         step.style.removeProperty("--fill");
       });
     };
-  }, [reduced, systemReduced]);
+  }, [mobile, reduced, systemReduced]);
   useEffect(() => {
-    if (reduced || !root.current || !("IntersectionObserver" in window)) return;
+    if (mobile || reduced || !root.current || !("IntersectionObserver" in window)) return;
     const sections = Array.from(root.current.querySelectorAll<HTMLElement>(":scope > section:not(.showroom-hero):not(.showroom-brands) > .showroom-wrap"));
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) if (entry.isIntersecting) {
@@ -131,13 +154,10 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       observer.disconnect();
       sections.forEach((section) => delete section.dataset.reveal);
     };
-  }, [reduced]);
+  }, [mobile, reduced]);
   return (
-    <div ref={root} className="showroom-home" onFocusCapture={event => {
-      const link = event.target;
-      if (link.matches(".showroom-chips a:focus-visible")) {
-        link.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
-      }
+    <div ref={root} className="showroom-home" onClickCapture={event => {
+      if (event.target instanceof Element && event.target.closest(".showroom-shelf a, .need-slide a")) rememberRails();
     }}>
       {children}
     </div>
