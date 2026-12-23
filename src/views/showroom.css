@@ -758,18 +758,18 @@
 }
 @media (width < 600px) {
   /* Anchor the wall lighting to the floor, independent of the amount of copy.
-     Let the feather cross the stage boundary without clipping the photo there. */
+     Keep the first photo row transparent at the 5.5 / (250 / 3) crop. */
   .showroom-hero {
     background:
-      radial-gradient(ellipse 92vw 58vw at 90% calc(100% - 42vw), rgb(75 119 151 / 32%), transparent),
-      radial-gradient(ellipse 68vw 52vw at 12% calc(100% - 44vw), rgb(156 190 213 / 48%), transparent),
+      radial-gradient(ellipse 92vw 58vw at 90% calc(100% - 48vw), rgb(75 119 151 / 32%), transparent),
+      radial-gradient(ellipse 68vw 52vw at 12% calc(100% - 49vw), rgb(156 190 213 / 48%), transparent),
       linear-gradient(to top, #a7bfd1, #e5eef6 83vw, #f4f8fc 125vw);
   }
   .showroom-scene { overflow: visible; }
   .showroom-backdrop {
-    mask-image: linear-gradient(transparent 3%, rgb(0 0 0 / 3%) 5%, rgb(0 0 0 / 12%) 7%,
-      rgb(0 0 0 / 26%) 9%, rgb(0 0 0 / 44%) 11%, rgb(0 0 0 / 64%) 13%,
-      rgb(0 0 0 / 81%) 15%, rgb(0 0 0 / 93%) 17%, rgb(0 0 0 / 98%) 19%, black 21%);
+    mask-image: linear-gradient(transparent 6.6%, rgb(0 0 0 / 2%) 8.6%, rgb(0 0 0 / 9%) 10.6%,
+      rgb(0 0 0 / 22%) 12.6%, rgb(0 0 0 / 40%) 14.6%, rgb(0 0 0 / 60%) 16.6%,
+      rgb(0 0 0 / 78%) 18.6%, rgb(0 0 0 / 91%) 20.6%, rgb(0 0 0 / 98%) 22.6%, black 24.6%);
   }
 }
 @media (width < 360px) {
@@ -821,14 +821,14 @@
     font: 800 var(--shop-text-section)/1.2 var(--font-display), sans-serif;
     letter-spacing: -.02em;
   }
-  .showroom-home .showroom-shelf { padding-block: 24px 0; margin: 0; box-shadow: none; background: none; }
+  .showroom-home .showroom-shelf { padding-block: 16px 0; margin: 0; box-shadow: none; background: none; }
   .showroom-shelf > .showroom-wrap { padding-block: 0; }
   .showroom-shelf :is(.showroom-label, .showroom-shelf-nav, .showroom-shelf-product, .showroom-shelf-price) { display: none; }
-  .showroom-shelf .showroom-section-heading h2 { overflow-wrap: anywhere; }
+  .showroom-shelf .showroom-section-heading h2 { text-wrap: balance; overflow-wrap: anywhere; }
   .showroom-shelf .showroom-section-heading { flex-direction: row; align-items: center; gap: 12px; }
   .showroom-shelf .shop-btn { flex: none; font-size: var(--shop-text-small); }
   .showroom-shelf-rail {
-    margin: 12px calc(-1 * var(--shop-gutter)) 0;
+    margin: 4px calc(-1 * var(--shop-gutter)) 0;
     padding: 4px var(--shop-gutter) 8px;
     scroll-padding-inline: var(--shop-gutter);
     gap: 10px;
@@ -842,6 +842,8 @@
     transition: none;
   }
   .showroom-shelf-card [data-family] { flex: 1; }
+  .showroom-shelf-card [data-family] a { text-wrap: pretty; }
+  .showroom-hero-lede, .showroom-surfex p, .showroom-order-steps p { text-wrap: pretty; }
   .showroom-shelf-bar[hidden] { display: block; visibility: hidden; }
   .showroom-shelf-thumb { top: 11px; bottom: 11px; background: var(--shop-blue); }
   .showroom-shelf-track { inset-block: 11px; background: var(--shop-line); }
@@ -941,7 +943,9 @@
     }
   }
   .surfex-buy {
-    display: flex;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px;
     align-items: center;
     gap: 8px;
     padding: 12px;
@@ -961,8 +965,13 @@
   .surfex-buy > a:has(img) { position: relative; padding-left: 52px; min-height: 56px; }
   .surfex-buy img { position: absolute; left: 0; width: 44px; height: 56px; object-fit: contain; }
   .surfex-buy small { display: block; color: var(--shop-muted); font-size: inherit; font-weight: 400; }
-  .surfex-buy > div { display: flex; align-items: center; justify-content: end; flex-wrap: wrap; gap: 6px; max-width: 48%; }
-  .surfex-buy [data-open="false"] { background: var(--shop-blue); }
+  /* The approved pill expands leftwards. Reserve its full width at rest. */
+  .surfex-buy > div { display: flex; flex-direction: column; align-items: end; gap: 6px; text-align: right; }
+  .surfex-buy > a > span { text-wrap: balance; }
+  @container (width < 280px) {
+    .surfex-buy > a:has(img) { padding-left: 34px; }
+    .surfex-buy img { width: 30px; }
+  }
 }
 @media (600px <= width < 1024px) {
   .showroom-surfex-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
