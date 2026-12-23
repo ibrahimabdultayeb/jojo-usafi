@@ -3,7 +3,7 @@
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useOptimistic, useTransition, type CSSProperties, type ReactNode, type MouseEvent } from "react";
-import { markVariantSwitch, takeVariantSwitch, type HeroPic } from "./variant-switch";
+import { markVariantSwitch, peekVariantSwitch, takeVariantSwitch, type HeroPic } from "./variant-switch";
 
 type Go = (sku: string, href: string, swipedTo?: HeroPic | null) => void;
 const VariantContext = createContext<{ active: string; go: Go }>({ active: "", go: () => {} });
@@ -49,21 +49,27 @@ export function VariantLink({ sku, href, className, activeClassName, inactiveCla
   );
 }
 
-/** After a size switch: if the top of the product area has scrolled out of view, glide back up to it. */
+/**
+ * After a size switch: if the top of the product area has scrolled out of view, glide back up to it.
+ * The note is read here and cleared a moment later, so an effect that React runs twice
+ * (development's strict mode) still glides once instead of cancelling itself.
+ */
 export function VariantScroll() {
   useEffect(() => {
-    const note = takeVariantSwitch();
+    const note = peekVariantSwitch();
+    if (!note) return;
+    const clear = window.setTimeout(takeVariantSwitch, 0);
     // A swipe happens on the photo itself, so it is already in view: never move the page.
-    if (!note || note.swiped) return;
+    if (note.swiped) return () => clearTimeout(clear);
     const area = document.querySelector<HTMLElement>("[data-pdp=area]");
-    if (!area) return;
+    if (!area) return () => clearTimeout(clear);
     const header = document.querySelector<HTMLElement>("header");
     const offset = (header ? header.getBoundingClientRect().height : 80) + 12;
     const top = area.getBoundingClientRect().top + window.scrollY - offset;
-    if (window.scrollY <= top + 4) return;
+    if (window.scrollY <= top + 4) return () => clearTimeout(clear);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
     const target = Math.max(0, top);
-    if (reduced) { window.scrollTo({ top: target, behavior: "auto" }); return; }
+    if (reduced) { window.scrollTo({ top: target, behavior: "auto" }); return () => clearTimeout(clear); }
     // Our own eased glide (same speed curve in every browser); any wheel/touch/key press stops it.
     const from = window.scrollY, distance = target - from;
     const duration = Math.min(700, Math.max(380, Math.abs(distance) * 0.45));
@@ -80,7 +86,7 @@ export function VariantScroll() {
       if (p < 1) frame = requestAnimationFrame(step); else cleanup();
     };
     frame = requestAnimationFrame(step);
-    return () => { live = false; cancelAnimationFrame(frame); cleanup(); };
+    return () => { clearTimeout(clear); live = false; cancelAnimationFrame(frame); cleanup(); };
   }, []);
   return null;
 }

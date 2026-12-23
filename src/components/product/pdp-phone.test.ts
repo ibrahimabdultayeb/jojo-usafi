@@ -70,7 +70,9 @@ describe("product page on phones and tablets (redesign approved 23 Dec 2026)", (
     // Vertical scrolling always stays the browser's.
     expect(read("src/components/product/pdp-mobile.css")).toMatch(/\.pdp-gallery \{[^}]*touch-action: pan-y/);
     const variants = read("src/components/product/ProductVariants.tsx");
-    expect(variants).toContain("if (!note || note.swiped) return;");
+    expect(variants).toContain("if (note.swiped) return () => clearTimeout(clear);");
+    // Read now, cleared a tick later: a doubled effect (strict mode) still glides once.
+    expect(variants).toContain("const clear = window.setTimeout(takeVariantSwitch, 0);");
     expect(read("src/components/product/variant-switch.ts")).toContain("swiped: from !== undefined");
   });
 

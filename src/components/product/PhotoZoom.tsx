@@ -105,7 +105,8 @@ export function PhotoZoom({ image, alt }: { image: { src: string; width: number;
     <>
       <button type="button" data-pdp="zoom" aria-label={t.product.zoomPhoto} onClick={() => { setView({ s: 1, x: 0, y: 0 }); setOpen(true); }}
         className="absolute inset-0 z-10 cursor-zoom-in rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-600 lg:hidden lg:pointer-coarse:block">
-        <span className="pdp-zoom-label absolute right-3 bottom-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-[#eef3f9] px-3 text-sm leading-none font-semibold text-[#0a1b3d]">
+        {/* 9px on the left: the magnifier carries its own 3px of space, so the ink sits centred. */}
+        <span className="pdp-zoom-label absolute right-3 bottom-3 inline-flex h-8 items-center gap-1.5 rounded-full bg-[#eef3f9] pr-3 pl-[9px] text-sm leading-none font-semibold text-[#0a1b3d]">
           <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-[18px] shrink-0">
             <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4M11 8v6M8 11h6" />
           </svg>

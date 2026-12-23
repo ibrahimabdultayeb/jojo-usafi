@@ -17,7 +17,7 @@ export function PdpDeliveryCard({ title, rows, children }: {
         <ul>
           {rows.map(row => (
             <li key={row.title}>
-              <span aria-hidden className="pdp-promise-icon"><Icon name={row.icon} className="size-5" /></span>
+              <span aria-hidden className="pdp-promise-icon" data-icon={row.icon}><Icon name={row.icon} className="size-5" /></span>
               <span className="min-w-0">
                 <b>{row.title}</b>
                 {row.note && <span>{row.note}</span>}
