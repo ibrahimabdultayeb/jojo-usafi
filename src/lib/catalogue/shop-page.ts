@@ -63,8 +63,7 @@ export function shopPage(families: readonly ProductFamily[], { brands, categorie
       category: Object.fromEntries(categories.map(c => [c.slug, categoryHits.get(c.id)!.size])),
     },
     bestSellerCount,
-    // Exclusive, relative to this page. 0 starts in More Products. Hide
-    // section headings entirely for searches and explicit sorts.
+    // Exclusive page-relative boundary for metadata only. Keep the grid continuous.
     bestSellerEnd: sort === "featured" && !search.trim()
       ? Math.max(0, Math.min(bestSellerCount, range.to) - offset) : null,
   };

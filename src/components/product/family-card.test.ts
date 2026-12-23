@@ -27,14 +27,12 @@ describe("family card", () => {
     expect(cardName("Example", { family: "Tile & Grout Cleaner", variant: "" })).toEqual({ main: "Example", type: "Tile & Grout Cleaner" });
   });
 
-  it("prioritises sold out, then the selected line, then public low stock", () => {
-    expect(cardNote({ ...small, inStock: false }, 3, en).text).toBe("Sold Out");
-    expect(cardNote({ ...small, stockQty: 0 }, 2, sw).text).toBe("Imeisha");
-    expect(cardNote(small, 3, sw).text).toBe("3 Kikapuni");
-    expect(cardNote(small, 1, en).text).toBe("1 In Cart");
-    expect(cardNote({ ...small, lowStockThreshold: 0, lowStock: true }, 0, sw).text).toBe("Zimebaki 4 tu");
-    expect(cardNote(small, 0, en).text).toBe("Only 4 left");
-    expect(cardNote({ ...small, lowStock: false }, 0, en).text).toBe("");
+  it("uses the tag only for public availability, with sold out first", () => {
+    expect(cardNote({ ...small, inStock: false }, en).text).toBe("Sold Out");
+    expect(cardNote({ ...small, stockQty: 0 }, sw).text).toBe("Imeisha");
+    expect(cardNote({ ...small, lowStockThreshold: 0, lowStock: true }, sw).text).toBe("Zimebaki 4 tu");
+    expect(cardNote(small, en).text).toBe("Only 4 left");
+    expect(cardNote({ ...small, lowStock: false }, en).text).toBe("");
   });
 
   it("matches measured packs only to their approved originals", () => {
@@ -49,8 +47,8 @@ describe("family card", () => {
   });
 
   it("allows lazy layout sizing and accounts for the padded original for eager requests", () => {
-    expect(cardImageSizes("list", 1.25, false)).toBe("auto, calc(164px * 1.125)");
-    expect(cardImageSizes("compact", 1.25, true)).toBe("calc(92px * 1.125)");
+    expect(cardImageSizes("list", 1.25, false)).toBe("auto, (max-width: 347px) calc(90px * 1.125), calc(140px * 1.125)");
+    expect(cardImageSizes("compact", 1.25, true)).toContain("(min-width: 360px) calc(((100vw - 48px) / 3 - 42px) * 1.125)");
     expect(cardImageSizes("regular", 1.25, true)).toMatch(/^\(min-width: 1280px\).*1\.125/);
   });
 });

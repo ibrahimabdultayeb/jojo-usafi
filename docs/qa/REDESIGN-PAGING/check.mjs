@@ -19,7 +19,11 @@ const viewport = { 320: 568, 360: 800, 390: 844, 430: 932, 820: 1180, 1180: 820,
 async function visit(width, lang, options = {}, query = "") {
   const p = await browser.newPage({ viewport: { width, height: viewport[width] }, ...options });
   p.setDefaultTimeout(8000);
-  p.on("pageerror", error => failures.push(error.message));
+  p.on("pageerror", error => {
+    const detail = [width,lang,p.url(),error.message,error.stack?.slice(0,500)];
+    console.error("Browser error",detail);
+    failures.push(detail);
+  });
   p.on("console", m => { if (m.type() === "error") failures.push(m.text().slice(0, 250)); });
   await p.route("**/*", route => {
     const host = new URL(route.request().url()).hostname;
@@ -123,17 +127,18 @@ async function check(width, lang) {
   await density.last().focus();
   await p.keyboard.press("Space");
   await settled(p);
-  assert.equal(await columns(),cols + 1);
+  const max = width < 360 ? 2 : cols + 1;
+  assert.equal(await columns(),max);
   await dimensions(p);
   await p.goto(url + "?lang=" + lang);
   await p.locator(cards).first().waitFor();
-  assert.equal(await columns(),cols + 1);
+  assert.equal(await columns(),max);
   assert.equal(await p.locator(cards).count(),48);
   await picker.focus();
   await p.keyboard.press("Enter");
   await p.keyboard.press("Home");
   await p.keyboard.press("Enter");
-  await p.waitForFunction(() => document.querySelectorAll("article").length === 12);
+  await p.waitForFunction(n => document.querySelectorAll("article").length === n,max === 5 ? 10 : 12);
   await settled(p);
   await bottom.locator("a:visible").filter({ hasText: /^3$/ }).click();
   await p.waitForURL(/page=3/);
@@ -156,7 +161,7 @@ async function additional() {
     await p.waitForURL(/page=3/);
     await bottom.locator('[rel="prev"]').click();
     await p.waitForURL(/page=2/);
-    assert.equal(await bottom.locator("[aria-current]:visible").innerText(),"2");
+    assert.equal(await bottom.locator("[aria-current]:visible").textContent(),"2");
     await p.close();
     const empty = await visit(390,lang,{},"&q=demo-no-such-product");
     assert.equal(await empty.locator(cards).count(),0);
@@ -209,6 +214,19 @@ async function motion(width,lang,reduced = false) {
     const frames = [];
     for (const time of times) {
       await p.evaluate(ms => window.sampled.forEach(a => { a.currentTime = ms; }), time);
+      // Check all four gaps at both locations, including intermediate roll frames.
+      const spacing = await p.evaluate(() => {
+        const ranges = document.querySelectorAll("section [role=status] > [aria-hidden] > span,section > nav > span");
+        return [...ranges].map(range => {
+          const rects = [...range.children].map(node => node.getBoundingClientRect());
+          return rects.slice(1).map((rect,i)=>rect.left-rects[i].right);
+        });
+      });
+      assert(spacing.length >= 1);
+      for (const gaps of spacing) {
+        assert.equal(gaps.length,4);
+        assert(Math.min(...gaps)>=2 && Math.max(...gaps)-Math.min(...gaps)<=.5,JSON.stringify(gaps));
+      }
       const file = await p.screenshot({ ...screenshot, fullPage:true });
       if (name === "per") {
         frames.push(await sharp(file).extract({left:0,top:78,width,height:487}).png().toBuffer());
@@ -264,7 +282,7 @@ async function motion(width,lang,reduced = false) {
       .composite(frames.map((input,i) => ({input,top:0,left:210*i}))).jpeg({quality:90}).toBuffer());
   }
   await p.getByRole("option").last().click();
-  await p.waitForURL(/per=48/);
+  await p.waitForURL(width >= 1024 ? /per=50/ : /per=48/);
   await capture("per",reduced ? [0,80,160] : [0,120,460],reduced ? [160] : [160,460,480]);
   await p.close();
   console.log("Motion OK",prefix);

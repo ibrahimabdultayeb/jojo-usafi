@@ -61,14 +61,16 @@ for (const size of sizes) {
         // so anything in it must stay inside the panel's own left and right edges.
         const hScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .v-now");
         for (const el of scope.querySelectorAll("*")) {
-          if (!visible(el) || hScroller(el) || el.closest(".hero-canvas, .mclip")) continue; // decorative layers clipped by their tile
+          if (!visible(el) || hScroller(el) || el.closest(".hero-canvas, .mclip, .tart")) continue; // decorative layers clipped by their tile
           const r = el.getBoundingClientRect();
           const box = el.parentElement?.closest(".sh-b"), lim = box ? box.getBoundingClientRect() : { left: 0, right: vw };
           if (r.right > lim.right + 0.5 || r.left < lim.left - 0.5) offscreen.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${Math.round(r.left)}..${Math.round(r.right)}${box ? " (panel)" : ""}`);
         }
         const clipped = [];
         for (const el of scope.querySelectorAll("b, span, p, h1, h2, h3, a, button, label")) {
-          if (!visible(el) || inScroller(el) || !el.textContent.trim() || el.closest(".mclip")) continue;
+          // A category tile's box is wider than its text because its drawing bleeds off the edge on
+          // purpose; its name is checked line by line below instead.
+          if (!visible(el) || inScroller(el) || !el.textContent.trim() || el.closest(".mclip, .tart") || el.matches(".tile")) continue;
           const cs = getComputedStyle(el);
           if (cs.textOverflow === "ellipsis" || el.closest(".note, .srow, .mini .nm, .pbar, .abar, .hsearch")) continue;
           if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== "visible") clipped.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${el.textContent.trim().slice(0, 30)}"`);
@@ -121,6 +123,12 @@ for (const size of sizes) {
             const b = c.getBoundingClientRect(), x = Math.min(r.right, b.right) - Math.max(r.left, b.left), y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
             if (x > -2 && y > 0) overlaps.push(`range text touches ${c.tagName.toLowerCase()}.${c.className || c.dataset.act} (${Math.round(x)}px)`);
           }
+        }
+        // Category tiles: every line of the name stays inside the tile's padding.
+        for (const tile of scope.querySelectorAll(".tile")) {
+          if (!visible(tile) || inScroller(tile)) continue;
+          const tr = tile.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(tile.querySelector(".lbl"));
+          if ([...rg.getClientRects()].some(l => l.right > tr.right - 8 || l.left < tr.left + 8 || l.bottom > tr.bottom - 8)) clipped.push(`tile "${tile.textContent.trim()}" name not inside its padding`);
         }
         // Product cards: names, sizes, prices, notes and Add stay whole inside their card.
         for (const pc of scope.querySelectorAll(".pc")) {

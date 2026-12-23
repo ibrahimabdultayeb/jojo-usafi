@@ -9,7 +9,7 @@
   box-shadow: var(--shop-shadow);
   background: var(--shop-card);
   color: var(--shop-ink);
-  font: 400 var(--shop-text-small)/19px var(--font-inter, Manrope), sans-serif;
+  font: 400 var(--shop-text-small)/17px var(--font-inter, Manrope), sans-serif;
 }
 
 .card :is(a, button):focus-visible {
@@ -22,25 +22,30 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  height: clamp(112px, 80cqw, 240px);
+  height: var(--photo-height);
+  overflow: hidden;
   border-radius: inherit;
   background: var(--shop-card);
-  overflow: hidden;
 }
 
-.badge {
-  align-self: flex-start;
-  margin: 4px 4px 0;
-  padding: 4px 8px;
-  max-width: calc(100% - 8px);
+.tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 2px 6px;
   border-radius: 999px;
   background: var(--shop-tint);
   color: var(--shop-blue-press);
-  font-weight: 600;
   font-size: var(--shop-text-tag);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  font-weight: 600;
+  line-height: 16px;
+  pointer-events: none;
 }
+
+.tag:empty { display: none; }
+.tag[data-note="low"] { background: #fff1d6; color: #8a5200; }
+.tag[data-note="out"] { background: var(--shop-page); color: var(--shop-muted); }
 
 /* The frame owns the geometry before the image arrives. Only the measured
    white margin of a known photo may extend beyond this box. */
@@ -75,12 +80,12 @@
   flex-direction: column;
   min-width: 0;
   flex: 1;
-  padding: 8px 10px;
+  padding: 0 8px 8px;
 }
 
 .name {
   display: block;
-  padding-block: 3px;
+  padding-block: 4px;
   min-height: 44px;
   overflow-wrap: anywhere;
   color: var(--shop-muted);
@@ -91,20 +96,22 @@
 
 .sizes {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 6px;
+  gap: 4px;
   margin-top: auto;
-  padding-block: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .sizes > * {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   min-width: 44px;
-  max-width: 100%;
   min-height: 44px;
   border-radius: 999px;
 }
+
+.card .sizes > :focus-visible { outline-offset: -3px; }
 
 .chip {
   display: grid;
@@ -133,79 +140,135 @@
   text-decoration: line-through;
 }
 
+@container (max-width: 340px) {
+  .card[data-density="list"] .sizes[data-count="3"] .chip { padding-inline: 1px; letter-spacing: -.03em; }
+}
+
+@container (max-width: 192px) {
+  .sizes[data-count="3"] { gap: 2px; }
+  .sizes[data-count="3"] .chip { padding-inline: 1px; letter-spacing: -.025em; }
+}
+
+@container (max-width: 156px) {
+  .sizes[data-count="3"] { margin-inline: -8px; gap: 1px; justify-content: safe center; }
+  .sizes[data-count="3"] .chip { padding: 0; letter-spacing: -.05em; }
+  .buy { --price-size: var(--shop-text-small); }
+}
+
 .buy {
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-height: 44px;
-}
-
-.amount {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-  container-type: inline-size;
+  justify-content: space-between;
+  gap: 2px;
   line-height: 1;
 }
 
 .swap { display: block; animation: swap 200ms cubic-bezier(.2,.8,.2,1); }
 
-.note {
-  display: block;
-  font-size: var(--shop-text-tag);
-  font-weight: 600;
-  line-height: 15px;
-  min-height: 15px;
-  color: var(--shop-muted);
-  overflow-wrap: anywhere;
-}
-
-.note[data-note="cart"] { color: #1f7a37; }
-.note[data-note="low"] { color: #8a5200; }
-
-/* Reserve the same slot whether it is empty or has the longest translation. */
-@container (max-width: 85px) {
-  .swap { --price-currency-display: block; }
-  .note { min-height: 30px; }
-}
-
-.add {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  background: var(--shop-blue);
-  color: var(--shop-card);
-  font-weight: 600;
-}
-
-.add:disabled { background: var(--shop-line); color: var(--shop-muted); cursor: not-allowed; }
-.add:active:not(:disabled) { background: var(--shop-blue-press); }
 @media (hover: hover) {
-  .add:hover:not(:disabled) { background: var(--shop-blue-press); }
   .name:hover strong { color: var(--shop-blue-press); }
 }
 
-@media (min-width: 600px) {
-  .body { padding: 10px 12px 12px; }
+.card[data-density="list"] { flex-direction: row; }
+.card[data-density="list"] .photo { width: 112px; height: 140px; align-self: center; }
+.card[data-density="list"] .body { padding: 6px 12px 8px 4px; }
+
+/* Compact cards keep the same square and text tracks regardless of stock. */
+.card[data-density="compact"] { --photo-height: 100cqw; }
+.card[data-density="compact"] .frame { margin-top: 4px; }
+.card[data-density="compact"] .body { padding: 6px 8px 8px; }
+.card[data-density="compact"] .name { padding: 0; line-height: 16px; }
+.card[data-density="compact"] strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 32px;
+  overflow: hidden;
+  letter-spacing: -.015em;
 }
 
-.card[data-density="list"] { flex-direction: row; }
-.card[data-density="list"] .photo { width: 112px; height: 164px; align-self: center; }
-.card[data-density="list"] .body { padding: 10px 12px; }
+.card[data-density="compact"] .buy { margin-top: 1px; --price-label: var(--shop-ink); }
+/* Keep availability alongside the plus, clear of the pack. In the cart the
+   stepper itself shows the count, with the full status still announced. */
+.card[data-density="compact"] .tag:is([data-note="low"], [data-note="out"]) {
+  top: calc(100cqw - 26px);
+  max-width: calc(100% - 52px);
+  padding-inline: 2px;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
 
-.card[data-density="compact"] .photo { height: 92px; }
-.card[data-density="compact"] .badge { padding: 2px 4px; }
-.card[data-density="compact"] .body { padding: 6px 7px 8px; }
-.card[data-density="compact"] .name { padding-block: 2px 6px; }
-.card[data-density="compact"] .buy { flex-direction: column; align-items: stretch; margin-top: auto; gap: 6px; }
-.card[data-density="compact"] .amount { flex: none; }
-.card[data-density="compact"] .add { width: 100%; gap: 4px; }
+/* Each grid uses the same threshold for every SKU, allowing for the widest
+   price, 120px of controls and the spring overshoot. No cart-dependent sizing. */
+.card[data-density="regular"] { --photo-height: calc(clamp(100px, 70cqw, 208px) + 44px); }
+.card[data-density="regular"] .buy { min-height: 26px; }
+.card[data-density="compact"] .stepper { --pill-inset: 4px; }
+.card .stepper button:focus-visible { outline-offset: -4px; border-radius: 50%; }
+
+.card:not([data-density="list"]) .stepper {
+  position: absolute;
+  top: calc(var(--photo-height) - 44px);
+  right: 8px;
+}
+
+.card[data-density="regular"] .frame { margin-bottom: 44px; }
+.card[data-density="compact"] .frame { margin-bottom: 38px; }
+.card[data-density="compact"] .stepper {
+  right: 0;
+  max-width: 100%;
+}
+
+.card[data-density="compact"]:has([data-open="true"]) .tag:is([data-note="low"], [data-note="out"]) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Restore the stock tag once the retreating pill has cleared it. */
+  :global(html:not([data-showroom-reduced])) .card[data-density="compact"]:has([data-motion][data-open="false"]) .tag {
+    transition: visibility 0s 160ms;
+  }
+}
+
+@container (min-width: 112px) {
+  .card[data-density="compact"] .stepper {
+    right: 4px;
+    max-width: calc(100% - 8px);
+  }
+}
+
+@media (min-width: 600px) {
+  @container (min-width: 232px) {
+    .card:not([data-density="list"]) .stepper { position: relative; inset: auto; }
+    .card:not([data-density="list"]) .frame { margin-bottom: 0; }
+    .card[data-density="regular"] .photo { height: clamp(100px, 70cqw, 208px); }
+  }
+}
+
+/* A narrower list photo and pill still leave room for the price. */
+@container (316px <= width < 344px) {
+  .card[data-density="list"] .photo { width: 100px; }
+  .card[data-density="list"] .stepper { width: 104px; }
+}
+
+@container (width < 316px) {
+  .card[data-density="list"] .stepper {
+    position: absolute;
+    left: 4px;
+    top: calc(50% + 20px);
+    width: 104px;
+  }
+  .card[data-density="list"] .frame { margin-bottom: 50px; }
+  .card[data-density="list"] .buy { min-height: 26px; }
+}
+
+@container (max-width: 106px) {
+  .card[data-density="compact"] .tag[data-note="out"] { left: 4px; }
+}
+
+@container (max-width: 103.99px) {
+  .card[data-density="compact"] .body { padding-top: 4px; }
+  .card[data-density="compact"] .buy { margin-top: 0; }
+}
 
 @keyframes swap { from { opacity: .2; transform: translateY(3px); } }
 @keyframes fade { from { opacity: .2; } }

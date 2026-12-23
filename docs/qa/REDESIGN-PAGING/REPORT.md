@@ -1,27 +1,26 @@
 # Shop paging · 23 December 2026
 
-## Alignment update
+[Phone comparison](phone-comparison.jpg) · [Page 1](pager-en-first.png) · [Page 100](pager-three-digits.png) · [Kiswahili at 320px](after-sw-320.jpg) · [Five columns](five-columns.jpg)
 
-Setup `f3cceae3` → baseline `4cd3c6d2` → controls `681264e0`. The shared toolbar now uses one 44px row, saving 52px on phones. Below 600px the numbered pager sits below the products with the range above it. Wider screens also keep a small top pager. Both disappear on a single page.
+The toolbar fits one 44px row. Phones have page links only below the products. Below 360px the choices are one or two columns. A saved third column returns at 360px. Arrows use icons at all widths, with English and Kiswahili names for screen readers. Both pagers disappear on one page.
 
-[Phone comparison](phone-comparison.jpg) · [820 SW before](before-sw-820.jpg) · [820 SW after](after-sw-820.jpg)
+Best sellers lead a continuous grid. Five columns use **10, 25 or 50** items for 2, 5 or 10 full rows. All other layouts use 12, 24 or 48. Changing page size or selecting five columns keeps the first visible family on the new page. Only the final page can have a short row.
 
-The screenshots pair toolbar and footer crops. The long range uses a local sample of 201 cards repeated in memory. At 320px the long Kiswahili range reads **121–144/201** in the toolbar. The footer and spoken range retain “121–144 kati ya 201”. The picker menu and accessible name always use the full wording.
+## Evidence
 
-## Local checks
+Local Chromium with `. ./scripts/dev/Use-LocalSupabase.ps1` and `/dev/shop-paging` on port 3404. Long samples repeat local families in memory.
 
-- [Before](before.json) and [after](after.json) by `node docs/qa/REDESIGN-PAGING/alignment.mjs`. All 28 combinations passed in Chromium. EN and SW at 320, 360, 390, 430, 820, 1180 and 1440px, normal and long ranges. The toolbar centres, grid edges, icons and pill all measured 0px off target. Footer error was at most 0.008px. Minimum target was 44px.
-- `node docs/qa/REDESIGN-PAGING/check.mjs` covered keyboard, saved choices, focus return, single-page and empty results, phone links without JavaScript, [motion](en-390-next.jpg) and [reduced motion](sw-390-reduced-next.jpg). [Results](results.json).
-- With `681264e0` and `. ./scripts/dev/Use-LocalSupabase.ps1`, `npm run typecheck`, `npm run i18n:check` (2,546 keys), `npm test` (1,823 passed), `npm run lint` (17 existing warnings, zero errors) and `npm run build` passed. Built sample routes returned 404. Port 3404 stopped.
+- [Alignment](alignment.mjs) · [28 cases](after.json). EN and SW, normal and long ranges at 320, 360, 390, 430, 820, 1180 and 1440px. Toolbar centre and grid edge errors were 0px. The footer was within 0.008px. Targets were at least 44px.
+- [Centring regression](centres.mjs) · [20 cases](centres.json). At 4× resolution, rendered one-, two- and three-digit numbers were within 0.125 CSS px of painted button centres on both axes. Drawn SVG bounds and pill centres were 0px off, with 4px outer clearance for the row highlight. Checks include a delayed local font, navigation, resize, language change and the final short page.
+- [Interactions](check.mjs) · [Results](results.json). Keyboard, focus, saved choices, first paint, empty results, ordinary links without JavaScript, range gaps, [motion](en-390-next.jpg) and [reduced motion](sw-390-reduced-next.jpg).
+- Setup `0c58a227` includes the `cd405bdb` reference. Changes `2d24c229` and `2a0fc6f6`. Typecheck, EN/SW sync (2,547 keys), unit tests (1,826 passed) and ESLint (17 existing warnings, zero errors) passed. The production build passed. Both sample URLs returned 404 in the local build. Port 3404 is stopped.
 
-## Adopting it in Shop
+One combined run logged an unexpected browser token error without a location. The isolated rerun with detailed error logging passed.
 
-1. Follow `src/app/dev/shop-paging/page.tsx`. Use `shopRequest(params)` and `shopPage(groupFamilies(catalogue.products), catalogue, query)` on the server. Give one persistent `ShopPaging` the six position values and preferences. Key direct card wrappers by family ID, set `data-family`, use `defaultSku` and set `--shop-results-offset` for the sticky header.
-2. Three columns remain available at 320px following the card checks. Set `narrowPhoneMax={2}` to cap widths below 360px without losing a wider saved choice. Test with `/dev/shop-paging?narrow=2` or `?fixture=long&per=24&page=6&lang=sw`.
-3. `bestSellerEnd` is the first local index of More Products. Null hides headings. Count families using the other filters. Use `shopHref` for all changes with repeated brand keys and the clamped page. Propagate catalogue errors.
-4. Adopt the sample's viewport headers for both Shop paths. Hints select 12 or 24 at 1024px. CSS sets density. Without hints, a session cookie and loading state allow a corrective refresh. No-script clients without hints or cookies get 12.
-5. Self-canonicalise each valid unfiltered page with EN/SW alternates. Omit page 1. Use noindex, follow for size, filter, sort, search and invalid variants. Retain staging restrictions and public SKU sitemap links.
+## Shop handoff
 
-## Limits
+1. Follow [the dev sample](../../../src/app/dev/shop-paging/page.tsx). Run `shopRequest(params)` and `shopPage(groupFamilies(catalogue.products), catalogue, query)` on the server. Pass only the slice, position and preferences to the client. Keep `ShopPaging` mounted, key direct cards by family ID with `data-family`, honour `defaultSku` and set `--shop-results-offset` for the sticky header. Use `bestSellerEnd` for metadata only. Use `shopHref` with the clamped page and repeated brands. Propagate read errors.
+2. Apply the sample viewport headers to both Shop routes. The server defaults to 12 below 1024px and 24 from 1024px and maps the saved size to full rows. Without a width hint, CSS holds the results while a session cookie enables a corrective refresh. With scripting off and no hint or preference, the fallback is 12.
+3. Give each valid unfiltered page its own canonical URL and language alternates. Omit page 1. Use noindex, follow for explicit page sizes, filters, sorts, searches and invalid variants. Keep SKU sitemap links and staging restrictions.
 
-Visible Shop and FamilyCard unchanged. `StorefrontLayout` still passes the full catalogue to the browser. Split that payload at integration and measure slow 3G again. No live traffic, authenticated checks or screen-reader listening test.
+Visible Shop and FamilyCard are unchanged. Split the full catalogue payload in StorefrontLayout during integration, then remeasure slow 3G. No live, authenticated or screen-reader listening tests.
