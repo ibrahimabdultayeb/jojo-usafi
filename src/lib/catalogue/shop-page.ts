@@ -31,8 +31,22 @@ export function shopPage(families: readonly ProductFamily[], { brands, categorie
   const all = new Set<string>();
   const matches = new Map<ProductFamily, Product>();
 
+  // A family can span two brands or categories. Aggregate the combinations
+  // in the search results so sheet drafts never count that family twice.
+  const facets = new Map<string, Map<ProductFamily, Set<string>>>();
+  function record(key: string, family: ProductFamily, brand: string) {
+    const group = facets.get(key) ?? new Map<ProductFamily, Set<string>>();
+    const slugs = group.get(family) ?? new Set<string>();
+    group.set(family, slugs.add(brand));
+    facets.set(key, group);
+  }
+  const categoryById = new Map(categories.map(c => [c.id, c.slug]));
   for (const size of hits) {
     const family = owner.get(size)!;
+    const slug = byBrand.get(size.brandId)?.slug ?? "";
+    record("all", family, slug);
+    record("category:" + categoryById.get(size.categoryId), family, slug);
+    if (inKitchen.has(size)) record("need:kitchen", family, slug);
     const brandMatches = !selected.size || selected.has(size.brandId);
     const categoryMatches = kitchen ? inKitchen.has(size) : !category || category.id === size.categoryId;
     if (categoryMatches) brandHits.get(size.brandId)?.add(family.id);
@@ -53,6 +67,14 @@ export function shopPage(families: readonly ProductFamily[], { brands, categorie
 
   return {
     ...range, perPage,
+    facets: Object.fromEntries(Array.from(facets, ([key, group]) => {
+      const totals = new Map<string, number>();
+      for (const slugs of group.values()) {
+        const set = JSON.stringify([...slugs].sort());
+        totals.set(set, (totals.get(set) ?? 0) + 1);
+      }
+      return [key, Array.from(totals, ([set, count]) => ({ brands: JSON.parse(set) as string[], count }))];
+    })),
     families: ordered.slice(offset, range.to).map(size => {
       const family = owner.get(size)!;
       return family.defaultSku === size.sku ? family : { ...family, defaultSku: size.sku };
