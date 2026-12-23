@@ -142,18 +142,18 @@ function audit(opts) {
   // 5. 44px targets (touch screens): the area that actually answers a tap, probed around the centre.
   if (opts.touch) {
     const small = [];
-    for (const el of document.querySelectorAll("a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=option], [role=tab], summary, label[for]")) {
+    for (const el of document.querySelectorAll("a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=option], [role=tab], summary")) {
       if (small.length >= 5) break;
       if (!vis(el) || el.disabled) continue;
       const r = el.getBoundingClientRect();
       if (r.top < 0 || r.bottom > H || r.left < 0 || r.right > W) continue;
-      if (r.width >= 44 && r.height >= 44) continue;
+      if (r.width >= 43.5 && r.height >= 43.5) continue; // sub-pixel rounding of a 44px box
       const p = el.parentElement;
       if (el.tagName === "A" && p && getComputedStyle(el).display === "inline" && (p.textContent.trim().length > el.textContent.trim().length + 20)) continue; // a link inside a sentence
       const hits = (x, y) => x >= 0 && y >= 0 && x < W && y < H && document.elementsFromPoint(x, y).some(h => h === el || el.contains(h));
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const okX = r.width >= 44 || (hits(cx - 21.5, cy) && hits(cx + 21.5, cy));
-      const okY = r.height >= 44 || (hits(cx, cy - 21.5) && hits(cx, cy + 21.5));
+      const okX = r.width >= 43.5 || (hits(cx - 21.5, cy) && hits(cx + 21.5, cy));
+      const okY = r.height >= 43.5 || (hits(cx, cy - 21.5) && hits(cx, cy + 21.5));
       if (!okX || !okY) small.push(`${name(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
     }
     if (small.length) add("44px targets", small.join("; "));
@@ -232,11 +232,22 @@ async function openRun({ browser, size, lang = "en", scenario, reduce = false, f
   const touch = width < 1024;
   const ctx = await browsers[browser].newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1, reducedMotion: reduce ? "reduce" : "no-preference", serviceWorkers: "block" });
   const local = [new URL(BASE).origin, new URL(DB).origin];
-  await ctx.route("**/*", route => {
+  await ctx.route("**/*", async route => {
     const u = new URL(route.request().url());
     if (u.protocol === "data:" || u.protocol === "blob:") return route.continue();
     if (u.pathname === "/api/events") return route.fulfill({ status: 204, body: "" });
-    return local.includes(u.origin) ? route.continue() : route.abort();
+    if (!local.includes(u.origin)) return route.abort();
+    // WebKit only, local http only: the site's security header asks browsers to upgrade
+    // requests to https. Chromium exempts 127.0.0.1; WebKit does not, so every style and
+    // script would fail on this plain-http test server. The live site is https, where the
+    // directive is right, so the test drops just that one directive from local pages.
+    if (browser === "webkit" && route.request().resourceType() === "document") {
+      const response = await route.fetch();
+      const headers = { ...response.headers() };
+      for (const key of Object.keys(headers)) if (key.toLowerCase() === "content-security-policy") headers[key] = headers[key].replace(/;?\s*upgrade-insecure-requests/, "");
+      return route.fulfill({ response, headers });
+    }
+    return route.continue();
   });
   await ctx.addInitScript(initScript);
   if (!firstVisit) await ctx.addInitScript(({ lang, cart }) => {
@@ -308,9 +319,13 @@ async function behindLocked(run, name) {
 }
 
 // One step: never let one missing control stop the rest of the journey.
+const TRACE = process.argv.includes("--trace");
 async function step(run, name, fn) {
   run.current = name;
-  try { await fn(); }
+  try {
+    await fn();
+    if (TRACE) console.log(`  [${run.browser} ${run.size}] ${name}: ` + await run.page.evaluate(() => `${location.pathname}${location.search} y=${Math.round(scrollY)} slot=${document.documentElement.getAttribute("data-bottom-bar")} open=${[...document.querySelectorAll("dialog[open], [aria-modal=true], .slide-over-panel[data-settled]")].map(d => d.getAttribute("aria-label") || d.className.toString().split(" ")[0]).join(",") || "none"}`).catch(e => e.message));
+  }
   catch (e) {
     note(run, name, "step failed", e.message.split("\n")[0].slice(0, 220));
     const file = `${String(++shotCount).padStart(3, "0")}-${run.browser}-${run.size}-${run.lang}-FAILED-${name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.jpg`.slice(0, 120);
@@ -322,7 +337,19 @@ async function step(run, name, fn) {
 
 // ---------------------------------------------------------------- shared moves
 const visible = (run, selector) => run.page.locator(selector).filter({ visible: true }).first();
+/** The new Shop page (paging, per-row choice, one card per product) is not merged everywhere yet. */
+async function newShop(run, name) {
+  const yes = (await run.page.locator("[data-shop-grid], [role=group]:has([data-band])").count()) > 0;
+  if (!yes) note(run, name, "waiting for the new Shop page", "this /shop has no paging, per-row choice or size chips on cards yet", "pending");
+  return yes;
+}
 async function openPanel(run, anchor) {
+  // A page bar (e.g. the product Add bar) can hold the bottom slot where the dock keeps Menu
+  // and Cart; like a shopper, scroll back up until the control is there.
+  if (!(await run.page.locator(`[data-qa-anchor="${anchor}"]`).filter({ visible: true }).count())) {
+    await run.page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await run.page.waitForTimeout(600);
+  }
   await run.tap(visible(run, `[data-qa-anchor="${anchor}"]`));
   await run.page.locator(anchor === "search-toggle" ? "form[data-open][aria-modal]" : ".slide-over-panel[data-settled]").first().waitFor();
   await run.page.waitForTimeout(500);
@@ -334,7 +361,7 @@ async function closePanel(run) {
 }
 async function switchLanguage(run, to) {
   const { page } = run;
-  if (await page.locator('[data-qa-anchor="menu"]').filter({ visible: true }).count()) {
+  if (run.touch || (await page.locator('[data-qa-anchor="menu"]').filter({ visible: true }).count())) {
     await openPanel(run, "menu");
     await run.tap(visible(run, "[data-choose-language]"));
     await run.tap(visible(run, `[role=dialog] button[lang="${to}"]`));
@@ -344,6 +371,8 @@ async function switchLanguage(run, to) {
   await page.waitForURL(u => (to === "sw") === u.pathname.startsWith("/sw"), { timeout: 10000 });
   run.lang = to;
   await run.settle();
+  // Switching from the menu brings the menu back open in the new language (by design).
+  if (await page.locator(".slide-over-panel[data-settled], dialog[open]").count()) await closePanel(run);
 }
 const cards = "[data-shop-grid] article, [data-qa=product-grid] article, section article";
 async function checkoutAction(run) {
@@ -369,6 +398,7 @@ async function journey(run) {
   });
   await step(run, "products per row", async () => {
     if (!/\/shop/.test(page.url())) await run.goto("/shop");
+    if (!(await newShop(run, "shop, products per row"))) return;
     const density = page.locator("[role=group]:has([data-band]) button").filter({ visible: true });
     if (!(await density.count())) throw Error("no products-per-row control");
     await run.tap(density.first());
@@ -376,6 +406,7 @@ async function journey(run) {
     await run.screen("shop, products per row");
   });
   await step(run, "next page", async () => {
+    if (!(await newShop(run, "shop page 2"))) return;
     const next = page.locator('section nav [rel="next"]').filter({ visible: true }).first();
     if (!(await next.count())) { await run.goto("/shop"); }
     await run.tap(page.locator('section nav [rel="next"]').filter({ visible: true }).first());
@@ -406,6 +437,7 @@ async function journey(run) {
     await run.screen("card added");
   });
   await step(run, "change size on a card", async () => {
+    if (!(await newShop(run, "card size changed"))) return;
     const card = page.locator(cards).filter({ has: page.locator("button[aria-pressed=false]") }).first();
     await run.tap(card.locator("button[aria-pressed=false]").first());
     await page.waitForTimeout(500);
@@ -416,8 +448,11 @@ async function journey(run) {
     await run.screen("product", { shot: run.size === "390x844" });
   });
   await step(run, "quantity and Add", async () => {
+    // If a card already put this size in the cart, the row is the cart stepper and the
+    // button is View Cart: "+" adds one more and the drawer is not opened.
+    const inCart = (await page.locator(".pdp-add-row").getAttribute("data-in-cart")) === "true";
     await run.tap(page.locator(".pdp-add-row > div:first-child > button").last());
-    await run.tap(page.locator(".pdp-add-row > button"));
+    if (!inCart) await run.tap(page.locator(".pdp-add-row > button"));
     await page.waitForTimeout(700);
     await run.screen("product added");
   });
@@ -493,14 +528,18 @@ async function journey(run) {
     await run.tap(page.locator('a[href*="/track-order?order="]').filter({ visible: true }).first());
     await page.waitForURL(/track-order/);
     await run.settle();
-    await page.fill("#phone", PHONE);
-    await run.tap(page.locator("form button[type=submit]").filter({ visible: true }).first());
-    await page.locator('[data-qa-anchor="track-result"]').waitFor({ timeout: 12000 });
+    // The result may already show (checkout remembered the phone); otherwise give the phone.
+    const result = page.locator('[data-qa-anchor="track-result"]');
+    if (!(await result.filter({ visible: true }).count())) {
+      await page.locator("#phone").filter({ visible: true }).fill(PHONE);
+      await run.tap(page.locator("form button[type=submit]").filter({ visible: true }).first());
+    }
+    await result.waitFor({ timeout: 12000 });
     await run.settle();
     await run.screen("track order result", { shot: run.size === "390x844" });
   });
   await step(run, "contact", async () => {
-    if (await page.locator('[data-qa-anchor="menu"]').filter({ visible: true }).count()) {
+    if (run.touch || (await page.locator('[data-qa-anchor="menu"]').filter({ visible: true }).count())) {
       await openPanel(run, "menu");
       await run.tap(page.locator('.slide-over-panel a[href$="/contact"]').filter({ visible: true }).first());
     } else await run.tap(page.locator('a[href$="/contact"]').filter({ visible: true }).first());

@@ -81,6 +81,7 @@
   .pdp-brandline { gap: 8px; background: #fff; }
   .pdp-brandline > a {
     min-height: 44px;
+    min-width: 44px; /* short brand names ("Zaptic") still get a full tap target */
     margin-block: -10px;
     font-size: var(--shop-text-small);
     font-weight: 600;
