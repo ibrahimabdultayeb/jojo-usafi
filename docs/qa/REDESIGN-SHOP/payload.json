@@ -2,7 +2,7 @@
   {
     "width": 390,
     "path": "/shop",
-    "htmlBytes": 173918,
+    "htmlBytes": 145216,
     "families": 12,
     "skus": 23,
     "expected": 23,
@@ -11,7 +11,7 @@
   {
     "width": 820,
     "path": "/shop",
-    "htmlBytes": 174628,
+    "htmlBytes": 147721,
     "families": 12,
     "skus": 23,
     "expected": 23,
@@ -20,7 +20,7 @@
   {
     "width": 1023,
     "path": "/shop",
-    "htmlBytes": 174628,
+    "htmlBytes": 147721,
     "families": 12,
     "skus": 23,
     "expected": 23,
@@ -29,7 +29,7 @@
   {
     "width": 1024,
     "path": "/shop",
-    "htmlBytes": 243008,
+    "htmlBytes": 188472,
     "families": 24,
     "skus": 47,
     "expected": 47,
@@ -38,7 +38,7 @@
   {
     "width": 1180,
     "path": "/shop",
-    "htmlBytes": 243008,
+    "htmlBytes": 188472,
     "families": 24,
     "skus": 47,
     "expected": 47,
@@ -47,7 +47,7 @@
   {
     "width": 1440,
     "path": "/shop",
-    "htmlBytes": 243008,
+    "htmlBytes": 188472,
     "families": 24,
     "skus": 47,
     "expected": 47,
@@ -56,7 +56,7 @@
   {
     "width": 390,
     "path": "/sw/shop?page=4",
-    "htmlBytes": 175200,
+    "htmlBytes": 145885,
     "families": 12,
     "skus": 24,
     "expected": 24,
@@ -65,7 +65,7 @@
   {
     "width": 1440,
     "path": "/shop?page=2",
-    "htmlBytes": 239963,
+    "htmlBytes": 185809,
     "families": 24,
     "skus": 48,
     "expected": 48,
@@ -74,7 +74,7 @@
   {
     "width": 820,
     "path": "/shop?need=kitchen",
-    "htmlBytes": 151450,
+    "htmlBytes": 132463,
     "families": 9,
     "skus": 18,
     "expected": 18,
@@ -83,7 +83,7 @@
   {
     "width": 390,
     "path": "/shop?q=EP01-A06",
-    "htmlBytes": 104117,
+    "htmlBytes": 100284,
     "families": 1,
     "skus": 2,
     "expected": 2,
@@ -92,7 +92,7 @@
   {
     "width": 1440,
     "path": "/sw/shop?brand=multix",
-    "htmlBytes": 127082,
+    "htmlBytes": 122675,
     "families": 4,
     "skus": 8,
     "expected": 8,
@@ -101,7 +101,7 @@
   {
     "width": 390,
     "path": "/shop?q=zero-xxyy-938472",
-    "htmlBytes": 90498,
+    "htmlBytes": 86738,
     "families": 0,
     "skus": 0,
     "expected": 0,
