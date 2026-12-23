@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckoutBar } from "@/components/checkout/CheckoutBar";
 import { OrderPrice } from "@/components/checkout/OrderReceived";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { cartPageClass, CartPageHeading } from "@/components/cart/CartPageHeading";
 import { CartNotice } from "@/components/cart/CartNotice";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
@@ -46,16 +46,9 @@ export function CartView() {
   const itemsLabel = fill(count === 1 ? t.cart.itemsOne : t.cart.itemsMany, { count });
 
   return (
-    <div className="purchase-page cart-page shell py-8 max-lg:pt-5 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
+    <div className={cartPageClass}>
       {phone && <span role="status" className="sr-only">{changed?.message}</span>}
-      <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.cart.title} />
-      <div className="cart-heading">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
-          {t.cart.title}
-        </h1>
-        {hydrated && count > 0 && <span className="lg:hidden">{itemsLabel}</span>}
-      </div>
-      <p className="mt-2 text-sm font-medium text-slate-500 md:text-base max-lg:hidden">{t.cart.subtitle}</p>
+      <CartPageHeading itemsLabel={hydrated && count > 0 ? itemsLabel : undefined} />
 
       {!hydrated ? (
         <CartNotice />

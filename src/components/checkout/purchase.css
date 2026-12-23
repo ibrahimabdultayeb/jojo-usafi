@@ -169,18 +169,48 @@
   .cart-continue.shop-btn { display: none; }
 }
 
-/* The hook exists only while the form owns the page. A keyboard-opened
-   search can still use the shared header. No global state survives navigation. */
-@media (width < 1024px) {
-  .jojo-storefront:has(.checkout-header) { --checkout-head: 56px; }
-  .jojo-storefront:has(.checkout-header) .showroom-utility { display: none; }
-  /* Glide Select and language restoration measure the first header's bottom.
-     Keep that measurement correct without reserving space or accepting input. */
-  .jojo-storefront:has(.checkout-header) .showroom-header:not(:has([data-open])) {
-    visibility: hidden;
-    position: fixed;
-    height: var(--checkout-head);
+@media (height >= 500px) {
+  /* The browse fallback can paint before the page mounts. Cart has a static
+     canonical link. Checkout can stream its metadata later, so use the same
+     header signal as below. Centre all stages independently of the phone dock. */
+  html:has(link[rel="canonical"][href$="/cart"]) #main > .workspace-loader-route,
+  .jojo-storefront:has(.showroom-header:not([data-compact])) #main > .workspace-loader-route,
+  .purchase-page > .workspace-loader-route,
+  .cart-page > .section-loader {
+    position: absolute;
+    inset: var(--purchase-loader-top, 0px) 0 var(--purchase-loader-bottom, 0px);
+    /* Override WorkspaceLoader's inline measurement of the previous page. */
+    min-height: 12rem !important;
     pointer-events: none;
+    & button { pointer-events: auto; }
+  }
+  @media (width < 1024px) {
+    .jojo-storefront:has(.showroom-header:not([data-compact])) #main:has(.workspace-loader-route) {
+      min-height: 100svh;
+      --purchase-loader-top: var(--checkout-head);
+    }
+    #main:has(.purchase-page),
+    .jojo-storefront:has(.showroom-header:not([data-compact])) #main,
+    html:has(link[rel="canonical"][href$="/cart"]) #main {
+      --purchase-loader-bottom: 68px;
+    }
+  }
+}
+
+/* Only Checkout omits data-compact. The parent route loader can paint before
+   the local loading boundary arrives. Keep the same header geometry throughout
+   that interval, but restore the site header for receipts and empty carts. */
+@media (width < 1024px) {
+  .jojo-storefront:is(:has(.checkout-header), :has(.showroom-header:not([data-compact])):has(#main .workspace-loader-route)) {
+    --checkout-head: 56px;
+    & .showroom-utility { display: none; }
+    /* The area picker still measures the first header's bottom edge. */
+    & .showroom-header:not(:has([data-open])) {
+      visibility: hidden;
+      position: fixed;
+      height: var(--checkout-head);
+      pointer-events: none;
+    }
   }
   html:has(.checkout-header):has(#zoneSlug-options) { overflow: hidden; }
   .checkout-page.shell {

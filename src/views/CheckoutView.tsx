@@ -1,9 +1,8 @@
 "use client";
 
-import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { checkoutPageClass, CheckoutLoading, CheckoutPageHeading } from "@/components/checkout/CheckoutPageHeading";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
-import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { KeepFieldVisible } from "@/components/checkout/KeepFieldVisible";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TimeWheel } from "@/components/ui/TimeWheel";
@@ -13,7 +12,7 @@ import Link from "@/components/ui/LoadingLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { Spinner } from "@/components/ui/Spinner";
-import { PendingContent } from "@/components/ui/Loader";
+import { PendingContent, SectionLoader } from "@/components/ui/Loader";
 import { CartNotice } from "@/components/cart/CartNotice";
 import { Icon } from "@/components/ui/Icon";
 import { track } from "@/lib/analytics/tracker";
@@ -283,6 +282,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const recovering = attempt && attempt.status !== "correctable";
   const needsQuote = storageReady && hydrated && items.length > 0 && !recovering && !receipt && !state.placed;
   const quoting = needsQuote && !currentQuote;
+  // Render the first prices and the note beneath them together. Otherwise the
+  // note appears under the loader and then moves by the height of the basket.
+  const loadingPrices = quoting && !zoneSlug && step === 1;
   const checkIssue = needsQuote ? deliveryCheckIssue(zoneSlug, currentQuote?.result) : null;
 
   function retryQuote() {
@@ -360,6 +362,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.placed]);
+
+  if (!storageReady && !storageError) return <CheckoutLoading />;
 
   const confirmed = state.placed && attempt
     ? { order: state.placed, name: attempt.intent.fullName.trim(), phone: attempt.intent.phone.trim() }
@@ -572,45 +576,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }
 
   return (
-    <div className="shell purchase-page checkout-page py-8 md:py-12" data-checkout-step={step}>
+    <div className={checkoutPageClass} data-checkout-step={step}>
       <KeepFieldVisible checkoutStep={{ step, open: openFocusedStep }} />
-      <header className="checkout-header lg:hidden">
-        {step === 1 ? (
-          <Link href={path("/cart")} aria-label={t.checkout.breadcrumbCart}>
-            <ArrowSwap size={22} horizontal className="rotate-180" />
-          </Link>
-        ) : (
-          <button type="button" onClick={() => goStep(step === 3 ? 2 : 1)} aria-label={stepTitle[step - 2]}>
-            <ArrowSwap size={22} horizontal className="rotate-180" />
-          </button>
-        )}
-        <h1>{t.checkout.title}</h1>
-        <div className="checkout-help">
-          <LanguageSwitcher className="checkout-language" />
-          <Link href={path("/contact")} aria-label={t.mobileNav.help}>
-            <Icon name="message" className="size-5" />
-          </Link>
-        </div>
-      </header>
-      <Breadcrumbs label={t.a11y.breadcrumb} links={[
-        { href: path("/"), label: t.shop.breadcrumbHome },
-        { href: path("/cart"), label: t.checkout.breadcrumbCart },
-      ]} current={t.checkout.breadcrumbCheckout} />
-
-      <h1 className="max-lg:hidden font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
-        {t.checkout.title}
-      </h1>
-      <p className="max-lg:hidden mt-1.5 text-sm font-semibold text-slate-600 md:text-base">
-        {t.checkout.subtitle}
-      </p>
-
-      <ol className="checkout-progress lg:hidden" aria-label={t.checkout.stepsProgress}>
-        {stepTitle.map((title, index) => (
-          <li key={title} aria-current={step === index + 1 ? "step" : undefined} data-reached={index < step}>
-            {index + 1} {title}
-          </li>
-        ))}
-      </ol>
+      <CheckoutPageHeading step={step} onBack={() => goStep(step === 3 ? 2 : 1)} />
 
       {storageError && <p role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">{t.checkout.attempt.storageUnavailable}</p>}
       {newOrderChosen && <p role="status" className="mt-6 rounded-2xl bg-blue-50 p-4">{t.checkout.attempt.newOrderReady}</p>}
@@ -898,6 +866,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
           {!hydrated ? (
             <CartNotice />
+          ) : loadingPrices ? (
+            <SectionLoader label={t.checkout.checkingPrices} />
           ) : items.length === 0 ? (
             <p className="mt-3 text-sm font-medium text-slate-600">
               {t.checkout.emptyCart}{" "}
@@ -997,10 +967,12 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             </>
           )}
 
-          <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs max-lg:text-sm leading-relaxed font-semibold text-slate-600">
-            <Icon name="wallet" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-            {fill(t.checkout.payNote, { area: t.serviceArea })}
-          </p>
+          {hydrated && !loadingPrices && (
+            <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs max-lg:text-sm leading-relaxed font-semibold text-slate-600">
+              <Icon name="wallet" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+              {fill(t.checkout.payNote, { area: t.serviceArea })}
+            </p>
+          )}
         </aside>
       </div>
       <CheckoutBar
