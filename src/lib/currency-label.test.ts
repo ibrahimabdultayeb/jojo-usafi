@@ -82,7 +82,8 @@ function loadSource(path: string, modules: Record<string, unknown>): Record<stri
   return exports;
 }
 const leaf = (tag: string): Component =>
-  function FixtureLeaf({ children, prefetch: _prefetch, ...props }) {
+  function FixtureLeaf({ children, ...props }) {
+    delete props.prefetch; // a Next <Link> prop, not an <a> attribute
     return React.createElement(tag, props, children as React.ReactNode);
   };
 const nothing = () => null;

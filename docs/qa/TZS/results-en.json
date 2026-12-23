@@ -1,0 +1,5820 @@
+[
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "home-hero",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "14px",
+    "w": 236,
+    "need": 236,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79.6,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "14px",
+    "w": 236,
+    "need": 236,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79.6,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "14px",
+    "w": 236,
+    "need": 236,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 61.4,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "home-shelf",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "17px",
+    "w": 97.3,
+    "need": 97,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "17px",
+    "w": 97.3,
+    "need": 97,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "17px",
+    "w": 97.3,
+    "need": 97,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,600",
+    "font": "17px",
+    "w": 97.3,
+    "need": 97,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,200",
+    "font": "17px",
+    "w": 97.3,
+    "need": 97,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,400",
+    "font": "17px",
+    "w": 97.3,
+    "need": 97,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "shop-cards",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "16px",
+    "w": 88.4,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,400",
+    "font": "16px",
+    "w": 81.9,
+    "need": 82,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,600",
+    "font": "16px",
+    "w": 85,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 12,000",
+    "font": "16px",
+    "w": 86.1,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 42,000",
+    "font": "16px",
+    "w": 89,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,000",
+    "font": "16px",
+    "w": 89.6,
+    "need": 90,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 102.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 38,400",
+    "font": "16px",
+    "w": 88,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "16px",
+    "w": 120,
+    "need": 120,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 48,200",
+    "font": "16px",
+    "w": 88.2,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 17,200",
+    "font": "16px",
+    "w": 83.7,
+    "need": 84,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,400",
+    "font": "16px",
+    "w": 88.6,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,800",
+    "font": "16px",
+    "w": 78.2,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,000",
+    "font": "16px",
+    "w": 89.6,
+    "need": 90,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,400",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,800",
+    "font": "16px",
+    "w": 88.7,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,200",
+    "font": "16px",
+    "w": 77.9,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 32,200",
+    "font": "16px",
+    "w": 87.5,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,000",
+    "font": "16px",
+    "w": 79,
+    "need": 79,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 39,200",
+    "font": "16px",
+    "w": 87.8,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,400",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,200",
+    "font": "16px",
+    "w": 84.6,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,800",
+    "font": "16px",
+    "w": 78.3,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,400",
+    "font": "16px",
+    "w": 88.6,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,200",
+    "font": "16px",
+    "w": 81.7,
+    "need": 82,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "pdp-price",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 50,000",
+    "font": "30px",
+    "w": 142.3,
+    "need": 142,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 36,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 50,000",
+    "font": "14px",
+    "w": 74.4,
+    "need": 74,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,000",
+    "font": "14px",
+    "w": 65.1,
+    "need": 65,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,200",
+    "font": "14px",
+    "w": 64.3,
+    "need": 64,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "pdp-bar",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 50,000",
+    "font": "16px",
+    "w": 124,
+    "need": 124,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 44,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "pdp-bar-cart",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,730,000",
+    "font": "16px",
+    "w": 124,
+    "need": 124,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 44,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "cart-drawer",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,000,000",
+    "font": "16px",
+    "w": 116,
+    "need": 116,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "16px",
+    "w": 101.8,
+    "need": 102,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "16px",
+    "w": 100.8,
+    "need": 101,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "16px",
+    "w": 122.6,
+    "need": 123,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "cart-page",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "5LT · TZS 50,000 each",
+    "font": "14px",
+    "w": 126,
+    "need": 126,
+    "split": false,
+    "lines": 2,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 99,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,000,000",
+    "font": "16px",
+    "w": 122.6,
+    "need": 123,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "5LT · TZS 48,800 each",
+    "font": "14px",
+    "w": 126,
+    "need": 126,
+    "split": false,
+    "lines": 2,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 101,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "16px",
+    "w": 106.6,
+    "need": 107,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "5LT · TZS 48,400 each",
+    "font": "14px",
+    "w": 126,
+    "need": 126,
+    "split": false,
+    "lines": 2,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 101,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "16px",
+    "w": 106.6,
+    "need": 107,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "14px",
+    "w": 98.5,
+    "need": 99,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "24px",
+    "w": 183.9,
+    "need": 184,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 72,
+    "delta": {
+     "w": 0.9,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "checkout",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,000,000",
+    "font": "14px",
+    "w": 101.5,
+    "need": 102,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "14px",
+    "w": 89,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "14px",
+    "w": 88.2,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "14px",
+    "w": 98.5,
+    "need": 99,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "18px",
+    "w": 137.9,
+    "need": 138,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 64,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "receipt",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 247,200",
+    "font": "14px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 121,800",
+    "font": "14px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 88,800",
+    "font": "14px",
+    "w": 79.7,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 250,000",
+    "font": "14px",
+    "w": 89.1,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 707,800",
+    "font": "14px",
+    "w": 87,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 4,000",
+    "font": "14px",
+    "w": 71.3,
+    "need": 71,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 711,800",
+    "font": "16px",
+    "w": 93.8,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 320,
+  "state": "track-order",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 247,200",
+    "font": "14px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 121,800",
+    "font": "14px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 88,800",
+    "font": "14px",
+    "w": 79.7,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 250,000",
+    "font": "14px",
+    "w": 89.1,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 711,800",
+    "font": "16px",
+    "w": 93.8,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "home-hero",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "14px",
+    "w": 272,
+    "need": 272,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79.6,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "14px",
+    "w": 272,
+    "need": 272,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79.6,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "14px",
+    "w": 272,
+    "need": 272,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 61.4,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "home-shelf",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "17px",
+    "w": 114.7,
+    "need": 115,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "17px",
+    "w": 114.7,
+    "need": 115,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "17px",
+    "w": 114.7,
+    "need": 115,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,600",
+    "font": "17px",
+    "w": 114.7,
+    "need": 115,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,200",
+    "font": "17px",
+    "w": 114.7,
+    "need": 115,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,400",
+    "font": "17px",
+    "w": 114.7,
+    "need": 115,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "shop-cards",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "16px",
+    "w": 88.4,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,400",
+    "font": "16px",
+    "w": 81.9,
+    "need": 82,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,600",
+    "font": "16px",
+    "w": 85,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 12,000",
+    "font": "16px",
+    "w": 86.1,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 42,000",
+    "font": "16px",
+    "w": 89,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,000",
+    "font": "16px",
+    "w": 89.6,
+    "need": 90,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 72,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 38,400",
+    "font": "16px",
+    "w": 88,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "16px",
+    "w": 140,
+    "need": 140,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 48,200",
+    "font": "16px",
+    "w": 88.2,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 17,200",
+    "font": "16px",
+    "w": 83.7,
+    "need": 84,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,400",
+    "font": "16px",
+    "w": 88.6,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,800",
+    "font": "16px",
+    "w": 78.2,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,000",
+    "font": "16px",
+    "w": 89.6,
+    "need": 90,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,400",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,800",
+    "font": "16px",
+    "w": 88.7,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,200",
+    "font": "16px",
+    "w": 77.9,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 32,200",
+    "font": "16px",
+    "w": 87.5,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,000",
+    "font": "16px",
+    "w": 79,
+    "need": 79,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 39,200",
+    "font": "16px",
+    "w": 87.8,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,400",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,200",
+    "font": "16px",
+    "w": 84.6,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,800",
+    "font": "16px",
+    "w": 78.3,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,400",
+    "font": "16px",
+    "w": 88.6,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,200",
+    "font": "16px",
+    "w": 81.7,
+    "need": 82,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "pdp-price",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 50,000",
+    "font": "30px",
+    "w": 142.3,
+    "need": 142,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 36,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 50,000",
+    "font": "14px",
+    "w": 74.4,
+    "need": 74,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,000",
+    "font": "14px",
+    "w": 65.1,
+    "need": 65,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,200",
+    "font": "14px",
+    "w": 64.3,
+    "need": 64,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "pdp-bar",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 50,000",
+    "font": "18px",
+    "w": 164,
+    "need": 164,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "pdp-bar-cart",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,730,000",
+    "font": "18px",
+    "w": 164,
+    "need": 164,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "cart-drawer",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,000,000",
+    "font": "16px",
+    "w": 116,
+    "need": 116,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "16px",
+    "w": 101.8,
+    "need": 102,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "16px",
+    "w": 100.8,
+    "need": 101,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "20px",
+    "w": 153.2,
+    "need": 153,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 28,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "cart-page",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "5LT · TZS 50,000 each",
+    "font": "14px",
+    "w": 144.4,
+    "need": 144,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,000,000",
+    "font": "16px",
+    "w": 122.6,
+    "need": 123,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "5LT · TZS 48,800 each",
+    "font": "14px",
+    "w": 166,
+    "need": 166,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 81,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "16px",
+    "w": 106.6,
+    "need": 107,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "5LT · TZS 48,400 each",
+    "font": "14px",
+    "w": 143.5,
+    "need": 144,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "16px",
+    "w": 106.6,
+    "need": 107,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "14px",
+    "w": 98.5,
+    "need": 99,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "24px",
+    "w": 183.9,
+    "need": 184,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 49,
+    "delta": {
+     "w": 0.9,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "checkout",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,000,000",
+    "font": "14px",
+    "w": 101.5,
+    "need": 102,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "14px",
+    "w": 89,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "14px",
+    "w": 88.2,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "14px",
+    "w": 98.5,
+    "need": 99,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "18px",
+    "w": 137.9,
+    "need": 138,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 64,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "receipt",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 247,200",
+    "font": "14px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 121,800",
+    "font": "14px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 88,800",
+    "font": "14px",
+    "w": 79.7,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 250,000",
+    "font": "14px",
+    "w": 89.1,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 707,800",
+    "font": "14px",
+    "w": 87,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 4,000",
+    "font": "14px",
+    "w": 71.3,
+    "need": 71,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 711,800",
+    "font": "16px",
+    "w": 93.8,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 360,
+  "state": "track-order",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 247,200",
+    "font": "14px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 121,800",
+    "font": "14px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 88,800",
+    "font": "14px",
+    "w": 79.7,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 250,000",
+    "font": "14px",
+    "w": 89.1,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 711,800",
+    "font": "16px",
+    "w": 93.8,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "home-hero",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "14px",
+    "w": 299,
+    "need": 299,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 61.4,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "14px",
+    "w": 299,
+    "need": 299,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79.6,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "14px",
+    "w": 299,
+    "need": 299,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 61.4,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "home-shelf",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "17px",
+    "w": 127.7,
+    "need": 128,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "17px",
+    "w": 127.7,
+    "need": 128,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "17px",
+    "w": 127.7,
+    "need": 128,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,600",
+    "font": "17px",
+    "w": 127.7,
+    "need": 128,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,200",
+    "font": "17px",
+    "w": 127.7,
+    "need": 128,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,400",
+    "font": "17px",
+    "w": 127.7,
+    "need": 128,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 67,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "shop-cards",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "16px",
+    "w": 88.4,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,400",
+    "font": "16px",
+    "w": 81.9,
+    "need": 82,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,600",
+    "font": "16px",
+    "w": 85,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 12,000",
+    "font": "16px",
+    "w": 86.1,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 42,000",
+    "font": "16px",
+    "w": 89,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,000",
+    "font": "16px",
+    "w": 89.6,
+    "need": 90,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 72,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 38,400",
+    "font": "16px",
+    "w": 88,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "16px",
+    "w": 155,
+    "need": 155,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 78.4,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 48,200",
+    "font": "16px",
+    "w": 88.2,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 17,200",
+    "font": "16px",
+    "w": 83.7,
+    "need": 84,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,400",
+    "font": "16px",
+    "w": 88.6,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,800",
+    "font": "16px",
+    "w": 78.2,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,000",
+    "font": "16px",
+    "w": 89.6,
+    "need": 90,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,400",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,800",
+    "font": "16px",
+    "w": 88.7,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,200",
+    "font": "16px",
+    "w": 77.9,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 32,200",
+    "font": "16px",
+    "w": 87.5,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,000",
+    "font": "16px",
+    "w": 79,
+    "need": 79,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 39,200",
+    "font": "16px",
+    "w": 87.8,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,400",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,200",
+    "font": "16px",
+    "w": 84.6,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,800",
+    "font": "16px",
+    "w": 78.3,
+    "need": 78,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,400",
+    "font": "16px",
+    "w": 88.6,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,200",
+    "font": "16px",
+    "w": 81.7,
+    "need": 82,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "pdp-price",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 50,000",
+    "font": "30px",
+    "w": 142.3,
+    "need": 142,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 36,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 50,000",
+    "font": "14px",
+    "w": 74.4,
+    "need": 74,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,000",
+    "font": "14px",
+    "w": 65.1,
+    "need": 65,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,200",
+    "font": "14px",
+    "w": 64.3,
+    "need": 64,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "pdp-bar",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 50,000",
+    "font": "18px",
+    "w": 194,
+    "need": 194,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "pdp-bar-cart",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,730,000",
+    "font": "18px",
+    "w": 154,
+    "need": 154,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "cart-drawer",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,000,000",
+    "font": "16px",
+    "w": 116,
+    "need": 116,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "16px",
+    "w": 101.8,
+    "need": 102,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "16px",
+    "w": 100.8,
+    "need": 101,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "20px",
+    "w": 153.2,
+    "need": 153,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 28,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "cart-page",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "5LT · TZS 50,000 each",
+    "font": "14px",
+    "w": 144.4,
+    "need": 144,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,000,000",
+    "font": "16px",
+    "w": 122.6,
+    "need": 123,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "5LT · TZS 48,800 each",
+    "font": "14px",
+    "w": 196,
+    "need": 196,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 81,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "16px",
+    "w": 106.6,
+    "need": 107,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "5LT · TZS 48,400 each",
+    "font": "14px",
+    "w": 143.5,
+    "need": 144,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 79,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "16px",
+    "w": 106.6,
+    "need": 107,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "14px",
+    "w": 98.5,
+    "need": 99,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "24px",
+    "w": 183.9,
+    "need": 184,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 49,
+    "delta": {
+     "w": 0.9,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "checkout",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,000,000",
+    "font": "14px",
+    "w": 101.5,
+    "need": 102,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "14px",
+    "w": 89,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "14px",
+    "w": 88.2,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "14px",
+    "w": 98.5,
+    "need": 99,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "18px",
+    "w": 137.9,
+    "need": 138,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 64,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "receipt",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 247,200",
+    "font": "14px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 121,800",
+    "font": "14px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 88,800",
+    "font": "14px",
+    "w": 79.7,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 250,000",
+    "font": "14px",
+    "w": 89.1,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 707,800",
+    "font": "14px",
+    "w": 87,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 4,000",
+    "font": "14px",
+    "w": 71.3,
+    "need": 71,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 711,800",
+    "font": "16px",
+    "w": 93.8,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 390,
+  "state": "track-order",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 247,200",
+    "font": "14px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 121,800",
+    "font": "14px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 88,800",
+    "font": "14px",
+    "w": 79.7,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 250,000",
+    "font": "14px",
+    "w": 89.1,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 711,800",
+    "font": "16px",
+    "w": 93.8,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "home-hero",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "12.5px",
+    "w": 74.9,
+    "need": 75,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 41,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "12.5px",
+    "w": 74.9,
+    "need": 75,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 49.5,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "12.5px",
+    "w": 65.1,
+    "need": 65,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 41,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": -8
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "home-shelf",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "19px",
+    "w": 107.7,
+    "need": 108,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 44,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "19px",
+    "w": 107.7,
+    "need": 108,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 44,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "19px",
+    "w": 93.5,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 44,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,600",
+    "font": "19px",
+    "w": 95.8,
+    "need": 96,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 44,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,200",
+    "font": "19px",
+    "w": 95.8,
+    "need": 96,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 44,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,400",
+    "font": "19px",
+    "w": 107.7,
+    "need": 108,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 44,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": -8
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "shop-cards",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 34,000",
+    "font": "16px",
+    "w": 86.8,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,400",
+    "font": "16px",
+    "w": 80.1,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,600",
+    "font": "16px",
+    "w": 83.1,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 12,000",
+    "font": "16px",
+    "w": 84.5,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 42,000",
+    "font": "16px",
+    "w": 87.4,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,000",
+    "font": "16px",
+    "w": 88.3,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 38,400",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 84,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,000",
+    "font": "16px",
+    "w": 87.2,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 48,200",
+    "font": "16px",
+    "w": 86.5,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 17,200",
+    "font": "16px",
+    "w": 82.2,
+    "need": 82,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,400",
+    "font": "16px",
+    "w": 86.7,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,800",
+    "font": "16px",
+    "w": 75.8,
+    "need": 76,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,000",
+    "font": "16px",
+    "w": 88.3,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,400",
+    "font": "16px",
+    "w": 84.7,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,800",
+    "font": "16px",
+    "w": 86.8,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,200",
+    "font": "16px",
+    "w": 75.5,
+    "need": 75,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 32,200",
+    "font": "16px",
+    "w": 85.8,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,000",
+    "font": "16px",
+    "w": 76.7,
+    "need": 77,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 39,200",
+    "font": "16px",
+    "w": 86.1,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,400",
+    "font": "16px",
+    "w": 84.7,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,200",
+    "font": "16px",
+    "w": 82.8,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,800",
+    "font": "16px",
+    "w": 75.8,
+    "need": 76,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,400",
+    "font": "16px",
+    "w": 86.7,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,200",
+    "font": "16px",
+    "w": 79.9,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 33,200",
+    "font": "16px",
+    "w": 85.5,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 84,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,600",
+    "font": "16px",
+    "w": 75.8,
+    "need": 76,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 40,000",
+    "font": "16px",
+    "w": 88.7,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,600",
+    "font": "16px",
+    "w": 75.8,
+    "need": 76,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 47,000",
+    "font": "16px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,000",
+    "font": "16px",
+    "w": 76.7,
+    "need": 77,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 36,600",
+    "font": "16px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 17,200",
+    "font": "16px",
+    "w": 82.2,
+    "need": 82,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 39,200",
+    "font": "16px",
+    "w": 86.1,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 15,600",
+    "font": "16px",
+    "w": 83.3,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,200",
+    "font": "16px",
+    "w": 82.8,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 23,400",
+    "font": "16px",
+    "w": 86,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 40,600",
+    "font": "16px",
+    "w": 87.8,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 84,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 19,200",
+    "font": "16px",
+    "w": 83.6,
+    "need": 84,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 40,600",
+    "font": "16px",
+    "w": 87.8,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,200",
+    "font": "16px",
+    "w": 75.4,
+    "need": 75,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 48,800",
+    "font": "16px",
+    "w": 86.9,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,200",
+    "font": "16px",
+    "w": 84.5,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 40,600",
+    "font": "16px",
+    "w": 87.8,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,400",
+    "font": "16px",
+    "w": 80.1,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,800",
+    "font": "16px",
+    "w": 80.2,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 42,400",
+    "font": "16px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 23,800",
+    "font": "16px",
+    "w": 86.1,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 31,000",
+    "font": "16px",
+    "w": 83.6,
+    "need": 84,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,400",
+    "font": "16px",
+    "w": 86.2,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 33,800",
+    "font": "16px",
+    "w": 85.9,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 17,000",
+    "font": "16px",
+    "w": 83.5,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 40,400",
+    "font": "16px",
+    "w": 87.6,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 16,000",
+    "font": "16px",
+    "w": 84.9,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 43,400",
+    "font": "16px",
+    "w": 86.1,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 21,600",
+    "font": "16px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 44,000",
+    "font": "16px",
+    "w": 86.9,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,600",
+    "font": "16px",
+    "w": 75.8,
+    "need": 76,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 84,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 41,400",
+    "font": "16px",
+    "w": 83,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,000",
+    "font": "16px",
+    "w": 81.1,
+    "need": 81,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 48,400",
+    "font": "16px",
+    "w": 86.7,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,200",
+    "font": "16px",
+    "w": 74,
+    "need": 74,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 43,400",
+    "font": "16px",
+    "w": 86.1,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,000",
+    "font": "16px",
+    "w": 85.8,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 43,000",
+    "font": "16px",
+    "w": 87.2,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,600",
+    "font": "16px",
+    "w": 75.8,
+    "need": 76,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 44,400",
+    "font": "16px",
+    "w": 85.9,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,400",
+    "font": "16px",
+    "w": 80.1,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 44,000",
+    "font": "16px",
+    "w": 86.9,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 11,400",
+    "font": "16px",
+    "w": 80.1,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 32,200",
+    "font": "16px",
+    "w": 85.8,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 9,000",
+    "font": "16px",
+    "w": 76.7,
+    "need": 77,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 46,000",
+    "font": "16px",
+    "w": 87.8,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,200",
+    "font": "16px",
+    "w": 84.5,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 38,800",
+    "font": "16px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 84,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 10,800",
+    "font": "16px",
+    "w": 84.9,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 43,600",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 8,200",
+    "font": "16px",
+    "w": 75.5,
+    "need": 75,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.5,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 38,800",
+    "font": "16px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 19,200",
+    "font": "16px",
+    "w": 83.6,
+    "need": 84,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 38,400",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,600",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 43,600",
+    "font": "16px",
+    "w": 86.3,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 22,200",
+    "font": "16px",
+    "w": 86,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 40,600",
+    "font": "16px",
+    "w": 87.8,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,400",
+    "font": "16px",
+    "w": 74.2,
+    "need": 74,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 36,800",
+    "font": "16px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 12,000",
+    "font": "16px",
+    "w": 84.5,
+    "need": 85,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 34,400",
+    "font": "16px",
+    "w": 85.8,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,800",
+    "font": "16px",
+    "w": 74.4,
+    "need": 74,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 30,600",
+    "font": "16px",
+    "w": 87.3,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 50,000",
+    "font": "16px",
+    "w": 88.2,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,000",
+    "font": "16px",
+    "w": 76.1,
+    "need": 76,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,200",
+    "font": "16px",
+    "w": 74.9,
+    "need": 75,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 40,000",
+    "font": "16px",
+    "w": 88.7,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 7,000",
+    "font": "16px",
+    "w": 75.3,
+    "need": 75,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": -8
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "pdp-price",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 50,000",
+    "font": "36px",
+    "w": 163.9,
+    "need": 164,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 50,000",
+    "font": "12px",
+    "w": 67.8,
+    "need": 68,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 56,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,000",
+    "font": "12px",
+    "w": 60,
+    "need": 60,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 56,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 3,200",
+    "font": "12px",
+    "w": 60,
+    "need": 60,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 56,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": -8
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "cart-drawer",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,000,000",
+    "font": "16px",
+    "w": 116,
+    "need": 116,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "16px",
+    "w": 101.8,
+    "need": 102,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "16px",
+    "w": 100.8,
+    "need": 101,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 48,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "20px",
+    "w": 153.2,
+    "need": 153,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 28,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "cart-page",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "5LT · TZS 50,000 each",
+    "font": "12px",
+    "w": 123.8,
+    "need": 124,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 75,
+    "delta": {
+     "w": 0.4,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,000,000",
+    "font": "16px",
+    "w": 122.6,
+    "need": 123,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "5LT · TZS 48,800 each",
+    "font": "12px",
+    "w": 235.7,
+    "need": 236,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 75,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "16px",
+    "w": 106.6,
+    "need": 107,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "5LT · TZS 48,400 each",
+    "font": "12px",
+    "w": 152.6,
+    "need": 153,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 75,
+    "delta": {
+     "w": 0,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "16px",
+    "w": 106.6,
+    "need": 107,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 60,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "14px",
+    "w": 98.5,
+    "need": 99,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "24px",
+    "w": 183.9,
+    "need": 184,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 49,
+    "delta": {
+     "w": 0.9,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": -8
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "checkout",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 1,000,000",
+    "font": "14px",
+    "w": 101.5,
+    "need": 102,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 488,000",
+    "font": "14px",
+    "w": 89,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 40,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 242,000",
+    "font": "14px",
+    "w": 88.2,
+    "need": 88,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 1,730,000",
+    "font": "14px",
+    "w": 98.5,
+    "need": 99,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": -8
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "receipt",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 247,200",
+    "font": "14px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 121,800",
+    "font": "14px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 88,800",
+    "font": "14px",
+    "w": 79.7,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 250,000",
+    "font": "14px",
+    "w": 89.1,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 707,800",
+    "font": "14px",
+    "w": 87,
+    "need": 87,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 4,000",
+    "font": "14px",
+    "w": 71.3,
+    "need": 71,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 711,800",
+    "font": "16px",
+    "w": 93.8,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": -8
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "state": "track-order",
+  "tshOnPage": false,
+  "items": [
+   {
+    "text": "TZS 247,200",
+    "font": "14px",
+    "w": 86.4,
+    "need": 86,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 121,800",
+    "font": "14px",
+    "w": 82.9,
+    "need": 83,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 88,800",
+    "font": "14px",
+    "w": 79.7,
+    "need": 80,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 250,000",
+    "font": "14px",
+    "w": 89.1,
+    "need": 89,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 20,
+    "delta": {
+     "w": 0.6,
+     "lines": 0,
+     "rowH": 0
+    }
+   },
+   {
+    "text": "TZS 711,800",
+    "font": "16px",
+    "w": 93.8,
+    "need": 94,
+    "split": false,
+    "lines": 1,
+    "clipped": false,
+    "pastEdge": false,
+    "rowH": 24,
+    "delta": {
+     "w": 0.7,
+     "lines": 0,
+     "rowH": 0
+    }
+   }
+  ],
+  "overflowX": -8
+ }
+]
