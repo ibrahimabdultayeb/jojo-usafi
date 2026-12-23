@@ -20,7 +20,9 @@ export function PdpStockNote({ product }: { product: Product }) {
   const { t } = useLocale();
   const { quantityOf, hydrated } = useCart();
   const quantity = hydrated ? quantityOf(product.sku) : 0;
-  const note = cardNote(product, quantity, t);
+  // The card's stock rule; "In Cart" is the page's own (the card shows it in its quantity control).
+  const stock = cardNote(product, t);
+  const note = stock.kind !== "out" && quantity ? { kind: "cart", text: fill(t.mobileNav.inCart, { count: quantity }) } : stock;
   const limit = cartQuantityLimit(product);
   const capped = note.kind === "empty" && limit > 0 && limit < PICKER_CAP;
   const kind = capped ? "low" : note.kind === "empty" ? "ok" : note.kind;
