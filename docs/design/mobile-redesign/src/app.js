@@ -252,7 +252,13 @@
   };
   /* Grid density icons: n columns of cells in two rows (1 = a list). */
   const densIcon = n => { const g = 2, w = (20 - g * (n - 1)) / n; let r = ""; for (let row = 0; row < 2; row++) for (let c = 0; c < n; c++) r += `<rect x="${2 + c * (w + g)}" y="${3 + row * 10}" width="${w}" height="8" rx="1.6"/>`; return `<svg class="ic-s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${r}</svg>`; };
-  const rangeTxt = (pi, k) => t("rangeOf", { from: `<b data-roll="${k}from">${pi.from}</b>`, to: `<b data-roll="${k}to">${pi.to}</b>`, total: `<b>${pi.total}</b>` });
+  // "1–12 of 48". The word between the range and the total is its own span, so a narrow phone
+  // can show the owner's short form "1–12 / 48" (the word stays for screen readers).
+  const rangeTxt = (pi, k) => {
+    const [head, tail] = t("rangeOf").split("{total}");
+    const [lead, word] = head.split("{to}");
+    return `${lead.replace("{from}", `<b data-roll="${k}from">${pi.from}</b>`)}<b data-roll="${k}to">${pi.to}</b><span class="r-of">${word}</span><span class="r-slash" aria-hidden="true">/</span><b>${pi.total}</b>${tail}`;
+  };
   const stepBtn = (pi, d, cls = "ibtn ibtn-soft", label = false) => { const p = pi.page + d, off = p < 1 || p > pi.pages; return `<button class="${cls}" data-act="page" data-p="${p}" data-step="${d}" ${off ? "disabled" : ""} aria-label="${t(d < 0 ? "prevPageAria" : "nextPageAria")}">${d < 0 ? I("chevronLeft", "ic-s") : ""}${label ? `<span class="pg-txt">${t(d < 0 ? "prevPage" : "nextPage")}</span>` : ""}${d > 0 ? I("chevronRight", "ic-s") : ""}</button>`; };
   function toolsHTML(pi) {
     const d = dens(), c = devClass();

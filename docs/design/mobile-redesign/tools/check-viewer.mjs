@@ -82,7 +82,8 @@ const browser = await chromium.launch();
   ok("Prices are written TZS, never TSh", /TZS/.test(shown) && !/TSh/.test(shown));
   // Phones (Lead, 23 Dec, cd405bdb): one control row and no small top pager; the page switcher
   // is below the products only; no group headings inside the grid.
-  const range = () => page.evaluate(() => document.querySelector(".ptools .range").textContent.replace(/\s+/g, " ").trim());
+  // The range in words ("1–12 of 48"); the "/" of the narrow-phone form is left out.
+  const range = () => page.evaluate(() => { const c = document.querySelector(".ptools .range").cloneNode(true); c.querySelector(".r-slash")?.remove(); return c.textContent.replace(/\s+/g, " ").trim(); });
   const tools = await page.evaluate(() => {
     const shown = [...document.querySelectorAll(".ptools > *")].filter(e => getComputedStyle(e).display !== "none").map(e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
     return { topPager: getComputedStyle(document.querySelector(".pmini")).display, rowSpread: Math.round(Math.max(...shown) - Math.min(...shown)), numbers: document.querySelectorAll(".pager .pg-nums button").length, headings: document.querySelectorAll(".grid .gsplit").length };

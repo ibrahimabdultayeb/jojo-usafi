@@ -225,6 +225,17 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
   .pc .buy .ibtn::after { content: ""; position: absolute; inset: -4px; }
   .pc .buy .ibtn .ic { width: 20px; height: 20px; }
 }
+/* Two per row on a 320 phone (cards about 139px): the stock note gets its own full-width line
+   under the price and Add, so "Zimebaki 3 tu" is never cut; every card keeps that line, so
+   prices still line up across the row. */
+@container (min-width: 133px) and (max-width: 150px) {
+  .pc .buy { flex-wrap: wrap; row-gap: 0; }
+  .pc .buy .pr { display: contents; }
+  .pc .buy .price { order: 1; flex: 1; min-width: 0; }
+  .pc .buy .ibtn { order: 2; }
+  .pc .buy .note { order: 3; flex-basis: 100%; min-height: 14px; }
+  .pc .buy .note:empty { display: block; }
+}
 /* One per row on a phone: a list row, photo beside the details. */
 .grid.d1 .pc { flex-direction: row; }
 .grid.d1 .pc-photo { flex: none; width: 112px; height: auto; min-height: 164px; align-items: center; padding: 10px 6px; }
@@ -397,6 +408,14 @@ html[data-head="hidden"] .stb { top: 0; }
 .range { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .range b { margin: 0 .28em; color: var(--ink); font-weight: 600; }
 .range b:first-child { margin-left: 0; }
+.r-slash { display: none; }
+/* Narrow phones: "1–12 / 48" (the owner's own notation) keeps the one control row from
+   running off the screen, which Kiswahili's longer "kati ya" did at 360. The word stays for
+   screen readers. */
+@media (max-width: 379px) {
+  .ptools .r-of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ptools .r-slash { display: inline; color: var(--muted); }
+}
 .range:focus { outline: 0; }
 .perpage { position: relative; display: inline-flex; align-items: center; }
 .perpage select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 36px 0 14px; border-radius: 999px; border: 0; box-shadow: inset 0 0 0 1px var(--line-2); background: #fff; font: 600 14px/1 var(--sans); color: var(--ink); cursor: pointer; }

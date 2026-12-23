@@ -182,7 +182,8 @@ if (want("drawer")) {
 }
 
 if (want("paging")) {
-  const range = page => page.evaluate(() => document.querySelector(".ptools .range")?.textContent.replace(/\s+/g, " ").trim());
+  // The range in words ("1–12 of 48"); the "/" of the narrow-phone form is left out.
+  const range = page => page.evaluate(() => { const c = document.querySelector(".ptools .range")?.cloneNode(true); c?.querySelector(".r-slash")?.remove(); return c?.textContent.replace(/\s+/g, " ").trim(); });
   const clickAt = async (page, sel) => { const b = await page.locator(sel).first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
   // Phones have no small top pager (cd405bdb): Next is in the pager below the products there.
   const nextPage = async (page, w) => {
