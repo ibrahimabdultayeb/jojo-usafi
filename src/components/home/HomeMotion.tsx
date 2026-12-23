@@ -53,6 +53,20 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     if (root.current) return keepHomePosition(root.current);
   }, []);
   useEffect(() => {
+    const home = root.current;
+    if (!home || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute("data-in-view", "");
+        observer.unobserve(target);
+      }
+    });
+    home.querySelectorAll("[data-family], .need-slide, .showroom-brands, .surfex-buy")
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
     const list = root.current?.querySelector<HTMLOListElement>(".showroom-order-steps");
     if (mobile || !list || reduced || systemReduced) return;
     const steps = Array.from(list.querySelectorAll("li"));

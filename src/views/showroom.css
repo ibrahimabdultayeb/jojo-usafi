@@ -709,7 +709,7 @@
     grid-template-columns: minmax(0, 1fr);
     background: linear-gradient(#f4f8fc, #dde8f2 46%, #9db6ca);
   }
-  .showroom-hero-overlay { order: -1; z-index: 1; }
+  .showroom-hero-overlay { order: -1; z-index: 3; }
   .showroom-hero-copy { padding-block: 20px 12px; width: 100%; overflow-wrap: anywhere; }
   .showroom-hero-copy .showroom-label {
     color: var(--shop-blue-press);
@@ -728,7 +728,7 @@
   .showroom-hero-lede { margin-top: 12px; font-size: var(--shop-text-body); line-height: 1.45; }
   .showroom-hero .showroom-actions { margin-top: 16px; gap: 4px 20px; }
   .showroom-hero .shop-btn { max-width: 100%; text-align: center; }
-  .showroom-hero .shop-btn:first-child { min-height: 52px; box-shadow: 0 8px 18px -8px rgb(10 27 61 / 40%); }
+  .showroom-hero .shop-btn:first-child { min-height: 52px; padding-inline: 23px 21px; box-shadow: 0 8px 18px -8px rgb(10 27 61 / 40%); }
   .showroom-scene { position: relative; height: 72vw; }
   .showroom-canvas { width: 250cqw; left: -107.5cqw; top: -5.5cqw; bottom: auto; transform: none; }
   /* Start the fade inside the crop, before the top slats reach full opacity. */
@@ -778,10 +778,10 @@
   .showroom-backdrop { mask-image: linear-gradient(transparent, black 12%); }
 }
 @media (600px <= width < 1024px) and (height <= 520px) {
-  .showroom-hero { min-height: 38vw; }
+  .showroom-hero { min-height: min(36vw, 74svh); }
   .showroom-hero-copy { padding-block: 16px; }
   .showroom-hero-lede:not([data-custom]), .showroom-hero .shop-btn-third { display: none; }
-  .showroom-canvas { bottom: -5vw; }
+  .showroom-canvas { width: min(135cqw, 300svh); left: calc(74% - min(85cqw, 189svh)); bottom: max(-5cqw, -11svh); }
 }
 
 @media (width >= 1024px) {
@@ -895,6 +895,7 @@
   .showroom-ordering > .showroom-wrap { padding-block: 24px 32px; }
   .showroom-ordering :is(.showroom-section-heading > div, .showroom-step-icon, .showroom-step-line, .showroom-step-number) { display: none; }
   .showroom-order-steps {
+    counter-reset: ordering;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     margin-top: 12px;
@@ -902,10 +903,10 @@
     box-shadow: var(--shop-shadow);
     background: var(--shop-card);
   }
-  .showroom-order-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .showroom-order-steps li { counter-increment: ordering; display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
   .showroom-order-steps li + li { border-top: 1px solid var(--shop-line); }
   .showroom-order-steps li::before {
-    content: counter(list-item);
+    content: counter(ordering);
     display: grid;
     place-items: center;
     flex: 0 0 44px;
@@ -918,4 +919,10 @@
   .showroom-order-steps .showroom-step-text { display: block; }
   .showroom-order-steps h3 { margin: 0; font-size: var(--shop-text-body); }
   .showroom-order-steps p { margin: 2px 0 0; font-size: var(--shop-text-small); line-height: 1.4; color: var(--shop-muted); }
+}
+
+/* Native lazy loading can fetch several screens of packs at once. Keep
+   their frames in the layout, letting the browser fetch them on approach. */
+@media (width < 1024px) and (scripting: enabled) {
+  .showroom-home :is([data-family], .need-slide, .showroom-brands, .surfex-buy):not([data-in-view]) img { display: none; }
 }

@@ -83,6 +83,7 @@ export function ShowroomHero({ locale, content, products }: {
             // Preloaded with the same srcset, as `priority` did for the single original.
             const cutout = heroCutoutImage(image);
             const price = formatPrice(product.price);
+            const [currency, amount] = price.split(" ");
             preload(cutout.src, { as: "image", imageSrcSet: cutout.srcSet, imageSizes: cutout.sizes, fetchPriority: "high" });
             return (
               <Link key={name} className={`showroom-stand-product showroom-stand-${name}`}
@@ -91,7 +92,7 @@ export function ShowroomHero({ locale, content, products }: {
                 {/* eslint-disable-next-line @next/next/no-img-element -- image optimisation is off (next.config.ts); next/image would send the full original. */}
                 <img src={cutout.src} srcSet={cutout.srcSet} sizes={cutout.sizes} width={width} height={height} alt=""
                   decoding="async" fetchPriority="high" style={{ color: "transparent" }} />
-                <span className="stand-price" aria-hidden="true"><small>{price.split(" ")[0]}</small> {price.split(" ")[1]}</span>
+                <span className="stand-price" aria-hidden="true"><small>{currency}</small> {amount}</span>
                 <span className="showroom-stand-cue" aria-hidden="true">
                   <span>{copy.viewProduct}</span><ArrowSwap />
                 </span>

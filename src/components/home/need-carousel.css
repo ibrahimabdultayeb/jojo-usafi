@@ -222,7 +222,7 @@
   .need-title { padding-inline: var(--shop-gutter); margin-bottom: 12px; }
   .need-title p { color: var(--shop-muted); font-size: var(--shop-text-small); }
   .need-stage {
-    --card: min(82vw, 330px);
+    --card: min(82vw, 320px);
     display: flex;
     gap: 10px;
     overflow-x: auto;
@@ -245,7 +245,7 @@
     overflow: hidden;
     border-radius: 20px;
     color: white;
-    background: radial-gradient(120% 90% at 85% 100%, var(--light), var(--sea));
+    background: radial-gradient(120% 90% at 85% 100%, color-mix(in srgb, var(--light), #68a9ff 40%), var(--light) 55%, var(--sea));
     font-size: var(--shop-text-small);
   }
   .need-copy { position: relative; z-index: 1; }
@@ -270,7 +270,7 @@
     color: var(--shop-ink);
     font-weight: 600;
   }
-  .need-picture { position: relative; margin: auto 0 -10px -12%; width: 112%; }
+  .need-picture { aspect-ratio: 1440 / 847; position: relative; margin: auto 0 -10px -12%; width: 112%; }
   .need-picture img { position: relative; width: 100%; height: auto; }
   .need-picture .need-motif {
     position: absolute;
@@ -280,7 +280,7 @@
     height: auto;
     transform: translate(-50%, -50%);
     color: var(--accent);
-    opacity: .34;
+    opacity: .48;
     mask-image: radial-gradient(closest-side, black 62%, transparent 100%);
   }
   .need-picture .need-motif [stroke-width] { stroke-width: 3; }
@@ -292,5 +292,5 @@
   :is(.need-card, .need-bars button):focus-visible { outline: 3px solid var(--shop-blue); outline-offset: 1px; }
 }
 @media (600px <= width < 1024px) {
-  .need-stage { gap: 16px; }
+  .need-stage { --card: 330px; gap: 16px; }
 }
