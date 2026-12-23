@@ -87,7 +87,8 @@ export function PdpAddBar({ target, price, packSize, quantity, soldOut, hydrated
       data-visible={show}
       aria-hidden={!show}
       inert={!show}
-      className={`pdp-bar fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_18px_rgb(10_27_61/0.08)] sm:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+      // Slides up from the bottom edge as in the approved mockup (240ms); instant under reduced motion.
+      className={`pdp-bar fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_18px_rgb(10_27_61/0.08)] transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none sm:hidden ${show ? "translate-y-0" : "translate-y-[110%]"}`}
     >
       <div className="shell flex items-center gap-3" style={{ height: BAR_HEIGHT }}>
         <div className="min-w-0 flex-1 leading-tight">
