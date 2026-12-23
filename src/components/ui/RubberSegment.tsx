@@ -2,11 +2,20 @@
 
 // Adapted from React Bits Rubber Segment by David Haz. See THIRD_PARTY_NOTICES.md.
 
-import React, { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { animate, useMotionValueEvent, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
+import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { animate, useMotionValueEvent, useMotionValue, useTransform, type MotionValue } from 'motion/react';
 import { useShowroomMotion } from '@/components/layout/ShowroomMotion';
 
 import './RubberSegment.css';
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readReducedMotion = () => window.matchMedia(motionQuery).matches;
+const serverReducedMotion = () => false;
+function subscribeToMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
+}
 
 export type RubberSegmentSize = 'sm' | 'md' | 'lg';
 export type RubberSegmentItem = string | { value: string; label: ReactNode; icon?: ReactNode };
@@ -118,7 +127,9 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
     0,
     list.findIndex(item => item.value === current)
   );
-  const systemReduced = useReducedMotion();
+  // Hydrate with the server's value before reading the device preference.
+  // The CSS media query already disables transitions on the first paint.
+  const systemReduced = useSyncExternalStore(subscribeToMotion, readReducedMotion, serverReducedMotion);
   const { reduced: preferenceReduced } = useShowroomMotion();
   const reduce = systemReduced || preferenceReduced;
 
