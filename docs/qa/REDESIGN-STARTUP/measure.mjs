@@ -84,8 +84,9 @@ async function measure(browser, engine, name, lang, lines) {
       const tasks = window.startupObservation.long.filter(([t]) => t <= action);
       const cls = PerformanceObserver.supportedEntryTypes.includes("layout-shift")
         ? window.startupObservation.shifts.reduce((s, [,v]) => s + v, 0) : null;
-      return { actionMs: Math.round(action), earlyBytes: sizes(early), initialBytes: sizes(linked),
-        scriptBytes: sizes(scripts), speculativeBytes: sizes(scripts.filter(e => !initial.has(e.name))),
+      return { documentBytes: performance.getEntriesByType("navigation")[0]?.encodedBodySize,
+        actionMs: Math.round(action), earlyBytes: sizes(early), scriptTagBytes: sizes(linked),
+        scriptBytes: sizes(scripts), otherThanScriptTagsBytes: sizes(scripts.filter(e => !initial.has(e.name))),
         rscRequests: resources.filter(e => e.name.includes("_rsc=")).length, cls,
         longTasks: tasks.length, longestMs: Math.max(0,...tasks.map(t=>t[1])),
         blockingMs: tasks.reduce((sum,[,d])=>sum+Math.max(0,d-50),0),

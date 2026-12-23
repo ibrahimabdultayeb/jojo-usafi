@@ -29,6 +29,16 @@
         "min": 18140,
         "max": 18351
       },
+      "earlyRouteBytes": {
+        "median": 332898.5,
+        "min": 332790,
+        "max": 333007
+      },
+      "earlyOutsideBytes": {
+        "median": 105.5,
+        "min": 0,
+        "max": 211
+      },
       "rscRequests": {
         "median": 5,
         "min": 5,
@@ -78,6 +88,16 @@
         "median": 27227,
         "min": 27122,
         "max": 27332
+      },
+      "earlyRouteBytes": {
+        "median": 346510,
+        "min": 346402,
+        "max": 346618
+      },
+      "earlyOutsideBytes": {
+        "median": 14905,
+        "min": 14435,
+        "max": 27122
       },
       "rscRequests": {
         "median": 6,
@@ -129,6 +149,16 @@
         "min": 25025,
         "max": 25235
       },
+      "earlyRouteBytes": {
+        "median": 326014,
+        "min": 325906,
+        "max": 326122
+      },
+      "earlyOutsideBytes": {
+        "median": 14540,
+        "min": 14435,
+        "max": 14645
+      },
       "rscRequests": {
         "median": 4,
         "min": 4,
@@ -178,6 +208,16 @@
         "median": 28206,
         "min": 19118,
         "max": 28311
+      },
+      "earlyRouteBytes": {
+        "median": 324267,
+        "min": 324159,
+        "max": 324375
+      },
+      "earlyOutsideBytes": {
+        "median": 19039,
+        "min": 18934,
+        "max": 19144
       },
       "rscRequests": {
         "median": 4,
@@ -229,6 +269,16 @@
         "min": 23521,
         "max": 27445
       },
+      "earlyRouteBytes": {
+        "median": 377228,
+        "min": 377120,
+        "max": 377336
+      },
+      "earlyOutsideBytes": {
+        "median": 19039,
+        "min": 18934,
+        "max": 19144
+      },
       "rscRequests": {
         "median": 3,
         "min": 3,
@@ -279,6 +329,16 @@
         "min": 18140,
         "max": 18351
       },
+      "earlyRouteBytes": {
+        "median": 332898.5,
+        "min": 332790,
+        "max": 333007
+      },
+      "earlyOutsideBytes": {
+        "median": 18245.5,
+        "min": 18140,
+        "max": 18351
+      },
       "rscRequests": {
         "median": 5,
         "min": 5,
@@ -320,6 +380,16 @@
         "max": 346618
       },
       "outsideRouteBytes": {
+        "median": 27227,
+        "min": 27122,
+        "max": 27332
+      },
+      "earlyRouteBytes": {
+        "median": 346510,
+        "min": 346402,
+        "max": 346618
+      },
+      "earlyOutsideBytes": {
         "median": 27227,
         "min": 27122,
         "max": 27332
@@ -369,6 +439,16 @@
         "min": 25025,
         "max": 25235
       },
+      "earlyRouteBytes": {
+        "median": 326014,
+        "min": 325906,
+        "max": 326122
+      },
+      "earlyOutsideBytes": {
+        "median": 25130,
+        "min": 14435,
+        "max": 25235
+      },
       "rscRequests": {
         "median": 4,
         "min": 4,
@@ -414,6 +494,16 @@
         "min": 28101,
         "max": 89379
       },
+      "earlyRouteBytes": {
+        "median": 324267,
+        "min": 324159,
+        "max": 324375
+      },
+      "earlyOutsideBytes": {
+        "median": 58740,
+        "min": 28101,
+        "max": 89379
+      },
       "rscRequests": {
         "median": 6,
         "min": 3,
@@ -433,30 +523,40 @@
     {
       "engine": "webkit",
       "name": "checkout",
-      "runs": 7,
+      "runs": 8,
       "actionMs": {
-        "median": 992,
+        "median": 1027,
         "min": 433,
         "max": 1217
       },
       "earlyBytes": {
-        "median": 400857,
+        "median": 402711,
         "min": 396264,
         "max": 404571
       },
       "scriptBytes": {
-        "median": 400857,
+        "median": 402711,
         "min": 400851,
         "max": 404571
       },
       "routeBytes": {
-        "median": 377120,
+        "median": 377228,
         "min": 377120,
         "max": 377336
       },
       "outsideRouteBytes": {
-        "median": 23731,
+        "median": 25483,
         "min": 23521,
+        "max": 27445
+      },
+      "earlyRouteBytes": {
+        "median": 377228,
+        "min": 377120,
+        "max": 377336
+      },
+      "earlyOutsideBytes": {
+        "median": 25483,
+        "min": 19144,
         "max": 27445
       },
       "rscRequests": {
