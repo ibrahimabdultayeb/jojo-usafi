@@ -212,26 +212,35 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .pc-name .psz { display: none; font-style: normal; color: var(--muted); }
 .pc .sizes { margin-top: auto; padding-top: 2px; }
 .addtx { display: none; }
-/* Three per row on a phone (cards ~90-127px): its own compact layout. Name in full, the chosen
-   size as a line (the other sizes are on the product page), price above a full-width Add. */
-@container (max-width: 132px) {
-  .pc-photo { height: 92cqw; padding: 8px 8px 6px; }
-  .pc-photo .tag { top: 4px; left: 4px; max-width: calc(100% - 8px); height: auto; min-height: 20px; padding: 2px 6px; white-space: normal; line-height: 1.2; }
-  .pc-body { padding: 6px 7px 8px; }
-  .pc-name { min-height: 0; padding-block: 2px 2px; }
-  .pc-name b { min-height: 38px; }
-  .pc-name span { display: none; }
-  .pc-name .psz { display: block; }
-  .pc .sizes { display: none; }
+/* Every card keeps the stock-note line, empty or not, so a note ("Only 3 left") never lifts
+   its price above the prices beside it. */
+.pc .buy .note:empty { display: block; height: 1.2em; }
+/* Three per row on a phone (screens up to 444px, cards about 90-127px): its own compact layout.
+   Name in full, the chosen size as a line (the other sizes are on the product page), the price,
+   and a round plus on the photo's corner (cd405bdb).
+   Each card spans four rows of the grid and lays its photo, name, size and price on them
+   (subgrid), so a three-line name moves its whole row: names, sizes and prices stay in line.
+   Subgrid is switched off inside a size container, so here the grid is the size container
+   instead of each card, and a card's width (--cw) is a third of the grid less its two gaps. */
+@media (max-width: 444px) {
+  .grid.d3 { container-type: inline-size; row-gap: 0; }
+  .grid.d3 > .pc { --cw: calc((100cqw - 16px) / 3); container-type: normal; overflow: clip; grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 8px; }
+  .grid.d3 > .pc > .pc-body { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; padding: 6px 7px 8px; }
+  .grid.d3 .pc-name { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; min-height: 0; padding-block: 2px; }
+  .grid.d3 .pc-photo { height: calc(var(--cw) * .92); padding: 8px 8px 6px; }
+  .grid.d3 .pc-photo .tag { top: 4px; left: 4px; max-width: calc(100% - 8px); height: auto; min-height: 20px; padding: 2px 6px; white-space: normal; line-height: 1.2; }
+  .grid.d3 .pc-name b { min-height: 38px; }
+  .grid.d3 .pc-name span { display: none; }
+  .grid.d3 .pc-name .psz { display: block; }
+  .grid.d3 .pc .sizes { display: none; }
   /* A round plus on the photo's corner replaces the wide button; the price stays on one line. */
-  .pc .buy { display: block; min-height: 0; margin-top: auto; }
-  .pc .buy .pr { min-height: 0; }
-  .pc .pr .price { font-size: 14px; white-space: nowrap; }
-  .pc .note { min-height: 16px; font-size: 12px; line-height: 16px; white-space: nowrap; }
-  .pc .note:empty { display: block; }
-  .pc .buy .ibtn { position: absolute; top: calc(92cqw - 38px); right: 4px; width: 36px; height: 36px; }
-  .pc .buy .ibtn::after { content: ""; position: absolute; inset: -4px; }
-  .pc .buy .ibtn .ic { width: 20px; height: 20px; }
+  .grid.d3 .pc .buy { display: block; min-height: 0; margin-top: auto; }
+  .grid.d3 .pc .buy .pr { min-height: 0; }
+  .grid.d3 .pc .pr .price { font-size: 14px; white-space: nowrap; }
+  .grid.d3 .pc .note, .grid.d3 .pc .note:empty { display: block; height: auto; min-height: 16px; font-size: 12px; line-height: 16px; white-space: nowrap; }
+  .grid.d3 .pc .buy .ibtn { position: absolute; top: calc(var(--cw) * .92 - 38px); right: 4px; width: 36px; height: 36px; }
+  .grid.d3 .pc .buy .ibtn::after { content: ""; position: absolute; inset: -4px; }
+  .grid.d3 .pc .buy .ibtn .ic { width: 20px; height: 20px; }
 }
 /* Two per row on a 320 phone (cards about 139px): the stock note gets its own full-width line
    under the price and Add, so "Zimebaki 3 tu" is never cut; every card keeps that line, so

@@ -166,6 +166,20 @@ for (const size of sizes) {
             if (x > -2 && y > 0) overlaps.push(`range text touches ${c.tagName.toLowerCase()}.${c.className || c.dataset.act} (${Math.round(x)}px)`);
           }
         }
+        // Product rows: across each row of a grid, every card's name, size and price start at the
+        // same height (within 1px), whatever the length of the names.
+        for (const grid of scope.querySelectorAll(".grid[data-grid]")) {
+          const rows = new Map();
+          for (const pc of grid.querySelectorAll(":scope > .pc")) { const top = Math.round(pc.getBoundingClientRect().top); rows.set(top, [...(rows.get(top) || []), pc]); }
+          for (const cards of rows.values()) {
+            if (cards.length < 2 || !cards[0].getBoundingClientRect().height) continue; // every row, above or below the fold
+            const part = (pc, sel) => { const el = [...pc.querySelectorAll(sel)].find(e => getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height); return el ? el.getBoundingClientRect().top : null; };
+            for (const [name, sel] of [["name", ".pc-name b"], ["size", ".pc-name .psz, .pc .sizes"], ["price", ".pc .price"]]) {
+              const tops = cards.map(pc => part(pc, sel)).filter(v => v !== null);
+              if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 1) overlaps.push(`row of ${cards.length} (${cards.map(c => c.dataset.card).join(",")}): ${name} out of line by ${(Math.max(...tops) - Math.min(...tops)).toFixed(1)}px`);
+            }
+          }
+        }
         // Category tiles: every line of the name stays inside the tile's padding.
         for (const tile of scope.querySelectorAll(".tile")) {
           if (!visible(tile) || inScroller(tile)) continue;
@@ -185,9 +199,11 @@ for (const size of sizes) {
           }
           // A plus placed on the photo must be what a tap on it reaches.
           const plus = pc.querySelector(".buy .ibtn"), pr = plus?.getBoundingClientRect(), photo = pc.querySelector(".pc-photo")?.getBoundingClientRect();
-          if (plus && photo && pr.width && pr.top < photo.bottom && pr.bottom > photo.top && pr.top >= 0 && pr.bottom <= vh) {
+          const onPhoto = plus && photo && pr.width && pr.top < photo.bottom && pr.bottom > photo.top && pr.left < photo.right && pr.right > photo.left;
+          if (onPhoto && pr.top >= 0 && pr.bottom <= vh) {
             const hit = document.elementFromPoint(pr.left + pr.width / 2, pr.top + pr.height / 2);
-            if (!hit || !plus.contains(hit)) clipped.push(`card ${pc.dataset.card}: the plus on the photo is covered`);
+            // The fixed bars may pass over a card while scrolling; that is not the photo covering it.
+            if (!hit || (!plus.contains(hit) && !hit.closest(CHROME))) clipped.push(`card ${pc.dataset.card}: the plus on the photo is covered`);
           }
         }
         // Hero: the copy keeps 8px clear of every bottle, price tag, the arch and the ribbed panel.
