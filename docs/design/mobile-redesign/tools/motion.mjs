@@ -184,6 +184,12 @@ if (want("drawer")) {
 if (want("paging")) {
   const range = page => page.evaluate(() => document.querySelector(".ptools .range")?.textContent.replace(/\s+/g, " ").trim());
   const clickAt = async (page, sel) => { const b = await page.locator(sel).first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
+  // Phones have no small top pager (cd405bdb): Next is in the pager below the products there.
+  const nextPage = async (page, w) => {
+    const sel = w < 600 ? ".pager [data-step='1']" : ".pmini [data-step='1']";
+    if (w < 600) { await page.evaluate(s => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), sel); await page.waitForTimeout(150); }
+    await clickAt(page, sel);
+  };
   for (const [w, h, lang] of [[390, 844, "en"], [1440, 900, "sw"]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...(w < 1280 ? { isMobile: true, hasTouch: true, userAgent: devices["iPhone 14 Pro"].userAgent } : {}) });
     await ctx.addInitScript(l => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: "a", reduce: false })); sessionStorage.setItem("seeded", "1"); } }, lang);
@@ -192,8 +198,9 @@ if (want("paging")) {
     await page.goto(url + "#/shop"); await page.waitForTimeout(700);
     const of = lang === "en" ? "of" : "kati ya";
     ok(`${w}: the range reads 1–12 ${of} 48 with 12 per page`, (await range(page)) === `1–12 ${of} 48`, await range(page));
-    // Next page from the compact pager at the top: frames of the cross-slide, roll and glide.
-    await clickAt(page, ".pmini [data-step='1']");
+    // Next page (below the products on phones, the compact pager at the top elsewhere): frames of
+    // the cross-slide, roll and glide.
+    await nextPage(page, w);
     await freeze(page, "[data-results]");
     const frames = [];
     for (const ms of [0, 90, 180, 280, 400, 560, 760]) { await seek(page, ms); frames.push({ label: `${ms} ms`, buf: await page.screenshot({ scale: "css" }) }); }
@@ -226,14 +233,14 @@ if (want("paging")) {
     const kept = await page.evaluate(() => ({ per: document.querySelector("[data-per]").value, cols: getComputedStyle(document.querySelector("[data-grid]")).gridTemplateColumns.split(" ").length }));
     ok(`${w}: per page and per row are remembered after a reload`, kept.per === "24" && kept.cols === (w < 600 ? 3 : 5), JSON.stringify(kept));
     // Filtering returns to page 1.
-    await clickAt(page, ".pmini [data-step='1']"); await page.waitForTimeout(700);
+    await nextPage(page, w); await page.waitForTimeout(700);
     const p2 = await range(page);
     await page.evaluate(() => (document.querySelector(".stb [data-act=sort], .side [data-act=sort][data-s=az]") || document.querySelector(".stb [data-c=laundry-care]"))?.click()); await page.waitForTimeout(600);
     ok(`${w}: changing the order or category returns to page 1`, /^1–/.test(await range(page)) && /^25–/.test(p2), `${p2} -> ${await range(page)}`);
     // Reduced motion: a page change is a quick fade, with no sliding copy of the old cards.
     await page.evaluate(() => window.postMessage({ jojo: "cmd", reduce: true }, "*")); await page.waitForTimeout(400);
     await page.evaluate(() => window.postMessage({ jojo: "cmd", screen: "shop" }, "*")); await page.waitForTimeout(500);
-    await clickAt(page, ".pmini [data-step='1']");
+    await nextPage(page, w);
     const rm = await page.evaluate(() => ({ ghost: !!document.querySelector(".grid.ghost"), anims: document.getAnimations().filter(a => a.effect?.target?.closest?.("[data-results]")).map(a => a.effect.getComputedTiming().duration) }));
     ok(`${w}: reduced motion: page change is a quick fade (no slide)`, !rm.ghost && rm.anims.length > 0 && rm.anims.every(d => d <= 160), JSON.stringify(rm));
     ok(`${w}: no page errors while paging`, errors.length === 0, errors.join("; "));
