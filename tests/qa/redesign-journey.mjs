@@ -409,7 +409,10 @@ async function behindLocked(run, name) {
   const locked = await page.evaluate(() => {
     const html = document.documentElement, body = document.body;
     const css = el => getComputedStyle(el);
-    return [css(html).overflowY, css(body).overflowY].includes("hidden") || ["fixed"].includes(body.style.position) || html.style.overflow === "hidden";
+    // The lock hides the overflow, or (WebKit with a classic scrollbar its width rules exclude)
+    // keeps the scrollbar and holds the page; then the real wheel test below decides.
+    const kept = html.style.overflowAnchor === "none" && innerWidth > html.clientWidth;
+    return kept || [css(html).overflowY, css(body).overflowY].includes("hidden") || ["fixed"].includes(body.style.position) || html.style.overflow === "hidden";
   });
   if (!locked) note(run, name, "page behind a pop-up is not locked", "html/body still scroll while it is open");
   if (run.browser === "webkit" && run.touch) return;
@@ -965,8 +968,7 @@ async function journey(run) {
     const next = () => page.locator('section nav [rel="next"]:not([aria-disabled])').filter({ visible: true }).first();
     if (!(await next().count())) await run.goto("/shop");
     const before = await shopState(page);
-    await run.tap(next());
-    await page.waitForURL(/page=2/);
+    await run.tapTo(next(), /page=2/, "Next page"); // by address: WebKit can cancel its own navigation when the router takes over
     await waitShop(run);
     const after = await shopState(page);
     if (after.page !== 2 || after.from !== before.to + 1) note(run, "shop page 2", "next page shows the wrong products", `${before.from}–${before.to} → ${after.from}–${after.to} (page ${after.page})`);

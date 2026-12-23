@@ -17,7 +17,32 @@
 No dependency changes since the last round. One production build on 127.0.0.1:3403 against the local Supabase. Port 3000 untouched; no live site, push, deploy or migration.
 
 ### 1. Full journey suite
-(pending)
+
+[`tests/qa/redesign-journey.mjs`](../../../tests/qa/redesign-journey.mjs) covered all 10 sizes in Chromium and WebKit, both languages (every journey switches language midway), every extra scenario, and the exact "…" measure: **47 runs, 541 screens, 24 minutes.**
+
+| | Chromium | WebKit |
+|---|---|---|
+| Failures | **none** | only the dead-tap cascades (section 3) and 9 lock false alarms (below) |
+| Cut text ("…" exact), size button, placeholders | none | none |
+| Card rules on 3,183 cards; 73 hand tests (0 → 1 → 2, size change, remembered per size, back to 0, every frame) | all pass, 73 of 73 clean | all pass |
+| 44px targets, one bottom bar, sideways scroll, "TSh", native select, old search in header | clean | clean |
+| Console errors | none from the site | none from the site |
+
+**Warnings only:**
+- **Small layout shift on laptop Home, Kiswahili** (0.03, under the 0.1 limit) at 1024 and 1920. Known minor; unchanged.
+- **One test-machine socket warning.**
+- **WebKit at exactly 1024 wide** gets the tablet layout, because the Windows classic scrollbar counts (known platform note).
+
+**Suite faults fixed in this round** (in [`redesign-journey.mjs`](../../../tests/qa/redesign-journey.mjs)):
+- *Page behind a pop-up is not locked:* 9 flags, all at WebKit laptop widths. The quick heuristic only recognised a lock with hidden overflow. Since the fixes round, WebKit keeps a classic scrollbar and holds the page instead. The real test, a mouse wheel over the page, ran in all 9 cases and the page did not move. The heuristic now recognises the kept-scrollbar lock (confirmed in the 1024 re-run: no flag).
+- *Next page:* this step now confirms its tap by address, like every other link.
+
+**Earlier findings now fixed on this version** (checked by the suite on every screen):
+- the size button reads "1500ML" everywhere (the must-fix, 0 cut);
+- the Kiswahili delivery hint fits;
+- receipts show the brand;
+- Escape closes a card's size list in Safari on a laptop (no flag on any WebKit 1024–1920 screen);
+- the compact card's product type is no longer cut at 360 in Kiswahili.
 
 ### 2. Panels and landing (`check-fixes.mjs`) and the size-button sweep
 (pending)
@@ -47,7 +72,7 @@ In addition, "Next page" failed 5 times with WebKit's "Navigation canceled by po
 
 In every dead tap the app's link handler never took the click (`prevented=false`) and WebKit did not follow the link: the same signature as item A of the Combined round. The Accessibility & Performance worker saw 0 of 356 on earlier builds ([their report](../REDESIGN-LINK-TAPS/REPORT.md)). So this WebKit-on-Windows behaviour comes and goes with the browser or server session, not with the code. It is still unexplained, and a real iPhone remains the deciding test (see the verdict).
 
-The seven cut-short WebKit journeys (320, 360, 390, 430, 844×390, 768, 820) were re-run on the fresh server: RERUN_RESULT
+The seven cut-short WebKit journeys (320, 360, 390, 430, 844×390, 768, 820), plus 1024, were re-run on the fresh server. **All 8 completed with 0 dead taps and 0 failures**: 207 screens, every link confirmed by its address, checkout through Order Received, Track Order and Contact at every phone and tablet size. 1,046 cards were measured and 29 of 29 hand tests were clean.
 
 ### 4. Local orders
 (pending)
