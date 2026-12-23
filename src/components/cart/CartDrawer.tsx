@@ -7,6 +7,7 @@ import { useLocale } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n";
 import { usePanelHistory } from "@/lib/a11y/panel-history";
 import { useMobileNavigation } from "@/components/layout/useMobileNavigation";
+import { loadDrawerReveal } from "@/components/ui/drawer-intent";
 import { SlideOver } from "@/components/ui/SlideOver";
 import { Icon } from "@/components/ui/Icon";
 import { SectionLoader } from "@/components/ui/Loader";
@@ -36,7 +37,11 @@ export function CartDrawer() {
 
   useEffect(() => {
     function intent(event: Event) {
-      if (event.target instanceof Element && event.target.closest('[data-qa-anchor="cart"]')) load();
+      if (!(event.target instanceof Element)) return;
+      const opener = event.target.closest('[data-qa-anchor="menu"], [data-qa-anchor="cart"]');
+      if (!opener) return;
+      void loadDrawerReveal().catch(() => {});
+      if (opener.getAttribute("data-qa-anchor") === "cart" && !Contents) load();
     }
     if (Contents) return;
     document.addEventListener("pointerdown", intent, true);

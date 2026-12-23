@@ -3,7 +3,8 @@
 import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useSwipeClose } from "@/components/layout/useSwipeClose";
-import { gsap } from "gsap";
+import { readyDrawerReveal, loadDrawerReveal } from "./drawer-intent";
+import "./drawer-reveal.css";
 import { containModal } from "@/lib/a11y/modal-focus";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
@@ -34,24 +35,27 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
     if (!present || reduced || !panelRef.current) return;
     const panel = panelRef.current;
     const started = performance.now();
-    const reveal = (items: Element[], offset: number) => gsap.from(items, {
-      y: 26, opacity: 0, duration: 0.54, stagger: index => Math.min(offset + index, 6) * 0.08,
-      delay: 0.37, ease: "power4.out", clearProps: "transform,opacity",
-    });
-    const first = Array.from(panel.querySelectorAll("[data-drawer-item]"));
-    const context = gsap.context(() => { reveal(first, 0); }, panel);
-    // When a cold cart chunk arrives during entry, join the existing stagger
-    // at its current time. The native dialog, focus target and layers persist.
-    const observer = new MutationObserver(() => {
-      if (panel.querySelector("[data-loading-cart]")) return;
-      observer.disconnect();
-      const added = Array.from(panel.querySelectorAll("[data-drawer-item]")).filter(el => !first.includes(el));
-      if (added.length) context.add(() => {
-        reveal(added, first.length).totalTime((performance.now() - started) / 1000);
-      });
-    });
-    if (panel.querySelector("[data-loading-cart]")) observer.observe(panel, { childList: true, subtree: true });
-    return () => { observer.disconnect(); context.revert(); };
+    const ready = readyDrawerReveal();
+    if (ready) return ready(panel, started);
+
+    // Show the actual dialog and its moving layers immediately. Its items have
+    // a 370 ms lead-in. If the module is late, play the full entrance on arrival.
+    let active = true;
+    let cleanup: (() => void) | undefined;
+    panel.dataset.waitingDrawer = "";
+    const release = () => {
+      active = false;
+      delete panel.dataset.waitingDrawer;
+    };
+    // A stalled download must never leave the dialog's links invisible.
+    const timeout = window.setTimeout(release, 1390);
+    void loadDrawerReveal().then(reveal => {
+      if (!active) return;
+      delete panel.dataset.waitingDrawer;
+      clearTimeout(timeout);
+      cleanup = reveal(panel, started);
+    }, release);
+    return () => { clearTimeout(timeout); release(); cleanup?.(); };
   }, [present, reduced]);
 
   useLayoutEffect(() => {
