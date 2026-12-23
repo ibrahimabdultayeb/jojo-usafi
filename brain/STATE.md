@@ -431,6 +431,9 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   no must-fix items (docs/qa/REDESIGN-JOURNEY/REPORT.md). OPEN: link taps sometimes do nothing in Playwright WebKit, also on the live
   site (2 of 130 Cart to Checkout on Wave 25); cause unknown, a safety net is being built (docs/qa/REDESIGN-LINK-TAPS/). Real iPhone
   and native Kiswahili review still outstanding.
+- Wave 27 LIVE (24 Dec): `dpl_5wEwRhzRYMv4TeMmF3KuHAdm5i2p`, commit `6343f190`. Safety net for link taps nothing picks up
+  (src/lib/a11y/link-recovery.ts): after 450 ms the page opens normally. No migrations. 1,984 tests. Cause of the dead taps still
+  unknown; real iPhone check still wanted.
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).
