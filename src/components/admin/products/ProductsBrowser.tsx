@@ -8,7 +8,7 @@ import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdmi
 import { CatalogueResults, useCatalogueList } from "./CatalogueResults";
 import GlideSelect from "@/components/ui/GlideSelect";
 import Link from "@/components/ui/LoadingLink";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { useAdminToast } from "@/components/admin/motion/Toast";
 import { Sheet, useSheetPresence } from "@/components/admin/ui";
 import { Segment } from "@/components/admin/kit/Segment";
@@ -95,12 +95,12 @@ export function ProductsBrowser({ showCosts, locale }: { showCosts: boolean; loc
               <span className={styles.headStock}>{copy.adminProduct.available}</span>
               <span className={styles.headWeb}>{p.colWebsite}</span>
             </div>
-            <AnimatedList as="ul" className={styles.rows} items={shown} getKey={product => product.sku}
+            <AnimatedRows as="ul" className={styles.rows} items={shown} getKey={product => product.sku}
               setKey={result?.page} exit reorder>
               {product => <ProductRecord query={list.resetKey} product={product} locale={locale} canEdit={canEdit}
                 missingCost={product.missingCost ?? false} pending={pending[product.sku]}
                 onToggle={(sku, next) => void setVisibility(sku, next)}/>}
-            </AnimatedList>
+            </AnimatedRows>
           </div>
         </>}
       </CatalogueResults>

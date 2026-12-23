@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { DemoChip } from "@/components/admin/DemoChip";
 import GlideSelect from "@/components/ui/GlideSelect";
 import Link from "@/components/ui/LoadingLink";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { AdminToolbar, Pager } from "../toolbar/AdminToolbar";
 import { Board } from "../toolbar/Board";
 import { useAdminList, useToolbarCopy } from "../toolbar/useAdminList";
@@ -133,9 +133,9 @@ export function OrdersBrowser({ now, mayAdvance }: { now:number; mayAdvance:bool
           <caption className="sr-only">{o.caption}</caption>
           <thead><tr>{[o.identity,o.colCustomer,o.amount,o.colStatus,o.colNext].map(label =>
             <th key={label} scope="col">{label}</th>)}<th scope="col"><span className="sr-only">{o.open}</span></th></tr></thead>
-          <AnimatedList as="tbody" items={result.rows} getKey={order => order.id} setKey={result.page} exit reorder>
+          <AnimatedRows as="tbody" items={result.rows} getKey={order => order.id} setKey={result.page} exit reorder>
             {order => render(order,false)}
-          </AnimatedList>
+          </AnimatedRows>
         </table>
       </div>}
     </Pager>

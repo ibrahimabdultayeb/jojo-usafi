@@ -4,7 +4,7 @@ import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
 import { paginate } from "@/components/admin/toolbar/model";
 import { AdminState } from "../AdminState";
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { Appear } from "../motion/Appear";
 import { CountTo } from "../motion/CountTo";
 import { useAdminToast } from "../motion/Toast";
@@ -122,17 +122,17 @@ export function StaffManager({
       <AdminToolbar segmentedSort list={list} label={t.team}/>
       {!!staff.length && !visible.length && <p role="status" className="admin-list-fade">{t.empty}</p>}
       {!staff.length && <AdminState icon="team" title={tm.emptyTitle} body={tm.emptyBody} action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>{tm.add}</Button>}/>}
-      <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={resultPage.rows.filter(person => person.active)}
+      <AnimatedRows as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={resultPage.rows.filter(person => person.active)}
         getKey={person => person.id} setKey={resultPage.page} exit reorder rowClassName={() => "min-w-0"}>
         {card}
-      </AnimatedList>
+      </AnimatedRows>
 
       <Appear show={inactive.length > 0} from="none">
         <p className="mb-2 text-sm font-medium text-slate-500">{tm.offSection}</p>
-        <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={inactive}
+        <AnimatedRows as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={inactive}
           getKey={person => person.id} setKey={resultPage.page} exit reorder rowClassName={() => "min-w-0"}>
           {card}
-        </AnimatedList>
+        </AnimatedRows>
       </Appear>
 
       <Pager list={list} result={resultPage}/>

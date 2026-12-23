@@ -11,6 +11,7 @@ import { CountTo } from "../motion/CountTo";
 import { useAdminToast } from "../motion/Toast";
 import { G2_COPY, Progress } from "../settings/motion-parts";
 import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AnimatedRows } from "@/components/admin/motion/AnimatedRows";
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { whenExactly } from "@/lib/admin/format";
 import { can, type Role } from "@/lib/admin/permissions";
@@ -183,7 +184,7 @@ export function SyncManager({
             {t.conflictBody}
           </p>
           {/* A resolved conflict folds away; the rest slide up. */}
-          <AnimatedList as="ul" className="mb-5 grid gap-2.5" items={conflicts} getKey={conflict => conflict.id} exit reorder>
+          <AnimatedRows as="ul" className="mb-5 grid gap-2.5" items={conflicts} getKey={conflict => conflict.id} exit reorder>
             {(conflict) => (
                 <Card className="p-4">
                   <p className="text-base font-medium text-slate-900">
@@ -215,7 +216,7 @@ export function SyncManager({
                   </p>
                 </Card>
             )}
-          </AnimatedList>
+          </AnimatedRows>
         </>
       )}
 
