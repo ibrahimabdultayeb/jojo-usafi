@@ -23,7 +23,7 @@ const PAGE_QUANTITY_CAP = 20;
 
 /** Event-owned feedback: no effects/subscriptions and no background-cart announcements. */
 function useControlFeedback(name: string, template: string, quantity: number) {
-  const [announcement, setAnnouncement] = useState({ text: "", revision: 0 });
+  const [announcement, setAnnouncement] = useState({ name, text: "", revision: 0 });
   const restore = useRef(false);
   const focusControl = useCallback((element: HTMLButtonElement | null) => {
     if (element && restore.current) {
@@ -34,9 +34,24 @@ function useControlFeedback(name: string, template: string, quantity: number) {
   function change(event: MouseEvent<HTMLButtonElement>, next: number, update: () => void) {
     restore.current = (quantity === 0 || next === 0) && document.activeElement === event.currentTarget;
     update();
-    setAnnouncement(current => ({ text: fill(template, { name, count: next }), revision: current.revision + 1 }));
+    setAnnouncement(current => ({ name, text: fill(template, { name, count: next }), revision: current.revision + 1 }));
   }
-  return { focusControl, change, status: <span className="sr-only left-0 top-0" role="status" aria-live="polite" aria-atomic="true"><span key={announcement.revision}>{announcement.text}</span></span> };
+  return { focusControl, change, status: <span className="sr-only left-0 top-0" role="status" aria-live="polite" aria-atomic="true"><span key={announcement.revision}>{announcement.name === name && announcement.text}</span></span> };
+}
+
+/** Both shelf layouts add through CartProvider, which owns clamping and analytics.
+ * Keep the event-owned announcement here. Each layout owns its visual feedback. */
+export function useCardCart(product: Product, name: string, template: string) {
+  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
+  const quantity = hydrated ? quantityOf(product.sku) : 0;
+  const limit = cartQuantityLimit(product);
+  const feedback = useControlFeedback(name, template, quantity);
+  const atLimit = quantity >= limit;
+  function addOne(event: MouseEvent<HTMLButtonElement>) {
+    if (!hydrated || atLimit) return;
+    feedback.change(event, quantity + 1, () => add(product.sku));
+  }
+  return { quantity, limit, atLimit, hydrated, feedback, addOne, setQuantity, openCart };
 }
 
 /**
@@ -45,12 +60,11 @@ function useControlFeedback(name: string, template: string, quantity: number) {
  * the card never shifts height and the target stays thumb-sized.
  */
 export function AddToCartControl({ product }: { product: Product }) {
-  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
   const { t } = useLocale();
-  const quantity = hydrated ? quantityOf(product.sku) : 0;
   const brand = useBrand(product.brandId);
   const name = fullProductNameWith(product, brand);
-  const feedback = useControlFeedback(name, t.product.quantityStatus, quantity);
+  const { quantity, limit, atLimit, hydrated, feedback, addOne, setQuantity, openCart } =
+    useCardCart(product, name, t.product.quantityStatus);
 
   const [toast, setToast] = useState(false);
   useEffect(() => {
@@ -59,8 +73,8 @@ export function AddToCartControl({ product }: { product: Product }) {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  function firstAdd() {
-    add(product.sku);
+  function firstAdd(event: MouseEvent<HTMLButtonElement>) {
+    addOne(event);
     if (!matchMedia("(max-width: 1023.98px)").matches) return;
     try {
       if (sessionStorage.getItem("jojo.card-added")) return;
@@ -84,8 +98,6 @@ export function AddToCartControl({ product }: { product: Product }) {
    * rule (and motion-reduce) makes the change instant.
    */
   const open = quantity > 0;
-  const limit = cartQuantityLimit(product);
-  const atLimit = quantity >= limit;
   const control = (
     <div
       data-open={open}
@@ -96,7 +108,7 @@ export function AddToCartControl({ product }: { product: Product }) {
       <button ref={open ? undefined : feedback.focusControl}
         type="button"
         inert={open}
-        onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), firstAdd)}
+        onClick={firstAdd}
         disabled={!hydrated || atLimit} aria-busy={!hydrated}
         aria-label={fill(t.product.addAria, { name })}
         className={`instant-action absolute inset-y-0 left-0 flex w-11 items-center justify-center text-white transition-[opacity,background-color]! duration-200! hover:bg-brand-600 motion-reduce:transition-none! ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
@@ -120,7 +132,7 @@ export function AddToCartControl({ product }: { product: Product }) {
         </span>
         <button
           type="button"
-          onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
+          onClick={addOne}
           disabled={!hydrated || atLimit} aria-busy={!hydrated}
           aria-label={fill(t.product.increaseAria, { name })}
           className="instant-action flex h-full w-11 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
