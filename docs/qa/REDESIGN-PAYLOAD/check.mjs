@@ -1,3 +1,4 @@
+import { mergedHome, mergedReceipt } from "./merged.mjs";
 import assert from "node:assert/strict";
 import { chromium, webkit } from "playwright";
 import { cart, key, origin, path, phone, routes, sample } from "./measure.mjs";
@@ -77,18 +78,37 @@ async function checkout(p,lang) {
   try {
     await p.goto(path(lang,routes.checkout));
     await p.locator("main .section-loader").first().waitFor();
-    await delay(1150);
+    await p.locator(".checkout-summary [data-shelf=slow]").waitFor();
+    assert.equal(await p.locator(".checkout-summary .purchase-items").count(),0);
     assert.deepEqual(lookups,[sample]);
     assert.equal(await p.locator('main .storefront-action[href$="/shop"]').count(),0);
     assert.equal(await p.locator("[data-checkout-bar] button:enabled").count(),0);
     finish();
     await p.locator("[data-checkout-bar] button:enabled").waitFor();
+    assert.equal(await p.locator(".checkout-summary .purchase-items li").count(),20);
+    assert.deepEqual(JSON.parse(await p.locator('#checkout-form input[name="cart"]').inputValue()),cart(20));
     assert.deepEqual(await saved(p),cart(20));
     return "Checkout holds the summary until all saved lines resolve";
   } finally {finish()}
 }
 
 async function recovery(p,lang) {
+  // Wait for the cart's checkout link to finish prefetching before
+  // reloading or closing the document. WebKit reports cancellations.
+  const pending=new Set();
+  p.on("request",r=>{ if(new URL(r.url()).searchParams.has("_rsc")) pending.add(r) });
+  const end=r=>pending.delete(r);
+  p.on("requestfinished",end);
+  p.on("requestfailed",end);
+  async function settle() {
+    await p.waitForLoadState("networkidle");
+    await delay(400);
+    const deadline=Date.now()+8000;
+    while (pending.size) {
+      assert.ok(Date.now()<deadline,"Pending cart route requests");
+      await delay(100);
+    }
+  }
   let failed=true;
   await p.route(endpoint+"**",r=>failed?r.fulfill({status:503,body:"unavailable"}):r.continue());
   await p.goto(path(lang,routes.cart));
@@ -98,15 +118,18 @@ async function recovery(p,lang) {
   failed=false;
   await p.locator("main [data-shelf=failed] button").click();
   await p.locator("main li:has(a[href*='/product/'])").nth(19).waitFor({state:"attached"});
+  await settle();
   await p.evaluate(([key,lines])=>localStorage.setItem(key,JSON.stringify(lines)),
     [key,[...cart(1),...Array.from({length:26},(_,i)=>({sku:"ZZ-NO-SALE-"+i,quantity:1}))]]);
   const sizes=[];
   p.on("request",r=>{ if(r.url().startsWith(endpoint)) sizes.push(new URL(r.url()).searchParams.getAll("sku").length) });
   await p.reload();
-  await p.locator('main a[href$="/checkout"]').first().waitFor();
+  await p.locator('[data-checkout-bar] a[href$="/checkout"]').waitFor();
+  assert.equal(await p.locator('main a[href$="/checkout"]').count(),1);
   assert.equal(await p.locator("main li:has(a[href*='/product/'])").count(),1);
   assert.deepEqual(sizes,[24,3]);
   assert.equal((await saved(p)).length,27);
+  await settle();
   return "failure, retry, two batches, missing packs omitted";
 }
 
@@ -204,10 +227,10 @@ await contract();
 for (const engine of [chromium,webkit]) {
   const browser=await engine.launch();
   try {
-    for (const lang of ["en","sw"]) for (const check of [basket,recovery,checkout,search,offline,more]) {
+    for (const lang of ["en","sw"]) for (const check of [basket,recovery,checkout,search,offline,more,mergedHome,mergedReceipt]) {
       const label=engine.name()+"-"+lang+"-"+check.name;
       if(process.argv[2]&&!label.includes(process.argv[2])) continue;
-      const p=await phone(browser,lang,[basket,recovery,checkout].includes(check)?20:0);
+      const p=await phone(browser,lang,[basket,recovery,checkout].includes(check)?20:[mergedHome,mergedReceipt].includes(check)?1:0);
       // WebKit upgrades loopback HTTP assets to HTTPS under the production
       // policy. Same document-only harness exception as REDESIGN-NAV.
       if (engine===webkit) await p.route(origin+"/**",async r=>{
