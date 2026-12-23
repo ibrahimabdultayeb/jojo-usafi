@@ -53,12 +53,13 @@ async function check([width, height], locale, reducedMotion) {
   const sheet = page.locator("dialog[open].bottom-sheet");
   const brand = sheet.locator("label").filter({ hasText: "Multix" });
   const submit = sheet.locator("button").last();
-  const tile = page.locator(".product-tile").nth(10);
+  const tile = page.locator("[data-shop-grid]:not([inert] *) > [data-family]").nth(10);
   try {
     await page.goto(shop, { timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
     await pause(500);
     assert.equal(await page.locator("html").getAttribute("lang"), locale === "sw" ? "sw-TZ" : "en");
+    if (width < 1024) {
     await button.tap();
     await brand.tap();
     assert.deepEqual(await sheet.locator("fieldset").evaluateAll(sets =>
@@ -74,12 +75,15 @@ async function check([width, height], locale, reducedMotion) {
     await pause(150);
     assert.notEqual(await page.evaluate(() => document.documentElement.style.overflow), "hidden");
 
+    } else {
+      assert.ok(await page.locator(".shop-side [data-brand=multix]").isVisible());
+    }
     await at(tile, height * 0.33);
-    const product = await tile.locator(".product-card-title-link").getAttribute("href");
+    const product = await tile.locator("a[aria-label]").getAttribute("href");
     for (const side of [true, false]) {
       await turn(side);
       await visible(tile, "Shop item");
-      assert.equal(await tile.locator(".product-card-title-link").getAttribute("href"), product);
+      assert.equal(await tile.locator("a[aria-label]").getAttribute("href"), product);
     }
 
     if (width < 1024) {
@@ -112,15 +116,13 @@ async function check([width, height], locale, reducedMotion) {
     const retry = page.getByRole("button", { name: locale === "sw" ? "Jaribu Tena" : "Try Again", exact: true });
     await ctx.setOffline(true);
     if (width === 1024) {
-      await button.tap();
-      await brand.tap();
-      await submit.tap();
+      await page.locator(".shop-side [data-brand=multix]").tap();
     } else {
       await touch(page.locator('.shop-bar button[role="radio"]').nth(1));
     }
     await retry.waitFor();
     assert.equal(page.url(), shop);
-    assert.equal(await tile.locator(".product-card-title-link").getAttribute("href"), product);
+    assert.equal(await tile.locator("a[aria-label]").getAttribute("href"), product);
     // The inline notice adds height. Verify the shopper still sees the same
     // product, including browsers that anchor the content automatically.
     if (width < 1024) {
@@ -135,11 +137,13 @@ async function check([width, height], locale, reducedMotion) {
     if (width === 768) {
       await page.goto(shop);
       await turn(true);
-      // The narrow layout initially renders only 24 items.
-      const deep = page.locator(".product-tile").nth(45);
+      // Keep a family beyond the narrow first page when 24 cards become 12.
+      const id = await page.locator("[data-shop-grid] > [data-family]").nth(18).getAttribute("data-family");
+      const deep = page.locator(`[data-shop-grid] > [data-family="${id}"]`);
       await at(deep, 212);
       await turn(false);
       await visible(deep, "item beyond first batch");
+      assert.equal(new URL(page.url()).searchParams.get("page"), "2");
 
       await at(tile, height * 0.33);
       await page.setViewportSize({ width: height, height: width });

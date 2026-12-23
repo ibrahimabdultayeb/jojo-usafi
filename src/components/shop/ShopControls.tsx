@@ -39,7 +39,7 @@ export function ShopControls({ active, categories, selected, brands, facets, sor
   const [retry, setRetry] = useState<(() => void) | null>(null);
   const [current, choose] = useOptimistic(active);
   const shell = useRef<HTMLDivElement>(null);
-  useShopPosition(JSON.stringify([active, selected, sort, search]), position.page, pending);
+  useShopPosition(JSON.stringify([active, selected, sort, search]), position.page, position.perPage, pending);
   useLayoutEffect(() => {
     const header = document.querySelector<HTMLElement>(".showroom-header");
     const root = shell.current;

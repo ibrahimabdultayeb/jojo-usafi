@@ -6,8 +6,10 @@ import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode 
 
 /** Use the server-rendered filters as the signal that results are ready.
  * On Back the URL can change a whole request before the new grid arrives. */
-export function useShopPosition(filters: string, page: number, loading: boolean) {
-  const list = filters + "/" + page;
+export function useShopPosition(filters: string, page: number, perPage: number, loading: boolean) {
+  // Next replaces the history state when a width correction refreshes
+  // this same URL. Reattach the entry after the new slice is painted.
+  const list = filters + "/" + page + "/" + perPage;
   const offsets = useRef(new Map<number, number>());
   const previous = useRef(filters);
   const destination = useRef<{ list: string; id: number } | undefined>(undefined);
