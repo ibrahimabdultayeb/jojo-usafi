@@ -1,22 +1,27 @@
 # Shop paging · 23 December 2026
 
-## Delivery
+## Alignment update
 
-Fast-forwarded to `0d57cb79`. Family logic and links are in `b857a72b`. Controls and sample are in `858ad0bf`. The visible Shop and FamilyCard are unchanged. The local-only `/dev/shop-paging` (add `?lang=sw`) example uses read-only shelf data and simple server-rendered cards. It returns 404 outside development.
+Setup `f3cceae3` → baseline `4cd3c6d2` → controls `681264e0`. The shared toolbar now uses one 44px row, saving 52px on phones. Below 600px the numbered pager sits below the products with the range above it. Wider screens also keep a small top pager. Both disappear on a single page.
 
-## Adopting it in Shop
+[Phone comparison](phone-comparison.jpg) · [820 SW before](before-sw-820.jpg) · [820 SW after](after-sw-820.jpg)
 
-1. Follow `src/app/dev/shop-paging/page.tsx`. Await `shopRequest(params)`, then run `shopPage(groupFamilies(catalogue.products), catalogue, query)` on the server. Keep the full cached shelf there. Pass only the six position values and preferences to one persistent `ShopPaging`. Key each direct card wrapper by family ID and set `data-family` to that ID. Use the returned `defaultSku`. Set `--shop-results-offset` to clear the sticky header.
-2. `bestSellerEnd` is the first zero-based index on this page of More Products. Zero means start there, the page length means all best sellers, and null hides headings. Facets count distinct families with the other filters applied. Use `shopHref` for filter, search, sort and page changes. Preserve repeated brand keys and use the clamped position. Propagate catalogue errors to retry UI.
-3. Enable the sample's Accept-CH and Critical-CH headers for both Shop paths. A viewport hint selects 12 or 24 at 1024px. CSS selects the density at 600/1024px before paint. A valid per-page URL wins over the saved cookie. Without hints, a session width cookie and a CSS loading state allow one corrective server refresh on mismatch. No-script clients without a hint or cookie get 12 with working links.
-4. Give each valid unfiltered page its own canonical and matching EN/SW alternates. Omit page 1. Mark explicit per-page, filtered, sorted, search and invalid variants noindex, follow. Keep them crawlable, retain the stricter staging policy and link every public SKU through the product sitemap. Never canonicalise page 2 to page 1.
+The screenshots pair toolbar and footer crops. The long range uses a local sample of 201 cards repeated in memory. At 320px the long Kiswahili range reads **121–144/201** in the toolbar. The footer and spoken range retain “121–144 kati ya 201”. The picker menu and accessible name always use the full wording.
 
 ## Local checks
 
-On `858ad0bf` with `. ./scripts/dev/Use-LocalSupabase.ps1` and port 3404 only, `npm run typecheck`, `npm run i18n:check` (2,544 keys), `npm test` (1,817 tests), `npm run lint` (17 existing warnings, zero errors) and `npm run build` passed. Both built sample URLs returned 404. Server stopped.
+- [Before](before.json) and [after](after.json) by `node docs/qa/REDESIGN-PAGING/alignment.mjs`. All 28 combinations passed in Chromium. EN and SW at 320, 360, 390, 430, 820, 1180 and 1440px, normal and long ranges. The toolbar centres, grid edges, icons and pill all measured 0px off target. Footer error was at most 0.008px. Minimum target was 44px.
+- `node docs/qa/REDESIGN-PAGING/check.mjs` covered keyboard, saved choices, focus return, single-page and empty results, phone links without JavaScript, [motion](en-390-next.jpg) and [reduced motion](sw-390-reduced-next.jpg). [Results](results.json).
+- With `681264e0` and `. ./scripts/dev/Use-LocalSupabase.ps1`, `npm run typecheck`, `npm run i18n:check` (2,546 keys), `npm test` (1,823 passed), `npm run lint` (17 existing warnings, zero errors) and `npm run build` passed. Built sample routes returned 404. Port 3404 stopped.
 
-`node docs/qa/REDESIGN-PAGING/check.mjs` passed in Chromium. EN and SW at 320, 390, 820, 1180 and 1440 covered the first 12 visible frames, 44px controls, keyboard, bottom return, density choices, resizing and persistence. Phone tests also checked no-JS paging and empty results. See [measurements](results.json), [page change](en-390-next.jpg), [density](sw-1440-rows.jpg), [per page](en-390-select.jpg) and [reduced motion](sw-390-reduced-next.jpg). Frames join top and bottom crops, with the Next development badge hidden.
+## Adopting it in Shop
+
+1. Follow `src/app/dev/shop-paging/page.tsx`. Use `shopRequest(params)` and `shopPage(groupFamilies(catalogue.products), catalogue, query)` on the server. Give one persistent `ShopPaging` the six position values and preferences. Key direct card wrappers by family ID, set `data-family`, use `defaultSku` and set `--shop-results-offset` for the sticky header.
+2. Three columns remain available at 320px following the card checks. Set `narrowPhoneMax={2}` to cap widths below 360px without losing a wider saved choice. Test with `/dev/shop-paging?narrow=2` or `?fixture=long&per=24&page=6&lang=sw`.
+3. `bestSellerEnd` is the first local index of More Products. Null hides headings. Count families using the other filters. Use `shopHref` for all changes with repeated brand keys and the clamped page. Propagate catalogue errors.
+4. Adopt the sample's viewport headers for both Shop paths. Hints select 12 or 24 at 1024px. CSS sets density. Without hints, a session cookie and loading state allow a corrective refresh. No-script clients without hints or cookies get 12.
+5. Self-canonicalise each valid unfiltered page with EN/SW alternates. Omit page 1. Use noindex, follow for size, filter, sort, search and invalid variants. Retain staging restrictions and public SKU sitemap links.
 
 ## Limits
 
-The current `StorefrontLayout` still passes all products to `CatalogueProvider`. Split that payload at integration and fetch off-page cart SKUs and search suggestions on demand. Measure the integrated response and slow 3G again. No live traffic, authenticated checks or screen-reader listening test.
+Visible Shop and FamilyCard unchanged. `StorefrontLayout` still passes the full catalogue to the browser. Split that payload at integration and measure slow 3G again. No live traffic, authenticated checks or screen-reader listening test.
