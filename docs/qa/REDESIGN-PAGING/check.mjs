@@ -35,7 +35,9 @@ async function visit(width, lang, options = {}, query = "") {
     window.initial = [];
     function sample() {
       const section = document.querySelector("section");
-      if (section && getComputedStyle(section.querySelector("[role=group]")).visibility === "visible") {
+      // The empty sample renders a message and a clear link in place of the toolbar.
+      const target = section?.querySelector("[role=group], [data-shop-grid] > p");
+      if (target && getComputedStyle(target).visibility === "visible") {
         const first = section.querySelector("article");
         if (first || location.search.includes('demo-no-such-product')) window.initial.push([section.querySelectorAll("article").length, first?.getBoundingClientRect().top ?? 0]);
       }
@@ -166,7 +168,11 @@ async function additional() {
     const empty = await visit(390,lang,{},"&q=demo-no-such-product");
     assert.equal(await empty.locator(cards).count(),0);
     assert.equal(await empty.locator("section nav").count(),0);
-    assert((await empty.getByRole("status").first().innerText()).includes("0–0"));
+    assert.equal(await empty.locator("section [role=group]").count(),0);
+    assert.equal(await empty.locator("h1 span").innerText(),"(0)");
+    const clear = empty.locator(grid + " > p a");
+    assert.ok(await clear.isVisible());
+    assert.equal(await clear.getAttribute("href"),"?lang=" + lang);
     await empty.close();
   }
   const shared = await visit(390, "en", { storageState: { cookies: [
@@ -216,13 +222,14 @@ async function motion(width,lang,reduced = false) {
       await p.evaluate(ms => window.sampled.forEach(a => { a.currentTime = ms; }), time);
       // Check all four gaps at both locations, including intermediate roll frames.
       const spacing = await p.evaluate(() => {
-        const ranges = document.querySelectorAll("section [role=status] > [aria-hidden] > span,section > nav > span");
+        const ranges = document.querySelectorAll("section [data-digits]");
         return [...ranges].map(range => {
           const rects = [...range.children].map(node => node.getBoundingClientRect());
           return rects.slice(1).map((rect,i)=>rect.left-rects[i].right);
         });
       });
-      assert(spacing.length >= 1);
+      // The largest page size fits every family, so the footer pager disappears.
+      assert.equal(spacing.length,name === "per" ? 1 : 2);
       for (const gaps of spacing) {
         assert.equal(gaps.length,4);
         assert(Math.min(...gaps)>=2 && Math.max(...gaps)-Math.min(...gaps)<=.5,JSON.stringify(gaps));
