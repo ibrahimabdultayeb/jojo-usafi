@@ -27,7 +27,9 @@ export function CartDrawer() {
   const mobile = useMobileNavigation();
   const families = new Set(items.map(item => item.product.familyId));
   const suggestions: Product[] = [];
-  if (mobile && isOpen && items.length && items.length <= 2) {
+  // SlideOver keeps the cart mounted through its exit. Keep the same rows
+  // throughout so closing never empties or shifts the visible list.
+  if (mobile && items.length && items.length <= 2) {
     for (const product of products) {
       if (!product.bestSeller || !cartQuantityLimit(product) || families.has(product.familyId) ||
         !items.some(item => item.product.categoryId === product.categoryId)) continue;
@@ -195,7 +197,7 @@ export function CartDrawer() {
                   </li>
                 );
               })}
-              {suggestions.length > 0 && <li className="lg:hidden">
+              {suggestions.length > 0 && <li data-drawer-item className="lg:hidden">
                 {collapsible ? (
                   <details onToggle={event => {
                     const el = list.current;
