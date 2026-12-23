@@ -210,14 +210,12 @@
   .card[data-density=regular] .name { font-size: 12px; }
   .card[data-density=compact] .body { padding: 1px 4px 2px; }
   .card[data-density=compact] .name { font-size: 12px; line-height: 14px; height: 28px; text-wrap: balance; }
-  .card[data-density=compact] .name strong {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
+  .card[data-density=compact] .name strong[data-long] { line-height: inherit; }
   .card[data-density=compact] .name span:not([data-essential]) { display: none; }
-  .card[data-density=compact] .name span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card[data-density=compact] .name span { font-size: 11px; }
+  /* Let the type use the space beside the brand as well as the second line. */
+  .card[data-density=compact] .name[data-flow=long] > * { display: inline; }
+  .card[data-density=compact] .name[data-flow] span::before { content: " "; }
   .details { --price-size: 12px; gap: 2px; font-size: 10px; letter-spacing: -.03em; }
   .details .picker { min-width: 46px; }
   .picker [role=combobox] { padding: 0 10px 0 1px; }
@@ -235,6 +233,8 @@
   .amount [data-size=regular] { transform-origin: right; transform: scaleX(.93); margin-left: -3px; }
 }
 @container (width < 109px) {
+  .card[data-density=compact] .name[data-flow=narrow] > * { display: inline; }
+  .card[data-density=compact] .name[data-flow=long] span { letter-spacing: -.045em; }
   .card[data-density=compact] .body { padding-inline: 3px; }
   .amount [data-size=regular] { transform: scaleX(.84); margin-left: -8px; }
   .details { --price-size: 11.5px; --amount-spacing: -.04em; --currency-spacing: -1.5px; }

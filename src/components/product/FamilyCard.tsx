@@ -72,6 +72,9 @@ export function FamilyCard({
   const { hydrated: cartReady } = useCartControls(product);
   const hydrated = cartReady && !standby;
   const compact = density === "compact";
+  // Narrow letters take less room. Only long essential types need to share the brand line.
+  const flow = compact && main === brandName && type.replace(/[il]/gi, "").length >= 16
+    ? type.length >= 20 ? "long" : "narrow" : undefined;
   const note = cardNote(product, t);
   const tag = compact && note.kind === "low" ? fill(t.product.leftShort, { count: product.stockQty }) : note.text;
   const noteId = useId();
@@ -104,7 +107,7 @@ export function FamilyCard({
         </span>
       </Link>
       <div className={styles.body}>
-        <Link href={href} prefetch={false} className={styles.name} aria-label={name}
+        <Link href={href} prefetch={false} className={styles.name} aria-label={name} data-flow={flow}
           aria-describedby={tag ? noteId : undefined} title={compact ? name : undefined}>
           <strong data-long={main.length >= 23 || undefined}>{main}</strong>
           <span data-essential={main === brandName || undefined}>{type}</span>
