@@ -1,0 +1,39 @@
+/* Shop By Need colours: the ONE place for them. Read by the desktop slides (need-carousel.css)
+   and the category tiles (components/ui/CategoryTile). Change a colour here only.
+     --need-<theme>-sea    the dark end of the blue background gradient
+     --need-<theme>-light  the bright end of the gradient
+     --need-<theme>-accent the drawing, the glow behind it and the call-to-action
+     --need-<theme>-brand  the lighter accent for brand names
+   Vehicle Care has no desktop slide; its mint was added for the tiles (23 Dec 2026) to sit
+   beside the cyan, orange, yellow, lilac and pink of the others. */
+:root {
+  --need-laundry-sea: #0a1b3d;
+  --need-laundry-light: #224f92;
+  --need-laundry-accent: #7aeaff;
+  --need-laundry-brand: #c4f5ff;
+
+  --need-kitchen-sea: #0c2147;
+  --need-kitchen-light: #25579e;
+  --need-kitchen-accent: #ff9514;
+  --need-kitchen-brand: #ffcf80;
+
+  --need-washroom-sea: #0f2752;
+  --need-washroom-light: #2b5fae;
+  --need-washroom-accent: #ffe488;
+  --need-washroom-brand: #fff1b9;
+
+  --need-housekeeping-sea: #0e244d;
+  --need-housekeeping-light: #2959a5;
+  --need-housekeeping-accent: #e0cfff;
+  --need-housekeeping-brand: #e9dfff;
+
+  --need-personal-sea: #0b1f44;
+  --need-personal-light: #245296;
+  --need-personal-accent: #ffbada;
+  --need-personal-brand: #ffdaec;
+
+  --need-vehicle-sea: #0b2149;
+  --need-vehicle-light: #27599f;
+  --need-vehicle-accent: #8ef3c5;
+  --need-vehicle-brand: #d2fbe8;
+}

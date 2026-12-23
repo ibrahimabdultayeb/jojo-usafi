@@ -1,3 +1,6 @@
+/* The colours live in need-themes.css (shared with the category tiles). */
+@import "./need-themes.css";
+
 .showroom-home #shop-by-need {
   scroll-margin-top: var(--showroom-nav-height);
   background: #0a1b3d;
@@ -28,34 +31,34 @@
 .need-stage { display: grid; }
 .need-slide { grid-area: 1/1; min-width: 0; }
 .need-laundry, .need-layout:has(.need-slide[aria-hidden=false] .need-laundry) {
-  --sea: #0a1b3d;
-  --light: #224f92;
-  --accent: #7aeaff;
-  --brand: #c4f5ff;
+  --sea: var(--need-laundry-sea);
+  --light: var(--need-laundry-light);
+  --accent: var(--need-laundry-accent);
+  --brand: var(--need-laundry-brand);
 }
 .need-kitchen, .need-layout:has(.need-slide[aria-hidden=false] .need-kitchen) {
-  --sea: #0c2147;
-  --light: #25579e;
-  --accent: #ff9514;
-  --brand: #ffcf80;
+  --sea: var(--need-kitchen-sea);
+  --light: var(--need-kitchen-light);
+  --accent: var(--need-kitchen-accent);
+  --brand: var(--need-kitchen-brand);
 }
 .need-washroom, .need-layout:has(.need-slide[aria-hidden=false] .need-washroom) {
-  --sea: #0f2752;
-  --light: #2b5fae;
-  --accent: #ffe488;
-  --brand: #fff1b9;
+  --sea: var(--need-washroom-sea);
+  --light: var(--need-washroom-light);
+  --accent: var(--need-washroom-accent);
+  --brand: var(--need-washroom-brand);
 }
 .need-housekeeping, .need-layout:has(.need-slide[aria-hidden=false] .need-housekeeping) {
-  --sea: #0e244d;
-  --light: #2959a5;
-  --accent: #e0cfff;
-  --brand: #e9dfff;
+  --sea: var(--need-housekeeping-sea);
+  --light: var(--need-housekeeping-light);
+  --accent: var(--need-housekeeping-accent);
+  --brand: var(--need-housekeeping-brand);
 }
 .need-personal, .need-layout:has(.need-slide[aria-hidden=false] .need-personal) {
-  --sea: #0b1f44;
-  --light: #245296;
-  --accent: #ffbada;
-  --brand: #ffdaec;
+  --sea: var(--need-personal-sea);
+  --light: var(--need-personal-light);
+  --accent: var(--need-personal-accent);
+  --brand: var(--need-personal-brand);
 }
 .need-card {
   display: grid;
