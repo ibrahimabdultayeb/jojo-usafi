@@ -11,7 +11,7 @@ import { useSwipeClose } from "./useSwipeClose";
 import { MobileDock } from "./MobileDock";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useLayoutEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { fullProductNameWith, searchProducts } from "@/lib/catalogue/format";
 import { shopCategories } from "@/components/shop/shop-categories";
@@ -31,20 +31,26 @@ import { useLocale } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n";
 import { stripLocale } from "@/lib/i18n/config";
 
-/** Keep the editable field aligned with navigation, including Back and clearing filters. */
-function SearchTermSync({ onChange }: { onChange: (term: string) => void }) {
-  const params = useSearchParams();
+type HeaderProps = { categoryOrder: readonly string[] | null; logo?: SiteLogo | null };
+
+export function Header(props: HeaderProps) {
   const pathname = usePathname();
-  const query = stripLocale(pathname) === "/shop" ? params.get("q") ?? "" : "";
-  useEffect(() => { onChange(query); }, [query, onChange]);
-  return null;
+  // Only Shop is request-rendered with a search query. Keep the other routes
+  // static and render the actual Shop value on the first paint, including Back.
+  return stripLocale(pathname) === "/shop"
+    ? <Suspense fallback={null}><ShopHeader {...props} pathname={pathname} /></Suspense>
+    : <HeaderContent {...props} pathname={pathname} resultsTerm="" />;
 }
 
-/**
- * Floating layer: `z-40` — sticky, and below anything that floats over content.
- */
-export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly string[] | null; logo?: SiteLogo | null }) {
-  const pathname = usePathname();
+function ShopHeader(props: HeaderProps & { pathname: string }) {
+  const params = useSearchParams();
+  return <HeaderContent {...props} resultsTerm={params.get("q")?.trim() ?? ""} />;
+}
+
+function HeaderContent({ categoryOrder, logo = null, pathname, resultsTerm }: HeaderProps & {
+  pathname: string;
+  resultsTerm: string;
+}) {
   const router = useRouter();
   const { count, openCart, storageReady: hydrated, isOpen } = useCart();
   const { t, path, locale } = useLocale();
@@ -59,7 +65,13 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const searchOpener = useRef<HTMLButtonElement | null>(null);
   const [languageOpen, setLanguageOpen] = useState(false);
   usePanelHistory("language", languageOpen, setLanguageOpen);
-  const [searchOpen, setSearchOpen] = useState(false);
+  // An empty draft is a live edit. Closing discards it and reveals the route's value.
+  const [draft, setTerm] = useState<string | null>(null);
+  const searchOpen = draft !== null;
+  const term = draft ?? resultsTerm;
+  const setSearchOpen = useCallback((open: boolean) => {
+    setTerm(current => open ? current ?? resultsTerm : null);
+  }, [resultsTerm]);
   const [searching, startSearch] = useTransition();
   const mobile = useMobileNavigation();
   const checkout = stripLocale(pathname) === "/checkout";
@@ -107,13 +119,12 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       });
     };
   }, [sheet]);
-  const [term, setTerm] = useState("");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (lastPath.current !== pathname) {
       lastPath.current = pathname;
       setMenuOpen(false);
-      setSearchOpen(false);
+      setTerm(null);
       return;
     }
     return restoreLanguagePosition(() => {
@@ -148,7 +159,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       document.removeEventListener("keydown", shortcut);
       document.removeEventListener("pointerdown", outside);
     };
-  }, [sheet]);
+  }, [sheet, setSearchOpen]);
 
   useEffect(() => {
     if (searchOpen && !mobile) input.current?.focus();
@@ -225,7 +236,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
         ref={input} value={term} type="search" enterKeyHint="search"
         onFocus={() => setSearchOpen(true)}
         onClick={() => setSearchOpen(true)}
-        onChange={event => { setTerm(event.target.value); setSearchOpen(true); }}
+        onChange={event => setTerm(event.target.value)}
         placeholder={t.header.searchPlaceholder}
         aria-label={t.header.searchLabel}
         aria-keyshortcuts="/"
@@ -247,7 +258,6 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
   return (
     <>
-      <Suspense fallback={null}><SearchTermSync onChange={setTerm} /></Suspense>
       <header data-compact={!checkout || undefined} className="showroom-header sticky top-0 z-40 w-full">
         <div className="showroom-wrap showroom-header-row flex items-center">
           <Logo logo={logo} />
@@ -332,7 +342,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             {checkout && <button
               type="button"
               ref={toggle}
-              onClick={event => { searchOpener.current = event.currentTarget; setSearchOpen(v => !v); }}
+              onClick={event => { searchOpener.current = event.currentTarget; setSearchOpen(!searchOpen); }}
               aria-expanded={searchOpen}
               aria-label={t.header.searchLabel}
               data-qa-anchor="search-toggle"

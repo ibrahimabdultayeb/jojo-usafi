@@ -26,7 +26,8 @@
 
   /* Keep the open form relative to the visible viewport, not the blurred header. */
   .jojo-storefront .showroom-header:has([data-open]) { backdrop-filter: none; }
-  .showroom-header .search-pill input { font-size: 16px; }
+  .showroom-header .search-pill input { font-size: 16px; min-height: 44px; }
+  .showroom-header .search-pill button { flex: none; width: 44px; height: 44px; }
   .showroom-header .showroom-header-search[data-open] {
     position: fixed;
     inset: var(--keyboard-top, 0px) 0 auto;
@@ -60,7 +61,6 @@
     .showroom-header .nav-search-trigger { max-width: 420px; margin-right: auto; }
   }
   .showroom-header-search[data-open] .search-pill { flex: 1; min-width: 0; margin: 0; }
-  .showroom-header-search[data-open] .search-pill button { width: 44px; height: 44px; }
   .nav-search-surface > button { display: grid; background: var(--shop-page); }
   .nav-search-surface > button svg { width: 24px; height: 24px; }
   .showroom-header .showroom-header-search[data-open] .search-pill {
@@ -336,6 +336,12 @@
 /* Navigation controls replace the inline desktop form only on compact screens.
    The checkout header keeps its original controls and breakpoints. */
 .nav-search-trigger, .nav-announcement { display: none; }
+
+@media (width >= 1024px) {
+  /* Reserve the loaded Archivo wordmark's width during the font swap.
+     The adjacent search form is centred in the remaining space. */
+  .showroom-header .showroom-logo > span { min-inline-size: 6.016em; }
+}
 @media (width < 1024px) {
   .jojo-storefront .showroom-utility:not([data-home]),
   .jojo-storefront .showroom-utility .showroom-wrap { display: none; }
@@ -396,6 +402,10 @@
     font-size: var(--shop-text-body);
     font-weight: 400;
     text-align: left;
+  }
+  /* At 360px the wordmark joins the logo. Keep the full translated prompt. */
+  @media (360px <= width < 390px) {
+    .nav-search-trigger { padding-inline: 9px; gap: 6px; font-size: 14px; }
   }
   .nav-search-trigger svg { flex: none; }
   .nav-search-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
