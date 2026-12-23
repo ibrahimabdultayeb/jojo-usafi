@@ -56,13 +56,13 @@ for (const size of sizes) {
       const m = await page.evaluate(centreTol => {
         const vw = innerWidth, vh = innerHeight;
         const visible = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && r.bottom > 0 && r.top < vh; };
-        const inScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .stb .cats, .sh-b, .v-now");
+        const inScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .stb .cats, .rs-strip, .sh-b, .v-now");
         const overlay = document.querySelector(".ov [role=dialog], .ov .zoom");
         const scope = overlay || document.body;
         const offscreen = [];
         // Sideways scrollers may run past the edge; a panel body (.sh-b) scrolls only up and down,
         // so anything in it must stay inside the panel's own left and right edges.
-        const hScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .v-now");
+        const hScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .rs-strip, .v-now");
         for (const el of scope.querySelectorAll("*")) {
           if (!visible(el) || hScroller(el) || el.closest(".hero-canvas, .mclip, .tart")) continue; // decorative layers clipped by their tile
           const r = el.getBoundingClientRect();
@@ -87,7 +87,7 @@ for (const size of sizes) {
         const rects = [];
         const CHROME = ".dock, .abar, .pbar, .hdr, .stb, .catnav, .prog";
         // Clip each target to the scroll container that shows it.
-        const clip = (el, r) => { const sc = el.parentElement?.closest(".rail, .cats, .gal-track, .sizes, .sh-b"); if (!sc) return r; const s = sc.getBoundingClientRect(); const c = { left: Math.max(r.left, s.left), right: Math.min(r.right, s.right), top: Math.max(r.top, s.top), bottom: Math.min(r.bottom, s.bottom) }; c.width = c.right - c.left; c.height = c.bottom - c.top; return c; };
+        const clip = (el, r) => { const sc = el.parentElement?.closest(".rail, .cats, .gal-track, .sizes, .rs-strip, .catnav, .sh-b"); if (!sc) return r; const s = sc.getBoundingClientRect(); const c = { left: Math.max(r.left, s.left), right: Math.min(r.right, s.right), top: Math.max(r.top, s.top), bottom: Math.min(r.bottom, s.bottom) }; c.width = c.right - c.left; c.height = c.bottom - c.top; return c; };
         for (const el of targets) {
           const raw = el.getBoundingClientRect();
           const r = clip(el, raw);
@@ -152,7 +152,7 @@ for (const size of sizes) {
           const r0 = el.getBoundingClientRect(), cs0 = getComputedStyle(el);
           if (!r0.width || !r0.height || cs0.visibility === "hidden" || el.closest("[aria-hidden=true], [inert], .tart, .mclip")) continue;
           if (r0.left < 0 || r0.right > vw) continue;
-          const sc = el.parentElement?.closest(".rail, .cats, .gal-track, .sizes, .catnav"); if (sc) { const s = sc.getBoundingClientRect(); if (r0.left < s.left || r0.right > s.right) continue; }
+          const sc = el.parentElement?.closest(".rail, .cats, .gal-track, .sizes, .catnav, .rs-strip"); if (sc) { const s = sc.getBoundingClientRect(); if (r0.left < s.left || r0.right > s.right) continue; }
           const parts = [];
           const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
           let text = "";

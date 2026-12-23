@@ -393,11 +393,76 @@ html.app {
 /* ---------- Logo loop (approved) ---------- */
 .logos { padding: 20px 0 16px; background: #fff; border-block: 1px solid var(--line); overflow: hidden; }
 .logos .k { display: block; margin: 0 var(--pad) 12px; color: var(--muted); font: 600 14px/1.3 var(--sans); text-align: center; }
-.loop { display: flex; width: max-content; gap: 36px; align-items: center; animation: loop 42s linear infinite; }
-.loop:hover, .loop:active { animation-play-state: paused; }
-.loop > a { flex: none; } /* never squeeze the logos (the reduced-motion row scrolls instead) */
-.loop img { height: 36px; width: auto; max-width: none; }
-@keyframes loop { to { transform: translateX(-50%); } }
+/* React Bits Logo Loop (LogoLoop.css, set up as home/LogoLoop.tsx: 36px logos, 44px apart, the
+   ends faded over 6%). The track is moved by script (80px a second, easing to a stop on hover). */
+.loop-strip { position: relative; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.loop-strip[data-dragging], .loop-strip[data-dragging] * { cursor: grabbing; }
+.loop { display: flex; width: max-content; align-items: center; will-change: transform; user-select: none; -webkit-user-select: none; }
+.loop > a { flex: none; margin-right: 44px; border-radius: 4px; }
+.loop img { display: block; height: 36px; width: auto; max-width: none; pointer-events: none; transition: transform 300ms cubic-bezier(.4, 0, .2, 1); }
+@media (hover: hover) { .loop > a:hover img { transform: scale(1.2); } }
+.loop > a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+html.reduce .loop img { transition: none; }
+
+/* The PC hero's round button that grows into "View Product" (Showroom.tsx, showroom.css): a 36px
+   white circle above the bottle's right edge; on hover or focus it opens leftwards to show the
+   words (340ms ease-in-out) and Softi shifts 56px clear of the headline. PC only: never on
+   phones or tablets. */
+.stand-cue { display: none; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .stand-cue { --d: 36px; position: absolute; right: 0; bottom: calc(100% + 4px); display: flex; align-items: center; width: max-content; height: var(--d); padding: 0 9px 0 13px; background: #fff; color: #174983; white-space: nowrap; clip-path: inset(0 0 0 var(--cut, calc(100% - var(--d))) round 100px); transform: translateX(var(--travel, 0px)); transition: clip-path 340ms ease-in-out, transform 340ms ease-in-out; }
+  .stand-cue > span:first-child { margin-right: 4px; font: 800 12px/1 var(--sans); opacity: var(--shown, 0); transition: opacity 340ms ease-in-out; }
+  .stand-cue .aswap svg { width: 18px; height: 18px; }
+  .stand:hover, .stand:focus-visible { --shown: 1; --cut: 0%; --travel: var(--room, 0px); }
+  .stand-softi { --room: 56px; }
+  html.reduce .stand-cue, html.reduce .stand-cue > span { transition: none; }
+}
+
+/* Shop By Need on a PC = the live NeedCarousel (need-carousel.css), sizes and motion unchanged. */
+.npc { display: none; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .needs-sec { display: none; }
+  .npc { --nav: calc(var(--head) + 60px); display: block; position: relative; margin-top: 24px; color: #fff; }
+  .npc[data-pin="true"]::after { content: ""; display: block; height: calc(var(--steps) * clamp(300px, 55svh, 620px)); }
+  .npc[data-pin="true"] .np-pin { position: sticky; top: var(--nav); }
+  .np-layout { --edge: max(6vw, (100vw - 1480px) / 2); --space: clamp(24px, 6svh, 80px); position: relative; isolation: isolate; overflow: clip; }
+  .np-stage { display: grid; }
+  .np-slide { grid-area: 1 / 1; min-width: 0; }
+  .np-slide[aria-hidden="true"] { pointer-events: none; }
+  .np-laundry { --sea: var(--need-laundry-sea); --light: var(--need-laundry-light); --accent: var(--need-laundry-accent); }
+  .np-kitchen { --sea: var(--need-kitchen-sea); --light: var(--need-kitchen-light); --accent: var(--need-kitchen-accent); }
+  .np-washroom { --sea: var(--need-washroom-sea); --light: var(--need-washroom-light); --accent: var(--need-washroom-accent); }
+  .np-housekeeping { --sea: var(--need-housekeeping-sea); --light: var(--need-housekeeping-light); --accent: var(--need-housekeeping-accent); }
+  .np-personal { --sea: var(--need-personal-sea); --light: var(--need-personal-light); --accent: var(--need-personal-accent); }
+  .np-card { display: grid; grid-template-columns: 49% 51%; align-items: center; min-height: calc(100svh - var(--nav)); padding-inline: var(--edge); color: #fff; }
+  .np-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, var(--sea) 5%, var(--light)); }
+  .np-copy { display: block; padding-block: calc(var(--space) + 52px) calc(var(--space) + 76px); overflow-wrap: anywhere; }
+  .np-head { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(16px, 2.8svh, 28px); font: 700 clamp(13px, 1vw, 17px)/1.4 var(--display); letter-spacing: .04em; }
+  .np-head::before { content: ""; width: 36px; height: 3px; background: var(--accent); }
+  .np-head > span:first-child { color: var(--accent); font-weight: 800; }
+  .np-head > span:last-child { color: #e8eef6; border-left: 1px solid; padding-left: 14px; }
+  .np-h { display: block; margin-block: .14em .2em; font: 800 clamp(40px, min(5.15vw, 9svh), 94px)/1.02 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+  .np-p { display: block; color: #e8eef6; font-size: clamp(17px, 1.45vw, 26px); font-weight: 600; }
+  .np-cta { display: inline-flex; align-items: center; gap: 18px; margin-top: clamp(18px, 2.8svh, 28px); padding: 15px 24px; border-radius: 40px; background: var(--accent); color: var(--ink); font: 800 clamp(15px, 1.1vw, 19px)/1.3 var(--sans); }
+  .np-pic { position: relative; display: block; justify-self: center; width: min(100%, 76svh); aspect-ratio: 1; pointer-events: none; }
+  .np-pic::before { content: ""; position: absolute; inset: -8%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 48%, transparent), color-mix(in srgb, var(--accent) 16%, transparent) 48%, transparent 71%); }
+  .np-pic .mclip { position: absolute; inset: -16%; overflow: visible; }
+  .np-pic .motif { width: 100%; height: 100%; color: var(--accent); opacity: .32; }
+  .np-pic img { position: absolute; z-index: 1; left: 50%; top: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+  .np-slide[aria-hidden="true"] :is(.np-copy, .np-pic), .np-slide[aria-hidden="true"] .np-card::before { opacity: 0; }
+  .np-controls { position: absolute; z-index: 1; left: var(--edge); bottom: var(--space); display: flex; align-items: center; gap: 10px; width: min(38vw, 396px); }
+  .np-step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #e8eef6; color: #fff; }
+  .np-step:not([aria-disabled="true"]):hover { background: #fff; color: var(--ink); }
+  .np-step[aria-disabled="true"] { opacity: .52; cursor: default; }
+  .np-bars { display: flex; flex: 1; margin-right: 8px; }
+  .np-bars button { flex: 1; height: 44px; padding-inline: 3px; }
+  .np-bars button::after { content: ""; display: block; height: 4px; border-radius: 5px; background: #bcd7f6; }
+  .np-bars button[aria-current]::after { height: 7px; background: #fff; }
+  .npc[data-pin="true"] .np-card::before { transition: opacity 500ms ease; }
+  .npc[data-pin="true"] :is(.np-copy, .np-pic) { transition: transform 640ms cubic-bezier(.2, .7, .2, 1), opacity 340ms ease 140ms; }
+  .npc[data-pin="true"] [aria-hidden="true"] .np-copy { transform: translateY(calc(var(--offset) * 36px)); transition: opacity 160ms ease, transform 340ms ease; }
+  .npc[data-pin="true"] [aria-hidden="true"] .np-pic { transform: perspective(1200px) translateX(calc(var(--offset) * 38%)) rotateY(calc(var(--offset) * -26deg)); transition-delay: 0ms; }
+}
 
 /* ---------- Surfex & steps ---------- */
 .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #dfe7f1; }
@@ -484,6 +549,16 @@ html.reduce .rs-i { transition: none; }
 .rs-lang .rs-i { min-width: 48px; padding: 0 10px; border-radius: 999px; }
 /* The shop's category strip scrolls sideways inside the sticky bar; its edge fades. */
 .stb .cats > .rs { min-width: max-content; }
+/* Other strips (the filter sheet's categories, the preferred delivery time) scroll the same way. */
+.rs-strip { overflow-x: auto; overflow-y: hidden; padding: 4px; margin: -4px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rs-strip::-webkit-scrollbar { display: none; }
+.rs-strip > .rs { min-width: max-content; }
+.rs-n { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .75; }
+/* Two equal halves (the way to pay). */
+.rs-eq { --rs-h: 60px; display: grid; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+.rs-eq .rs-thumb { grid-auto-columns: minmax(0, 1fr); }
+.rs-eq .rs-i { padding-inline: 8px; white-space: normal; text-align: center; line-height: 1.25; }
+.pay-note { margin-top: 10px; color: var(--muted); font-size: 14px; }
 
 /* ---------- Lattice Loader (src/components/ui/LatticeLoader.css, InlineLoader) ---------- */
 .latt { --c: 4px; --g: 2px; display: inline-grid; grid-template-columns: repeat(3, var(--c)); gap: var(--g); vertical-align: middle; }
@@ -589,6 +664,13 @@ html.reduce .gsel-t:active { transform: none; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; display: flex; flex-direction: column; max-height: 92vh; max-height: 92dvh; background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -12px 40px rgb(10 27 61 / 20%); transform: translateY(104%); transition: transform var(--med) var(--ease); }
 .ov.open .sheet { transform: none; }
 .sheet.full { top: 0; max-height: none; border-radius: 0; }
+/* Filter & Sort on phones = the site's BottomSheet (src/components/ui/BottomSheet.css): up from the
+   bottom in 280ms cubic-bezier(.32,.72,0,1) over a 40% backdrop that fades in 280ms; at most 88% of
+   the screen tall and 40rem wide. */
+@media (max-width: 599px) {
+  .sheet.side-panel { left: 0; right: 0; max-width: 40rem; margin: 0 auto; max-height: 88vh; max-height: 88svh; transform: translateY(100%); transition: transform 280ms cubic-bezier(.32, .72, 0, 1); }
+  .ov:has(.sheet.side-panel) .scrim { background: rgb(2 6 23 / 40%); transition: opacity 280ms ease; }
+}
 .grab { width: 40px; height: 4px; margin: 8px auto 0; border-radius: 999px; background: #c9d4e3; flex: none; }
 .sh-h { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 4px 8px 4px var(--pad); border-bottom: 1px solid var(--line); flex: none; }
 .sh-h .h-sec { flex: 1; }
@@ -895,8 +977,6 @@ html.reduce .dclose svg { transform: none; transition: none; }
   html.reduce .sheet.full.top { transform: translate(-50%, 0) !important; }
 }
 html.reduce .hdr, html.reduce .stb, html.reduce .pbar { transition: opacity 160ms; }
-html.reduce .loop { animation: none; overflow-x: auto; width: auto; }
-html.reduce .logos { overflow-x: auto; }
 html.reduce .lang-card { transform: none; }
 html.reduce .badge.pop, html.reduce .swap { animation: fade 120ms both; }
 html.reduce .btn:active, html.reduce .ibtn-p:active, html.reduce .tile:active { transform: none; }

@@ -215,7 +215,7 @@
         <div class="actions"><a class="btn btn-p btn-hero" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink hero-alt" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a></div>
       </div>
       <div class="hero-stage"><div class="hero-canvas"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
-        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size} · ${CUR} ${fmt(s.price)}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
+        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size} · ${CUR} ${fmt(s.price)}" data-swaphost><img src="assets/s/${img}" alt=""><span class="stand-cue" aria-hidden="true"><span>${t("viewProduct")}</span>${AS()}</span></a>`; }).join("")}
         ${b ? "" : stand.map(([k, sku, , x, y]) => { const { f, s } = bySku.get(sku); return `<a class="ptag ptag-${k}" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true"><span class="cur">${CUR}</span>${fmt(s.price)}</a>`; }).join("")}
       </div></div></section>`;
   }
@@ -227,15 +227,88 @@
   const tilesSec = () => `<section class="sec" id="categories" aria-labelledby="cat-t"><div class="wrap"><div class="sec-h"><h2 class="h-sec" id="cat-t">${t("byCategory")}</h2></div>${tiles()}</div></section>`;
   function needsSec() {
     const cards = t("needCards");
-    return `<section class="sec" aria-labelledby="need-t"><div class="wrap sec-h"><div><h2 class="h-sec" id="need-t">${t("needs")}</h2><p class="t14 muted">${t("needsTitle")}</p></div></div>
+    return `<section class="sec needs-sec" aria-labelledby="need-t"><div class="wrap sec-h"><div><h2 class="h-sec" id="need-t">${t("needs")}</h2><p class="t14 muted">${t("needsTitle")}</p></div></div>
       <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}" data-swaphost>
         <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${AS(true)}</span><span class="pic">${motif(k)}<img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></span></a></li>`).join("")}</ul>
-      <div class="dots" data-dotsfor="need">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></section>`;
+      <div class="dots" data-dotsfor="need">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></section>${needsPC(cards)}`;
   }
+  /* Shop By Need on a PC (brain/ANIMATIONS.md: "I love the animation." Do not change on PC):
+     the live site's scroll-driven slides (NeedCarousel.tsx, need-carousel.css). The section holds
+     the screen while the page scrolls one step (clamp(300px, 55svh, 620px)) per need; halfway
+     between two stops the next becomes current. Its background cross-fades (500ms); the copy rises
+     from 36px and the photo turns in from the side in 3D (640ms, cubic-bezier(.2,.7,.2,1); the
+     outgoing ones leave in 160-340ms). The bars and arrows scroll to a need. Phones and tablets
+     keep the swipe row, which never holds the scroll. Reduced motion: no hold, no movement. */
+  function needsPC(cards) {
+    const n = cards.length, nn = String(n).padStart(2, "0");
+    return `<section class="npc" data-npc style="--steps:${n - 1}" aria-labelledby="npc-t"><div class="np-pin"><div class="np-layout">
+      <h2 class="vh" id="npc-t">${t("needs")}</h2>
+      <div class="np-stage">${cards.map(([k, slug, title, brands, cta], i) => `<div class="np-slide" role="group" aria-label="${i + 1} / ${n}" aria-hidden="${i !== 0}" style="--offset:${Math.sign(i)}"${i ? " inert" : ""}><a class="np-card np-${k}" href="#/shop?cat=${slug}" data-swaphost>
+        <span class="np-copy"><span class="np-head"><span>${catName(slug)}</span><span>${String(i + 1).padStart(2, "0")} / ${nn}</span></span><span class="np-h">${title}</span><span class="np-p">${brands}</span><span class="np-cta">${cta}${AS(true)}</span></span>
+        <span class="np-pic">${motif(k)}<img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></span></a></div>`).join("")}</div>
+      <div class="np-controls"><button class="np-step" data-np="-1" aria-label="${t("prevPageAria")}">${I("chevronLeft", "ic-s")}</button><div class="np-bars">${cards.map(([, slug], i) => `<button data-np-i="${i}" aria-label="${catName(slug)}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div><button class="np-step" data-np="1" aria-label="${t("nextPageAria")}">${I("chevronRight", "ic-s")}</button></div>
+    </div></div></section>`;
+  }
+  function needsPin() {
+    const sec = root.querySelector("[data-npc]"); if (!sec) return;
+    const pc = matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
+    sec.dataset.pin = pc && innerHeight >= 680 && !S.reduce;
+    const slides = [...sec.querySelectorAll(".np-slide")], bars = [...sec.querySelectorAll("[data-np-i]")], n = slides.length;
+    let active = 0;
+    const set = i => {
+      if (i === active) return; active = i;
+      slides.forEach((s, j) => { s.setAttribute("aria-hidden", j !== i); s.inert = j !== i; s.style.setProperty("--offset", Math.sign(j - i)); });
+      bars.forEach((b, j) => j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+      sec.querySelectorAll("[data-np]").forEach(b => b.setAttribute("aria-disabled", (+b.dataset.np < 0 ? i === 0 : i === n - 1)));
+    };
+    const range = () => { const pin = sec.firstElementChild, dist = sec.offsetHeight - pin.offsetHeight; return dist > 0 ? { top: sec.getBoundingClientRect().top - parseFloat(getComputedStyle(pin).top), dist } : null; };
+    let f = 0;
+    const update = () => { f = 0; if (!sec.isConnected) return removeEventListener("scroll", req); const r = range(); if (r && sec.dataset.pin === "true") set(Math.round(Math.max(0, Math.min(1, -r.top / r.dist)) * (n - 1))); };
+    const req = () => { if (!f) f = requestAnimationFrame(update); };
+    addEventListener("scroll", req, { passive: true });
+    const to = i => { i = Math.max(0, Math.min(n - 1, i)); const r = range(); if (sec.dataset.pin === "true" && r) scrollBy({ top: r.top + r.dist * i / (n - 1), behavior: "smooth" }); else set(i); };
+    sec.querySelectorAll("[data-np]").forEach(b => b.addEventListener("click", () => to(active + +b.dataset.np)));
+    bars.forEach((b, j) => b.addEventListener("click", () => to(j)));
+    sec.querySelectorAll("[data-np]")[0].setAttribute("aria-disabled", "true");
+    update();
+  }
+  /* Brand logos = React Bits Logo Loop (src/components/ui/LogoLoop.tsx, as home/LogoLoop.tsx sets
+     it up): one continuous track at 80px a second; on hover or focus it eases to a stop (and back)
+     over about a quarter second; the hovered logo grows to 1.2× (300ms); the ends fade out; it can
+     be dragged. No playback button. Reduced motion: it does not travel, but can still be dragged. */
   function logosSec() {
     const names = ["multix", "chap-chap", "ozone", "tashu", "quack", "softi", "win", "oxy", "krystal", "greez-off", "zero-stain", "drainex", "flax", "surfex", "zaptic", "simba", "soapy-soaker", "bubbles", "wow", "lumira"];
-    const row = names.map(n => `<a href="#/shop?brand=${n}" aria-label="${n}"><img src="assets/s/${n}.webp" alt="${n}" loading="lazy"></a>`).join("");
-    return `<section class="logos sec" aria-label="${t("brandFamily")}"><span class="k">${t("brandFamily")}</span><div class="loop">${row}${S.reduce ? "" : row}</div></section>`;
+    const row = (copy) => names.map(n => `<a href="#/shop?brand=${n}" aria-label="${n}"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}><img src="assets/s/${n}.webp" alt="${copy ? "" : n}" loading="lazy" draggable="false"></a>`).join("");
+    return `<section class="logos sec" aria-label="${t("brandFamily")}"><span class="k">${t("brandFamily")}</span><div class="loop-strip" data-loop><div class="loop">${row(false)}${row(true)}</div></div></section>`;
+  }
+  function logoLoop() {
+    const strip = root.querySelector("[data-loop]"); if (!strip) return;
+    const track = strip.firstElementChild;
+    const st = { x: 0, v: 0, held: false, drag: null, moved: false, last: performance.now() };
+    const half = () => track.scrollWidth / 2;
+    const hold = on => { st.held = on; };
+    strip.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hold(true); });
+    strip.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hold(false); });
+    strip.addEventListener("focusin", () => hold(true));
+    strip.addEventListener("focusout", () => hold(false));
+    // A drag moves the track; the pointer is captured only once it really moves, so a tap still
+    // reaches the logo's link.
+    strip.addEventListener("pointerdown", e => { if (e.button) return; st.drag = { id: e.pointerId, x0: e.clientX, from: st.x }; st.moved = false; });
+    strip.addEventListener("pointermove", e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x0; if (!st.moved && Math.abs(dx) > 4) { st.moved = true; strip.dataset.dragging = ""; try { strip.setPointerCapture(e.pointerId); } catch {} } if (st.moved) st.x = d.from + dx; });
+    const release = e => { if (st.drag && e.pointerId === st.drag.id) { st.drag = null; delete strip.dataset.dragging; } };
+    strip.addEventListener("pointerup", release); strip.addEventListener("pointercancel", release); strip.addEventListener("lostpointercapture", release);
+    strip.addEventListener("click", e => { if (st.moved) { e.preventDefault(); e.stopPropagation(); st.moved = false; } }, true);
+    const frame = now => {
+      if (!strip.isConnected) return;
+      const dt = Math.min(.05, (now - st.last) / 1000); st.last = now;
+      const target = S.reduce || st.held || st.drag ? 0 : -80;
+      st.v += (target - st.v) * (1 - Math.exp(-dt / .25));
+      if (!st.drag) st.x += st.v * dt;
+      const w = half(); if (w) { st.x %= w; if (st.x > 0) st.x -= w; }
+      track.style.transform = `translate3d(${st.x.toFixed(2)}px, 0, 0)`;
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   }
   function surfexSec() {
     const { f, s } = bySku.get("EP18-A07") || {};
@@ -889,8 +962,10 @@
       <div class="fld ${c.err.zone ? "err" : ""}"><span class="lb">${t("zone")}<em>${t("required")}</em></span><div role="radiogroup" aria-label="${t("zone")}">${zones.map(o => `<button class="opt" role="radio" data-act="zone" data-z="${o.slug}" aria-checked="${c.zone === o.slug}"><span class="radio-dot"></span><span class="tx"><b>${esc(o.name.replace(" (local)", ""))}</b></span>${P(o.fee)}</button>`).join("")}</div>
       <span class="help"><span class="tag tag-sample">${t("sampleData")}</span></span>${c.err.zone ? `<span class="msg" role="alert">${I("alert", "ic-s")}${t("zoneChoose")}</span>` : ""}</div>
       ${fld("directions", t("directions"), "text", t("directionsPh"), { ac: "street-address" })}${fld("notes", t("notes"), "textarea", t("notesPh"), { optional: true })}
-      <div class="fld"><span class="lb">${t("preferredTime")}<em>${t("optional")}</em></span><div class="fchips">${[["any", t("noPreference")], ["morning", t("morning")], ["afternoon", t("afternoon")], ["evening", t("evening")]].map(([k, v]) => `<button class="pill" data-act="time" data-t="${k}" aria-pressed="${c.time === k}"><span>${v}</span></button>`).join("")}</div></div></section>`;
-    if (step === 3) body = `<section class="form"><h2 class="h-sec">${t("payHow")}</h2><div role="radiogroup">${[["cash", t("cash"), t("cashNote"), "wallet"], ["digital", t("digital"), t("digitalNote"), "phone"]].map(([k, a, b, ic]) => `<button class="opt" role="radio" data-act="pay" data-p="${k}" aria-checked="${c.pay === k}"><span class="radio-dot"></span><span class="tx"><b>${a}</b><span>${b}</span></span>${I(ic, "ic-s")}</button>`).join("")}</div>
+      <div class="fld"><span class="lb">${t("preferredTime")}<em>${t("optional")}</em></span><div class="rs-strip">${rsegHTML({ key: "time", label: t("preferredTime"), act: "time", value: c.time, items: [["any", t("noPreference")], ["morning", t("morning")], ["afternoon", t("afternoon")], ["evening", t("evening")]].map(([k, v]) => ({ v: k, label: v, attrs: ` data-t="${k}"` })) })}</div></div></section>`;
+    // Either/or: Rubber Segment (brain/ANIMATIONS.md); the chosen way's note sits below and changes with a 160ms fade.
+    const PAYS = [["cash", t("cash"), t("cashNote"), "wallet"], ["digital", t("digital"), t("digitalNote"), "phone"]];
+    if (step === 3) body = `<section class="form"><h2 class="h-sec">${t("payHow")}</h2>${rsegHTML({ key: "pay", label: t("payHow"), act: "pay", cls: "rs-eq", value: c.pay, items: PAYS.map(([k, a]) => ({ v: k, label: a, attrs: ` data-p="${k}"` })) })}<p class="pay-note" data-pay-note>${(PAYS.find(p => p[0] === c.pay) || PAYS[0])[2]}</p>
       <h2 class="h-sec" style="margin:20px 0 4px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
       <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${P(z?.fee || 0)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (z?.fee || 0))}</div></div></section>`;
     const fee = z ? z.fee : null;
@@ -989,8 +1064,8 @@
       const shownB = S.allBrands ? brands : brands.slice(0, 8);
       return `<div class="scrim" data-act="close"></div><div class="sheet side-panel" role="dialog" aria-modal="true" aria-label="${t("filters")}"><div class="grab"></div>
         <div class="sh-h"><h2 class="h-sec">${t("filters")}</h2><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
-        <div class="sh-b"><div class="fgroup"><h3>${t("category")}</h3><div class="fchips">${[null, ...CAT_ORDER].map(c => `<button class="pill" data-act="dcat" data-c="${c || ""}" aria-pressed="${(d.cat || null) === c}"><span>${c ? catName(c) : t("allProducts")} · ${FAMS.filter(f => inCat(f, c)).length}</span></button>`).join("")}</div></div>
-          <div class="fgroup"><h3>${t("sortLabel")}</h3><div role="radiogroup">${Object.entries(t("sorts")).map(([k, v]) => `<button class="radio" role="radio" data-act="dsort" data-s="${k}" aria-checked="${d.sort === k}"><i></i>${v}</button>`).join("")}</div></div>
+        <div class="sh-b"><div class="fgroup"><h3>${t("category")}</h3><div class="rs-strip">${rsegHTML({ key: "dcat", label: t("category"), act: "dcat", value: d.cat || "", items: [null, ...CAT_ORDER].map(c => ({ v: c || "", label: `${c ? catName(c) : t("allProducts")} <span class="rs-n">${FAMS.filter(f => inCat(f, c)).length}</span>`, attrs: ` data-c="${c || ""}"` })) })}</div></div>
+          <div class="fgroup"><h3>${t("sortLabel")}</h3>${gselHTML("dsort", Object.entries(t("sorts")).map(([k, v]) => ({ v: k, text: v })), d.sort, t("sortLabel"), v => { S.draft.sort = v; refreshOv(); })}</div>
           <div class="fgroup"><h3>${t("brand")}</h3><div class="fchips">${shownB.map(b => `<button class="pill" data-act="dbrand" data-b="${b.slug}" aria-pressed="${d.brands.includes(b.slug)}"><span>${esc(b.name)}</span></button>`).join("")}</div>${brands.length > 8 && !S.allBrands ? `<button class="tlink" data-act="allbrands">${t("allBrands")}</button>` : ""}</div></div>
         <div class="sh-f"><button class="btn btn-s" data-act="dclear">${t("clear")}</button><button class="btn btn-p" data-act="dapply">${t(n === 1 ? "showOne" : "showMany", { count: n })}</button></div></div>`;
     }
@@ -1030,6 +1105,7 @@
   }
   function after() {
     document.querySelectorAll("[data-rail]").forEach(railBehaviour);
+    needsPin(); logoLoop();
     document.querySelectorAll("[data-rs]").forEach(s => { rsMeasure(s); rsReveal(s); });
     document.fonts?.ready.then(() => document.querySelectorAll("[data-rs]").forEach(rsMeasure));
     const gal = root.querySelector("[data-gal]");
@@ -1093,12 +1169,25 @@
       target?.focus({ preventScroll: true });
     }, S.reduce ? 30 : 120);
     ov.querySelectorAll("[data-drag]").forEach(dragScroll);
+    requestAnimationFrame(() => ov.querySelectorAll("[data-rs]").forEach(s => { rsMeasure(s); rsReveal(s); }));
     tell();
   }
+  /* An open panel is redrawn after a change, but its Rubber Segments are kept (so a thumb can
+     finish travelling) and focus stays on the dropdown that was used. */
   function refreshOv() {
     const ov = ovRoot.firstElementChild; if (!ov) return;
     const body = ov.querySelector(".sh-b"), y = body?.scrollTop || 0;
+    const keep = new Map([...ov.querySelectorAll("[data-rs]")].map(s => [s.dataset.rs, s]));
+    const strips = new Map([...keep.values()].map(s => [s.dataset.rs, s.parentElement.scrollLeft]));
+    const fk = document.activeElement?.closest?.(".gsel-t")?.dataset.key;
     ov.innerHTML = ovHTML(); const b2 = ov.querySelector(".sh-b"); if (b2) b2.scrollTop = y;
+    ov.querySelectorAll("[data-rs]").forEach(n => {
+      const old = keep.get(n.dataset.rs), at = +n.dataset.at;
+      if (!old) return rsMeasure(n);
+      n.replaceWith(old); old.parentElement.scrollLeft = strips.get(n.dataset.rs) || 0;
+      if (+old.dataset.at !== at) rsTravel(old, at);
+    });
+    if (fk) ov.querySelector(`.gsel-t[data-key="${fk}"]`)?.focus({ preventScroll: true });
   }
   const isDrawer = name => name === "menu" || name === "cart";
   function closeOv(instant) {
@@ -1107,7 +1196,7 @@
     ov.classList.remove("open");
     const done = () => { if (!S.ov && ovRoot.firstElementChild === ov) { ovRoot.innerHTML = ""; lock(false); } };
     // Drawer leave: 420ms accelerating (globals.css .slide-over-panel); other panels 240ms.
-    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : isDrawer(was) ? 440 : 250);
+    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : isDrawer(was) ? 440 : was === "filter" ? 300 : 250);
     if (!instant) { opener?.focus?.({ preventScroll: true }); tell(); }
     return was;
   }
@@ -1162,7 +1251,15 @@
       case "dec": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); syncQty(d.sku); announce(t("inCart", { count: l.qty })); break; }
       case "addq": { addToCart(d.sku, S.pdpQty || 1); S.pdpQty = 1; refreshPdp(); break; }
       case "pq": { const s = bySku.get(selSku(byId.get(S.route.id))).s; S.pdpQty = Math.max(1, Math.min(s.available, (S.pdpQty || 1) + +d.d)); refreshPdp(); break; }
-      case "qty": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty += +d.d; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); if (S.ov) refreshOv(); if (["cart", "checkout"].includes(S.route.name) || (S.route.name !== "p" && !S.ov)) render(true); else syncQty(d.sku); break; }
+      case "qty": {
+        const l = S.cart.find(x => x.sku === d.sku); if (!l) break;
+        const apply = () => { l.qty += +d.d; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); if (S.ov) refreshOv(); if (["cart", "checkout"].includes(S.route.name) || (S.route.name !== "p" && !S.ov)) render(true); else { syncQty(d.sku); pdpSync(); } };
+        // A removed line folds away (height and opacity, 220ms) so the lines below glide up instead of jumping.
+        const line = el.closest(".line");
+        if (l.qty + +d.d <= 0 && line && !S.reduce) { const h = line.offsetHeight; line.style.overflow = "hidden"; line.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px", borderBottomWidth: "0px" }], { duration: 220, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" }).onfinish = apply; }
+        else apply();
+        break;
+      }
       case "lang": { if (d.l === S.lang) break; const seg = el.closest("[data-rs]"); if (!seg) { setLang(d.l); break; } rsTravel(seg, +d.rsI); rsPending(seg, +d.rsI, S.reduce ? 200 : 420, () => setLang(d.l)); break; }
       case "pick": { closeOv(true); lock(false); setLang(d.l); break; }
       case "cat": catPick(el); break;
@@ -1185,12 +1282,14 @@
       case "video": { const v = document.createElement("video"); v.src = "assets/s/surfex-demo.mp4"; v.controls = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.setAttribute("aria-label", t("surfexVideo")); el.replaceWith(Object.assign(document.createElement("div"), { className: "video" })); document.querySelector(".video:not(button)").append(v); break; }
       case "remember": S.co.remember = !S.co.remember; render(true); break;
       case "zone": S.co.zone = d.z; S.co.err.zone = null; render(true); break;
-      case "time": S.co.time = d.t; render(true); break;
-      case "pay": S.co.pay = d.p; render(true); break;
+      // Either/or choices (Rubber Segment): the thumb travels; nothing else is redrawn.
+      case "time": if (S.co.time !== d.t) { S.co.time = d.t; rsTravel(el.closest("[data-rs]"), +d.rsI); } break;
+      case "pay": if (S.co.pay !== d.p) { S.co.pay = d.p; rsTravel(el.closest("[data-rs]"), +d.rsI); const note = root.querySelector("[data-pay-note]"); if (note) { note.textContent = { cash: t("cashNote"), digital: t("digitalNote") }[d.p]; note.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" }); } } break;
       case "costep": go(`#/checkout/${d.n}`); break;
-      case "conext": coNext(); break;
+      // Place Order waits for the shop: the Lattice loader sits over its label (the button keeps its size).
+      case "conext": if (S.co.step === 3) pending(el, S.reduce ? 500 : 900, coNext); else coNext(); break;
       case "copy": { const sp = el.querySelector("[data-copy]"); sp.textContent = t("copied"); setTimeout(() => { sp.textContent = t("copy"); }, 1500); break; }
-      case "track": S.track.shown = true; render(true); break;
+      case "track": pending(el, S.reduce ? 400 : 650, () => { S.track.shown = true; render(true); }); break;
       case "trackagain": S.track.shown = false; render(true); break;
       case "prob": S.prob = +d.i; render(true); break;
       case "report": S.reportSent = true; render(true); break;
@@ -1198,7 +1297,13 @@
   });
   document.addEventListener("input", e => {
     const el = e.target;
-    if (el.matches("[data-search]")) { S.search = el.value; const pos = el.selectionStart; refreshOv(); const n = document.querySelector("[data-search]"); n.focus(); n.setSelectionRange(pos, pos); }
+    if (el.matches("[data-search]")) {
+      S.search = el.value; const pos = el.selectionStart, before = [...document.querySelectorAll("[data-sres] .srow .qs")].map(q => q.dataset.qs).join();
+      refreshOv(); const n = document.querySelector("[data-search]"); n.focus(); n.setSelectionRange(pos, pos);
+      // New results fade in place (Animated List, stationary: 380ms, 22ms apart), never pop in.
+      const rows = [...document.querySelectorAll("[data-sres] .srow")];
+      if (!S.reduce && rows.map(r => r.querySelector(".qs")?.dataset.qs).join() !== before) rows.forEach((r, i) => r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: Math.min(i, 6) * 22, easing: LIST_SPRING, fill: "backwards" }));
+    }
     if (el.dataset.co) { S.co[el.dataset.co] = el.value; }
     if (el.dataset.tr) { S.track[el.dataset.tr] = el.value; }
   });
