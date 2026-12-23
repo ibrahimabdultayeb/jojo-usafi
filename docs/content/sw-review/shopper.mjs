@@ -24,7 +24,7 @@ export const TITLE = "Kiswahili check: new words in the Jojo Usafi shop";
  * return today's wording, so a question never quotes a stale phrase.
  */
 export const QUESTIONS = [
-  (sw, en) => `**Does “${sw("app:product.leftShort", { count: 3 })}” say “only 3 left”?** On phones the small product cards have room for only a very short note in the corner of the photo. ` +
+  (sw) => `**Does “${sw("app:product.leftShort", { count: 3 })}” say “only 3 left”?** On phones the small product cards have room for only a very short note in the corner of the photo. ` +
     `We wanted “Zimebaki 3”, but it is too long for that corner (it breaks onto two lines). So the small card now says “${sw("app:product.leftShort", { count: 3 })}”, ` +
     `while the product page still says the full “${sw("app:product.onlyLeft", { count: 3 })}”. ` +
     `If it does not read well, what would you write? It must be no longer than “${sw("app:product.soldOut")}” (sold out), which uses the same corner. “Ni 3 tu” would also fit.`,
