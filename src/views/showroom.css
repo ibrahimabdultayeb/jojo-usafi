@@ -276,13 +276,17 @@
 }
 /* Make room between the headline and Multix as Softi opens. */
 .showroom-stand-softi { --room: 56px; }
-@media (max-width: 899px) {
-  .showroom-stand-softi { --room: 24px; }
+@media (width < 1024px) {
+  .showroom-stand-cue { display: none; }
+  .showroom-stand-product::after { width: max(calc(100% + 12px), 48px); }
+  .showroom-stand-product:active img { opacity: .84; }
 }
-@media (max-width: 639px) {
-  .showroom-stand-cue { --diameter: 30px; right: -6px; padding-left: 10px; }
-  .showroom-stand-cue > span:first-child { font-size: 11px; }
-  .showroom-stand-ozone { --room: 42px; }
+@media (width < 1024px) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-showroom-reduced]) .showroom-stand-product img {
+    transform-origin: bottom center;
+    transition: transform 110ms ease-out, opacity 110ms ease-out;
+  }
+  :root:not([data-showroom-reduced]) .showroom-stand-product:active img { transform: scale(.97); }
 }
 .showroom-stand-product:focus-visible {
   --shown: 1;
@@ -735,15 +739,6 @@
     width: max(220cqw, 300cqh);
     transform: translate(-63.5%, -50%);
   }
-  .showroom-stand-cue {
-    --diameter: 44px;
-    right: calc(50% - 22px);
-    width: 44px;
-    justify-content: center;
-    padding: 0;
-    transform: none;
-  }
-  .showroom-stand-cue > span:first-child { display: none; }
   .showroom-stand-list {
     display: block;
     order: 2;
