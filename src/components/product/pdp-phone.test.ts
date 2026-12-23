@@ -23,6 +23,7 @@ describe("product page on phones and tablets (redesign approved 23 Dec 2026)", (
     const bar = read("src/components/product/PdpAddBar.tsx");
     expect(bar).toContain("formatAmount(price)");
     expect(bar).not.toMatch(/subtotal|useCart\(/);
+    expect(bar).not.toContain("truncate"); // names are never cut with "…"
     expect(bar).toContain("disabled={soldOut ? true : disabled || !hydrated}");
     const control = read("src/components/product/AddToCartControl.tsx");
     expect(control).toContain("soldOut");
