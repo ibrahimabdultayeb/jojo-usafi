@@ -10,10 +10,9 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
 import type { Catalogue, Product } from "@/lib/catalogue/types";
 import { formatPrice } from "@/lib/format";
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/site-content";
 import { NeedMotif } from "./NeedMotif";
-import { CategoryStrip } from "./CategoryStrip";
 import { NeedCarousel } from "./NeedCarousel";
 import { showroomCopy } from "./showroom-copy";
 
@@ -49,22 +48,13 @@ export function ShowroomLabel({ children }: { children: string }) {
   return <p className="showroom-label">{children}</p>;
 }
 
-export function ShowroomHero({ locale, content, products, categories, kitchenAvailable }: {
-  categories: Catalogue["categories"];
-  kitchenAvailable: boolean;
+export function ShowroomHero({ locale, content, products }: {
   locale: Locale;
   content: SiteContent;
   products: Product[];
 }) {
   const copy = showroomCopy(locale);
   const shop = localePath(locale, "/shop");
-  const proof = getDictionary(locale).hero;
-  const links = categories
-    .filter(c => c.slug !== "vehicle-care" || products.some(p => p.categoryId === c.id))
-    .map(c => ({ key: c.slug, label: categoryLabel(c, locale), query: "category=" + c.slug }));
-  if (kitchenAvailable) {
-    links.push({ key: "kitchen", label: copy.categories[1][0], query: "need=kitchen" });
-  }
   const stands = showroomProducts.flatMap((item) => {
     const product = products.find((candidate) => candidate.sku === item.sku);
     return product ? [{ ...item, product }] : [];
@@ -92,14 +82,16 @@ export function ShowroomHero({ locale, content, products, categories, kitchenAva
             // Sized copies (hero-cutouts.ts): each screen downloads only what its slot needs.
             // Preloaded with the same srcset, as `priority` did for the single original.
             const cutout = heroCutoutImage(image);
+            const price = formatPrice(product.price);
             preload(cutout.src, { as: "image", imageSrcSet: cutout.srcSet, imageSizes: cutout.sizes, fetchPriority: "high" });
             return (
               <Link key={name} className={`showroom-stand-product showroom-stand-${name}`}
                 href={localePath(locale, `/product/${product.slug}`)}
-                aria-label={`${copy.viewProduct} · ${productName(product)} · ${product.packSize}`}>
+                aria-label={`${copy.viewProduct} · ${productName(product)} · ${product.packSize} · ${price}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- image optimisation is off (next.config.ts); next/image would send the full original. */}
                 <img src={cutout.src} srcSet={cutout.srcSet} sizes={cutout.sizes} width={width} height={height} alt=""
                   decoding="async" fetchPriority="high" style={{ color: "transparent" }} />
+                <span className="stand-price" aria-hidden="true"><small>{price.split(" ")[0]}</small> {price.split(" ")[1]}</span>
                 <span className="showroom-stand-cue" aria-hidden="true">
                   <span>{copy.viewProduct}</span><ArrowSwap />
                 </span>
@@ -115,8 +107,14 @@ export function ShowroomHero({ locale, content, products, categories, kitchenAva
             <h1 id="showroom-hero-title">
               {content.heroHeading ?? <>{copy.heroLines[0]}{" "}<br />{copy.heroLines[1]}<br /><span>{copy.heroLines[2]}</span></>}
             </h1>
-            <p className="showroom-hero-lede">{content.heroSub ?? copy.heroBody}</p>
+            <p className="showroom-hero-lede" data-custom={content.heroSub ? "" : undefined}>{content.heroSub ?? copy.heroBody}</p>
             <div className="showroom-actions">
+              <Link className="shop-btn" href={shopHref}>
+                {content.heroCtaLabel ?? copy.shopAll}<Icon name="arrowRight" />
+              </Link>
+              {content.sections.categories && (
+                <a className="shop-btn shop-btn-third" href="#categories">{copy.browseCategories}<Icon name="arrowUpRight" /></a>
+              )}
               <Link className="showroom-button" href={shopHref}>
                 {content.heroCtaLabel ?? copy.shopAll}<Icon name="arrowRight" />
               </Link>
@@ -124,17 +122,6 @@ export function ShowroomHero({ locale, content, products, categories, kitchenAva
                 {copy.browseCategories}<Icon name="arrowUpRight" />
               </Link>
             </div>
-            <CategoryStrip label={copy.browseCategories} more={copy.moreCategories} start={copy.firstCategories}>
-              <a href={content.sections.categories ? "#shop-by-need" : shop}>{copy.allCategories}</a>
-              {orderCategories(links, link => link.key, content.categoryOrder).map(link => (
-                <Link key={link.key} href={`${shop}?${link.query}`} prefetch={false}>{link.label}</Link>
-              ))}
-            </CategoryStrip>
-            <ul className="showroom-proof">
-              <li>{proof.proofPay}</li>
-              <li>{proof.proofGenuine}</li>
-              <li>{proof.proofDelivered}</li>
-            </ul>
             {stands.length > 0 && (
               <div className="showroom-stand-list">
                 <div className="showroom-stand-label">{copy.onStand}</div>

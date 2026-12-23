@@ -215,7 +215,6 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   "@/lib/format": { formatPrice },
   "@/lib/i18n": { getDictionary, localePath },
   "./NeedMotif": { NeedMotif: nothing },
-  "./CategoryStrip": { CategoryStrip: leaf("nav") },
   "./NeedCarousel": { NeedCarousel: nothing },
   "./showroom-copy": { showroomCopy },
 });

@@ -15,7 +15,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <HomeMotion>
-      <ShowroomHero locale={locale} content={content} products={products} categories={categories} kitchenAvailable={kitchenAvailable} />
+      <ShowroomHero locale={locale} content={content} products={products} />
       {content.showPromo && content.promo && <p className="showroom-promo">{content.promo}</p>}
       {content.sections.brands && <BrandMarquee locale={locale} brands={brands} />}
       {content.sections.categories && (

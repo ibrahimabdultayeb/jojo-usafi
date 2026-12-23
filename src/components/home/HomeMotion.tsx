@@ -132,14 +132,5 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       sections.forEach((section) => delete section.dataset.reveal);
     };
   }, [reduced]);
-  return (
-    <div ref={root} className="showroom-home" onFocusCapture={event => {
-      const link = event.target;
-      if (link.matches(".showroom-chips a:focus-visible")) {
-        link.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
-      }
-    }}>
-      {children}
-    </div>
-  );
+  return <div ref={root} className="showroom-home">{children}</div>;
 }

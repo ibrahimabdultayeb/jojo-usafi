@@ -68,10 +68,6 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   }),
   "./NeedMotif": loadSource("src/components/home/NeedMotif.tsx", {}),
   "./NeedCarousel": carousel,
-  "./CategoryStrip": loadSource("src/components/home/CategoryStrip.tsx", {
-    ...common,
-    "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
-  }),
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
@@ -158,7 +154,7 @@ describe.each(["en", "sw"] as const)("hero stands %s (audit H15)", locale => {
       const tag = /<img[^>]*>/.exec(stands[index])![0];
       expect(tag).toContain(`src="/showroom/cutouts/${image}-`);
       expect(tag).toMatch(new RegExp(`srcSet="/showroom/cutouts/${image}-\\d+\\.webp \\d+w`, "i"));
-      expect(tag).toMatch(/sizes="\(max-width: 899px\)/);
+      expect(tag).toMatch(/sizes="\(max-width: 599px\)/);
       expect(tag).not.toContain(`/showroom/${image}.webp`);
     }
   });
