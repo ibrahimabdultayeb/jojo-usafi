@@ -1,5 +1,68 @@
 # Product cards · 23 December 2026
 
+## Size labels in Shop and related cards
+
+**All seven affected families now show 1500ML in full.** At 12px, the label needs 42.1875 CSS pixels. The old button left 42px. The new one provides 46.1875px in the same card. It keeps the price at the right edge as the selected size changes.
+
+| 820px, three across | Chromium, English |
+|---|---|
+| Before | ![Ozone cards showing 1500 followed by an ellipsis](size-fit/before-chromium-en-820.png) |
+| After | ![Both Ozone cards showing the complete 1500ML label](size-fit/after-chromium-en-820.png) |
+
+| Other Shop captures | Before | After |
+|---|---|---|
+| 1440px, four across, WebKit, Kiswahili | [Clipped](size-fit/before-webkit-sw-1440.png) | [Full label](size-fit/after-webkit-sw-1440.png) |
+| 844 × 390, three across, WebKit, English | [Clipped](size-fit/before-webkit-en-844.png) | [Full label](size-fit/after-webkit-en-844.png) |
+| 360px, three across, Chromium, English | [Original](size-fit/before-chromium-en-360.png) | [More room](size-fit/after-chromium-en-360.png) |
+| 430px, three across, Chromium, Kiswahili | [Original](size-fit/before-chromium-sw-430.png) | [More room](size-fit/after-chromium-sw-430.png) |
+
+These are screenshots of the local Shop with 48 families on one page. Visual inspection and a pixel comparison of all five pairs found changes only in the size controls. The prices, small TZS labels, card heights and quantity bars matched.
+
+### How the check caught it
+
+The previous whole-pixel comparison missed a 0.1875px overflow. WebKit can report the width of text after truncation. [alignment.mjs](alignment.mjs) now puts an unconstrained copy beside each label, measures its natural width with `getBoundingClientRect()` and compares it to the actual content box after padding and borders. Every picker must have at least 3px spare for **every** option at each price in its family. Both chips and single-size text must fit, and each chip must be fully inside its group.
+
+Setup merged at `9eb3e171`. On the original CSS the regression test at `036eab83` exited 1 for `node docs/qa/REDESIGN-CARD/alignment.mjs chromium en 820` and `node docs/qa/REDESIGN-CARD/alignment.mjs webkit sw 1440`. The final batched check also failed on that CSS for seven families at two and three across on the tablet and three and four across on the laptop. Each failure reported 42.1875px needed and 42px available.
+
+[FamilyCard.module.css](../../../src/components/product/FamilyCard.module.css) now lets Glide Select's hidden option labels size the button. They share a grid cell and include 4px of extra width, or 3px on the narrowest cards. The button cannot shrink when the price changes. Narrow cards use less space around the chevron. No shared Glide Select code, price styles or bar styles changed.
+
+### Local verification at `cdd79d9f`
+
+Both `node docs/qa/REDESIGN-CARD/alignment.mjs chromium` and `node docs/qa/REDESIGN-CARD/alignment.mjs webkit` passed in English and Kiswahili. The development review page used local stock and a separate existing TZS 888,888 fixture with quantity 99. The script changes actual selections once per pass and resizes those cards across each layout.
+
+| Viewports in CSS pixels | Shop columns |
+|---|---|
+| 320 | 1, 2 |
+| 360, 390, 430 | 1, 2, 3 |
+| 768, 820, 844 × 390 | 2, 3, 4 |
+| 1024, 1180, 1440, 1920 | 3, 4, 5 |
+
+Each browser covered 40 layouts including eight extra review grids, two languages and two stock/price scenarios. Each grid covered 48 families and 95 distinct SKUs. That gives **15,200 size checks per browser**, with a minimum of 3px spare in the picker. No single-size or chip label overflowed. The largest within-row difference was 0.015625px in Chromium and 0.5px in WebKit. Size changes stayed within the 0.5px tolerance for control edges, price alignment, card height and bar geometry.
+
+[Controls](controls.mjs) passed all 12 combinations of browser, language and card style, including keyboard selection, repeated taps, saved quantities and reduced motion. The motion capture used a temporary copy of the script with its output redirected to preserve the earlier sheet.
+
+### Checks on the local production build
+
+The Shop check used `/shop?per=48` and the actual density buttons. Both browsers and both languages covered all 32 width and column combinations above. Each combination showed the requested column count and all 95 SKUs. The check activated deferred cards, checked the labels against the catalogue, then compared the size, price and quantity bar geometry across selections. [Recorded measurements](size-fit/measurements.json) include the original failures and the smallest spare width in each layout.
+
+| Placement | Picture and result |
+|---|---|
+| Home shelf | [Ozone at 820px](size-fit/placement-home.png) shows the full pack label. All six families and their 12 sizes were checked below 1024px. |
+| Goes Well With | [Tashu at 820px](size-fit/choice-related.png) shows 1500ML after a keyboard selection. The White Breeze product page supplied two related families and four sizes. |
+| Shop | [Ozone at 1440px](size-fit/choice-shop.png) shows the higher-priced 5LT pack after a keyboard selection. |
+| Search | [Ozone at 390px](size-fit/placement-search.png) shows 1500ML in the result text. Desktop search shows the size in each product link. |
+| Surfex | [The 390px row](size-fit/placement-surfex.png) shows 500ML. The buy row only appears below 1024px. |
+
+These extra checks used temporary Playwright scripts. Home and Goes Well With use FamilyCard below 1024px and separate desktop layouts from 1024px. Search and Surfex have their own text and share the quantity control. The pictures in this table are Kiswahili captures from Chromium. In both engines and languages, pressing Enter, Home or End, then Enter to switch and switch back on Shop and Goes Well With preserved focus and gave identical measurements for the button, price right edge, card height and quantity bar.
+
+The extra checks used the page's `sw-TZ` language tag and the canonical `/sw` route. Windows WebKit's desktop viewport showed a different density at the 360px boundary. The final storefront run used the project's WebKit mobile emulation and asserted the rendered column count. A fixed delay also sampled four columns during a change to five at 1920px. The repeat run waited for the requested count. On the WebKit shelf, measurements taken across viewport changes included horizontal scrolling. Rechecking both selections before resizing kept the comparison within the same viewport.
+
+The local build generated all 228 pages. TypeScript (`tsc --noEmit`), `eslint src`, `node scripts/i18n-check.mjs` (2,560 keys), `vitest run --maxWorkers=2` (1,939 tests across 180 files) and `npm run build` passed. Vitest logged warnings about Vite configuration and a Home mock link's `prefetch` prop. Webpack noted two large cache strings.
+
+Only the loopback app and local Supabase were used. These are Playwright checks on Windows. No physical device, authenticated workflow, migration, push or deployment was involved. Port 3405 was stopped and 3000 was left alone.
+
+## Earlier card redesign
+
 **At 390px the two-column card is about 68px shorter.** The pack has its own space. A single line pairs the size with the price. The blue quantity bar spans the inner width below it. Adding or removing an item keeps the row still.
 
 ![Before and after at 390px, including a saved quantity of two](before-after-390.png)

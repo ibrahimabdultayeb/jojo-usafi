@@ -136,7 +136,9 @@
 
 /* Before hydration and with scripts off, every pack still has a real link. */
 .sizes:has(button) { display: none; }
-.details .picker { flex: 0 1 68px; min-width: 44px; }
+/* Glide Select stacks every option in one grid cell. Size to the longest
+   label plus rounding room, independent of the selected pack and price. */
+.details .picker { flex: none; min-width: 68px; }
 .picker [role=combobox] {
   display: block;
   padding: 0 20px 0 6px;
@@ -158,8 +160,8 @@
 .picker [role=combobox] > * { position: relative; }
 .picker [role=combobox] svg { width: 12px; color: inherit; position: absolute; top: 50%; translate: 0 -50%; right: 6px; }
 .picker :global(.glide-select__label) { display: block; text-align: center; line-height: inherit; }
-.picker :global(.glide-select__width) { display: block; overflow: visible; }
-.picker :global(.glide-select__width) > [aria-hidden] { display: none; }
+.picker :global(.glide-select__width) { overflow: visible; }
+.picker :global(.glide-select__width) > [aria-hidden] { padding-inline: 2px; }
 
 /* Keep the choice stable for the widest amount in the family. */
 @container (min-width: 168px) {
@@ -194,6 +196,14 @@
   .body { padding-inline: 6px; }
   .tag { margin: 4px 0 0 3px; padding-inline: 3px; }
 }
+@container (140px <= width < 156px) {
+  .details .picker { min-width: 60px; }
+  .picker [role=combobox] { padding-inline: 3px 16px; }
+  .picker [role=combobox] svg { right: 2px; }
+  .details[data-wide] .picker { min-width: 52px; }
+  .details[data-wide] .picker [role=combobox] { padding-inline: 1px 10px; }
+  .details[data-wide] .picker [role=combobox] svg { width: 10px; right: 0; }
+}
 @container (width < 140px) {
   .card[data-density=compact] .tag[data-note=empty] { display: none; }
   .card[data-density=compact] .photo { height: 59px; }
@@ -209,7 +219,7 @@
   .card[data-density=compact] .name span:not([data-essential]) { display: none; }
   .card[data-density=compact] .name span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .details { --price-size: 12px; gap: 2px; font-size: 10px; letter-spacing: -.03em; }
-  .details .picker { flex: 0 0 46px; }
+  .details .picker { min-width: 46px; }
   .picker [role=combobox] { padding: 0 10px 0 1px; }
   .picker [role=combobox] svg { width: 10px; right: 0; }
   .single { font-size: 10px; }
@@ -217,8 +227,9 @@
 @container (width < 124px) {
   .details { --price-currency: 9px; }
   .details[data-wide] { --price-size: 11px; --amount-spacing: -.05em; }
-  .picker [role=combobox] { padding-left: 0; }
-  .picker :global(.glide-select__label) { font-family: Arial, sans-serif; letter-spacing: -.045em; }
+  .picker [role=combobox] { padding-inline: 0 9px; font-family: Arial, sans-serif; letter-spacing: -.045em; }
+  .picker [role=combobox] svg { width: 9px; }
+  .picker :global(.glide-select__width) > [aria-hidden] { padding-inline: 1.5px; }
 }
 @container (width < 116px) {
   .amount [data-size=regular] { transform-origin: right; transform: scaleX(.93); margin-left: -3px; }
@@ -226,11 +237,8 @@
 @container (width < 109px) {
   .card[data-density=compact] .body { padding-inline: 3px; }
   .amount [data-size=regular] { transform: scaleX(.84); margin-left: -8px; }
-  .details .picker { flex-basis: 44px; }
   .details { --price-size: 11.5px; --amount-spacing: -.04em; --currency-spacing: -1.5px; }
   .details[data-wide] .amount [data-size=regular] { transform: scaleX(.8); margin-left: -11px; }
-  .picker [role=combobox] { padding-right: 9px; }
-  .picker [role=combobox] svg { width: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .card * { transition-property: none !important; }

@@ -6,7 +6,117 @@ import {origin, localOnly} from "./loopback.mjs";
 const shelf = await fetch(origin + "/api/shelf?mode=search", { redirect: "error" });
 const { products } = await shelf.json();
 assert.equal(products.length, 95);
-const widths = [320, 360, 390, 430, 768, 820, 1024, 1180, 1440, 1920];
+const families = Object.groupBy(products.map(({ familyId, sku, packSize, price }) =>
+  ({ familyId, sku, packSize, price })), p => p.familyId || p.sku);
+assert.equal(Object.keys(families).length, 48);
+const widths = [320, 360, 390, 430, 768, 820, 844, 1024, 1180, 1440, 1920];
+if (process.argv[4]) assert.ok(widths.includes(Number(process.argv[4])));
+
+// Change packs once per pass, then resize the same rendered cards. Opening
+// hundreds of modal menus per viewport is prohibitively slow on Windows WebKit.
+async function advance({ families, pass }) {
+  for (const card of document.querySelectorAll("[data-grid] > [data-family]")) {
+    const packs = families[card.dataset.family];
+    if (packs.length <= pass) continue;
+    const index = packs.findIndex(p => p.sku === card.dataset.sku);
+    const pack = packs[(index + 1) % packs.length];
+    const chips = [...card.querySelectorAll("button[aria-pressed]")].filter(el => el.getBoundingClientRect().width);
+    let choices = chips;
+    if (!chips.length) {
+      const picker = card.querySelector("[role=combobox]");
+      picker.click();
+      await Promise.resolve();
+      const menu = document.getElementById(picker.getAttribute("aria-controls"));
+      choices = [...menu.querySelectorAll("[role=option]")];
+    }
+    const choice = choices.find(el => el.querySelector("span").textContent === pack.packSize);
+    if (!choice) throw Error("Missing choice " + pack.sku);
+    choice.click();
+    await Promise.resolve();
+    if (card.dataset.sku !== pack.sku) throw Error("Selection failed " + pack.sku);
+  }
+}
+
+// A clipped Range can already be ellipsized in WebKit. Measure a sibling with
+// the same font and tracking but no width constraint or padding. Keep fractions.
+function checkPacks({ selector, families, stress, pass, reference }) {
+  const box = el => el.getBoundingClientRect();
+  const cards = [...document.querySelectorAll(selector)];
+  const skus = [];
+  const positions = {};
+  const errors = {};
+  const spare = {};
+  const fail = (reason, sku, details) => {
+    const group = errors[reason] ??= { count: 0, sku, details };
+    group.count++;
+  };
+  const probes = [];
+  function fit(el, text, kind, sku) {
+    const style = getComputedStyle(el);
+    const available = box(el).width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+    const copy = el.cloneNode(false);
+    copy.textContent = text;
+    copy.style.cssText = "position:absolute;visibility:hidden;display:block;width:max-content;" +
+      "min-width:0;max-width:none;overflow:visible;white-space:nowrap;border:0;padding:0;animation:none";
+    probes.push({ el, copy, available, kind, sku, text });
+  }
+
+  for (const card of cards) {
+    const q = s => card.querySelector(s);
+    const packs = families[card.dataset.family];
+    if (packs.length <= pass) continue;
+    const pack = packs.find(p => p.sku === card.dataset.sku);
+    if (!pack) throw Error("Unknown SKU " + card.dataset.sku);
+    const trigger = q("[role=combobox]");
+    const picker = trigger && box(trigger).width ? trigger : null;
+    const chips = [...card.querySelectorAll("button[aria-pressed]")].filter(el => box(el).width);
+    const single = q('[class*="single"]');
+    const first = picker ?? chips[0] ?? single;
+    const last = picker ?? chips.at(-1) ?? single;
+    const bar = q("[data-open]");
+    const price = q('[data-size="regular"]');
+    const top = box(card).top;
+    const tracks = [box(card).height, box(first).left, box(last).right, box(first).top - top,
+      box(price).right, box(price).top - top, box(bar).top - top, box(bar).width, box(bar).height];
+    positions[card.dataset.family] = tracks;
+    const before = reference?.[card.dataset.family];
+    if (before && tracks.some((v, i) => Math.abs(v - before[i]) > .5)) {
+      fail("movement", pack.sku, [before, tracks]);
+    }
+    const { sku, packSize } = pack;
+    skus.push(sku);
+    const label = picker?.querySelector(".glide-select__label") ??
+      chips.find(el => el.getAttribute("aria-pressed") === "true")?.firstElementChild ?? single;
+    const expected = (stress ? 888888 : pack.price).toLocaleString("en-US");
+    if (label?.textContent !== packSize || price.textContent.trim() !== "TZS " + expected) {
+      fail("wrong size or price", sku, [label?.textContent, price.textContent]);
+    }
+    // Check every label even when the most expensive SKU has a shorter name.
+    if (picker) {
+      for (const option of packs) fit(label, option.packSize, "picker", sku);
+    } else if (chips.length) {
+      for (const chip of chips) {
+        fit(chip.firstElementChild, chip.textContent, "chip", sku);
+        const group = box(chip.parentElement);
+        if (box(chip).left < group.left || box(chip).right > group.right) fail("hidden chip", sku);
+      }
+    } else fit(single, packSize, "single", sku);
+    if (box(last).right > box(price).left || box(price).right > box(card).right ||
+        box(price).bottom > box(bar).top) fail("price collision", sku);
+  }
+  // Batch DOM writes and reads so WebKit only lays out the probes once.
+  for (const { el, copy } of probes) el.after(copy);
+  for (const { copy, available, kind, sku, text } of probes) {
+    const natural = box(copy).width;
+    const room = available - natural;
+    spare[kind] = Math.min(spare[kind] ?? Infinity, room);
+    if (!natural || room < 0) fail(kind + " clipped", sku, { text, natural, available });
+    else if (kind === "picker" && room < 3) fail("picker reserve", sku, { text, natural, available });
+  }
+  for (const { copy } of probes) copy.remove();
+  return { errors, spare, skus, positions };
+}
 
 function measure({ columns, stress }) {
   const box = el => el.getBoundingClientRect();
@@ -58,7 +168,6 @@ function measure({ columns, stress }) {
       const multi = [...card.querySelectorAll("[role=combobox], [aria-pressed]")].filter(el => el.offsetWidth);
       const size = multi[0]?.querySelector(".glide-select__label, [aria-pressed] > span") ?? q('[class*="single"]');
       const type = multi[0]?.getAttribute("role") || (multi.length ? "chips" : "one");
-      const sizeBox = box(size);
       const controls = [...multi, plus];
       if (pill.dataset.open === "true") controls.push(minus);
       for (const button of controls) {
@@ -78,7 +187,6 @@ function measure({ columns, stress }) {
       if (box(tag).width && tag.scrollWidth > tag.clientWidth + 1) fail("tag text", tag.textContent);
       if (density !== "compact" && name.scrollHeight > name.clientHeight + 1) fail("name", name.innerText);
       if (box(amount).right > rect.right + .5) fail("price outside", box(amount).right - rect.right);
-      if (size.scrollWidth > size.clientWidth + 1 || sizeBox.width === 0) fail("size clip", [size.textContent,size.clientWidth,size.scrollWidth]);
       const last = multi.at(-1) ?? size;
       if (box(last).right > box(amount).left + .5) fail("size and price overlap");
       if (box(pill).width + .5 < box(name).width) fail("bar width");
@@ -104,7 +212,7 @@ function measure({ columns, stress }) {
 for (const engine of [chromium, webkit]) {
   if (process.argv[2] && process.argv[2] !== engine.name()) continue;
   const browser = await engine.launch();
-  const totals = { cases: 0, rows: 0, cards: 0, worst: 0 };
+  const totals = { cases: 0, grids: 0, skus: 0, rows: 0, cards: 0, worst: 0 };
   try {
     for (const lang of ["en","sw"]) for (const stress of [false,true]) {
       if (process.argv[3] && lang !== process.argv[3]) continue;
@@ -116,26 +224,57 @@ for (const engine of [chromium, webkit]) {
       await p.goto(origin + "/dev/family-card?lang=" + lang + (stress ? "&stress=1" : "&stock=1"), { waitUntil:"domcontentloaded", timeout:90000 });
       await p.waitForFunction(() => document.querySelectorAll("[data-grid] [data-open] > button[aria-busy=false]").length === 144);
       await p.evaluate(() => document.fonts.ready);
-      for (const width of widths) {
-        await p.setViewportSize({ width, height: 910 });
-        await p.waitForFunction(w => innerWidth === w, width);
-        await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-        const columns = width < 600 ? { list:1, regular:2, compact:width < 360 ? 2 : 3 }
-          : width < 1024 ? { list:2, regular:3, compact:4 } : { list:3, regular:4, compact:5 };
-        const grids = [columns];
-        if (width >= 600) grids.push({regular:width >= 1024 ? 3 : 2});
-        for (const columns of grids) {
-          const result = await p.evaluate(measure, {columns, stress});
-          const {problems, stats, gaps, info} = result;
-          const ok = Object.keys(problems).length === 0;
-          console.log(ok ? "PASS" : "FAIL", lang, stress, width, JSON.stringify({info,stats,gaps,problems}));
-          if (!ok) process.exitCode = 1;
-          if (!stress) assert.ok(stats.low && stats.out);
-          totals.cards += result.cards;
-          totals.rows += result.rows;
-          totals.cases++;
-          totals.worst = Math.max(totals.worst, result.worst);
+      const runs = new Map();
+      const passes = Math.max(...Object.values(families).map(packs => packs.length));
+      for (let pass = 0; pass < passes; pass++) {
+        if (pass) {
+          // Use wide cards for the changes so paired sizes have direct buttons.
+          await p.setViewportSize({ width: 1920, height: 910 });
+          await p.evaluate(() => {
+            for (const grid of document.querySelectorAll("[data-grid]")) {
+              grid.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))";
+            }
+          });
+          await p.evaluate(advance, { families, pass });
         }
+        for (const width of widths) {
+          if (process.argv[4] && width !== Number(process.argv[4])) continue;
+          await p.setViewportSize({ width, height: width === 844 ? 390 : 910 });
+          await p.waitForFunction(w => innerWidth === w, width);
+          await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+          const columns = width < 600 ? { list:1, regular:2, compact:width < 360 ? 2 : 3 }
+            : width < 1024 ? { list:2, regular:3, compact:4 } : { list:3, regular:4, compact:5 };
+          const grids = [columns];
+          if (width >= 600) grids.push({regular:width >= 1024 ? 3 : 2});
+          for (const columns of grids) {
+            const result = await p.evaluate(measure, {columns, stress});
+            const {problems, stats, gaps, info} = result;
+            for (const density of Object.keys(columns)) {
+              const selector = "[data-grid=" + density + "] > [data-family]";
+              const key = [width, density, columns[density]].join("/");
+              if (!runs.has(key)) runs.set(key, { skus: new Set() });
+              const run = runs.get(key);
+              const packs = await p.evaluate(checkPacks, { selector, families, stress, pass, reference: run.positions });
+              run.positions ??= packs.positions;
+              for (const sku of packs.skus) run.skus.add(sku);
+              if (Object.keys(packs.errors).length) problems[density] = packs.errors;
+              info[density].push(packs.spare);
+            }
+            const ok = Object.keys(problems).length === 0;
+            console.log(ok ? "PASS" : "FAIL", lang, stress, pass, width, JSON.stringify({info,stats,gaps,problems}));
+            if (!ok) process.exitCode = 1;
+            if (!stress && !pass) assert.ok(stats.low && stats.out);
+            totals.cards += result.cards;
+            totals.rows += result.rows;
+            totals.cases++;
+            totals.worst = Math.max(totals.worst, result.worst);
+          }
+        }
+      }
+      for (const [key, run] of runs) {
+        assert.equal(run.skus.size, 95, key);
+        totals.grids++;
+        totals.skus += run.skus.size;
       }
       await ctx.close();
     }
