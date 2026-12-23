@@ -7,6 +7,7 @@ import Link from "@/components/ui/LoadingLink";
 import { NavPrice } from "@/components/layout/NavPrice";
 import { Icon } from "@/components/ui/Icon";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
+import { ShelfProgress } from "@/components/ui/ShelfProgress";
 import { useCartControls } from "@/lib/cart";
 import { fullProductNameWith, productName } from "@/lib/catalogue/format";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
@@ -16,7 +17,7 @@ import { useLocale } from "@/lib/i18n/client";
 import { cartQuantityLimit } from "@/lib/cart-lines";
 
 export default function CartContents({ closeCart, mobile }: { closeCart: () => void; mobile: boolean }) {
-  const { items, subtotal, add, setQuantity, remove } = useCartControls();
+  const { items, subtotal, hydrated, status, retry, add, setQuantity, remove } = useCartControls();
   const { t, path } = useLocale();
   const { brandsById } = useCatalogue();
   const [announcement, setAnnouncement] = useState({ text: "", revision: 0 });
@@ -31,7 +32,11 @@ export default function CartContents({ closeCart, mobile }: { closeCart: () => v
 
   return <>
         <span className="sr-only" role="status" aria-live="polite" aria-atomic="true"><span key={announcement.revision}>{announcement.text}</span></span>
-        {items.length === 0 ? (
+        {!hydrated ? (
+          <div data-drawer-item className="flex flex-1 flex-col justify-center">
+            <ShelfProgress status={status} retry={retry} label={t.cart.loading} />
+          </div>
+        ) : items.length === 0 ? (
           <div data-drawer-item className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 text-slate-400">
               <Icon name="cart" className="h-8 w-8" />
@@ -137,7 +142,7 @@ export default function CartContents({ closeCart, mobile }: { closeCart: () => v
           </div>
         )}
 
-        {items.length > 0 && (mobile ? (
+        {hydrated && items.length > 0 && (mobile ? (
           <div data-drawer-item className="cart-drawer-summary">
             <div className="flex justify-between gap-2">
               <span>{t.cart.subtotal}</span>

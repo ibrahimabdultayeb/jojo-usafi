@@ -1,5 +1,7 @@
 "use client";
 
+import { useProductVisit } from "@/lib/analytics/StorefrontEvents";
+
 import "./mobile-card.css";
 import styles from "./CardStepper.module.css";
 import { useCallback, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from "react";
@@ -88,7 +90,7 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   noteId?: string;
   onAdd?: () => void;
 }) {
-  const { quantityOf, add, setQuantity, hydrated: cartReady } = useCartControls();
+  const { quantityOf, add, setQuantity, hydrated: cartReady } = useCartControls(product);
   // A lower card can hydrate after the root has already restored the cart.
   // Match that card's server snapshot until React finishes attaching it.
   const attached = useSyncExternalStore(subscribeToMount, mounted, serverMount);
@@ -165,7 +167,8 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
 
 /** Full-width variant for the product detail page. */
 export function AddToCartButton({ product }: { product: Product }) {
-  const { quantityOf, add, setQuantity, openCart, hydrated } = useCartControls();
+  useProductVisit(product);
+  const { quantityOf, add, setQuantity, openCart, hydrated } = useCartControls(product);
   const { t } = useLocale();
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);
@@ -242,7 +245,7 @@ export function AddToCartButton({ product }: { product: Product }) {
             aria-describedby={stockLimited ? stockNoteId : undefined}
             inert={inCart}
             disabled={!hydrated || !maxQty}
-            value={draft ?? String(count)}
+            value={!hydrated || inCart ? "" : draft ?? String(count)}
             onChange={event => setDraft(event.target.value.replace(/\D/g, "").slice(0, 3))}
             onFocus={event => event.target.select()}
             onBlur={commitDraft}

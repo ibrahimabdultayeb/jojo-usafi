@@ -1,0 +1,166 @@
+[
+ {
+  "lang": "en",
+  "size": "320x568",
+  "headerBottom": 56,
+  "barTop": 508,
+  "barWho": [
+   "nav.fixed"
+  ],
+  "parts": {
+   "title": {
+    "top": 72,
+    "bottom": 102
+   },
+   "sub": {
+    "top": 106,
+    "bottom": 152
+   },
+   "order": {
+    "top": 192,
+    "bottom": 244
+   },
+   "orderHelp": {
+    "top": 250,
+    "bottom": 290
+   },
+   "phone": {
+    "top": 330,
+    "bottom": 382
+   },
+   "phoneHelp": {
+    "top": 388,
+    "bottom": 427
+   },
+   "button": {
+    "top": 443,
+    "bottom": 493
+   }
+  },
+  "fits": true,
+  "spare": 15
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "headerBottom": 56,
+  "barTop": 580,
+  "barWho": [
+   "nav.fixed"
+  ],
+  "parts": {
+   "title": {
+    "top": 72,
+    "bottom": 102
+   },
+   "sub": {
+    "top": 106,
+    "bottom": 152
+   },
+   "order": {
+    "top": 192,
+    "bottom": 244
+   },
+   "orderHelp": {
+    "top": 250,
+    "bottom": 290
+   },
+   "phone": {
+    "top": 330,
+    "bottom": 382
+   },
+   "phoneHelp": {
+    "top": 388,
+    "bottom": 427
+   },
+   "button": {
+    "top": 443,
+    "bottom": 493
+   }
+  },
+  "fits": true,
+  "spare": 87
+ },
+ {
+  "lang": "sw",
+  "size": "320x568",
+  "headerBottom": 56,
+  "barTop": 508,
+  "barWho": [
+   "nav.fixed"
+  ],
+  "parts": {
+   "title": {
+    "top": 72,
+    "bottom": 102
+   },
+   "sub": {
+    "top": 106,
+    "bottom": 152
+   },
+   "order": {
+    "top": 192,
+    "bottom": 244
+   },
+   "orderHelp": {
+    "top": 250,
+    "bottom": 290
+   },
+   "phone": {
+    "top": 330,
+    "bottom": 382
+   },
+   "phoneHelp": {
+    "top": 388,
+    "bottom": 407
+   },
+   "button": {
+    "top": 423,
+    "bottom": 473
+   }
+  },
+  "fits": true,
+  "spare": 35
+ },
+ {
+  "lang": "sw",
+  "size": "360x640",
+  "headerBottom": 56,
+  "barTop": 580,
+  "barWho": [
+   "nav.fixed"
+  ],
+  "parts": {
+   "title": {
+    "top": 72,
+    "bottom": 102
+   },
+   "sub": {
+    "top": 106,
+    "bottom": 152
+   },
+   "order": {
+    "top": 192,
+    "bottom": 244
+   },
+   "orderHelp": {
+    "top": 250,
+    "bottom": 290
+   },
+   "phone": {
+    "top": 330,
+    "bottom": 382
+   },
+   "phoneHelp": {
+    "top": 388,
+    "bottom": 407
+   },
+   "button": {
+    "top": 423,
+    "bottom": 473
+   }
+  },
+  "fits": true,
+  "spare": 107
+ }
+]

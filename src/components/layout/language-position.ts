@@ -1,7 +1,7 @@
 import { stripLocale } from "@/lib/i18n/config";
 
 const key = "jojo-usafi.language-position.v1";
-const cards = "main .product-tile, main .showroom-shelf-card";
+const cards = "main [data-shop-grid] > [data-family], main .product-tile, main .showroom-shelf-card";
 const sections = "main section, main .pdp-actions, footer";
 
 type Place = {
@@ -17,6 +17,7 @@ type Place = {
 };
 
 function productPath(card: Element) {
+  if (card instanceof HTMLElement && card.dataset.family) return "family:" + card.dataset.family;
   const link = card.querySelector<HTMLAnchorElement>("a[href*='/product/']");
   return link && stripLocale(link.pathname);
 }

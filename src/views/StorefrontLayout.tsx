@@ -24,6 +24,7 @@ import { CartProvider } from "@/lib/cart";
 import { CatalogueProvider } from "@/lib/catalogue/CatalogueContext";
 import { ContactProvider } from "@/lib/ContactContext";
 import { getContact } from "@/lib/contact";
+import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { getCatalogue } from "@/lib/catalogue/queries";
 import { getDictionary, localeAlternates, localeTag, type Locale } from "@/lib/i18n";
 import { isStaging } from "@/lib/environment";
@@ -75,18 +76,15 @@ export async function StorefrontLayout({
   words: StorefrontDictionary;
   children: ReactNode;
 }) {
-  // One fetch of the published catalogue for the whole page, handed to the
-  // client components that need to turn a SKU back into a product.
-  const catalogue = await getCatalogue();
   const t = getDictionary(locale);
-  // What the Owner has decided about the words and the switches. One cached
-  // read for the whole page; blank fields mean the wording below stands.
-  const content = await getSiteContent(locale);
-  // The shop's own telephone number and address, or the placeholders in
-  // `site.ts` while Ibrahim has not provided them.
-  const contact = await getContact();
-  // The uploaded logo, or null for the built-in one.
-  const logo = await getSiteLogo();
+  const [catalogue, content, contact, logo] = await Promise.all([
+    getCatalogue(), getSiteContent(locale), getContact(), getSiteLogo(),
+  ]);
+  const navigation = {
+    brands: catalogue.brands,
+    categories: catalogue.categories,
+    kitchenAvailable: hasKitchenCollection(catalogue),
+  };
 
   return (
     <html lang={localeTag[locale]}>
@@ -94,7 +92,7 @@ export async function StorefrontLayout({
         <script dangerouslySetInnerHTML={{ __html: earlyAddScript }} />
         <LocaleProvider locale={locale} words={words}>
         <ShowroomMotion>
-          <CatalogueProvider catalogue={catalogue}>
+          <CatalogueProvider catalogue={navigation}>
           <ContactProvider contact={contact}>
           <CartProvider><StorefrontEvents /><StorefrontNavigation>
             <a

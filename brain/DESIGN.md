@@ -40,6 +40,9 @@ approved animation listed there, in the real site and in mockups.
   The new Shop page, with paging, products per row and one card per product, is for every width
   including laptops; 12 per page on phones and tablets, 24 on laptops. Desktop Home stays as it
   is. Values live in src/app/shop-tokens.css.
+- 2026-12-23 owner, product cards: nothing may cover the product photo. The quantity control sits
+  below the price and spans the card's width. Pack size and price share one row, the name is
+  small, TZS is tiny and close to the amount, and cards are as short as possible.
 - 2026-12-23 owner: category tiles must look as bright as the desktop Shop By Need slides: the
   same blue gradient, each category's accent colour, its soft glow and clear illustration
   (reference: docs/design/mobile-redesign/review/owner-patterns/).

@@ -15,6 +15,8 @@ import path from "node:path";
 import { loadDictionaries } from "./dictionaries.mjs";
 import { AREAS, areaOf } from "./selection.mjs";
 import { FLAGGED, SUGGESTIONS, TOP_TEN, WRONG_MEANING, where } from "./notes.mjs";
+import { LEFT_OUT, REDESIGN, REDESIGN_TITLE } from "./redesign.mjs";
+import { loadMockupStrings } from "./mockup-phrases.mjs";
 
 const ROOT = process.cwd();
 const OUT_MD = path.join(ROOT, "docs", "content", "SW-REVIEW.md");
@@ -62,6 +64,34 @@ fs.readFileSync(path.join(ROOT, WORDS), "utf8").split(/\r?\n/).forEach((raw, ind
   });
 });
 
+/* NEW 23 Dec: the storefront redesign's phrases (redesign.mjs), read live from the dictionaries
+   ("app") and from the approved mockup's strings.js ("mockup"). Customer-facing; its own section. */
+const mockup = loadMockupStrings(ROOT);
+const pick = (dict, key) => key.split(".").reduce((value, part) => value?.[part], dict);
+const redesignRows = REDESIGN.map((item, index) => {
+  const english = item.source === "app" ? en.get(item.key) : pick(mockup.en, item.key);
+  const current = item.source === "app" ? sw.get(item.key) : pick(mockup.sw, item.key);
+  if (typeof english !== "string" || typeof current !== "string") throw new Error(`redesign.mjs: no wording for ${item.source} ${item.key}`);
+  return {
+    ...item, number: `R${index + 1}`, english,
+    // A mockup phrase with decided wording shows the decision (the mockup file is not changed).
+    swahili: item.decided ?? current,
+    keyLabel: item.source === "app" ? item.key : `mockup ${item.key}`,
+  };
+});
+// No duplicates: each key once, and no mockup row for a phrase the app already has.
+{
+  const keys = redesignRows.map(row => row.keyLabel);
+  const repeated = keys.filter((key, index) => keys.indexOf(key) !== index);
+  if (repeated.length) throw new Error(`redesign.mjs: listed twice: ${repeated.join(", ")}`);
+  const listedMockup = redesignRows.filter(row => row.source === "mockup").map(row => row.key);
+  const clash = listedMockup.filter(key => key in LEFT_OUT);
+  if (clash.length) throw new Error(`redesign.mjs: mockup phrases the app already has are listed: ${clash.join(", ")}`);
+  const appEnglish = new Set(redesignRows.filter(row => row.source === "app").map(row => row.english.trim().toLowerCase()));
+  const sameText = redesignRows.filter(row => row.source === "mockup" && appEnglish.has(row.english.trim().toLowerCase()));
+  if (sameText.length) throw new Error(`redesign.mjs: mockup rows repeat app wording: ${sameText.map(row => row.key).join(", ")}`);
+}
+
 const all = [...rows, ...searchRows];
 const areas = [...AREAS.map(area => ({ id: area.id, title: area.title })), { id: "search", title: "Search words (never shown on screen)" }]
   .map(area => ({ ...area, rows: all.filter(row => row.area === area.id).sort((a, b) => a.rank - b.rank || a.order - b.order) }))
@@ -97,7 +127,8 @@ md.push("**Marks.** In the Your suggestion column, my proposed wording is in bol
 
 md.push("## How many", "");
 md.push(`**${all.length} strings** in ${areas.length} tables: ${rows.length} on admin screens and ${searchRows.length} search words. ` +
-  `I suggest a change for **${suggested}**; another **${flaggedCount}** were singled out by the workers.`, "");
+  `I suggest a change for **${suggested}**; another **${flaggedCount}** were singled out by the workers. ` +
+  `Separately, **${redesignRows.length} customer-facing phrases** from the 23 December storefront redesign are in [their own section](#redesign-2026-12-23).`, "");
 md.push("| Table | Strings | Where it comes from |", "|---|---|---|");
 for (const area of areas) {
   const slices = [...new Set(area.rows.map(row => row.slice))].sort((a, b) => a.localeCompare(b, "en", { numeric: true })).join(", ");
@@ -108,8 +139,29 @@ md.push("");
 md.push("## What matters most", "");
 md.push(`- **The Overview (${dailyCount} strings)** is the first page every staff member opens, and the morning briefing is read every day. Start there.`);
 md.push("- **The Progress verdicts** (*Imeimarika · Kama kawaida · Imedorora · Bado ni mapema kusema*) appear on every Progress row and on the Overview card.");
-md.push("- **Customers never see any of these strings.** The storefront's Kiswahili was reviewed separately (CONTENT-08). Search words decide only which searches the analytics keep.");
+md.push("- **Customers never see the admin tables.** The storefront's Kiswahili was reviewed separately (CONTENT-08); its new phrases of 23 December are the one customer-facing section below. Search words decide only which searches the analytics keep.");
 md.push("- The Activity Log, Store Settings and Reports are read less often; they can wait for a second sitting.", "");
+
+md.push(`<a id="redesign-2026-12-23"></a>`, "", `## ${REDESIGN_TITLE} (${redesignRows.length})`, "");
+md.push("> **Clearly separate from the admin tables.** These are the phrases a shopper will read in the approved mobile redesign. " +
+  "**app** rows are in the app now: Track Order and Contact, the merged Shop paging and product cards, and the strings changed on 23 December " +
+  "by the agreed fixes (Previous/Next agreeing with *ukurasa*, *msafirishaji* for the rider, *Kifungashio* for Pack Type). " +
+  "**mockup** rows are new wording in the approved mockup (`docs/design/mobile-redesign/src/strings.js`) that is not in the app yet. " +
+  "A phrase appears once: where the app now has a mockup phrase, only the app key is listed. " +
+  "Each was checked against the glossary in `docs/qa/CONTENT-08/kiswahili-review.md` and the app's existing wording. " +
+  "**Applied** means the decision is already in the app (or, for a mockup row, is the wording to use when it is built) — it still needs your ✓. " +
+  "Please mark **OK?** as above.", "");
+const groups = [...new Set(redesignRows.map(row => row.group))];
+for (const group of groups) {
+  md.push(`**${group}**`, "");
+  md.push("| # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |", "|---|---|---|---|---|---|---|---|---|");
+  for (const row of redesignRows.filter(item => item.group === group)) {
+    const suggestion = row.suggestion ? `**${cell(row.suggestion)}**${row.why ? ` — ${cell(row.why)}` : ""}` : "";
+    md.push(`| ${row.number} | ${cell(row.where)} | ${cell(row.english)} | ${cell(row.swahili)} | ${cell(row.check)} | ${cell(row.applied ?? "")} | ${suggestion} |  | \`${cell(row.keyLabel)}\` |`);
+  }
+  md.push("");
+}
+md.push(`Left out as duplicates (the app key above is the one to review): ${Object.entries(LEFT_OUT).map(([key, where]) => `mockup \`${key}\` → ${where}`).join("; ")}.`, "");
 
 md.push("## Decisions that affect many strings", "");
 md.push("Settle these first. Each answer is then applied to every key listed, so the screens agree with each other.", "");
@@ -153,7 +205,13 @@ for (const area of areas) {
     csv.push([row.key, area.title, row.english, row.swahili, suggestion].map(quote).join(","));
   }
 }
+for (const row of redesignRows) {
+  const suggestion = [row.applied ? `Applied: ${row.applied}` : "", row.suggestion ? `${row.suggestion}${row.why ? ` (${row.why})` : ""}` : ""]
+    .filter(Boolean).join(" | ").replace(/\*/g, "");
+  csv.push([row.keyLabel, `${REDESIGN_TITLE} · ${row.group}`, row.english, row.swahili, suggestion].map(quote).join(","));
+}
 // A byte-order mark so spreadsheet programs open the Kiswahili text as UTF-8.
 fs.writeFileSync(OUT_CSV, "﻿" + csv.join("\r\n") + "\r\n");
 
-console.log(`SW-REVIEW: ${all.length} strings (${rows.length} admin, ${searchRows.length} search words), ${suggested} suggestions, ${areas.length} tables.`);
+console.log(`SW-REVIEW: ${all.length} strings (${rows.length} admin, ${searchRows.length} search words), ${suggested} suggestions, ${areas.length} tables; ` +
+  `redesign section ${redesignRows.length} phrases (${redesignRows.filter(row => row.source === "app").length} app, ${redesignRows.filter(row => row.source === "mockup").length} mockup), ${redesignRows.filter(row => row.suggestion).length} suggestions.`);

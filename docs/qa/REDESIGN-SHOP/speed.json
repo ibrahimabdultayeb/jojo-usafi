@@ -1,0 +1,32 @@
+{
+  "en": {
+    "textMs": 843,
+    "readyMs": 7133,
+    "addedMs": 7708,
+    "bytes": {
+      "document": 30196,
+      "script": 434840,
+      "stylesheet": 102276,
+      "image": 342070,
+      "font": 61776,
+      "fetch": 27178,
+      "other": 0
+    },
+    "totalKiB": 975
+  },
+  "sw": {
+    "textMs": 803,
+    "readyMs": 7242,
+    "addedMs": 7699,
+    "bytes": {
+      "document": 31830,
+      "script": 434847,
+      "stylesheet": 102276,
+      "image": 342067,
+      "font": 61776,
+      "fetch": 28290,
+      "other": 0
+    },
+    "totalKiB": 978
+  }
+}

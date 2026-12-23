@@ -1,0 +1,56 @@
+﻿{
+ "screens": 120,
+ "failed": [],
+ "sidewaysScroll": [],
+ "pastEdge": [],
+ "smallTargets": [
+  "en 1440x900 contact: a \"Home\" 42x36; select \"Choose A ProblemDamaged ItemWr\" 1x1",
+  "en 1440x900 contact-report-errors: a \"Home\" 42x36; select \"Choose A ProblemDamaged ItemWr\" 1x1",
+  "sw 1440x900 contact: a \"Mwanzo\" 58x36; select \"Chagua TatizoBidhaa Imeharibik\" 1x1",
+  "sw 1440x900 contact-report-errors: a \"Mwanzo\" 58x36; select \"Chagua TatizoBidhaa Imeharibik\" 1x1",
+  "en 1440x900 track-form: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "en 1440x900 track-notfound: a \"Home\" 42x36; a \"Back To Shopping\" 117x19",
+  "sw 1440x900 track-form: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19",
+  "sw 1440x900 track-notfound: a \"Mwanzo\" 58x36; a \"Rudi Kununua\" 92x19"
+ ],
+ "tsh": [],
+ "pageErrors": [],
+ "blockedRequests": 0,
+ "phonesAndTablets": {
+  "screens": 112,
+  "textSizes": [
+   12,
+   14,
+   16,
+   26
+  ],
+  "weights": [
+   400,
+   600,
+   800
+  ],
+  "fonts": [
+   "Archivo",
+   "Manrope"
+  ],
+  "breadcrumbShown": [],
+  "titleNotLeft": [],
+  "titleSizes": [
+   26
+  ]
+ },
+ "laptops": {
+  "screens": 8,
+  "textSizes": [
+   11,
+   12,
+   14,
+   15,
+   16,
+   20,
+   24,
+   48
+  ],
+  "breadcrumbShown": 8
+ }
+}

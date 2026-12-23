@@ -14,7 +14,7 @@ One list of every Kiswahili string the analytics and admin reports flagged for a
 
 ## How many
 
-**678 strings** in 13 tables: 637 on admin screens and 41 search words. I suggest a change for **40**; another **94** were singled out by the workers.
+**683 strings** in 13 tables: 642 on admin screens and 41 search words. I suggest a change for **40**; another **94** were singled out by the workers. Separately, **42 customer-facing phrases** from the 23 December storefront redesign are in [their own section](#redesign-2026-12-23).
 
 | Table | Strings | Where it comes from |
 |---|---|---|
@@ -27,8 +27,8 @@ One list of every Kiswahili string the analytics and admin reports flagged for a
 | [Progress page: Order speed](#speed) | 26 | S13 |
 | [Store Settings: Opening hours](#hours) | 16 | S13 |
 | [Reports: Reorder list and its settings](#reorder) | 55 | S7 |
-| [Reports: Regular customers](#rhythm) | 41 | S8 |
-| [Website Journey](#journey) | 93 | S14, S15, S16 |
+| [Reports: Regular customers](#rhythm) | 52 | S8 |
+| [Website Journey](#journey) | 87 | S14, S15, S16 |
 | [Activity Log](#activity) | 5 | S9, S13 |
 | [Search words (never shown on screen)](#search) | 41 | S0d |
 
@@ -36,17 +36,92 @@ One list of every Kiswahili string the analytics and admin reports flagged for a
 
 - **The Overview (95 strings)** is the first page every staff member opens, and the morning briefing is read every day. Start there.
 - **The Progress verdicts** (*Imeimarika · Kama kawaida · Imedorora · Bado ni mapema kusema*) appear on every Progress row and on the Overview card.
-- **Customers never see any of these strings.** The storefront's Kiswahili was reviewed separately (CONTENT-08). Search words decide only which searches the analytics keep.
+- **Customers never see the admin tables.** The storefront's Kiswahili was reviewed separately (CONTENT-08); its new phrases of 23 December are the one customer-facing section below. Search words decide only which searches the analytics keep.
 - The Activity Log, Store Settings and Reports are read less often; they can wait for a second sitting.
+
+<a id="redesign-2026-12-23"></a>
+
+## NEW 23 December: storefront redesign phrases (customer-facing) (42)
+
+> **Clearly separate from the admin tables.** These are the phrases a shopper will read in the approved mobile redesign. **app** rows are in the app now: Track Order and Contact, the merged Shop paging and product cards, and the strings changed on 23 December by the agreed fixes (Previous/Next agreeing with *ukurasa*, *msafirishaji* for the rider, *Kifungashio* for Pack Type). **mockup** rows are new wording in the approved mockup (`docs/design/mobile-redesign/src/strings.js`) that is not in the app yet. A phrase appears once: where the app now has a mockup phrase, only the app key is listed. Each was checked against the glossary in `docs/qa/CONTENT-08/kiswahili-review.md` and the app's existing wording. **Applied** means the decision is already in the app (or, for a mockup row, is the wording to use when it is built) — it still needs your ✓. Please mark **OK?** as above.
+
+**Track Order and Contact**
+
+| # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
+|---|---|---|---|---|---|---|---|---|
+| R1 | Track Order → timeline, read out after a finished stage | Done | Imekamilika | Glossary-neutral; *hatua imekamilika* agrees with the N-class *hatua*. |  |  |  | `track.stageDone` |
+| R2 | Track Order → timeline, read out after the current stage | Current Stage | Hatua Ya Sasa | *Hatua* as in the existing "Maana Ya Kila Hatua". |  |  |  | `track.stageNow` |
+| R3 | Track Order → timeline, read out after a stage not reached | Not Yet | Bado | Short on purpose ("not yet"). |  |  |  | `track.stageNext` |
+| R4 | Track Order → result of a cancelled order | This order was cancelled, so it will not be delivered. | Agizo hili limeghairiwa, kwa hiyo halitafikishwa. | *Limeghairiwa* as the existing status `orderStatus.cancelled`; *kufikisha* is the glossary verb for "deliver to". |  |  |  | `track.cancelledNote` |
+| R5 | Track Order and Contact → Report a problem, under Order Number | Enter your order number. | Weka namba ya agizo lako. | *Weka* as in "Weka kikapuni"; *agizo* (glossary). |  |  |  | `issue.orderRequired` |
+| R6 | Track Order and Contact → Report a problem, under Phone Number | Enter the phone number you ordered with. | Weka namba ya simu uliyotumia kuagiza. | Same words as the existing `track.subtitle` ("…namba ya simu uliyotumia kuagiza"). |  |  |  | `issue.phoneRequired` |
+| R7 | Contact → Report a problem, under What Went Wrong? | Choose what went wrong. | Chagua tatizo lililotokea. | *Tatizo … lililotokea* agrees with the LI class of *tatizo*. |  |  |  | `issue.kindRequired` |
+| R8 | Contact → Report a problem, under Details | Describe the problem in a few words. | Eleza tatizo kwa maneno machache. | Plain; *maelezo* is kept for the field itself, so the message says *eleza*. |  |  |  | `issue.messageRequired` |
+
+**Shop paging and product cards (merged today)**
+
+| # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
+|---|---|---|---|---|---|---|---|---|
+| R9 | Shop → "1–12 of 48" above the cards | of | kati ya | Glossary-neutral. *kati ya* is the app's established "of". |  |  |  | `shop.paging.of` |
+| R10 | Shop → a page number, read out | Page | Ukurasa | OK. |  |  |  | `shop.paging.page` |
+| R11 | Shop → per-page picker label | Products Per Page | Bidhaa Kwa Ukurasa | OK. |  |  |  | `shop.paging.perPage` |
+| R12 | Shop → per-page picker value | {n} per page | {n} kwa ukurasa | OK. |  |  |  | `shop.paging.pageSize` |
+| R13 | Shop → products-per-row icons, read out | Products Per Row | Bidhaa Kwa Mstari | *Mstari* (row/line) as the admin's "Mstari". OK. |  |  |  | `shop.paging.perRow` |
+| R14 | Shop → products-per-row choice, read out | {n} per row | {n} kwa mstari | OK. |  |  |  | `shop.paging.rowSize` |
+| R15 | Shop → bottom pager button | Previous | Uliotangulia | Agrees with *ukurasa* (U class), as the screen-reader label "Ukurasa uliotangulia". | Changed 23 Dec from *Iliyotangulia* (N-class form). Same change in the admin pagers below. |  |  | `shop.paging.prev` |
+| R16 | Shop → bottom pager button | Next | Unaofuata | Agrees with *ukurasa*, as "Ukurasa unaofuata". | Changed 23 Dec from *Inayofuata*. |  |  | `shop.paging.next` |
+| R17 | Shop → pager arrow, read out | Previous page | Ukurasa uliotangulia | U-class agreement correct. OK. |  |  |  | `shop.paging.previousPage` |
+| R18 | Shop → pager arrow, read out | Next page | Ukurasa unaofuata | U-class agreement correct. OK. |  |  |  | `shop.paging.nextPage` |
+| R19 | Shop → top pager, read out | Pages, top | Kurasa, juu | Same as the admin's `adminToolbar.pagesTop`. OK. |  |  |  | `shop.paging.top` |
+| R20 | Shop → bottom pager, read out | Pages, bottom | Kurasa, chini | Same as the admin's `adminToolbar.pagesBottom`. OK. |  |  |  | `shop.paging.bottom` |
+| R21 | Shop → the results region, read out | Results | Matokeo | *Matokeo* as the admin. OK. |  |  |  | `shop.paging.results` |
+| R22 | Shop → More Products | More Products | Bidhaa Zaidi | *Bidhaa* (glossary). OK. |  |  |  | `shop.paging.more` |
+| R23 | Shop → while a page loads | Loading products… | Inapakia bidhaa… | *Inapakia…* is the glossary's "Loading". OK. |  |  |  | `shop.paging.loading` |
+| R24 | Shop, shelf and cards → the short Add | Add | Weka | Short form of the glossary's *Weka kikapuni* (never *Ongeza*). OK; the full "Weka kikapuni" is still the button's accessible name. |  |  |  | `product.addShort` |
+| R25 | Product card → when a size has no photo | No photo | Hakuna picha | OK. |  |  |  | `product.noPhoto` |
+| R26 | Product card → low-stock note, e.g. "Zipo 3" | {count} left | Zipo {count} | The full form `product.onlyLeft` says *Zimebaki {count} tu* (only N remain); *Zipo {count}* only says N exist, so the warning is lost. |  | **Zimebaki {count}** — Same verb as `product.onlyLeft`, still short enough for the card. Not applied: please decide. |  | `product.leftShort` |
+
+**Changed today by the agreed fixes**
+
+| # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
+|---|---|---|---|---|---|---|---|---|
+| R27 | Admin → every list pager | Previous | Uliotangulia | Agrees with *ukurasa*. | Changed 23 Dec from *Iliyotangulia*: one pair for shop and admin. |  |  | `adminToolbar.prev` |
+| R28 | Admin → every list pager | Next | Unaofuata | Agrees with *ukurasa*. | Changed 23 Dec from *Inayofuata*. |  |  | `adminToolbar.next` |
+| R29 | Admin → Regular customers pager | Previous | Uliotangulia | Agrees with *ukurasa* ("Ukurasa wa {n} kati ya {total}" beside it). | Changed 23 Dec from *Iliyotangulia*. |  |  | `adminRhythm.previous` |
+| R30 | Admin → Regular customers pager | Next | Unaofuata | Agrees with *ukurasa*. | Changed 23 Dec from *Inayofuata*. |  |  | `adminRhythm.next` |
+| R31 | Checkout → Payment, cash on delivery | Pay the rider in cash when your order arrives. | Mlipe msafirishaji fedha taslimu agizo lako linapowasili. | Glossary: Rider = *msafirishaji* (the English says "rider"). | Changed 23 Dec from "Mlipe dereva…". |  |  | `checkout.paymentCashNote` |
+| R32 | Admin → order, before handing over | Check the packed items and delivery address, then hand the order to the rider. | Kagua bidhaa zilizofungwa na anwani ya usafirishaji, kisha mkabidhi msafirishaji agizo. | Rider = *msafirishaji*; the admin's own term list (top of the admin strings in sw.ts) now says so too. | Changed 23 Dec from "…mkabidhi dereva agizo". |  |  | `admin.order.hintHandOver` |
+| R33 | Admin → Activity Log, the changed field; and the product page's details list (mockup "Pack Type") when it is built | Pack type | Kifungashio | One word for Pack Type in shop and admin; *aina* already means Category, and the product page's details list shows Category as *Aina*. | Changed 23 Dec from "Aina ya pakiti". The product page must use the same word; the mockup file still says "Aina Ya Kifungashio". |  |  | `admin.activity.fields.pack_type` |
+
+**Mockup phrase already in the app**
+
+| # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
+|---|---|---|---|---|---|---|---|---|
+| R34 | Order Received → thank-you line with the phone number | Thank you, {name}. We will call {phone} to confirm. | Asante, {name}. Tutakupigia simu kwenye namba {phone} ili kuthibitisha agizo lako. | In the app since 22 Dec (the mockup's shorter "thanks" is not used). Keep `{name}` and `{phone}` exactly. OK. |  |  |  | `confirmation.subtitle` |
+
+**Mockup phrases not in the app yet**
+
+| # | Where it appears | English | Kiswahili now | Glossary check | Applied | Your suggestion | OK? | Key |
+|---|---|---|---|---|---|---|---|---|
+| R35 | Shop → the Filter button beside the categories | Filter | Chuja | Glossary noun is *kichujio / vichujio*; as a button (a verb) *Chuja* matches the live "Chuja Na Panga". OK. |  |  |  | `mockup filter` |
+| R36 | Filter & Sort → under the first 8 brands | Show All Brands | Onyesha Chapa Zote | *Chapa* = brand, as the live `shop.brand`. OK. |  |  |  | `mockup allBrands` |
+| R37 | Product page → hint on the large photo | Pinch to zoom | Tumia vidole viwili kukuza | No glossary entry; the live "Kuza Picha" uses the same verb *kukuza*. Please confirm it reads naturally. |  |  |  | `mockup pinch` |
+| R38 | Product page → photo position, read out | Photo {n} Of {total} | Picha {n} Kati Ya {total} | Glossary-neutral. *kati ya* is the app's established "of". |  |  |  | `mockup photoOf` |
+| R39 | Home → Surfex video button | Play Video | Cheza Video | *Cheza* is the usual media verb; *Tazama Video* is the alternative (the showroom says "Tazama kwenye video…"). |  |  |  | `mockup playVideo` |
+| R40 | Product page → Description fold when the shop has none | The shop has not added a description for this product yet. This space shows it when it does. | Duka bado halijaweka maelezo ya bidhaa hii. Yataonekana hapa yakiwekwa. | *Maelezo* = the product description, as the live `product.description`. OK. |  |  |  | `mockup noDescription` |
+| R41 | Checkout step 1 → under Full Name | Enter your name so the rider knows who to ask for. | Weka jina lako ili msafirishaji ajue amuulize nani. | Glossary: Rider = *msafirishaji*. | Decided 23 Dec: use this wording when built. The mockup file still says *dereva*. |  |  | `mockup nameNeeded` |
+| R42 | Home and menu → Kitchen category tile | Dishwashing liquids and degreasers. | Sabuni za kuosha vyombo na za kuondoa mafuta. | *Jikoni* (live category label); *kuondoa mafuta* = degreasers. OK. |  |  |  | `mockup blurbs.kitchen` |
+
+Left out as duplicates (the app key above is the one to review): mockup `add` → product.addShort; mockup `rangeOf` → shop.paging.of; mockup `perPage` → shop.paging.perPage; mockup `nPerPage` → shop.paging.pageSize; mockup `perRow` → shop.paging.perRow; mockup `nPerRow` → shop.paging.rowSize; mockup `pages` → shop.paging.top / bottom; mockup `page` → shop.paging.page; mockup `prevPage` → shop.paging.prev; mockup `nextPage` → shop.paging.next; mockup `prevPageAria` → shop.paging.previousPage; mockup `nextPageAria` → shop.paging.nextPage; mockup `thanks` → confirmation.subtitle; mockup `packType` → admin.activity.fields.pack_type (same phrase: Kifungashio on the product page too); mockup `resultsFor` → shop.resultsFor (older, reviewed in CONTENT-08); mockup `sample` → mockup-only tag, never shown in the app; mockup `sampleData` → mockup-only tag, never shown in the app.
 
 ## Decisions that affect many strings
 
 Settle these first. Each answer is then applied to every key listed, so the screens agree with each other.
 
 1. **Visits.** The Overview, alerts and some notes say *ziara*; Progress and Website Journey say *vipindi vya kutembelea*. Pick one for the measure "Visits". Strings with *ziara*: `adminProgress.reasons.beforeClean`, `adminProgress.reasons.partialExcluded`, `adminProgress.notes.testWindow`, `adminProgress.changes.noSplit`, `adminProgress.changes.noSplitVisits`, `adminOverview.alerts.conversion`, `adminOverview.weekly.visits`, `adminOverview.weekly.smallVisits`, `adminOverview.weekly.smallBase`, `adminOverview.weekly.smallEvents`.
-2. **Checkout.** The website's page is *Kamilisha Agizo*, but in the admin "kukamilisha agizo" already means finishing a delivered order, and customers pay on delivery, so *malipo* (payment) misleads. Website Journey calls the last step *Kutuma agizo*. Strings that say *malipo* for checkout: `journey.exitPages./checkout`, `journey.abandoned`, `journey.abandonedHint`, `journey.reachedCheckout`, `journey.noAbandoned`, `adminProgress.metrics.checkoutCompletion`, `adminProgress.samples.checkouts.none`, `adminProgress.samples.checkouts.one`, `adminProgress.samples.checkouts.many`.
+2. **Checkout.** The website's page is *Kamilisha Agizo*, but in the admin "kukamilisha agizo" already means finishing a delivered order, and customers pay on delivery, so *malipo* (payment) misleads. Website Journey calls the last step *Kutuma agizo*. Strings that say *malipo* for checkout: `journey.exitPages./checkout`, `journey.abandoned`, `journey.reachedCheckout`, `journey.noAbandoned`, `adminProgress.metrics.checkoutCompletion`, `adminProgress.samples.checkouts.none`, `adminProgress.samples.checkouts.one`, `adminProgress.samples.checkouts.many`.
 3. **Median.** Written three ways: *muda wa kati*, *kiwango cha kati*, *wastani wa kati* (*wastani* means average). Strings: `adminSpeed.median`, `adminSpeed.what`, `adminSpeed.rules`, `adminSpeed.comparison`, `adminRhythm.method`, `adminProgress.page.intro`, `adminProgress.records.kinds.ordersTypical.help`, `adminProgress.records.kinds.visitsTypical.help`, `adminProgress.service.trip`.
-4. **Too early to tell.** Progress says *Bado ni mapema kusema*; Goals and Regular customers say *…kujua*: `adminGoals.early`, `adminRhythm.unknown`.
+4. **Too early to tell.** Progress says *Bado ni mapema kusema*; Goals and Regular customers say *…kujua*: `adminGoals.early`, `adminRhythm.unknown`, `adminRhythm.lanesHow`.
 5. **No "sababu" on Progress.** Because *kwa sababu* means "because", Progress never uses *sababu*; delivery failure reasons are *aina ya tatizo* ("type of problem"). Please confirm this reads naturally (Deliveries by zone and reason table).
 
 ## The 10 strings that most need a native speaker
@@ -633,7 +708,7 @@ Settle these first. Each answer is then applied to every key listed, so the scre
 
 <a id="rhythm"></a>
 
-## Reports: Regular customers (41)
+## Reports: Regular customers (52)
 
 | # | Where it appears | English | Kiswahili now | Your suggestion | OK? | Key |
 |---|---|---|---|---|---|---|
@@ -654,130 +729,135 @@ Settle these first. Each answer is then applied to every key listed, so the scre
 | 513 | Reports → Regular customers | See all regular customers to check upcoming dates or missing estimates. | Angalia wateja wote wa kudumu ili kuona tarehe zijazo au makadirio yanayokosekana. |  |  | `adminRhythm.noneBody` |
 | 514 | Reports → Regular customers | Couldn’t load regular customers. Please try again. | Imeshindikana kupakia wateja wa kudumu. Tafadhali jaribu tena. |  |  | `adminRhythm.unavailable` |
 | 515 | Reports → Regular customers | Page {n} of {total} | Ukurasa wa {n} kati ya {total} |  |  | `adminRhythm.page` |
-| 516 | Reports → Regular customers | Regular customers | Wateja wa kudumu |  |  | `adminRhythm.title` |
-| 517 | Reports → Regular customers | Orders from returning buyers | Maagizo ya wateja waliorejea |  |  | `adminRhythm.share` |
-| 518 | Reports → Regular customers | All paid, completed orders | Maagizo yote yaliyolipwa na kukamilika |  |  | `adminRhythm.allTime` |
-| 519 | Reports → Regular customers | Last week | Wiki iliyopita |  |  | `adminRhythm.lastWeek` |
-| 520 | Reports → Regular customers | Typical reorder interval | Muda wa kawaida kati ya maagizo |  |  | `adminRhythm.categories` |
-| 521 | Reports → Regular customers | Waiting for 20 repeat purchases | Tunasubiri manunuzi 20 ya kurudia |  |  | `adminRhythm.waiting` |
-| 522 | Reports → Regular customers | Who is due? | Nani anatarajiwa kununua tena? |  |  | `adminRhythm.how` |
-| 523 | Reports → Regular customers | Due to reorder | Wanaotarajiwa kununua tena |  |  | `adminRhythm.dueList` |
-| 524 | Reports → Regular customers | All regular customers | Wateja wote wa kudumu |  |  | `adminRhythm.all` |
-| 525 | Reports → Regular customers | Customer | Mteja |  |  | `adminRhythm.customer` |
-| 526 | Reports → Regular customers | Orders | Maagizo |  |  | `adminRhythm.orders` |
-| 527 | Reports → Regular customers | Spent including delivery | Jumla pamoja na usafirishaji |  |  | `adminRhythm.spend` |
-| 528 | Reports → Regular customers | Category estimate | Makadirio ya kundi |  |  | `adminRhythm.categoryEstimate` |
-| 529 | Reports → Regular customers | Last order | Agizo la mwisho |  |  | `adminRhythm.last` |
-| 530 | Reports → Regular customers | Usually buys | Bidhaa za kawaida |  |  | `adminRhythm.buys` |
-| 531 | Reports → Regular customers | Contact | Mawasiliano |  |  | `adminRhythm.contact` |
-| 532 | Reports → Regular customers | Due today | Anatarajiwa leo |  |  | `adminRhythm.due` |
-| 533 | Reports → Regular customers | 1 day | Siku 1 |  |  | `adminRhythm.oneDay` |
-| 534 | Reports → Regular customers | Yesterday | Jana |  |  | `adminRhythm.yesterday` |
-| 535 | Reports → Regular customers | Today | Leo |  |  | `adminRhythm.today` |
-| 536 | Reports → Regular customers | No regular customers yet | Bado hakuna wateja wa kudumu |  |  | `adminRhythm.empty` |
-| 537 | Reports → Regular customers | Nobody is due yet | Bado hakuna anayetarajiwa kununua tena |  |  | `adminRhythm.none` |
-| 538 | Reports → Regular customers | Next | Inayofuata |  |  | `adminRhythm.next` |
-| 539 | Reports → Regular customers | Previous | Iliyotangulia |  |  | `adminRhythm.previous` |
+| 516 | Reports → Regular customers | Due now: due today or overdue. Due soon: past their usual interval, inside the extra 25% we wait before calling them due. Later: everyone else, including customers whose timing is too early to tell. | Wanatarajiwa sasa: leo au muda umepita. Wanatarajiwa karibuni: wamepita muda wao wa kawaida, ndani ya asilimia 25 ya ziada tunayosubiri kabla ya kusema wanatarajiwa. Baadaye: wengine wote, wakiwemo wale ambao bado ni mapema kujua. |  |  | `adminRhythm.lanesHow` |
+| 517 | Reports → Regular customers | Try another name or phone number, or clear the filters. | Jaribu jina au namba nyingine ya simu, au ondoa vichujio. |  |  | `adminRhythm.noMatchBody` |
+| 518 | Reports → Regular customers | Regular customers | Wateja wa kudumu |  |  | `adminRhythm.title` |
+| 519 | Reports → Regular customers | Orders from returning buyers | Maagizo ya wateja waliorejea |  |  | `adminRhythm.share` |
+| 520 | Reports → Regular customers | All paid, completed orders | Maagizo yote yaliyolipwa na kukamilika |  |  | `adminRhythm.allTime` |
+| 521 | Reports → Regular customers | Last week | Wiki iliyopita |  |  | `adminRhythm.lastWeek` |
+| 522 | Reports → Regular customers | Typical reorder interval | Muda wa kawaida kati ya maagizo |  |  | `adminRhythm.categories` |
+| 523 | Reports → Regular customers | Waiting for 20 repeat purchases | Tunasubiri manunuzi 20 ya kurudia |  |  | `adminRhythm.waiting` |
+| 524 | Reports → Regular customers | Who is due? | Nani anatarajiwa kununua tena? |  |  | `adminRhythm.how` |
+| 525 | Reports → Regular customers | Due to reorder | Wanaotarajiwa kununua tena |  |  | `adminRhythm.dueList` |
+| 526 | Reports → Regular customers | All regular customers | Wateja wote wa kudumu |  |  | `adminRhythm.all` |
+| 527 | Reports → Regular customers | Customer | Mteja |  |  | `adminRhythm.customer` |
+| 528 | Reports → Regular customers | Orders | Maagizo |  |  | `adminRhythm.orders` |
+| 529 | Reports → Regular customers | Spent including delivery | Jumla pamoja na usafirishaji |  |  | `adminRhythm.spend` |
+| 530 | Reports → Regular customers | Category estimate | Makadirio ya kundi |  |  | `adminRhythm.categoryEstimate` |
+| 531 | Reports → Regular customers | Last order | Agizo la mwisho |  |  | `adminRhythm.last` |
+| 532 | Reports → Regular customers | Usually buys | Bidhaa za kawaida |  |  | `adminRhythm.buys` |
+| 533 | Reports → Regular customers | Contact | Mawasiliano |  |  | `adminRhythm.contact` |
+| 534 | Reports → Regular customers | Due today | Anatarajiwa leo |  |  | `adminRhythm.due` |
+| 535 | Reports → Regular customers | 1 day | Siku 1 |  |  | `adminRhythm.oneDay` |
+| 536 | Reports → Regular customers | Yesterday | Jana |  |  | `adminRhythm.yesterday` |
+| 537 | Reports → Regular customers | Today | Leo |  |  | `adminRhythm.today` |
+| 538 | Reports → Regular customers | No regular customers yet | Bado hakuna wateja wa kudumu |  |  | `adminRhythm.empty` |
+| 539 | Reports → Regular customers | Nobody is due yet | Bado hakuna anayetarajiwa kununua tena |  |  | `adminRhythm.none` |
+| 540 | Reports → Regular customers | Next | Unaofuata |  |  | `adminRhythm.next` |
+| 541 | Reports → Regular customers | Previous | Uliotangulia |  |  | `adminRhythm.previous` |
+| 542 | Reports → Regular customers | All | Wote |  |  | `adminRhythm.everyone` |
+| 543 | Reports → Regular customers | Due now | Wanatarajiwa sasa |  |  | `adminRhythm.now` |
+| 544 | Reports → Regular customers | Due soon | Wanatarajiwa karibuni |  |  | `adminRhythm.soon` |
+| 545 | Reports → Regular customers | Later | Baadaye |  |  | `adminRhythm.laterLane` |
+| 546 | Reports → Regular customers | Reorder timing | Muda wa kununua tena |  |  | `adminRhythm.timing` |
+| 547 | Reports → Regular customers | Most overdue first | Waliochelewa zaidi kwanza |  |  | `adminRhythm.sortDue` |
+| 548 | Reports → Regular customers | Latest order first | Agizo la karibuni kwanza |  |  | `adminRhythm.sortRecent` |
+| 549 | Reports → Regular customers | Customer name or phone | Jina la mteja au simu |  |  | `adminRhythm.search` |
+| 550 | Reports → Regular customers | No regular customers match | Hakuna mteja wa kudumu anayelingana |  |  | `adminRhythm.noMatch` |
 
 <a id="journey"></a>
 
-## Website Journey (93)
+## Website Journey (87)
 
 | # | Where it appears | English | Kiswahili now | Your suggestion | OK? | Key |
 |---|---|---|---|---|---|---|
-| 540 | Website Journey → Where visitors leave, page names | Checkout | Malipo | **Kamilisha Agizo** — The page's own title on the website; in this list of page names it cannot be mistaken for finishing an order. |  | `journey.exitPages./checkout` |
-| 541 | Website Journey → Products → Opportunities, flags and How this is counted | Those views count once clean counting has started. | Mitazamo hiyo huhesabiwa baada ya uhesabuji safi kuanza. | **Mitazamo hiyo huhesabiwa baada ya hesabu safi kuanza.** — Progress calls this "hesabu safi", not "uhesabuji safi". |  | `journey.opportunities.rules.cleanPending` |
-| 542 | Website Journey → Products → Opportunities, flags and How this is counted | For the first two, check the photo, the price against similar items, the description in both languages and the pack size. For the third, receive stock. | Kwa mbili za kwanza, angalia picha, bei ukilinganisha na bidhaa zinazofanana, maelezo kwa lugha zote mbili na ukubwa wa kifurushi. Kwa ya tatu, pokea mzigo. | **Kwa mbili za kwanza, angalia picha, bei ukilinganisha na bidhaa zinazofanana, maelezo kwa lugha zote mbili na ukubwa wa kifurushi. Kwa ya tatu, pokea akiba.** — The stock button everywhere else says "Pokea akiba", not "pokea mzigo". |  | `journey.opportunities.rules.check` |
-| 543 ⚑ | Website Journey → names of the places a tagged link is posted | WhatsApp chat | Gumzo la WhatsApp |  |  | `journey.campaigns.wa-chat` |
-| 544 ⚑ | Website Journey → names of the places a tagged link is posted | Order messages | Ujumbe wa maagizo |  |  | `journey.campaigns.wa-order` |
-| 545 ⚑ | Website Journey → names of the places a tagged link is posted | Instagram bio | Wasifu wa Instagram |  |  | `journey.campaigns.instagram-bio` |
-| 546 ⚑ | Website Journey → names of the places a tagged link is posted | Instagram post | Chapisho la Instagram |  |  | `journey.campaigns.instagram-post` |
-| 547 ⚑ | Website Journey → names of the places a tagged link is posted | Bag (QR) | Mfuko (QR) |  |  | `journey.campaigns.bag-qr` |
-| 548 ⚑ | Website Journey → names of the places a tagged link is posted | Other places | Mahali pengine |  |  | `journey.campaigns.other` |
-| 549 | Website Journey → Sessions by tagged link | Source, device and tagged link limit sales to linked orders. A zone limits traffic to sessions with a matching order. | Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu. Eneo huonyesha vipindi vyenye agizo la eneo hilo tu. |  |  | `journey.linked` |
-| 550 | Website Journey → Sessions by tagged link | Sessions that began on a link made with Share a tracked link. A rate appears once a link has at least {sessions} sessions, with at least {orders} that placed an order and {orders} that did not. | Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum. Asilimia huonekana kiungo kikiwa na angalau vipindi {sessions}, na angalau {orders} vyenye agizo na {orders} visivyo na agizo. |  |  | `journey.taggedHint` |
-| 551 | Website Journey → Sessions by tagged link | No sessions began on a tagged link in this period. | Hakuna kipindi kilichoanzia kwenye kiungo maalum kwa muda huu. |  |  | `journey.noTagged` |
-| 552 | Website Journey → Sessions by tagged link | Only {count} session. A rate needs at least {needed}. | Kipindi {count} tu. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateSessionsOne` |
-| 553 | Website Journey → Sessions by tagged link | Only {count} sessions. A rate needs at least {needed}. | Vipindi {count} tu. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateSessionsMany` |
-| 554 | Website Journey → Sessions by tagged link | No session placed an order yet. A rate needs at least {needed}. | Bado hakuna kipindi chenye agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateOrdersNone` |
-| 555 | Website Journey → Sessions by tagged link | Only {count} session placed an order. A rate needs at least {needed}. | Kipindi {count} tu chenye agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateOrdersOne` |
-| 556 | Website Journey → Sessions by tagged link | Only {count} sessions placed an order. A rate needs at least {needed}. | Vipindi {count} tu vyenye agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateOrdersMany` |
-| 557 | Website Journey → Sessions by tagged link | Only {count} session did not place an order. A rate needs at least {needed}. | Kipindi {count} tu kisicho na agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateWithoutOne` |
-| 558 | Website Journey → Sessions by tagged link | Only {count} sessions did not place an order. A rate needs at least {needed}. | Vipindi {count} tu visivyo na agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateWithoutMany` |
-| 559 | Website Journey → Share a tracked link panel | Choose where you will post it, which page and which language, then copy the link. Sessions that begin on it are counted under that tagged link. | Chagua utakapokiweka, ukurasa na lugha, kisha nakili kiungo. Vipindi vinavyoanzia kwenye kiungo hicho vinahesabiwa chini yake. |  |  | `journey.share.intro` |
-| 560 | Website Journey → Share a tracked link panel | Could not copy. Select the link and copy it. | Imeshindwa kunakili. Chagua kiungo na ukinakili. |  |  | `journey.share.failed` |
-| 561 | Website Journey → Buying steps, Split by | The rows add up to the funnel above. Groups with fewer than {sessions} sessions are combined under Other. Each percentage is out of the step before (for product views, out of sessions) and needs at least {sessions} there, with at least {orders} that went on and {orders} that did not. | Safu zinajumlika kuwa hatua za ununuzi zilizo juu. Makundi yenye vipindi chini ya {sessions} yanaunganishwa chini ya Mengineyo. Kila asilimia ni ya hatua iliyotangulia (kwa kuangalia bidhaa, ni ya vipindi vyote) na inahitaji angalau {sessions} hapo, na angalau {orders} vilivyoendelea na {orders} visivyoendelea. |  |  | `journey.splitHint` |
-| 562 | Website Journey → Buying steps, Split by | No group has {sessions} sessions yet, so they are all combined under Other. | Bado hakuna kundi lenye vipindi {sessions}, kwa hiyo yote yameunganishwa chini ya Mengineyo. |  |  | `journey.splitNone` |
-| 563 | Website Journey → Buying steps, Split by | Includes {groups} | Yanajumuisha {groups} |  |  | `journey.includes` |
-| 564 | Website Journey → Buying steps, Split by | {count} session | Kipindi {count} |  |  | `journey.sessionsOne` |
-| 565 | Website Journey → Buying steps, Split by | {count} sessions | Vipindi {count} |  |  | `journey.sessionsMany` |
-| 566 | Website Journey → Buying steps, Split by | Weakest step: lower than all other sessions, by more than normal ups and downs. | Hatua dhaifu zaidi: iko chini kuliko vipindi vingine vyote, zaidi ya mabadiliko ya kawaida. |  |  | `journey.weakestHint` |
-| 567 | Website Journey → Where visitors leave | The last page of each session that ended without an order. A share appears once at least {sessions} sessions ended that way, with at least {orders} on the page and {orders} elsewhere. | Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo. Asilimia huonekana angalau vipindi {sessions} vikiwa vimeisha hivyo, na angalau {orders} kwenye ukurasa huo na {orders} kwingineko. |  |  | `journey.exitsHint` |
-| 568 | Website Journey → Where visitors leave | No session ended without an order in this period. | Hakuna kipindi kilichoisha bila agizo kwa muda huu. |  |  | `journey.noExits` |
-| 569 | Website Journey → Started checkout but did not send | Sessions that added to the cart, then opened checkout, and sent no order. Adds made without opening a product page count too, so this can be higher than Checkout started above. A rate needs at least {sessions} such sessions, with at least {orders} that sent the order and {orders} that did not. No name or phone number is kept until an order is sent, so these visitors cannot be contacted. | Vipindi vilivyoweka bidhaa kikapuni, kisha vikafungua malipo, bila kutuma agizo. Bidhaa zilizowekwa bila kufungua ukurasa wa bidhaa nazo zinahesabiwa, kwa hiyo idadi hii inaweza kuzidi Kuanza malipo hapo juu. Asilimia inahitaji angalau vipindi {sessions} vya aina hii, na angalau {orders} vilivyotuma agizo na {orders} visivyotuma. Hakuna jina wala namba ya simu inayohifadhiwa hadi agizo litumwe, kwa hiyo hatuwezi kuwasiliana na wageni hawa. |  |  | `journey.abandonedHint` |
-| 570 | Website Journey → Started checkout but did not send | Opened checkout with a cart | Walianza malipo wakiwa na bidhaa kikapuni |  |  | `journey.reachedCheckout` |
-| 571 | Website Journey → Started checkout but did not send | No session opened checkout with a cart in this period. | Hakuna kipindi kilichoanza malipo kikiwa na bidhaa kikapuni kwa muda huu. |  |  | `journey.noAbandoned` |
-| 572 | Website Journey → Products → Opportunities tab | Products that draw interest but don't sell. | Bidhaa zinazovutia wateja lakini haziuzwi. |  |  | `journey.opportunities.intro` |
-| 573 | Website Journey → Products → Opportunities tab | Nothing needs a look in this period. | Hakuna kinachohitaji kuangaliwa kwa muda huu. |  |  | `journey.opportunities.none` |
-| 574 | Website Journey → Products → Opportunities tab | Added in {added} of {viewed} viewing sessions | Iliwekwa kikapuni katika vipindi {added} kati ya {viewed} vilivyoitazama |  |  | `journey.opportunities.addedIn` |
-| 575 | Website Journey → Products → Opportunities tab | Viewed {count} times in the last 7 days | Imetazamwa mara {count} katika siku 7 zilizopita |  |  | `journey.opportunities.viewsWeek` |
-| 576 | Website Journey → Products → Opportunities tab | Viewed {count} times today | Imetazamwa mara {count} leo |  |  | `journey.opportunities.viewsToday` |
-| 577 | Website Journey → Products → Opportunities tab | Price changed {date} | Bei ilibadilishwa {date} |  |  | `journey.opportunities.priceChanged` |
-| 578 | Website Journey → Products → Opportunities, flags and How this is counted | Viewed often, rarely added: viewed in at least {sessions} sessions, and added to the cart in fewer than half as many of them as across the shop. | Inatazamwa sana, haiwekwi kikapuni: imetazamwa katika angalau vipindi {sessions}, na kuwekwa kikapuni katika chini ya nusu ya kiwango cha duka zima. |  |  | `journey.opportunities.rules.rarelyAdded` |
-| 579 | Website Journey → Products → Opportunities, flags and How this is counted | Across the shop, {rate} of viewing sessions added the product in this period. | Kwa duka zima, {rate} ya vipindi vilivyotazama bidhaa viliiweka kikapuni kwa muda huu. |  |  | `journey.opportunities.rules.shopRate` |
-| 580 | Website Journey → Products → Opportunities, flags and How this is counted | Often removed from cart: removed at least {removals} times, and at least {share} as often as it was added. | Inaondolewa kikapuni mara nyingi: imeondolewa angalau mara {removals}, na angalau {share} ya mara ilipowekwa. |  |  | `journey.opportunities.rules.removed` |
-| 581 | Website Journey → Products → Opportunities, flags and How this is counted | Out of stock while viewed: none available now, and viewed at least {week} times in the last 7 days or {today} times today, the same rule as the Overview alert. | Imeisha lakini inatazamwa: hakuna iliyopo sasa, na imetazamwa angalau mara {week} katika siku 7 zilizopita au mara {today} leo, kanuni ileile ya tahadhari ya Muhtasari. |  |  | `journey.opportunities.rules.outOfStock` |
-| 582 | Website Journey → Products → Opportunities, flags and How this is counted | Viewed counts sessions, Added and Removed count times, Bought counts units on completed, paid orders (never demo orders), and In stock is what is available now. | Walitazama huhesabu vipindi, Waliweka na Waliondoa huhesabu mara, Walinunua huhesabu idadi kwenye maagizo yaliyokamilika na kulipwa (si maagizo ya majaribio), na Zilizopo ni zinazopatikana sasa. |  |  | `journey.opportunities.rules.columns` |
-| 583 | Website Journey → Products → Opportunities, flags and How this is counted | Staff devices, automated browsers and test windows are never counted, and below these numbers nothing is flagged. | Vifaa vya wafanyakazi, vivinjari vya kiotomatiki na vipindi vya majaribio havihesabiwi kamwe, na chini ya idadi hizi hakuna kinachowekewa alama. |  |  | `journey.opportunities.rules.quiet` |
-| 584 | Website Journey → Sessions by tagged link | Tagged link | Kiungo maalum |  |  | `journey.taggedLink` |
-| 585 | Website Journey → Sessions by tagged link | Sessions by tagged link | Vipindi kwa kiungo maalum |  |  | `journey.tagged` |
-| 586 | Website Journey → Sessions by tagged link | Untagged sessions | Vipindi visivyo na kiungo maalum |  |  | `journey.untagged` |
-| 587 | Website Journey → Sessions by tagged link | With an order | Vyenye agizo |  |  | `journey.withOrder` |
-| 588 | Website Journey → names of the places a tagged link is posted | WhatsApp Status | WhatsApp Status |  |  | `journey.campaigns.wa-status` |
-| 589 | Website Journey → names of the places a tagged link is posted | WhatsApp broadcast | Ujumbe wa WhatsApp kwa wengi |  |  | `journey.campaigns.wa-broadcast` |
-| 590 | Website Journey → names of the places a tagged link is posted | TikTok | TikTok |  |  | `journey.campaigns.tiktok` |
-| 591 | Website Journey → names of the places a tagged link is posted | Facebook | Facebook |  |  | `journey.campaigns.facebook` |
-| 592 | Website Journey → names of the places a tagged link is posted | Flyer (QR) | Kipeperushi (QR) |  |  | `journey.campaigns.flyer-qr` |
-| 593 | Website Journey → Share a tracked link panel | Share a tracked link | Shiriki kiungo maalum |  |  | `journey.share.title` |
-| 594 | Website Journey → Share a tracked link panel | Where will you post it? | Utakiweka wapi? |  |  | `journey.share.place` |
-| 595 | Website Journey → Share a tracked link panel | Page | Ukurasa |  |  | `journey.share.page` |
-| 596 | Website Journey → Share a tracked link panel | Shop (all products) | Duka (bidhaa zote) |  |  | `journey.share.pageShop` |
-| 597 | Website Journey → Share a tracked link panel | A category | Aina moja ya bidhaa |  |  | `journey.share.pageCategory` |
-| 598 | Website Journey → Share a tracked link panel | A product | Bidhaa moja |  |  | `journey.share.pageProduct` |
-| 599 | Website Journey → Share a tracked link panel | Category | Aina ya bidhaa |  |  | `journey.share.category` |
-| 600 | Website Journey → Share a tracked link panel | Product | Bidhaa |  |  | `journey.share.product` |
-| 601 | Website Journey → Share a tracked link panel | Language | Lugha |  |  | `journey.share.language` |
-| 602 | Website Journey → Share a tracked link panel | Link to copy | Kiungo cha kunakili |  |  | `journey.share.link` |
-| 603 | Website Journey → Share a tracked link panel | Copy link | Nakili kiungo |  |  | `journey.share.copy` |
-| 604 | Website Journey → Share a tracked link panel | Copied | Kiungo kimenakiliwa |  |  | `journey.share.copied` |
-| 605 | Website Journey → Buying steps, Split by | Split by | Gawanya kwa |  |  | `journey.splitBy` |
-| 606 | Website Journey → Buying steps, Split by | Buying steps by source | Hatua za ununuzi kwa chanzo |  |  | `journey.splitTitles.source` |
-| 607 | Website Journey → Buying steps, Split by | Buying steps by device | Hatua za ununuzi kwa kifaa |  |  | `journey.splitTitles.device` |
-| 608 | Website Journey → Buying steps, Split by | Buying steps by language | Hatua za ununuzi kwa lugha |  |  | `journey.splitTitles.locale` |
-| 609 | Website Journey → Buying steps, Split by | Buying steps by tagged link | Hatua za ununuzi kwa kiungo maalum |  |  | `journey.splitTitles.campaign` |
-| 610 | Website Journey → Buying steps, Split by | Other | Mengineyo |  |  | `journey.otherGroups` |
-| 611 | Website Journey → Buying steps, Split by | Weakest step | Hatua dhaifu zaidi |  |  | `journey.weakest` |
-| 612 | Website Journey → Where visitors leave | Where visitors leave | Mahali wageni wanapoondoka |  |  | `journey.exits` |
-| 613 | Website Journey → Where visitors leave, page names | Home | Mwanzo |  |  | `journey.exitPages./` |
-| 614 | Website Journey → Where visitors leave, page names | Shop | Duka |  |  | `journey.exitPages./shop` |
-| 615 | Website Journey → Where visitors leave, page names | Product pages | Kurasa za bidhaa |  |  | `journey.exitPages./product` |
-| 616 | Website Journey → Where visitors leave, page names | Cart | Kikapu |  |  | `journey.exitPages./cart` |
-| 617 | Website Journey → Where visitors leave, page names | Contact | Wasiliana |  |  | `journey.exitPages./contact` |
-| 618 | Website Journey → Where visitors leave, page names | Track order | Fuatilia agizo |  |  | `journey.exitPages./track-order` |
-| 619 | Website Journey → Started checkout but did not send | Started checkout but did not send | Walianza malipo lakini hawakutuma agizo |  |  | `journey.abandoned` |
-| 620 | Website Journey → Started checkout but did not send | All sessions | Vipindi vyote |  |  | `journey.allSessions` |
-| 621 | Website Journey → Started checkout but did not send | Did not send | Hawakutuma agizo |  |  | `journey.notSent` |
-| 622 | Website Journey → Products → Opportunities tab | Top products | Bidhaa zinazoongoza |  |  | `journey.opportunities.rankings` |
-| 623 | Website Journey → Products → Opportunities tab | Opportunities | Fursa |  |  | `journey.opportunities.tab` |
-| 624 | Website Journey → Products → Opportunities tab | Viewed | Walitazama |  |  | `journey.opportunities.viewed` |
-| 625 | Website Journey → Products → Opportunities tab | Added | Waliweka |  |  | `journey.opportunities.added` |
-| 626 | Website Journey → Products → Opportunities tab | Removed | Waliondoa |  |  | `journey.opportunities.removed` |
-| 627 | Website Journey → Products → Opportunities tab | Bought | Walinunua |  |  | `journey.opportunities.bought` |
-| 628 | Website Journey → Products → Opportunities tab | In stock | Zilizopo |  |  | `journey.opportunities.inStock` |
-| 629 | Website Journey → Products → Opportunities, flags and How this is counted | Out of stock while viewed | Imeisha lakini inatazamwa |  |  | `journey.opportunities.flags.outOfStock` |
-| 630 | Website Journey → Products → Opportunities, flags and How this is counted | Viewed often, rarely added | Inatazamwa sana, haiwekwi kikapuni |  |  | `journey.opportunities.flags.rarelyAdded` |
-| 631 | Website Journey → Products → Opportunities, flags and How this is counted | Often removed from cart | Inaondolewa kikapuni mara nyingi |  |  | `journey.opportunities.flags.removed` |
-| 632 | Website Journey → Products → Opportunities tab | How this is counted | Jinsi inavyohesabiwa |  |  | `journey.opportunities.how` |
+| 551 | Website Journey → Where visitors leave, page names | Checkout | Malipo | **Kamilisha Agizo** — The page's own title on the website; in this list of page names it cannot be mistaken for finishing an order. |  | `journey.exitPages./checkout` |
+| 552 | Website Journey → Products → Opportunities, flags and How this is counted | Those views count once clean counting has started. | Mitazamo hiyo huhesabiwa baada ya uhesabuji safi kuanza. | **Mitazamo hiyo huhesabiwa baada ya hesabu safi kuanza.** — Progress calls this "hesabu safi", not "uhesabuji safi". |  | `journey.opportunities.rules.cleanPending` |
+| 553 | Website Journey → Products → Opportunities, flags and How this is counted | For the first two, check the photo, the price against similar items, the description in both languages and the pack size. For the third, receive stock. | Kwa mbili za kwanza, angalia picha, bei ukilinganisha na bidhaa zinazofanana, maelezo kwa lugha zote mbili na ukubwa wa kifurushi. Kwa ya tatu, pokea mzigo. | **Kwa mbili za kwanza, angalia picha, bei ukilinganisha na bidhaa zinazofanana, maelezo kwa lugha zote mbili na ukubwa wa kifurushi. Kwa ya tatu, pokea akiba.** — The stock button everywhere else says "Pokea akiba", not "pokea mzigo". |  | `journey.opportunities.rules.check` |
+| 554 ⚑ | Website Journey → names of the places a tagged link is posted | WhatsApp chat | Gumzo la WhatsApp |  |  | `journey.campaigns.wa-chat` |
+| 555 ⚑ | Website Journey → names of the places a tagged link is posted | Order messages | Ujumbe wa maagizo |  |  | `journey.campaigns.wa-order` |
+| 556 ⚑ | Website Journey → names of the places a tagged link is posted | Instagram bio | Wasifu wa Instagram |  |  | `journey.campaigns.instagram-bio` |
+| 557 ⚑ | Website Journey → names of the places a tagged link is posted | Instagram post | Chapisho la Instagram |  |  | `journey.campaigns.instagram-post` |
+| 558 ⚑ | Website Journey → names of the places a tagged link is posted | Bag (QR) | Mfuko (QR) |  |  | `journey.campaigns.bag-qr` |
+| 559 ⚑ | Website Journey → names of the places a tagged link is posted | Other places | Mahali pengine |  |  | `journey.campaigns.other` |
+| 560 | Website Journey → Sessions by tagged link | No sessions began on a tagged link in this period. | Hakuna kipindi kilichoanzia kwenye kiungo maalum kwa muda huu. |  |  | `journey.noTagged` |
+| 561 | Website Journey → Sessions by tagged link | Only {count} session. A rate needs at least {needed}. | Kipindi {count} tu. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateSessionsOne` |
+| 562 | Website Journey → Sessions by tagged link | Only {count} sessions. A rate needs at least {needed}. | Vipindi {count} tu. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateSessionsMany` |
+| 563 | Website Journey → Sessions by tagged link | No session placed an order yet. A rate needs at least {needed}. | Bado hakuna kipindi chenye agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateOrdersNone` |
+| 564 | Website Journey → Sessions by tagged link | Only {count} session placed an order. A rate needs at least {needed}. | Kipindi {count} tu chenye agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateOrdersOne` |
+| 565 | Website Journey → Sessions by tagged link | Only {count} sessions placed an order. A rate needs at least {needed}. | Vipindi {count} tu vyenye agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateOrdersMany` |
+| 566 | Website Journey → Sessions by tagged link | Only {count} session did not place an order. A rate needs at least {needed}. | Kipindi {count} tu kisicho na agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateWithoutOne` |
+| 567 | Website Journey → Sessions by tagged link | Only {count} sessions did not place an order. A rate needs at least {needed}. | Vipindi {count} tu visivyo na agizo. Asilimia inahitaji angalau {needed}. |  |  | `journey.rateWithoutMany` |
+| 568 | Website Journey → Share a tracked link panel | Copy a link to post; its sessions show under Sessions by tagged link. | Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum. |  |  | `journey.share.intro` |
+| 569 | Website Journey → Share a tracked link panel | Could not copy. Select the link and copy it. | Imeshindwa kunakili. Chagua kiungo na ukinakili. |  |  | `journey.share.failed` |
+| 570 | Website Journey → Buying steps, Split by | No group has {sessions} sessions yet, so they are all combined under Other. | Bado hakuna kundi lenye vipindi {sessions}, kwa hiyo yote yameunganishwa chini ya Mengineyo. |  |  | `journey.splitNone` |
+| 571 | Website Journey → Buying steps, Split by | Includes {groups} | Yanajumuisha {groups} |  |  | `journey.includes` |
+| 572 | Website Journey → Buying steps, Split by | {count} session | Kipindi {count} |  |  | `journey.sessionsOne` |
+| 573 | Website Journey → Buying steps, Split by | {count} sessions | Vipindi {count} |  |  | `journey.sessionsMany` |
+| 574 | Website Journey → Buying steps, Split by | Weakest step: lower than all other sessions, by more than normal ups and downs. | Hatua dhaifu zaidi: iko chini kuliko vipindi vingine vyote, zaidi ya mabadiliko ya kawaida. |  |  | `journey.weakestHint` |
+| 575 | Website Journey → Where visitors leave | No session ended without an order in this period. | Hakuna kipindi kilichoisha bila agizo kwa muda huu. |  |  | `journey.noExits` |
+| 576 | Website Journey → Started checkout but did not send | Opened checkout with a cart | Walianza malipo wakiwa na bidhaa kikapuni |  |  | `journey.reachedCheckout` |
+| 577 | Website Journey → Started checkout but did not send | No session opened checkout with a cart in this period. | Hakuna kipindi kilichoanza malipo kikiwa na bidhaa kikapuni kwa muda huu. |  |  | `journey.noAbandoned` |
+| 578 | Website Journey → Products → Opportunities tab | Products that draw interest but don't sell. | Bidhaa zinazovutia wateja lakini haziuzwi. |  |  | `journey.opportunities.intro` |
+| 579 | Website Journey → Products → Opportunities tab | Nothing needs a look in this period. | Hakuna kinachohitaji kuangaliwa kwa muda huu. |  |  | `journey.opportunities.none` |
+| 580 | Website Journey → Products → Opportunities tab | Added in {added} of {viewed} viewing sessions | Iliwekwa kikapuni katika vipindi {added} kati ya {viewed} vilivyoitazama |  |  | `journey.opportunities.addedIn` |
+| 581 | Website Journey → Products → Opportunities tab | Viewed {count} times in the last 7 days | Imetazamwa mara {count} katika siku 7 zilizopita |  |  | `journey.opportunities.viewsWeek` |
+| 582 | Website Journey → Products → Opportunities tab | Viewed {count} times today | Imetazamwa mara {count} leo |  |  | `journey.opportunities.viewsToday` |
+| 583 | Website Journey → Products → Opportunities tab | Price changed {date} | Bei ilibadilishwa {date} |  |  | `journey.opportunities.priceChanged` |
+| 584 | Website Journey → Products → Opportunities, flags and How this is counted | Viewed often, rarely added: viewed in at least {sessions} sessions, and added to the cart in fewer than half as many of them as across the shop. | Inatazamwa sana, haiwekwi kikapuni: imetazamwa katika angalau vipindi {sessions}, na kuwekwa kikapuni katika chini ya nusu ya kiwango cha duka zima. |  |  | `journey.opportunities.rules.rarelyAdded` |
+| 585 | Website Journey → Products → Opportunities, flags and How this is counted | Across the shop, {rate} of viewing sessions added the product in this period. | Kwa duka zima, {rate} ya vipindi vilivyotazama bidhaa viliiweka kikapuni kwa muda huu. |  |  | `journey.opportunities.rules.shopRate` |
+| 586 | Website Journey → Products → Opportunities, flags and How this is counted | Often removed from cart: removed at least {removals} times, and at least {share} as often as it was added. | Inaondolewa kikapuni mara nyingi: imeondolewa angalau mara {removals}, na angalau {share} ya mara ilipowekwa. |  |  | `journey.opportunities.rules.removed` |
+| 587 | Website Journey → Products → Opportunities, flags and How this is counted | Out of stock while viewed: none available now, and viewed at least {week} times in the last 7 days or {today} times today, the same rule as the Overview alert. | Imeisha lakini inatazamwa: hakuna iliyopo sasa, na imetazamwa angalau mara {week} katika siku 7 zilizopita au mara {today} leo, kanuni ileile ya tahadhari ya Muhtasari. |  |  | `journey.opportunities.rules.outOfStock` |
+| 588 | Website Journey → Products → Opportunities, flags and How this is counted | Viewed counts sessions, Added and Removed count times, Bought counts units on completed, paid orders (never demo orders), and In stock is what is available now. | Walitazama huhesabu vipindi, Waliweka na Waliondoa huhesabu mara, Walinunua huhesabu idadi kwenye maagizo yaliyokamilika na kulipwa (si maagizo ya majaribio), na Zilizopo ni zinazopatikana sasa. |  |  | `journey.opportunities.rules.columns` |
+| 589 | Website Journey → Products → Opportunities, flags and How this is counted | Staff devices, automated browsers and test windows are never counted, and below these numbers nothing is flagged. | Vifaa vya wafanyakazi, vivinjari vya kiotomatiki na vipindi vya majaribio havihesabiwi kamwe, na chini ya idadi hizi hakuna kinachowekewa alama. |  |  | `journey.opportunities.rules.quiet` |
+| 590 | Website Journey → Sessions by tagged link | Tagged link | Kiungo maalum |  |  | `journey.taggedLink` |
+| 591 | Website Journey → Sessions by tagged link | Sessions by tagged link | Vipindi kwa kiungo maalum |  |  | `journey.tagged` |
+| 592 | Website Journey → Sessions by tagged link | Untagged sessions | Vipindi visivyo na kiungo maalum |  |  | `journey.untagged` |
+| 593 | Website Journey → Sessions by tagged link | With an order | Vyenye agizo |  |  | `journey.withOrder` |
+| 594 | Website Journey → names of the places a tagged link is posted | WhatsApp Status | WhatsApp Status |  |  | `journey.campaigns.wa-status` |
+| 595 | Website Journey → names of the places a tagged link is posted | WhatsApp broadcast | Ujumbe wa WhatsApp kwa wengi |  |  | `journey.campaigns.wa-broadcast` |
+| 596 | Website Journey → names of the places a tagged link is posted | TikTok | TikTok |  |  | `journey.campaigns.tiktok` |
+| 597 | Website Journey → names of the places a tagged link is posted | Facebook | Facebook |  |  | `journey.campaigns.facebook` |
+| 598 | Website Journey → names of the places a tagged link is posted | Flyer (QR) | Kipeperushi (QR) |  |  | `journey.campaigns.flyer-qr` |
+| 599 | Website Journey → Share a tracked link panel | Share a tracked link | Shiriki kiungo maalum |  |  | `journey.share.title` |
+| 600 | Website Journey → Share a tracked link panel | Where will you post it? | Utakiweka wapi? |  |  | `journey.share.place` |
+| 601 | Website Journey → Share a tracked link panel | Page | Ukurasa |  |  | `journey.share.page` |
+| 602 | Website Journey → Share a tracked link panel | Shop (all products) | Duka (bidhaa zote) |  |  | `journey.share.pageShop` |
+| 603 | Website Journey → Share a tracked link panel | A category | Aina moja ya bidhaa |  |  | `journey.share.pageCategory` |
+| 604 | Website Journey → Share a tracked link panel | A product | Bidhaa moja |  |  | `journey.share.pageProduct` |
+| 605 | Website Journey → Share a tracked link panel | Category | Aina ya bidhaa |  |  | `journey.share.category` |
+| 606 | Website Journey → Share a tracked link panel | Product | Bidhaa |  |  | `journey.share.product` |
+| 607 | Website Journey → Share a tracked link panel | Language | Lugha |  |  | `journey.share.language` |
+| 608 | Website Journey → Share a tracked link panel | Link to copy | Kiungo cha kunakili |  |  | `journey.share.link` |
+| 609 | Website Journey → Share a tracked link panel | Copy link | Nakili kiungo |  |  | `journey.share.copy` |
+| 610 | Website Journey → Share a tracked link panel | Copied | Kiungo kimenakiliwa |  |  | `journey.share.copied` |
+| 611 | Website Journey → Buying steps, Split by | Split by | Gawanya kwa |  |  | `journey.splitBy` |
+| 612 | Website Journey → Buying steps, Split by | Buying steps by source | Hatua za ununuzi kwa chanzo |  |  | `journey.splitTitles.source` |
+| 613 | Website Journey → Buying steps, Split by | Buying steps by device | Hatua za ununuzi kwa kifaa |  |  | `journey.splitTitles.device` |
+| 614 | Website Journey → Buying steps, Split by | Buying steps by language | Hatua za ununuzi kwa lugha |  |  | `journey.splitTitles.locale` |
+| 615 | Website Journey → Buying steps, Split by | Buying steps by tagged link | Hatua za ununuzi kwa kiungo maalum |  |  | `journey.splitTitles.campaign` |
+| 616 | Website Journey → Buying steps, Split by | Other | Mengineyo |  |  | `journey.otherGroups` |
+| 617 | Website Journey → Buying steps, Split by | Weakest step | Hatua dhaifu zaidi |  |  | `journey.weakest` |
+| 618 | Website Journey → Where visitors leave | Where visitors leave | Mahali wageni wanapoondoka |  |  | `journey.exits` |
+| 619 | Website Journey → Where visitors leave, page names | Home | Mwanzo |  |  | `journey.exitPages./` |
+| 620 | Website Journey → Where visitors leave, page names | Shop | Duka |  |  | `journey.exitPages./shop` |
+| 621 | Website Journey → Where visitors leave, page names | Product pages | Kurasa za bidhaa |  |  | `journey.exitPages./product` |
+| 622 | Website Journey → Where visitors leave, page names | Cart | Kikapu |  |  | `journey.exitPages./cart` |
+| 623 | Website Journey → Where visitors leave, page names | Contact | Wasiliana |  |  | `journey.exitPages./contact` |
+| 624 | Website Journey → Where visitors leave, page names | Track order | Fuatilia agizo |  |  | `journey.exitPages./track-order` |
+| 625 | Website Journey → Started checkout but did not send | Started checkout but did not send | Walianza malipo lakini hawakutuma agizo |  |  | `journey.abandoned` |
+| 626 | Website Journey → Started checkout but did not send | All sessions | Vipindi vyote |  |  | `journey.allSessions` |
+| 627 | Website Journey → Started checkout but did not send | Did not send | Hawakutuma agizo |  |  | `journey.notSent` |
+| 628 | Website Journey → Products → Opportunities tab | Top products | Bidhaa zinazoongoza |  |  | `journey.opportunities.rankings` |
+| 629 | Website Journey → Products → Opportunities tab | Opportunities | Fursa |  |  | `journey.opportunities.tab` |
+| 630 | Website Journey → Products → Opportunities tab | Viewed | Walitazama |  |  | `journey.opportunities.viewed` |
+| 631 | Website Journey → Products → Opportunities tab | Added | Waliweka |  |  | `journey.opportunities.added` |
+| 632 | Website Journey → Products → Opportunities tab | Removed | Waliondoa |  |  | `journey.opportunities.removed` |
+| 633 | Website Journey → Products → Opportunities tab | Bought | Walinunua |  |  | `journey.opportunities.bought` |
+| 634 | Website Journey → Products → Opportunities tab | In stock | Zilizopo |  |  | `journey.opportunities.inStock` |
+| 635 | Website Journey → Products → Opportunities, flags and How this is counted | Out of stock while viewed | Imeisha lakini inatazamwa |  |  | `journey.opportunities.flags.outOfStock` |
+| 636 | Website Journey → Products → Opportunities, flags and How this is counted | Viewed often, rarely added | Inatazamwa sana, haiwekwi kikapuni |  |  | `journey.opportunities.flags.rarelyAdded` |
+| 637 | Website Journey → Products → Opportunities, flags and How this is counted | Often removed from cart | Inaondolewa kikapuni mara nyingi |  |  | `journey.opportunities.flags.removed` |
 
 <a id="activity"></a>
 
@@ -785,11 +865,11 @@ Settle these first. Each answer is then applied to every key listed, so the scre
 
 | # | Where it appears | English | Kiswahili now | Your suggestion | OK? | Key |
 |---|---|---|---|---|---|---|
-| 633 | Activity Log → entry and field names | Goal set | Lengo limewekwa |  |  | `admin.activity.actions.goalSet` |
-| 634 | Activity Log → entry and field names | Target | Lengo |  |  | `admin.activity.fields.target` |
-| 635 | Activity Log → entry and field names | Opening hours | Saa za kazi |  |  | `admin.activity.fields.opening_hours` |
-| 636 | Activity Log → entry and field names | Target (%) | Lengo (%) |  |  | `admin.activity.fields.target_percent` |
-| 637 | Activity Log → entry and field names | Starts on | Linaanza tarehe |  |  | `admin.activity.fields.starts_on` |
+| 638 | Activity Log → entry and field names | Goal set | Lengo limewekwa |  |  | `admin.activity.actions.goalSet` |
+| 639 | Activity Log → entry and field names | Target | Lengo |  |  | `admin.activity.fields.target` |
+| 640 | Activity Log → entry and field names | Opening hours | Saa za kazi |  |  | `admin.activity.fields.opening_hours` |
+| 641 | Activity Log → entry and field names | Target (%) | Lengo (%) |  |  | `admin.activity.fields.target_percent` |
+| 642 | Activity Log → entry and field names | Starts on | Linaanza tarehe |  |  | `admin.activity.fields.starts_on` |
 
 <a id="search"></a>
 
@@ -797,44 +877,44 @@ Settle these first. Each answer is then applied to every key listed, so the scre
 
 | # | Where it appears | English | Kiswahili now | Your suggestion | OK? | Key |
 |---|---|---|---|---|---|---|
-| 638 ⚑ | Search-word list → brands | is it sold in Tanzania? | toss | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 510` |
-| 639 ⚑ | Search-word list → brands | brand name and spelling | foma | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 511` |
-| 640 ⚑ | Search-word list → brands | is it sold in Tanzania? | geisha | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 523` |
-| 641 ⚑ | Search-word list → brands | is it sold in Tanzania? | ushindi | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 524` |
-| 642 ⚑ | Search-word list → brands | is it sold in Tanzania? | jamaa | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 525` |
-| 643 ⚑ | Search-word list → brands | is it sold in Tanzania? | kiboko | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 526` |
-| 644 ⚑ | Search-word list → brands | brand name and spelling | whitedent | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 537` |
-| 645 ⚑ | Search-word list → brands | is it sold in Tanzania? | movit | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 540` |
-| 646 ⚑ | Search-word list → brands | brand name and spelling | sta soft | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 549` |
-| 647 ⚑ | Search-word list → brands | is it sold in Tanzania? | cif | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 551` |
-| 648 ⚑ | Search-word list → household words | also a given name | jasmine |  |  | `src/lib/analytics/search-words.txt line 213` |
-| 649 ⚑ | Search-word list → household words | "softener", spelling | kilainishi |  |  | `src/lib/analytics/search-words.txt line 329` |
-| 650 ⚑ | Search-word list → household words | plural of the above | vilainishi |  |  | `src/lib/analytics/search-words.txt line 330` |
-| 651 ⚑ | Search-word list → household words | loanword spelling of "cream" | krimu |  |  | `src/lib/analytics/search-words.txt line 337` |
-| 652 ⚑ | Search-word list → household words | loanword spelling of "shampoo" | shampuu |  |  | `src/lib/analytics/search-words.txt line 338` |
-| 653 ⚑ | Search-word list → household words | loanword spelling of "perfume" | pafyumu |  |  | `src/lib/analytics/search-words.txt line 341` |
-| 654 ⚑ | Search-word list → household words | "perfume oil" | uturi |  |  | `src/lib/analytics/search-words.txt line 343` |
-| 655 ⚑ | Search-word list → household words | "deodoriser" | kiondoa harufu |  |  | `src/lib/analytics/search-words.txt line 344` |
-| 656 ⚑ | Search-word list → household words | loanword spelling of "mop" | mopu |  |  | `src/lib/analytics/search-words.txt line 347` |
-| 657 ⚑ | Search-word list → household words | "mop", as in "piga deki" | deki |  |  | `src/lib/analytics/search-words.txt line 348` |
-| 658 ⚑ | Search-word list → household words | "sanitary pads" | pedi |  |  | `src/lib/analytics/search-words.txt line 362` |
-| 659 ⚑ | Search-word list → household words | "diapers", from the Pampers brand | pampasi |  |  | `src/lib/analytics/search-words.txt line 363` |
-| 660 ⚑ | Search-word list → household words | "nappies" | nepi |  |  | `src/lib/analytics/search-words.txt line 364` |
-| 661 ⚑ | Search-word list → household words | "soda" for washing and baking | magadi |  |  | `src/lib/analytics/search-words.txt line 366` |
-| 662 ⚑ | Search-word list → household words | "fleas" | viroboto |  |  | `src/lib/analytics/search-words.txt line 378` |
-| 663 ⚑ | Search-word list → household words | "to mop" | kudeki |  |  | `src/lib/analytics/search-words.txt line 391` |
-| 664 ⚑ | Search-word list → household words | "to make shine"; stored without the apostrophe | kung'arisha |  |  | `src/lib/analytics/search-words.txt line 393` |
-| 665 ⚑ | Search-word list → household words | "sofa" | kochi |  |  | `src/lib/analytics/search-words.txt line 421` |
-| 666 ⚑ | Search-word list → household words | "apple" | tufaha |  |  | `src/lib/analytics/search-words.txt line 448` |
-| 667 ⚑ | Search-word list → household words | loanword spelling of "lavender" | lavenda |  |  | `src/lib/analytics/search-words.txt line 451` |
-| 668 ⚑ | Search-word list → household words | "mint" | mnanaa |  |  | `src/lib/analytics/search-words.txt line 452` |
-| 669 ⚑ | Search-word list → household words | "whiteness" | weupe |  |  | `src/lib/analytics/search-words.txt line 457` |
-| 670 ⚑ | Search-word list → household words | "medium" size | kati |  |  | `src/lib/analytics/search-words.txt line 462` |
-| 671 ⚑ | Search-word list → household words | "jerrycan" | dumu |  |  | `src/lib/analytics/search-words.txt line 472` |
-| 672 ⚑ | Search-word list → household words | also a given name | ariel |  |  | `src/lib/analytics/search-words.txt line 507` |
-| 673 ⚑ | Search-word list → household words | written "Johnson's"; "johnson" alone is a surname and stays unlabelled | johnsons |  |  | `src/lib/analytics/search-words.txt line 541` |
-| 674 ⚑ | Search-word list → household words | misspelling of "sabuni" (soap) | saboni |  |  | `src/lib/analytics/search-words.txt line 558` |
-| 675 ⚑ | Search-word list → household words | loanword spelling | deterjenti |  |  | `src/lib/analytics/search-words.txt line 559` |
-| 676 ⚑ | Search-word list → household words | loanword spelling | sanitaiza |  |  | `src/lib/analytics/search-words.txt line 560` |
-| 677 ⚑ | Search-word list → household words | loanword spelling of "bleach" | blichi |  |  | `src/lib/analytics/search-words.txt line 577` |
-| 678 ⚑ | Search-word list → household words | "Jik", used for any bleach | jiki |  |  | `src/lib/analytics/search-words.txt line 578` |
+| 643 ⚑ | Search-word list → brands | is it sold in Tanzania? | toss | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 510` |
+| 644 ⚑ | Search-word list → brands | brand name and spelling | foma | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 511` |
+| 645 ⚑ | Search-word list → brands | is it sold in Tanzania? | geisha | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 523` |
+| 646 ⚑ | Search-word list → brands | is it sold in Tanzania? | ushindi | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 524` |
+| 647 ⚑ | Search-word list → brands | is it sold in Tanzania? | jamaa | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 525` |
+| 648 ⚑ | Search-word list → brands | is it sold in Tanzania? | kiboko | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 526` |
+| 649 ⚑ | Search-word list → brands | brand name and spelling | whitedent | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 537` |
+| 650 ⚑ | Search-word list → brands | is it sold in Tanzania? | movit | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 540` |
+| 651 ⚑ | Search-word list → brands | brand name and spelling | sta soft | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 549` |
+| 652 ⚑ | Search-word list → brands | is it sold in Tanzania? | cif | **Delete the line if the brand is not sold in Tanzania** |  | `src/lib/analytics/search-words.txt line 551` |
+| 653 ⚑ | Search-word list → household words | also a given name | jasmine |  |  | `src/lib/analytics/search-words.txt line 213` |
+| 654 ⚑ | Search-word list → household words | "softener", spelling | kilainishi |  |  | `src/lib/analytics/search-words.txt line 329` |
+| 655 ⚑ | Search-word list → household words | plural of the above | vilainishi |  |  | `src/lib/analytics/search-words.txt line 330` |
+| 656 ⚑ | Search-word list → household words | loanword spelling of "cream" | krimu |  |  | `src/lib/analytics/search-words.txt line 337` |
+| 657 ⚑ | Search-word list → household words | loanword spelling of "shampoo" | shampuu |  |  | `src/lib/analytics/search-words.txt line 338` |
+| 658 ⚑ | Search-word list → household words | loanword spelling of "perfume" | pafyumu |  |  | `src/lib/analytics/search-words.txt line 341` |
+| 659 ⚑ | Search-word list → household words | "perfume oil" | uturi |  |  | `src/lib/analytics/search-words.txt line 343` |
+| 660 ⚑ | Search-word list → household words | "deodoriser" | kiondoa harufu |  |  | `src/lib/analytics/search-words.txt line 344` |
+| 661 ⚑ | Search-word list → household words | loanword spelling of "mop" | mopu |  |  | `src/lib/analytics/search-words.txt line 347` |
+| 662 ⚑ | Search-word list → household words | "mop", as in "piga deki" | deki |  |  | `src/lib/analytics/search-words.txt line 348` |
+| 663 ⚑ | Search-word list → household words | "sanitary pads" | pedi |  |  | `src/lib/analytics/search-words.txt line 362` |
+| 664 ⚑ | Search-word list → household words | "diapers", from the Pampers brand | pampasi |  |  | `src/lib/analytics/search-words.txt line 363` |
+| 665 ⚑ | Search-word list → household words | "nappies" | nepi |  |  | `src/lib/analytics/search-words.txt line 364` |
+| 666 ⚑ | Search-word list → household words | "soda" for washing and baking | magadi |  |  | `src/lib/analytics/search-words.txt line 366` |
+| 667 ⚑ | Search-word list → household words | "fleas" | viroboto |  |  | `src/lib/analytics/search-words.txt line 378` |
+| 668 ⚑ | Search-word list → household words | "to mop" | kudeki |  |  | `src/lib/analytics/search-words.txt line 391` |
+| 669 ⚑ | Search-word list → household words | "to make shine"; stored without the apostrophe | kung'arisha |  |  | `src/lib/analytics/search-words.txt line 393` |
+| 670 ⚑ | Search-word list → household words | "sofa" | kochi |  |  | `src/lib/analytics/search-words.txt line 421` |
+| 671 ⚑ | Search-word list → household words | "apple" | tufaha |  |  | `src/lib/analytics/search-words.txt line 448` |
+| 672 ⚑ | Search-word list → household words | loanword spelling of "lavender" | lavenda |  |  | `src/lib/analytics/search-words.txt line 451` |
+| 673 ⚑ | Search-word list → household words | "mint" | mnanaa |  |  | `src/lib/analytics/search-words.txt line 452` |
+| 674 ⚑ | Search-word list → household words | "whiteness" | weupe |  |  | `src/lib/analytics/search-words.txt line 457` |
+| 675 ⚑ | Search-word list → household words | "medium" size | kati |  |  | `src/lib/analytics/search-words.txt line 462` |
+| 676 ⚑ | Search-word list → household words | "jerrycan" | dumu |  |  | `src/lib/analytics/search-words.txt line 472` |
+| 677 ⚑ | Search-word list → household words | also a given name | ariel |  |  | `src/lib/analytics/search-words.txt line 507` |
+| 678 ⚑ | Search-word list → household words | written "Johnson's"; "johnson" alone is a surname and stays unlabelled | johnsons |  |  | `src/lib/analytics/search-words.txt line 541` |
+| 679 ⚑ | Search-word list → household words | misspelling of "sabuni" (soap) | saboni |  |  | `src/lib/analytics/search-words.txt line 558` |
+| 680 ⚑ | Search-word list → household words | loanword spelling | deterjenti |  |  | `src/lib/analytics/search-words.txt line 559` |
+| 681 ⚑ | Search-word list → household words | loanword spelling | sanitaiza |  |  | `src/lib/analytics/search-words.txt line 560` |
+| 682 ⚑ | Search-word list → household words | loanword spelling of "bleach" | blichi |  |  | `src/lib/analytics/search-words.txt line 577` |
+| 683 ⚑ | Search-word list → household words | "Jik", used for any bleach | jiki |  |  | `src/lib/analytics/search-words.txt line 578` |

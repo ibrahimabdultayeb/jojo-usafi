@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { chromium, webkit } from "playwright";
 
-const origin = "http://127.0.0.1:3405";
+const origin = "http://127.0.0.1:" + (process.env.JOJO_QA_PORT ?? "3405");
 const database = "http://127.0.0.1:54321";
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, database, "Load local Supabase first");
 

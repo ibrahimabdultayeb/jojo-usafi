@@ -1,4 +1,5 @@
 .results {
+  position: relative;
   width: 100%;
   min-width: 0;
   container: paging / inline-size;
@@ -9,28 +10,20 @@
 }
 
 .sizing { display: none; }
-.body { position: relative; }
-.body[aria-busy="true"]::before {
-  content: "";
-  position: absolute;
-  inset: -8px 0 auto;
-  height: 2px;
-  background: var(--shop-blue);
-  animation: pending 1s ease-in-out infinite alternate;
-}
-@keyframes pending { from { opacity: .2; } to { opacity: 1; } }
+.range[data-pending] > :not(.progress) { opacity: 0; }
+.range .progress { position: absolute; inset: 0; margin: auto; color: var(--shop-blue); }
 
 /* When hints are unavailable, don't paint a wrong default then swap it out.
    Without scripting, the server page and its normal links stay visible. */
 @media (scripting: enabled) and (width >= 1024px) {
   .results[data-default="12"] { min-height: 100vh; }
   .results[data-default="12"] > :not(.sizing) { visibility: hidden; }
-  .results[data-default="12"] .sizing { display: block; position: absolute; padding-block: 12px; }
+  .results[data-default="12"] .sizing { display: block; position: absolute; width: 100%; }
 }
 @media (scripting: enabled) and (width < 1024px) {
   .results[data-default="24"] { min-height: 100vh; }
   .results[data-default="24"] > :not(.sizing) { visibility: hidden; }
-  .results[data-default="24"] .sizing { display: block; position: absolute; padding-block: 12px; }
+  .results[data-default="24"] .sizing { display: block; position: absolute; width: 100%; }
 }
 
 .tools {
@@ -44,6 +37,7 @@
 .tools > [role="status"] { display: flex; margin-right: auto; }
 .tools > * { flex: none; }
 .range {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -180,6 +174,12 @@
   .tools .select { width: 44px; }
   .select [role="combobox"] { padding: 0 4px; }
 }
+@container paging (348px <= width < 600px) {
+  .tools { gap: 8px; }
+  .tools .range:is([data-digits="4"],[data-digits="5"],[data-digits="6"]) { font-size: var(--shop-text-body); gap: 4px; }
+  .tools .select { width: 66px; }
+  .select [role="combobox"] { padding-inline: 10px; gap: 5px; }
+}
 @container paging (width < 280px) {
   .full, .full .track { column-gap: 1px; }
 }
@@ -199,7 +199,6 @@
 @media (min-width: 1024px) { .grid { --cols: var(--laptop); } }
 @media (prefers-reduced-motion: reduce) {
   .track :is(button,a), .step { transition: none; }
-  .body[aria-busy="true"]::before { animation: none; }
 }
 :global([data-showroom-reduced]) .results :is(button,a) { transition: none; }
 @media (scripting: none) {

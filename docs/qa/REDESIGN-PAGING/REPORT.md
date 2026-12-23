@@ -8,6 +8,18 @@ Best sellers lead a continuous grid. Five columns use **10, 25 or 50** items for
 
 ## Evidence
 
+### Approved motion recheck
+
+[Phone](glide-sw-390.png) · [Tablet](glide-sw-768.png) · [Laptop](glide-sw-1440.png) · [Browser checks](glide.mjs) · [Isolated sample](glide.jsx)
+
+Run `node docs/qa/REDESIGN-PAGING/glide.mjs` from the project root. The 22 Chromium cases use the actual paging components with local pack shots, simulated navigation and stand-ins for the bars using storefront CSS. They cover both languages from 320px to 3440px, keyboard and touch selection, opening in both directions, the selected tick, intermediate motion frames and both reduced-motion settings. There is no native select in the rendered sample.
+
+At 390×374 the menu originally crossed the dock by 26px. At 820×334 it opened over the sticky bars. Both now leave 8px clear and keep the list scrollable while the page stays still. The active row remains visible when filters wrap. Returning from the bottom pager leaves 12px above the trigger at 390, 768 and 1440px. Loading uses the centred Lattice Loader. See [the approved timings](../../../brain/ANIMATIONS.md).
+
+Local setup `ca777460` with changes through `57814ab0`. The selected label animates once after a delayed response. The shared Glide Select fixture also passed with its output redirected to `tmp/`. `npm run typecheck`, `npm run i18n:check` (2,547 keys), `npm test -- --maxWorkers=4` (1,837 passed), `npm run lint` (17 existing warnings, no errors) and `npm run build` (227 pages) passed. An earlier default test run reported two failures and passed on retry. No authenticated or live Shop test ran. Repeat the bar and scroll checks when `ShopPaging` is mounted on the storefront routes.
+
+### Earlier evidence
+
 Local Chromium with `. ./scripts/dev/Use-LocalSupabase.ps1` and `/dev/shop-paging` on port 3404. Long samples repeat local families in memory.
 
 - [Alignment](alignment.mjs) · [28 cases](after.json). EN and SW, normal and long ranges at 320, 360, 390, 430, 820, 1180 and 1440px. Toolbar centre and grid edge errors were 0px. The footer was within 0.008px. Targets were at least 44px.

@@ -113,17 +113,51 @@
       <small>${t("rights")}</small></footer>`;
   }
 
-  function noteFor(s) {
+  // Cards leave the cart out of the note (owner, 23 Dec): their quantity pill shows it.
+  function noteFor(s, cart = true) {
     const q = qtyOf(s.sku);
     if (!s.inStock) return ["out", t("soldOut")];
-    if (q) return ["ok", "✓ " + t("inCart", { count: q })];
+    if (cart && q) return ["ok", "✓ " + t("inCart", { count: q })];
     if (s.low) return ["low", t("onlyLeft", { count: s.available })];
     return ["", ""];
   }
 
+  /* The quantity pill = the site's card control (src/components/product/AddToCartControl.tsx,
+     CardStepper). One element that is never re-rendered: a round plus that grows sideways into
+     [ − quantity + ] (leftwards, its right edge stays put) and shrinks back at zero. syncQty()
+     patches it in place. The bin replaces − at quantity 1. The hidden half is inert, as on the site.
+     .qslot holds its place in a row at its open width, so opening never moves anything. */
+  const qsLabel = (q, name) => q === 1 ? t("remove", { name }) : `${t("decrease")} · ${name}`;
+  function qs(sku) {
+    const { f, s } = bySku.get(sku), q = qtyOf(sku), open = q > 0, name = `${full(f)} ${s.size}`;
+    return `<div class="qslot"><div class="qs" data-qs="${sku}" data-open="${open}" ${s.inStock ? "" : "data-out"}>
+      <button class="qs-add" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} ${open ? "inert" : ""} aria-label="${esc(t("addAria", { name }))}">${I("plus")}</button>
+      <div class="qs-in" ${open ? "" : "inert"}><span class="qs-n" data-n aria-hidden="true">${q || 1}</span><span class="vh" data-nv>${t("inCart", { count: q })}</span>
+        <button class="qs-dec" data-act="dec" data-sku="${sku}" data-icon="${(q || 1) === 1 ? "trash" : "minus"}" aria-label="${esc(qsLabel(q || 1, name))}">${I((q || 1) === 1 ? "trash" : "minus", "ic-q")}</button>
+        <button class="qs-inc" data-act="add" data-sku="${sku}" ${q >= s.available ? "disabled" : ""} aria-label="${esc(`${t("increase")} · ${name}`)}">${I("plus", "ic-q")}</button></div></div></div>`;
+  }
+  function syncQty(sku) {
+    const { f, s } = bySku.get(sku), q = qtyOf(sku), open = q > 0, name = `${full(f)} ${s.size}`;
+    document.querySelectorAll(`.qs[data-qs="${sku}"]`).forEach(el => {
+      const add = el.querySelector(".qs-add"), inner = el.querySelector(".qs-in"), dec = el.querySelector(".qs-dec"), inc = el.querySelector(".qs-inc");
+      const had = el.contains(document.activeElement), was = el.dataset.open === "true";
+      // Closing keeps the last number and the bin while it fades out, like the site.
+      if (open) {
+        el.querySelector("[data-n]").textContent = q;
+        if (dec.dataset.icon !== (q === 1 ? "trash" : "minus")) { dec.dataset.icon = q === 1 ? "trash" : "minus"; dec.innerHTML = I(dec.dataset.icon, "ic-q"); }
+        dec.setAttribute("aria-label", qsLabel(q, name));
+        inc.disabled = q >= s.available;
+      }
+      el.querySelector("[data-nv]").textContent = t("inCart", { count: q });
+      el.dataset.open = open; add.inert = open; inner.inert = !open;
+      // Focus follows the control: opening moves it to −, closing back to the plus.
+      if (had && open !== was) (open ? dec : add).focus({ preventScroll: true });
+    });
+  }
+
   /* One card per product. Sizes inside; choosing one changes the photo, price, stock note and what Add adds. */
   function card(f, o = {}) {
-    const sku = selSku(f), s = bySku.get(sku).s, p = parts(f), [nc, nt] = noteFor(s);
+    const sku = selSku(f), s = bySku.get(sku).s, p = parts(f), [nc, nt] = noteFor(s, false);
     const tag = o.badge && f.bestSeller ? `<span class="tag tag-best">${t("bestSeller")}</span>` : "";
     const chips = f.sizes.length > 1
       ? f.sizes.map(z => `<button class="chip ${z.inStock ? "" : "out"}" data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-pressed="${z.sku === sku}" aria-label="${z.size}${z.inStock ? "" : " · " + t("soldOut")}"><span>${z.size}</span></button>`).join("")
@@ -133,8 +167,7 @@
       <div class="pc-body">
         <a class="pc-name" href="#/p/${f.id}?s=${sku}"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span><i class="psz">${s.size}</i></a>
         <div class="sizes" role="group" aria-label="${t("chooseSize")}">${chips}</div>
-        <div class="buy"><div class="pr">${P(s.price)}<span class="note ${nc}">${nt}</span></div>
-          <button class="ibtn ibtn-p" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus")}<span class="addtx" aria-hidden="true">${t("add")}</span></button></div>
+        <div class="buy"><div class="pr">${P(s.price)}<span class="note ${nc}">${nt}</span></div>${qs(sku)}</div>
       </div></article>`;
   }
 
@@ -187,7 +220,7 @@
       </div></div></section>`;
   }
   function standStrip() {
-    return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}<button class="btn btn-p" data-act="add" data-sku="${sku}" aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus", "ic-s")}${t("add")}</button></div></div>`; }).join("")}</section>`;
+    return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}${qs(sku)}</div></div>`; }).join("")}</section>`;
   }
   const curated = () => D.curated.map(sku => bySku.get(sku)?.f).filter(Boolean);
   const shelfSec = () => `<section class="sec" aria-labelledby="shelf-t"><div class="wrap sec-h"><h2 class="h-sec" id="shelf-t">${t("featuredTitle")}</h2><a class="tlink" href="#/shop">${t("viewAll")}${I("arrowRight", "ic-s")}</a></div>${rail(curated(), { label: t("featuredTitle"), bar: true })}</section>`;
@@ -209,7 +242,7 @@
     return `<section class="sec" aria-labelledby="sx-t"><div class="wrap two"><div><h2 class="h-sec" id="sx-t" style="margin-bottom:12px">${t("surfexTitle")}</h2>
       <button class="video" data-act="video" aria-label="${t("playVideo")} · ${t("surfexVideo")}"><img src="assets/s/surfex-poster.webp" alt="" loading="lazy"><span class="play">${I("play", "ic-s")}${t("playVideo")}</span></button></div>
       <div><p class="t16" style="margin-top:14px">${t("surfexBody")}</p>
-      ${f ? `<div class="box" style="margin-top:14px"><div class="lrow"><img src="${s.image}" alt="" style="width:44px;height:56px;object-fit:contain"><div class="tx"><b>${esc(full(f))}</b><span>${s.size}</span></div>${P(s.price)}<button class="ibtn ibtn-p" data-act="add" data-sku="${s.sku}" aria-label="${esc(t("addAria", { name: full(f) }))}">${I("plus")}</button></div></div>` : ""}
+      ${f ? `<div class="box" style="margin-top:14px"><div class="lrow sxrow"><img src="${s.image}" alt="" style="width:44px;height:56px;object-fit:contain"><div class="tx"><b>${esc(full(f))}</b><span>${s.size}</span><div class="buy">${P(s.price)}${qs(s.sku)}</div></div></div></div>` : ""}
       </div></div></section>`;
   }
   const stepsSec = () => `<section class="sec" aria-labelledby="st-t"><div class="wrap"><h2 class="h-sec" id="st-t" style="margin-bottom:12px">${t("ordering")}</h2><ol class="box steps-list" style="list-style:none;margin:0">${t("steps").map(([a, b], i) => `<li class="lrow"><span class="num">${i + 1}</span><div class="tx"><b>${a}</b><span>${b}</span></div></li>`).join("")}</ol></div></section>`;
@@ -252,7 +285,13 @@
   };
   /* Grid density icons: n columns of cells in two rows (1 = a list). */
   const densIcon = n => { const g = 2, w = (20 - g * (n - 1)) / n; let r = ""; for (let row = 0; row < 2; row++) for (let c = 0; c < n; c++) r += `<rect x="${2 + c * (w + g)}" y="${3 + row * 10}" width="${w}" height="8" rx="1.6"/>`; return `<svg class="ic-s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${r}</svg>`; };
-  const rangeTxt = (pi, k) => t("rangeOf", { from: `<b data-roll="${k}from">${pi.from}</b>`, to: `<b data-roll="${k}to">${pi.to}</b>`, total: `<b>${pi.total}</b>` });
+  // "1–12 of 48". The word between the range and the total is its own span, so a narrow phone
+  // can show the owner's short form "1–12 / 48" (the word stays for screen readers).
+  const rangeTxt = (pi, k) => {
+    const [head, tail] = t("rangeOf").split("{total}");
+    const [lead, word] = head.split("{to}");
+    return `${lead.replace("{from}", `<b data-roll="${k}from">${pi.from}</b>`)}<b data-roll="${k}to">${pi.to}</b><span class="r-of">${word}</span><span class="r-slash" aria-hidden="true">/</span><b>${pi.total}</b>${tail}`;
+  };
   const stepBtn = (pi, d, cls = "ibtn ibtn-soft", label = false) => { const p = pi.page + d, off = p < 1 || p > pi.pages; return `<button class="${cls}" data-act="page" data-p="${p}" data-step="${d}" ${off ? "disabled" : ""} aria-label="${t(d < 0 ? "prevPageAria" : "nextPageAria")}">${d < 0 ? I("chevronLeft", "ic-s") : ""}${label ? `<span class="pg-txt">${t(d < 0 ? "prevPage" : "nextPage")}</span>` : ""}${d > 0 ? I("chevronRight", "ic-s") : ""}</button>`; };
   function toolsHTML(pi) {
     const d = dens(), c = devClass();
@@ -550,7 +589,7 @@
     if (o === "search") {
       const q = S.search.trim().toLowerCase();
       const res = q ? FAMS.filter(f => `${full(f)} ${catName(f.category)}`.toLowerCase().includes(q)) : [];
-      const row = f => { const s = bySku.get(selSku(f)).s, p = parts(f); return `<div class="srow"><a href="#/p/${f.id}?s=${s.sku}" data-act="close" style="display:contents"><img src="${s.image}" alt=""><span class="tx"><b>${esc(p.main)}</b><span>${esc(p.sub)} · ${s.size}</span></span></a>${P(s.price)}<button class="ibtn ibtn-p" data-act="add" data-sku="${s.sku}" ${s.inStock ? "" : "disabled"} aria-label="${esc(t("addAria", { name: full(f) }))}">${I("plus")}</button></div>`; };
+      const row = f => { const s = bySku.get(selSku(f)).s, p = parts(f); return `<div class="srow"><a href="#/p/${f.id}?s=${s.sku}" data-act="close" style="display:contents"><img src="${s.image}" alt=""><span class="tx"><b>${esc(p.main)}</b><span>${esc(p.sub)} · ${s.size}</span>${P(s.price)}</span></a>${qs(s.sku)}</div>`; };
       const popular = FAMS.filter(f => f.bestSeller).slice(0, 4);
       return `<div class="scrim" data-act="close"></div><div class="sheet full top" role="dialog" aria-modal="true" aria-label="${t("searchLabel")}">
         <div class="sh-h"><label class="sfield">${I("search", "ic-s")}<input data-search type="search" enterkeyhint="search" placeholder="${t("searchPh")}" value="${esc(S.search)}" aria-label="${t("searchLabel")}">${S.search ? `<button class="ibtn" data-act="sclear" aria-label="${t("clearSearch")}">${I("close", "ic-s")}</button>` : ""}</label><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
@@ -738,10 +777,12 @@
     switch (act) {
       case "open": openOv(d.ov, el); break;
       case "size": { const f = byId.get(d.f); S.sel[f.id] = d.sku; if (S.route.name === "p" && S.route.id === f.id && !el.closest(".pc")) { S.pdpQty = 1; refreshPdp(); } else updateCards(f.id); break; }
-      case "add": { addToCart(d.sku); const { f } = bySku.get(d.sku); updateCards(f.id); if (S.ov === "search") refreshOv(); if (el.closest(".stand-strip")) { el.innerHTML = I("check", "ic-s") + qtyOf(d.sku); setTimeout(() => { el.innerHTML = I("plus", "ic-s") + t("add"); }, 1400); } break; }
+      // The quantity pill: patched in place (never re-rendered), so its width can animate.
+      case "add": addToCart(d.sku); syncQty(d.sku); break;
+      case "dec": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty -= 1; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); syncQty(d.sku); announce(t("inCart", { count: l.qty })); break; }
       case "addq": { addToCart(d.sku, S.pdpQty || 1); S.pdpQty = 1; refreshPdp(); break; }
       case "pq": { const s = bySku.get(selSku(byId.get(S.route.id))).s; S.pdpQty = Math.max(1, Math.min(s.available, (S.pdpQty || 1) + +d.d)); refreshPdp(); break; }
-      case "qty": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty += +d.d; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); if (S.ov) refreshOv(); if (["cart", "checkout"].includes(S.route.name) || (S.route.name !== "p" && !S.ov)) render(true); else document.querySelectorAll(`[data-card="${bySku.get(d.sku).f.id}"]`).length && updateCards(bySku.get(d.sku).f.id); break; }
+      case "qty": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty += +d.d; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); if (S.ov) refreshOv(); if (["cart", "checkout"].includes(S.route.name) || (S.route.name !== "p" && !S.ov)) render(true); else syncQty(d.sku); break; }
       case "lang": setLang(d.l); break;
       case "pick": { closeOv(true); lock(false); setLang(d.l); break; }
       case "cat": go(`#/shop${d.c ? `?cat=${d.c}` : ""}`); break;

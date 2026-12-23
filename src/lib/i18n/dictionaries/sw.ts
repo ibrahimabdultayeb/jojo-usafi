@@ -337,8 +337,9 @@ export const sw: Dictionary = {
     none: "Bado hakuna anayetarajiwa kununua tena",
     noneBody: "Angalia wateja wote wa kudumu ili kuona tarehe zijazo au makadirio yanayokosekana.",
     unavailable: "Imeshindikana kupakia wateja wa kudumu. Tafadhali jaribu tena.",
-    next: "Inayofuata",
-    previous: "Iliyotangulia",
+    // 23 Dec: agree with "ukurasa" (U class); PENDING NATIVE REVIEW, docs/content/SW-REVIEW.md.
+    next: "Unaofuata",
+    previous: "Uliotangulia",
     page: "Ukurasa wa {n} kati ya {total}",
     everyone: "Wote",
     now: "Wanatarajiwa sasa",
@@ -1080,8 +1081,9 @@ export const sw: Dictionary = {
     clear: "Ondoa vyote",
     close: "Funga vichujio",
     remove: "Ondoa",
-    next: "Inayofuata",
-    prev: "Iliyotangulia",
+    // 23 Dec: agree with "ukurasa" (U class); PENDING NATIVE REVIEW, docs/content/SW-REVIEW.md.
+    next: "Unaofuata",
+    prev: "Uliotangulia",
     page: "Ukurasa",
     empty: "Hakuna matokeo",
     product: "Jina, SKU au chapa",
@@ -1175,6 +1177,11 @@ export const sw: Dictionary = {
     "filteredBody": "Jaribu utafutaji au kichujio kingine. Bidhaa zako zote bado zipo.",
     "clear": "Ondoa vichujio",
   },
+  /**
+   * ADMIN-I18N. Maneno yaliyokubaliwa kwa wafanyakazi (sawa na upande wa wateja):
+   *   Order → Agizo / Maagizo · Reserved → Imetengwa · Stock → Akiba · Inventory → Stoo
+   *   Delivery → Usafirishaji · Rider → Msafirishaji (23 Dec, as the storefront glossary) · Owner → Mmiliki · Manager → Meneja
+   */
   admin: {
     shell: {
       nav: {
@@ -1338,7 +1345,7 @@ export const sw: Dictionary = {
       nextStep: "HATUA INAYOFUATA",
       hintConfirm: "Wasiliana na mteja na uthibitishe bidhaa, anwani na jumla kabla ya kuendelea.",
       hintPick: "Chukua bidhaa na uhakiki idadi kabla ya kufunga agizo.",
-      hintHandOver: "Kagua bidhaa zilizofungwa na anwani ya usafirishaji, kisha mkabidhi dereva agizo.",
+      hintHandOver: "Kagua bidhaa zilizofungwa na anwani ya usafirishaji, kisha mkabidhi msafirishaji agizo.",
       hintComplete: "Thibitisha kuwa agizo limefika na urekodi malipo yaliyokusanywa hasa.",
       otherActions: "HATUA NYINGINE",
       awaitConfirmation: "Subiri uthibitisho wa mteja",
@@ -2009,7 +2016,7 @@ export const sw: Dictionary = {
         brand_id: "Chapa",
         pack_size_label: "Ukubwa wa pakiti",
         variant_label: "Aina",
-        pack_type: "Aina ya pakiti",
+        pack_type: "Kifungashio", // 23 Dec: one word for Pack Type in shop and admin (SW-REVIEW, pending native review)
         size_rank: "Mpangilio wa ukubwa",
         name: "Jina",
         active: "Inatumika",

@@ -29,7 +29,7 @@ export function FilterTabs({ items, value, onChange, onReselect, label, busy, re
     const revealActive = () => {
       const bounds = strip.getBoundingClientRect();
       const item = active.getBoundingClientRect();
-      const inset = Math.min(8, Math.max(0, (strip.clientWidth - item.width) / 2));
+      const inset = Math.min(strip.parentElement?.classList.contains("shop-filter-tabs") ? 32 : 8, Math.max(0, (strip.clientWidth - item.width) / 2));
       const left = bounds.left + strip.clientLeft + inset;
       const right = left + strip.clientWidth - 2 * inset;
       // Change only this strip's horizontal offset; never scroll the page.
@@ -48,7 +48,7 @@ export function FilterTabs({ items, value, onChange, onReselect, label, busy, re
   }, [value, items]);
 
   return <div className={`filter-tabs ${className}`}>
-    <div ref={stripRef} data-restoring={restoring || undefined} aria-busy={loading || undefined} className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} onReselect={onReselect} aria-label={label} pending={locked}
+    <div ref={stripRef} data-restoring={restoring || undefined} aria-busy={loading || undefined} className="filter-tabs-scroll no-scrollbar"><RubberSegment radius={className === "shop-filter-tabs" ? 24 : undefined} value={value} onChange={onChange} onReselect={onReselect} aria-label={label} pending={locked}
       items={items.map(item => ({
         value: item.value,
         // RubberSegment renders the same label in the button and its sliding overlay.

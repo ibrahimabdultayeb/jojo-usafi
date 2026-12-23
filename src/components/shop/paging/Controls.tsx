@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, type ReactNode, type MouseEvent } from "react";
+import { InlineLoader } from "@/components/ui/Loader";
 import { Icon } from "@/components/ui/Icon";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { fill, type Dictionary } from "@/lib/i18n";
@@ -8,6 +9,7 @@ import { pageLinks, type pageRange } from "@/lib/pagination";
 import { pageSizes, readPerPage, type PerPage } from "@/lib/catalogue/shop-address";
 import { bands, choices, type Rows } from "./preferences";
 import { easing, fade, reducedMotion } from "./motion";
+import { shopViewport } from "./viewport";
 import styles from "./paging.module.css";
 
 type Copy = Dictionary["shop"]["paging"];
@@ -47,11 +49,12 @@ function Roll({ value }: { value: number }) {
   </b>;
 }
 
-export function Range({ position: { from, to, total }, t }: Props) {
-  return <span className={styles.range} data-digits={String(from).length + String(to).length + String(total).length}>
+export function Range({ position: { from, to, total }, t, pending }: Props & { pending: boolean }) {
+  return <span className={styles.range} data-pending={pending || undefined} data-digits={String(from).length + String(to).length + String(total).length}>
     <Roll value={from} /><span>–</span><Roll value={to} />
     <span>{t.of}</span>
     <Roll value={total} />
+    {pending && <InlineLoader className={styles.progress} />}
   </span>;
 }
 
@@ -78,15 +81,10 @@ function Track({ active, children, compact }: { active: number; children: ReactN
 }
 
 function Columns({ n }: { n: number }) {
-  // Identical outside bounds and stroke for the list and all four grid icons.
-  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-    <rect x="2" y="3" width="20" height="18" rx="2.5" />
-    <path d="M2 12h20" />
-    {Array.from({ length: n - 1 }, (_, i) => {
-      const x = 2 + (i + 1) * 20 / n;
-      return <line key={i} x1={x} x2={x} y1="3" y2="21" />;
-    })}
+  const width = (20 - 2 * (n - 1)) / n;
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    {Array.from({ length: n * 2 }, (_, i) =>
+      <rect key={i} x={2 + (i % n) * (width + 2)} y={i < n ? 3 : 13} width={width} height="8" rx="1.5" />)}
   </svg>;
 }
 
@@ -116,7 +114,7 @@ export function RowPicker({ rows, t, onChange }: {
 
 export function PageSize({ position, t, onChange }: Props & { onChange: (n: PerPage) => void }) {
   const wording = (n: number) => fill(t.pageSize, { n });
-  return <GlideSelect size="shop" className={styles.select} value={String(position.perPage)}
+  return <GlideSelect animateOptions size="shop" menuBounds={shopViewport} className={styles.select} value={String(position.perPage)}
     options={pageSizes(position.perPage).map(n => ({
       value: String(n), textValue: wording(n),
       label: <><span className={styles.short}>{n}</span><span className={styles.wording}>{wording(n)}</span></>,
@@ -165,11 +163,12 @@ function phonePages(page: number, pages: number) {
 
 type PagerProps = Props & {
   compact?: boolean;
+  pending: boolean;
   href: (page: number) => string;
   onPage: (url: string, bottom: boolean) => void;
 };
 
-export function Pager({ position, t, compact = false, href, onPage }: PagerProps) {
+export function Pager({ position, t, pending, compact = false, href, onPage }: PagerProps) {
   const { page, pages } = position;
   if (pages < 2) return null;
   function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -201,10 +200,10 @@ export function Pager({ position, t, compact = false, href, onPage }: PagerProps
   }
   return <nav className={compact ? styles.mini : styles.full}
     aria-label={compact ? t.top : t.bottom} data-pages={pages}>
-    {!compact && <Range position={position} t={t} />}
+    {!compact && <Range position={position} t={t} pending={pending} />}
     {step(false)}
     {compact ? <span className={styles.counter}>
-      <span>{t.page} </span><Roll value={page} /> / {pages}
+      <span>{t.page} </span><Roll value={page} /> / <Roll value={pages} />
     </span> : <>{numbers(false)}{numbers(true)}</>}
     {step(true)}
   </nav>;

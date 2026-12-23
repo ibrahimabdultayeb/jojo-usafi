@@ -1,9 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { InlineLoader } from "@/components/ui/Loader";
 import { peekVariantSwitch, setCurrentHero, type HeroPic } from "./variant-switch";
+
+/**
+ * Measured pack placement as CSS variables. Only the phone/tablet rules in pdp-mobile.css
+ * read them, so laptops keep today's padded, contained photo.
+ */
+export const packFitStyle = (fit?: HeroPic["fit"]) =>
+  (fit ? { "--pf-w": fit.width, "--pf-t": fit.translate } : undefined) as CSSProperties | undefined;
 
 /**
  * The large product-page photograph.
@@ -14,21 +22,26 @@ import { peekVariantSwitch, setCurrentHero, type HeroPic } from "./variant-switc
  * reduced motion. The photo underneath is removed only AFTER the new one is fully
  * visible, and the new photo's element is never re-created (no remount, so no
  * decode gap). If the new photo takes more than ~150 ms the loader is shown,
- * centred, over the old photo.
+ * centred, over the old photo. A photo that fails to load says so in words.
  */
-export function ProductHeroPhoto({ image, alt, soldOutLabel, className = "" }: {
+export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, onFail, className = "" }: {
   image: { src: string; width: number; height: number } | null;
   alt: string;
+  fit?: HeroPic["fit"];
   soldOutLabel?: string;
+  missingLabel?: string;
+  /** Told when the current photo could not load (the gallery then offers no zoom). */
+  onFail?: () => void;
   className?: string;
 }) {
-  const target: HeroPic | null = image ? { ...image, alt } : null;
+  const target: HeroPic | null = image ? { ...image, alt, fit } : null;
   const [stack, setStack] = useState<HeroPic[]>(() => {
     const note = peekVariantSwitch();
     if (!target) return [];
     return note?.from && note.from.src !== target.src ? [note.from, target] : [target];
   });
   const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
+  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
   const [slow, setSlow] = useState(false);
 
   // A different photo arrived (e.g. another size): add it on top, keep at most 3 layers.
@@ -43,6 +56,7 @@ export function ProductHeroPhoto({ image, alt, soldOutLabel, className = "" }: {
   const newest = stack[stack.length - 1];
   const newestLoaded = !!newest && (stack.length === 1 || loaded.has(newest.src));
   const markLoaded = useCallback((src: string) => setLoaded(prev => (prev.has(src) ? prev : new Set(prev).add(src))), []);
+  const markFailed = useCallback((src: string) => { markLoaded(src); setFailed(prev => (prev.has(src) ? prev : new Set(prev).add(src))); }, [markLoaded]);
 
   useEffect(() => { setCurrentHero(newest ?? null); }, [newest]);
 
@@ -60,10 +74,13 @@ export function ProductHeroPhoto({ image, alt, soldOutLabel, className = "" }: {
     return () => clearTimeout(timer);
   }, [stack.length, newestLoaded]);
 
-  const layer = "absolute inset-0 h-full w-full object-contain p-6 md:p-10";
+  const layer = "pdp-pack absolute inset-0 h-full w-full object-contain p-6 md:p-10";
   const sizes = "(min-width: 1024px) 560px, (min-width: 640px) 46vw, 100vw";
+  const missing = !target || (!!newest && failed.has(newest.src));
+  const hasImage = !!target;
+  useEffect(() => { if (missing && hasImage) onFail?.(); }, [missing, hasImage, onFail]);
   return (
-    <div className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
+    <div data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
       {stack.length === 0 && <div aria-hidden className="absolute inset-0 bg-slate-100" />}
       {stack.map((pic, index) => {
         const visible = index === 0 || loaded.has(pic.src);
@@ -71,11 +88,18 @@ export function ProductHeroPhoto({ image, alt, soldOutLabel, className = "" }: {
           <Image key={pic.src} src={pic.src} alt={pic.alt} width={pic.width} height={pic.height}
             sizes={sizes} quality={90} priority
             ref={(img: HTMLImageElement | null) => { if (img && img.complete && img.naturalWidth > 0) markLoaded(pic.src); }}
-            onLoad={() => markLoaded(pic.src)} onError={() => markLoaded(pic.src)}
+            onLoad={() => markLoaded(pic.src)} onError={() => markFailed(pic.src)}
             aria-hidden={index !== stack.length - 1 || undefined}
-            className={`${layer} transition-opacity duration-300 ease-out motion-reduce:transition-none ${visible ? "opacity-100" : "opacity-0"}`} />
+            style={packFitStyle(pic.fit)}
+            className={`${layer} transition-opacity duration-300 ease-out motion-reduce:transition-none ${visible && !failed.has(pic.src) ? "opacity-100" : "opacity-0"}`} />
         );
       })}
+      {missing && missingLabel && (
+        <span data-pdp="missing" className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-50 text-sm font-semibold text-slate-600">
+          <Icon name="image" className="size-8" />
+          {missingLabel}
+        </span>
+      )}
       {slow && !newestLoaded && (
         <span aria-hidden data-testid="hero-loader" className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <InlineLoader size="large" />

@@ -4,6 +4,7 @@
  *
  *   node docs/design/mobile-redesign/tools/look.mjs [outDir] --shots=home@#categories,menu,shop
  *        [--sizes=320x568,390x844,820x1180,1180x820] [--langs=en,sw] [--top=a|b] [--scale=0.5]
+ *        [--dens=lo|mid|hi] [--cart=EP01-A02:2,EP05-A03:1]
  *
  * A shot is SCREEN[@SELECTOR][~DOWN]: the screen as named in the viewer, optionally scrolled so
  * SELECTOR sits near the top, then DOWN extra pixels. Screens: those of tools/check.mjs.
@@ -32,7 +33,9 @@ for (const size of sizes) {
   const [w, h] = size.split("x").map(Number);
   for (const lang of langs) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: w < 1280, hasTouch: w < 1280, userAgent: w >= 1280 ? undefined : w >= 600 ? devices["iPad Pro 11"].userAgent : devices["iPhone 14 Pro"].userAgent });
-    await ctx.addInitScript(([l, tp]) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: tp, reduce: true })); sessionStorage.setItem("seeded", "1"); } }, [lang, top]);
+    // --cart=SKU:QTY,... starts with those lines in the cart (to photograph open quantity pills).
+    const cart = opt("cart").split(",").filter(Boolean).map(x => { const [sku, qty] = x.split(":"); return { sku, qty: +qty || 1 }; });
+    await ctx.addInitScript(([l, tp, c]) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: c, top: tp, reduce: true })); sessionStorage.setItem("seeded", "1"); } }, [lang, top, cart]);
     const page = await ctx.newPage();
     const errors = []; page.on("pageerror", e => errors.push(String(e)));
     await page.goto(url + "#/home"); await page.waitForTimeout(400);
