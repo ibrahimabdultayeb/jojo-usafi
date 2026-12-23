@@ -1590,7 +1590,8 @@ if (document.documentElement.classList.contains("app")) {
   /* PendingContent: the label stays in place (invisible) while the loader sits over it. */
   function pending(el, ms, then) {
     if (!el || el.dataset.pending) return;
-    const c = getComputedStyle(el).color;
+    const cs = getComputedStyle(el), c = cs.color;
+    if (cs.position === "static") el.style.position = "relative"; // the loader centres on the button itself
     el.dataset.pending = ""; el.setAttribute("aria-busy", "true");
     el.insertAdjacentHTML("beforeend", `<span class="pend" style="color:${c}">${latt()}</span>`);
     setTimeout(() => { delete el.dataset.pending; el.removeAttribute("aria-busy"); el.querySelector(":scope > .pend")?.remove(); then?.(); }, ms);
@@ -1668,9 +1669,10 @@ if (document.documentElement.classList.contains("app")) {
   function rsReveal(seg) {
     const strip = seg.parentElement; if (!strip || strip.scrollWidth <= strip.clientWidth) return;
     const item = seg.querySelectorAll(":scope > .rs-i")[+seg.dataset.at]; if (!item) return;
-    const b = strip.getBoundingClientRect(), r = item.getBoundingClientRect(), inset = 8;
+    // Clear of the strip's faded end too (the shop's category strip fades its last 15%).
+    const b = strip.getBoundingClientRect(), r = item.getBoundingClientRect(), inset = 8, end = strip.matches(".cats") ? strip.clientWidth * .15 + 8 : inset;
     if (r.left < b.left + inset) strip.scrollLeft += Math.floor(r.left - b.left - inset);
-    else if (r.right > b.right - inset) strip.scrollLeft += Math.ceil(r.right - b.right + inset);
+    else if (r.right > b.right - end) strip.scrollLeft += Math.ceil(r.right - b.right + end);
   }
   /* The loader over the chosen item (and its copy in the thumb) while its results load. */
   function rsPending(seg, i, ms, then) {

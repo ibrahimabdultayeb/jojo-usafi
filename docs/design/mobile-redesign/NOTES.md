@@ -346,7 +346,14 @@ After the Lead's shop changes I looked at the Shop (2 and 3 per row, the top and
 
 For the quantity adjuster I looked at the Shop at every per-row choice, the Home shelf, the Surfex row, search and the Version B stand. I looked at 360, 390, 820 and 1440 in both languages, with the pills open and closed, and at their opening and closing frames.
 
-**Final run (23 Dec, with the quantity adjuster):** all 266 screens with an empty cart. The product screens were also run again (126 more screens) with items in the cart, so open pills were measured too.
+**Final run (23 Dec, after the ANIMATIONS.md audit):** all 266 screens with an empty cart: 0 with something to look at. The nine product-showing screens were run again with two items in the cart (126 more screens), so open pills were measured too: 0 with something to look at. Click-through 46 of 46; motion 219 of 219 (the groups below plus `gsel` for Glide Select and `audit` for the audit's rules). The table below still holds line for line.
+
+The audit brought every moving part of the mockup in line with `brain/ANIMATIONS.md`:
+- **Shop:** categories (strip and wide bar) and EN/SW are Rubber Segments with the Lattice loader while results load; sort and products-per-page are Glide Select; filtered results and new cards fade 160ms in place.
+- **Product:** a size change happens in place with a 300ms photo cross-fade (loader if slow); the add row's widths glide 380ms; folds open by height in 300ms.
+- **Home, overlays, checkout:** the logo loop runs at 80px a second and eases to a stop on hover; the PC hero's round button grows into View Product; Filter & Sort uses the BottomSheet timing; search rows fade in place; removed cart lines fold away; Place Order and Track show the Lattice loader centred in the button.
+
+**Earlier run (23 Dec, with the quantity adjuster):** all 266 screens with an empty cart. The product screens were also run again (126 more screens) with items in the cart, so open pills were measured too.
 
 | Check | Result |
 |---|---|
@@ -445,7 +452,7 @@ It is one file that works offline. Inside its frame it opens itself as `index.ht
 | `tools/cutout.mjs` | Made the Vehicle Care cut-out |
 | `tools/check.mjs` and `tools/summarise.mjs` | Screenshot and measure every screen (`--only=`, `--sizes=`, `--langs=`, `--css=`) |
 | `tools/check-viewer.mjs` | Clicks through the viewer and the shop like the owner and a shopper would |
-| `tools/motion.mjs` | Freezes the ArrowSwap, drawers and paging at set moments, writes frame strips and checks the motion rules (`--only=arrow,drawer,paging`) |
+| `tools/motion.mjs` | Freezes the ArrowSwap, drawers, paging, quantity pill, Glide Select and the audited animations at set moments, writes frame strips and checks the motion rules (`--only=arrow,drawer,paging,qty,gsel,audit`) |
 | `tools/look.mjs` | Review sheets: one part of a screen at several sizes and both languages, side by side (`--shots=home@#categories`, `--dens=lo` or `hi`, `--top=b`) |
 | `tools/capture-now.mjs` | Took the extra "Now" captures |
 

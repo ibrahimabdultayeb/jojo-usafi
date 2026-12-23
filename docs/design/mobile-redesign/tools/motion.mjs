@@ -10,6 +10,8 @@
  * paging - shop range roll, cards cross-sliding, the page pill gliding, and the grid reflow.
  * qty    - the card quantity pill opening and closing (AddToCartControl's timing), 360/390/820/1440.
  * gsel   - Glide Select (products per page): corner opening, gliding highlight, closing, placement.
+ * audit  - brain/ANIMATIONS.md, everything else: Rubber Segment, product page size and add to cart,
+ *          filter sheet, folds, search, cart lines, loaders, logo loop, PC hero button, PC Shop By Need.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -375,6 +377,190 @@ if (want("gsel")) {
       const rm = await page.evaluate(() => ({ anims: [...document.querySelectorAll(".gsel-menu, .gsel")].flatMap(el => el.getAnimations({ subtree: true })).length, open: !!document.querySelector(".gsel-menu") }));
       ok(`${tag}: reduced motion opens it with no movement`, rm.open && rm.anims === 0, JSON.stringify(rm));
       ok(`${tag}: no page errors`, errors.length === 0, errors.join("; "));
+      await ctx.close();
+    }
+  }
+}
+
+if (want("audit")) {
+  // brain/ANIMATIONS.md, frame by frame: Rubber Segment, the product page (size, add to cart), the
+  // filter sheet, folds, search, cart lines, loaders, the logo loop, and on a PC the hero's View
+  // Product button and Shop By Need. Script-driven motion (the segment's thumb, the logo loop) runs
+  // on Playwright's clock, so its frames are exact; CSS and WAAPI motion is frozen and sought.
+  const SEG_EASE = /0\.23, 1, 0\.32, 1/;
+  for (const [w, h] of [[390, 844], [820, 1180], [1440, 900]]) {
+    for (const lang of ["en", "sw"]) {
+      const touch = w < 1280, tag = `${w} ${lang.toUpperCase()}`;
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...(touch ? { isMobile: true, hasTouch: true, userAgent: devices[w < 600 ? "iPhone 14 Pro" : "iPad Pro 11"].userAgent } : {}) });
+      await ctx.addInitScript(l => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: "a", reduce: false, view: { per: 12, dens: {} } })); sessionStorage.setItem("seeded", "1"); } }, lang);
+      const page = await ctx.newPage();
+      const errors = []; page.on("pageerror", e => errors.push(String(e)));
+      await page.clock.install();
+      const tapAt = async sel => { const b = await page.locator(sel).first().boundingBox(); if (touch) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
+      const shot = clip => page.screenshot({ scale: "css", clip });
+      const timing = sel => page.evaluate(s => [...document.querySelectorAll(s)].flatMap(el => el.getAnimations({ subtree: true })).map(a => { const t = a.effect.getComputedTiming(), css = a instanceof CSSAnimation; return { name: css ? a.animationName : a instanceof CSSTransition ? a.transitionProperty : "script", target: (a.effect.target.className?.baseVal ?? a.effect.target.className ?? "").split(" ")[0], duration: t.duration, delay: t.delay, easing: css ? a.effect.getKeyframes()[0].easing : t.easing }; }), sel);
+
+      // 1. Rubber Segment: the category filter (the strip on phones and tablets, the bar on a PC).
+      await page.goto(url + "#/shop"); await page.waitForTimeout(900);
+      const SEG = w >= 1000 ? '[data-rs="catnav"]' : '[data-rs="cats"]';
+      const seg = () => page.evaluate(s => { const el = document.querySelector(s), st = el._rs; return { at: +el.dataset.at, L: +st.L.toFixed(1), R: +st.R.toFixed(1), slots: st.slots.map(x => [Math.round(x.l), Math.round(x.r)]), loader: !!el.querySelector(".rs-i[data-pending] .latt") }; }, SEG);
+      const segClip = await page.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return { x: Math.max(0, r.left - 6), y: Math.max(0, r.top - 6), width: Math.min(innerWidth - Math.max(0, r.left - 6), 560), height: r.height + 12 }; }, SEG);
+      const now = await page.evaluate(() => Date.now());
+      await page.clock.pauseAt(now + 200);
+      await page.locator(`${SEG} .rs-i`).nth(2).click();   // "Kitchen" / "Jikoni"
+      const frames = [], samples = [];
+      for (let ms = 0; ms <= 700; ms += 35) { samples.push({ ms, ...(await seg()) }); if ([0, 105, 175, 280, 385, 490, 700].includes(ms)) frames.push({ label: `${ms} ms`, buf: await shot(segClip) }); await page.clock.runFor(35); }
+      await page.clock.resume(); await page.waitForTimeout(700);
+      const end = await seg(), [a, b] = [samples[0].slots[0], samples[0].slots[2]];
+      const stretched = samples.some(s => s.L <= a[0] + 2 && s.R >= b[1] - 3);
+      const squash = samples.some(s => s.L > b[0] + 1.5);
+      const loaderShown = samples.some(s => s.loader);
+      await strip(frames, `rubber-${w}-${lang}.jpg`, `Rubber Segment (category) at ${w}x${h} (${lang.toUpperCase()}): the thumb stretches across, springs onto "Kitchen" with a 3px squash, the loader shows while the results load`, 0);
+      ok(`${tag}: Rubber Segment stretches over both items, then the lead edge lands and the trailing edge squashes 3px and settles`, stretched && squash && end.at === 2 && Math.abs(end.L - b[0]) < 1 && Math.abs(end.R - b[1]) < 1, samples.filter((_, i) => i % 2 === 0).map(s => `${s.ms}:${s.L}-${s.R}`).join(" "));
+      ok(`${tag}: the loader shows in the chosen category while its results load; then only the results change`, loaderShown && /kitchen/.test(await page.evaluate(() => location.hash)) && await page.evaluate(() => !!document.querySelector("[data-results] .grid")), JSON.stringify({ loaderShown }));
+      // The choice ends up in full view: clear of the strip's faded end (phones and tablets).
+      const inView = await page.evaluate(s => { const el = document.querySelector(s), strip = el.parentElement, i = el.querySelectorAll(":scope > .rs-i")[+el.dataset.at], b = strip.getBoundingClientRect(), r = i.getBoundingClientRect(), fade = strip.matches(".cats") ? strip.clientWidth * .15 : 0; return { ok: r.left >= b.left - .5 && r.right <= b.right - fade + .5, r: [Math.round(r.left), Math.round(r.right)], clear: [Math.round(b.left), Math.round(b.right - fade)] }; }, SEG);
+      ok(`${tag}: the chosen category is in full view, clear of the strip's faded end`, inView.ok, JSON.stringify(inView));
+
+      // 2. Sort on a PC: Glide Select, busy, then the results fade (160ms).
+      if (w >= 1000) {
+        await page.locator("[data-sort]").click(); await page.waitForTimeout(400);
+        await page.locator('.gsel-menu .gsel-o[data-i="3"]').click(); await page.waitForTimeout(40);
+        const busy = await page.evaluate(() => !!document.querySelector("[data-sort] .gsel-b .latt"));
+        await page.waitForTimeout(400);
+        const fade = await timing("[data-results]");
+        ok(`${tag}: sort is a Glide Select; the loader takes the chevron's place, then the results fade in 160ms`, busy && fade.some(x => x.duration === 160) && /A/.test(await page.locator("[data-sort] .gsel-l").textContent()), JSON.stringify({ busy, fade }));
+      }
+
+      // 3. Product page: a size change cross-fades the photo in place; the add row glides.
+      await page.goto(url + "#/p/ep01-a?s=EP01-A02"); await page.waitForTimeout(900);
+      await page.evaluate(() => { document.querySelector("main").__keep = true; });
+      const galClip = await page.evaluate(() => { const r = document.querySelector(".gal").getBoundingClientRect(); return { x: Math.max(0, r.left), y: Math.max(0, r.top), width: Math.min(r.width, innerWidth), height: Math.min(r.height, 420) }; });
+      await page.locator('.psizes .chip[data-sku]:not([aria-pressed="true"])').first().click();
+      await freeze(page, ".gal");
+      const xf = await timing(".gal");
+      const pframes = [];
+      for (const ms of [0, 75, 150, 225, 300]) { await seek(page, ms); pframes.push({ label: `${ms} ms`, buf: await shot(galClip) }); }
+      await finish(page); await page.waitForTimeout(200);
+      const kept = await page.evaluate(() => ({ same: document.querySelector("main").__keep === true, ghost: !!document.querySelector(".gal-ghost"), hash: location.hash }));
+      await strip(pframes, `size-${w}-${lang}.jpg`, `Product page size change at ${w}x${h} (${lang.toUpperCase()}): the new photo fades in over the old one (300ms), nothing else is redrawn`, w < 600 ? 220 : 300);
+      ok(`${tag}: a size change cross-fades the photo in 300ms ease-out; the page is not redrawn`, xf.some(x => x.duration === 300 && /ease-out|0\.42?, 0, 0\.58/.test(x.easing)) && kept.same && !kept.ghost && /s=EP01-/.test(kept.hash) && !/EP01-A02/.test(kept.hash), JSON.stringify({ xf, kept }));
+      // Scrolled away from the top of the product (the size chips still on screen), a size change
+      // glides back up, never a snap. The chip is pressed where it is (a locator click would scroll).
+      const spot = await page.evaluate(() => { const pdp = document.querySelector(".pdp").getBoundingClientRect().top + scrollY, chip = document.querySelector('.psizes .chip[data-sku]:not([aria-pressed="true"])'), ct = chip.getBoundingClientRect().top + scrollY; const y = Math.max(pdp + 160, ct - innerHeight * .6); return { y, ok: ct - y > 80 && ct - y < innerHeight - 80 }; });
+      if (spot.ok) {
+        await page.evaluate(y => scrollTo({ top: y, behavior: "instant" }), spot.y); await page.waitForTimeout(250);
+        const y0 = await page.evaluate(() => scrollY);
+        const cb = await page.locator('.psizes .chip[data-sku]:not([aria-pressed="true"])').first().boundingBox();
+        if (touch) await page.touchscreen.tap(cb.x + cb.width / 2, cb.y + cb.height / 2); else await page.mouse.click(cb.x + cb.width / 2, cb.y + cb.height / 2);
+        const ys = []; for (let i = 0; i < 6; i++) { await page.waitForTimeout(70); ys.push(await page.evaluate(() => Math.round(scrollY))); }
+        await page.waitForTimeout(700);
+        const y1 = await page.evaluate(() => scrollY);
+        ok(`${tag}: scrolled down, a size change glides back up to the product (in steps, not a snap)`, y1 < y0 - 50 && new Set(ys).size >= 3, `${y0} → ${ys.join(",")} → ${Math.round(y1)}`);
+      }
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await page.waitForTimeout(300);
+      const rowClip = await page.evaluate(() => { const r = document.querySelector(".pdp-add").getBoundingClientRect(); return { x: Math.max(0, r.left - 8), y: Math.max(0, r.top - 8), width: Math.min(r.width + 16, innerWidth), height: r.height + 16 }; });
+      await page.evaluate(() => { document.querySelector(".pdp-add").__keep = true; });
+      await page.locator(".pdp-add .pa-btn").click();
+      await freeze(page, ".pdp-add");
+      const glide = await timing(".pdp-add");
+      const aframes = [];
+      for (const ms of [0, 95, 190, 285, 380]) { await seek(page, ms); aframes.push({ label: `add ${ms} ms`, buf: await shot(rowClip) }); }
+      await finish(page); await page.waitForTimeout(150);
+      const row1 = await page.evaluate(() => { const r = document.querySelector(".pdp-add"); return { same: r.__keep === true, inCart: r.dataset.inCart, bin: r.dataset.bin, n: r.querySelector(".pa-cart").textContent }; });
+      await page.locator(".pdp-add .pa-dec").click();
+      await freeze(page, ".pdp-add");
+      for (const ms of [0, 190, 380]) { await seek(page, ms); aframes.push({ label: `remove ${ms} ms`, buf: await shot(rowClip) }); }
+      await finish(page); await page.waitForTimeout(150);
+      const row2 = await page.evaluate(() => document.querySelector(".pdp-add").dataset.inCart);
+      await strip(aframes, `pdp-add-${w}-${lang}.jpg`, `Product page add to cart at ${w}x${h} (${lang.toUpperCase()}): stepper and button widths glide together (380ms) into [ bin 1 + ] and View Cart, and back`, w < 600 ? 300 : 360);
+      const widths = glide.filter(x => x.name === "width");
+      ok(`${tag}: the add row's two widths glide together, 380ms cubic-bezier(0.32,0.72,0,1); labels cross-fade 200ms; the bin at 1; same row`, widths.length >= 2 && widths.every(x => x.duration === 380 && /0\.32, 0\.72, 0, 1/.test(x.easing)) && glide.some(x => x.name === "opacity" && x.duration === 200) && row1.same && row1.inCart === "true" && row1.bin === "true" && row1.n === "1" && row2 === "false", JSON.stringify({ widths: widths.length, row1, row2 }));
+
+      // 4. Phone only: folds, the filter sheet, search, a cart line, Place Order.
+      if (w < 600) {
+        await page.locator('.acc > button[data-k="det"]').click();
+        const fold = await timing("#ab-det");
+        ok(`${tag}: a fold opens by height and opacity in 300ms ease-out (no pop)`, fold.some(x => x.name === "grid-template-rows" && x.duration === 300) && fold.some(x => x.name === "opacity" && x.duration === 300), JSON.stringify(fold));
+        await page.goto(url + "#/shop"); await page.waitForTimeout(800);
+        await page.locator(".stb .fbtn").click(); await page.waitForTimeout(40);
+        const sheet = await timing(".ov");
+        ok(`${tag}: Filter & Sort is the BottomSheet: 280ms cubic-bezier(0.32,0.72,0,1) over a 40% backdrop`, sheet.some(x => x.target === "sheet" && x.name === "transform" && x.duration === 280 && /0\.32, 0\.72, 0, 1/.test(x.easing)) && sheet.some(x => x.target === "scrim" && x.duration === 280) && await page.evaluate(() => getComputedStyle(document.querySelector(".scrim")).backgroundColor.includes("0.4")), JSON.stringify(sheet.map(x => [x.target, x.name, x.duration])));
+        await page.waitForTimeout(500);
+        await page.locator('.ov [data-rs="dcat"] .rs-i').nth(1).click(); await page.waitForTimeout(700);
+        ok(`${tag}: the sheet's category is a Rubber Segment that keeps its place while the sheet updates`, await page.evaluate(() => +document.querySelector('.ov [data-rs="dcat"]').dataset.at === 1 && !!document.querySelector(".ov [data-dsort]")));
+        await page.keyboard.press("Escape"); await page.waitForTimeout(500);
+        await page.locator(".hsearch").click(); await page.waitForTimeout(400);
+        await page.locator("[data-search]").type("o"); await page.waitForTimeout(20);
+        const rowsAnim = await timing("[data-sres] .srow");
+        ok(`${tag}: search results fade in place (380ms, 22ms apart), never pop in`, rowsAnim.length >= 2 && rowsAnim.every(x => x.duration === 380) && rowsAnim.map(x => x.delay).slice(0, 3).join() === "0,22,44", JSON.stringify(rowsAnim.slice(0, 4)));
+        await page.keyboard.press("Escape"); await page.waitForTimeout(400);
+        await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("jojo-mockup")); s.cart = [{ sku: "EP01-A02", qty: 1 }, { sku: "EP05-A03", qty: 2 }]; localStorage.setItem("jojo-mockup", JSON.stringify(s)); });
+        await page.goto(url + "#/shop"); await page.reload(); await page.waitForTimeout(900);   // a new hash alone does not reload
+        await page.locator(".dock [data-ov=cart]").click(); await page.waitForTimeout(1200);
+        await page.locator('.drawer .line [data-act="qty"][data-d="-1"]').first().click(); await page.waitForTimeout(30);
+        const fold2 = await timing(".drawer .line");
+        await page.waitForTimeout(500);
+        ok(`${tag}: a removed cart line folds away (220ms) instead of jumping`, fold2.some(x => x.duration === 220) && await page.locator(".drawer .line").count() === 1, JSON.stringify(fold2));
+        await page.keyboard.press("Escape"); await page.waitForTimeout(500);
+        await page.goto(url + "#/checkout/3"); await page.waitForTimeout(700);
+        const btn = page.locator(".abar [data-act=conext]"), b0 = await btn.boundingBox();
+        await btn.click(); await page.waitForTimeout(80);
+        const ld = await page.evaluate(() => { const b = document.querySelector(".abar [data-act=conext]"), l = b.querySelector(".latt"), br = b.getBoundingClientRect(), lr = l?.getBoundingClientRect(); return l && { centred: Math.abs((lr.left + lr.right) / 2 - (br.left + br.right) / 2) < 1 && Math.abs((lr.top + lr.bottom) / 2 - (br.top + br.bottom) / 2) < 1, cycle: l.querySelector("i:not([data-hole])").getAnimations()[0]?.effect.getComputedTiming().duration, w: Math.round(br.width) }; });
+        await page.waitForTimeout(1200);
+        ok(`${tag}: Place Order shows the Lattice loader (864ms loop) centred in the button, which keeps its size; then Order Received`, ld && ld.centred && ld.cycle === 864 && ld.w === Math.round(b0.width) && /#\/order/.test(await page.evaluate(() => location.hash)), JSON.stringify(ld));
+      }
+
+      // 5. Home: the logo loop; on a PC the hero's View Product button and Shop By Need.
+      await page.goto(url + "#/home"); await page.waitForTimeout(900);
+      await page.evaluate(() => document.querySelector("[data-loop]").scrollIntoView({ block: "center", behavior: "instant" })); await page.waitForTimeout(800);
+      const x = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector(".loop")).transform).m41);
+      const xa = await x(); await page.waitForTimeout(1000); const xb = await x();
+      const speed = Math.abs(((xb - xa) % 4000));
+      let hoverStop = null;
+      if (!touch) {
+        const lb = await page.locator("[data-loop]").boundingBox();
+        await page.mouse.move(lb.x + lb.width / 2, lb.y + lb.height / 2); await page.waitForTimeout(1000);
+        const h1 = await x(); await page.waitForTimeout(500); const h2 = await x();
+        hoverStop = Math.abs(h2 - h1);
+        await page.mouse.move(5, 5); await page.waitForTimeout(400);
+      }
+      const noButton = await page.evaluate(() => !document.querySelector(".logos button"));
+      ok(`${tag}: the logo loop travels ~80px a second${touch ? "" : ", eases to a stop on hover"}; no playback button`, speed > 60 && speed < 100 && noButton && (touch || hoverStop < 2), JSON.stringify({ speed: Math.round(speed), hoverStop }));
+      if (!touch) {
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await page.waitForTimeout(300);
+        const sb = await page.locator(".stand-multix").boundingBox();
+        await page.mouse.move(sb.x + sb.width / 2, sb.y + sb.height / 2); await page.waitForTimeout(20);
+        const cue = await timing(".stand-multix .stand-cue");
+        const cueClip = { x: Math.max(0, sb.x + sb.width - 200), y: Math.max(0, sb.y - 70), width: 240, height: 120 };
+        await freeze(page, ".stand-multix");
+        const cframes = [];
+        for (const ms of [0, 85, 170, 255, 340]) { await seek(page, ms); cframes.push({ label: `${ms} ms`, buf: await shot(cueClip) }); }
+        await finish(page);
+        await strip(cframes, `hero-cue-${w}-${lang}.jpg`, `PC hero at ${w}x${h} (${lang.toUpperCase()}): the round button grows into View Product on hover (340ms ease-in-out)`, 0);
+        ok(`${tag}: on a PC the bottle's round button grows into View Product (clip-path 340ms ease-in-out)`, cue.some(x => x.name === "clip-path" && x.duration === 340 && /ease-in-out|0\.42, 0, 0\.58, 1/.test(x.easing)), JSON.stringify(cue));
+        await page.mouse.move(5, 5);
+        // Shop By Need: the live pinned slides.
+        await page.evaluate(() => document.querySelector("[data-npc]").scrollIntoView({ block: "start", behavior: "instant" })); await page.waitForTimeout(300);
+        const pin = await page.evaluate(() => ({ pin: document.querySelector("[data-npc]").dataset.pin, phoneRow: getComputedStyle(document.querySelector(".needs-sec")).display }));
+        const nframes = [];
+        const sec = await page.evaluate(() => { const s = document.querySelector("[data-npc]"); return { top: s.getBoundingClientRect().top + scrollY, dist: s.offsetHeight - s.firstElementChild.offsetHeight }; });
+        const actives = [];
+        for (const f of [0, .12, .26, .5, .75, 1]) {
+          await page.evaluate(([t, d, f]) => scrollTo({ top: t - (innerWidth >= 1000 ? 124 : 64) + d * f, behavior: "instant" }), [sec.top, sec.dist, f]); await page.waitForTimeout(60);
+          if (f === .26) { await freeze(page, "[data-npc]"); for (const ms of [0, 140, 320, 640]) { await seek(page, ms); nframes.push({ label: `step 2, ${ms} ms`, buf: await page.screenshot({ scale: "css" }) }); } await finish(page); }
+          await page.waitForTimeout(700);
+          actives.push(await page.evaluate(() => [...document.querySelectorAll(".np-slide")].findIndex(s => s.getAttribute("aria-hidden") === "false")));
+          if (f === 0 || f === 1) nframes.push({ label: `at ${f * 100}%`, buf: await page.screenshot({ scale: "css" }) });
+        }
+        const npT = await page.evaluate(() => { const s = document.querySelector('.np-slide[aria-hidden="false"] .np-copy'); return getComputedStyle(s).transitionDuration + " | " + getComputedStyle(s).transitionTimingFunction; });
+        await strip(nframes, `needs-pc-${w}-${lang}.jpg`, `Shop By Need on a PC at ${w}x${h} (${lang.toUpperCase()}): the live scroll-driven slides; the section holds while scrolling moves through the needs`, 360);
+        ok(`${tag}: Shop By Need on a PC is the pinned, scroll-driven set of slides (the phone row is hidden); scrolling steps through every need`, pin.pin === "true" && pin.phoneRow === "none" && actives.join() === "0,0,1,2,3,4" && /0\.64s/.test(npT), JSON.stringify({ pin, actives, npT }));
+      } else {
+        const pc = await page.evaluate(() => ({ npc: getComputedStyle(document.querySelector("[data-npc]")).display, row: getComputedStyle(document.querySelector(".needs-sec")).display, cue: getComputedStyle(document.querySelector(".stand-cue")).display }));
+        ok(`${tag}: phones and tablets keep the Shop By Need swipe row and have no button on the bottles`, pc.npc === "none" && pc.row !== "none" && pc.cue === "none", JSON.stringify(pc));
+      }
+      ok(`${tag}: no page errors (audit)`, errors.length === 0, errors.join("; "));
       await ctx.close();
     }
   }

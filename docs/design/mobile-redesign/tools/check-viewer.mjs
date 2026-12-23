@@ -143,8 +143,11 @@ const browser = await chromium.launch();
   await page.locator(".abar [data-act=conext]").tap(); await page.waitForTimeout(500);
   await page.locator("[data-act=zone]").first().tap(); await page.locator("#f-directions").fill("Mikocheni B");
   await page.locator(".abar [data-act=conext]").tap(); await page.waitForTimeout(500);
-  await page.locator(".abar [data-act=conext]").tap(); await page.waitForTimeout(600);
-  ok("Place Order leads to Order Received with the phone number", /0712 884 210/.test(await page.locator("main").textContent()));
+  // Place Order shows the Lattice loader while the order is sent (about 0.9s), then Order Received.
+  await page.locator(".abar [data-act=conext]").tap(); await page.waitForTimeout(150);
+  const placing = await page.evaluate(() => !!document.querySelector(".abar [data-act=conext][data-pending] .latt"));
+  await page.waitForTimeout(1300);
+  ok("Place Order shows the loader, then Order Received with the phone number", placing && /#\/order/.test(await page.evaluate(() => location.hash)) && /0712 884 210/.test(await page.locator("main").textContent()), `loader ${placing}, ${await page.evaluate(() => location.hash)}`);
   ok("No page errors in the prototype", errors.length === 0, errors.join("; "));
   await ctx.close();
 }
