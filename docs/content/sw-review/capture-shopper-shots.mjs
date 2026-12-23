@@ -45,16 +45,39 @@ async function clipAround(page, locators, pad = 8) {
       left: Math.max(0, Math.min(...boxes.map(b => b.x)) - pad),
       right: Math.min(page.viewportSize().width, Math.max(...boxes.map(b => b.x + b.width)) + pad) };
   };
-  // Scroll whichever box holds the area (the page, or a panel with its own scrolling).
-  await locators[0].evaluate((element, pad) => {
-    element.scrollIntoView({ block: "start", behavior: "instant" });
-    let box = element.parentElement;
-    while (box && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
-    (box ?? document.scrollingElement).scrollBy({ top: -(88 + pad), behavior: "instant" });
+  // Scroll whichever box holds the area (the page, or a panel with its own scrolling) by exactly
+  // the distance that brings its top just below the top bar; at the end of a page it stops early.
+  let tried = "";
+  for (let attempt = 0; attempt < 3; attempt++) {
+  tried += await locators[0].evaluate((element, pad) => {
+    element.scrollIntoView({ block: "nearest", behavior: "instant" });
+    const panels = [];
+    for (let box = element.parentElement; box && box !== document.body; box = box.parentElement) {
+      if (box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY)) panels.push(box);
+    }
+    // <body> can report itself scrollable while the document does the scrolling: try each, keep the one that moves.
+    const log = [];
+    for (const scroller of [...panels, document.scrollingElement]) {
+      const before = element.getBoundingClientRect().top;
+      scroller.scrollBy({ top: before - (88 + pad), behavior: "instant" });
+      const after = element.getBoundingClientRect().top;
+      log.push(`${scroller.tagName}.${String(scroller.className).split(" ")[0]} ${Math.round(before)}→${Math.round(after)}`);
+      if (Math.abs(after - before) > .5) break;
+    }
+    return log.join(", ") + "; ";
   }, pad);
-  await page.waitForTimeout(250);
+  // Some pages finish their own scrolling a moment later; scroll again until the area stays put.
+  await page.waitForTimeout(400);
+  const settled = await union();
+  if (settled.top >= 0 && settled.bottom <= page.viewportSize().height) break;
+  }
+  if (process.env.SHOTS_DEBUG) console.log("scroll:", tried);
   const box = await union();
-  assert.ok(box.top >= 0 && box.bottom <= page.viewportSize().height, `picture area must fit the screen: ${JSON.stringify(box)}`);
+  if (!(box.top >= 0 && box.bottom <= page.viewportSize().height)) {
+    const scroll = await page.evaluate(() => ({ top: document.scrollingElement.scrollTop, height: document.scrollingElement.scrollHeight,
+      inner: innerHeight, body: getComputedStyle(document.body).overflowY, html: getComputedStyle(document.documentElement).overflowY }));
+    assert.fail(`picture area must fit the screen: ${JSON.stringify({ box, scroll })}`);
+  }
   await page.evaluate(box => {
     for (const element of document.querySelectorAll("body *")) {
       const style = getComputedStyle(element);
@@ -123,12 +146,16 @@ const SHOTS = {
   },
   /** Contact's problem form sent empty: the choice and Details messages. */
   "contact-empty": {
-    url: "/sw/contact#report", // on phones the form is a fold that this address opens
+    url: "/sw/contact", // on phones the form is a fold, opened below by tapping its title
     async take(page) {
       const form = page.locator("#report form");
       const send = form.locator('button[type="submit"]');
-      if (!(await send.isVisible())) await page.getByText(sw.get("issue.title"), { exact: true }).first().click();
+      if (!(await send.isVisible())) {
+        await page.getByText(sw.get("issue.title"), { exact: true }).first().click();
+        await page.waitForTimeout(900); // the fold opens and settles its own scrolling
+      }
       await send.click();
+      await page.waitForTimeout(900); // the form scrolls its first message into view
       const kind = page.locator(".sp-msg", { hasText: sw.get("issue.kindRequired") }).first();
       const message = page.locator(".sp-msg", { hasText: sw.get("issue.messageRequired") }).first();
       await kind.waitFor();
