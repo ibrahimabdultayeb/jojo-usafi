@@ -1,35 +1,6 @@
 /* The colours live in need-themes.css (shared with the category tiles). */
 @import "./need-themes.css";
 
-.showroom-home #shop-by-need {
-  scroll-margin-top: var(--showroom-nav-height);
-  background: #0a1b3d;
-  color: white;
-}
-.showroom-needs > .showroom-wrap { padding-block: 64px; }
-.need-layout {
-  --edge: max(6vw, (100vw - 1480px) / 2);
-  --space: clamp(24px, 6svh, 80px);
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-.need-heading, .need-controls {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.need-heading {
-  margin-bottom: clamp(16px, 2.8svh, 28px);
-  font: 700 clamp(13px, 1vw, 17px)/1.4 Archivo, sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .04em;
-  pointer-events: none;
-}
-.need-heading::before { content: ""; width: 36px; height: 3px; background: var(--accent); }
-.need-heading > span:last-child { color: #e8eef6; border-left: 1px solid; padding-left: 14px; }
-.need-stage { display: grid; }
-.need-slide { grid-area: 1/1; min-width: 0; }
 .need-laundry, .need-layout:has(.need-slide[aria-hidden=false] .need-laundry) {
   --sea: var(--need-laundry-sea);
   --light: var(--need-laundry-light);
@@ -60,146 +31,171 @@
   --accent: var(--need-personal-accent);
   --brand: var(--need-personal-brand);
 }
-.need-card {
-  display: grid;
-  grid-template-columns: 49% 51%;
-  align-items: center;
-  min-height: calc(100svh - var(--showroom-nav-height));
-  min-height: calc(100dvh - var(--showroom-nav-height));
-  height: 100%;
-  padding-inline: var(--edge);
-  color: white;
-}
-.need-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, var(--sea) 5%, var(--light));
-}
-.need-copy {
-  padding-block: calc(var(--space) + 52px) calc(var(--space) + 76px);
-  overflow-wrap: anywhere;
-}
-.need-category, .need-copy p {
-  font-size: clamp(17px, 1.45vw, 26px);
-  font-weight: 650;
-}
-.need-category { color: var(--accent); font-weight: 800; }
-/* A lighter orange keeps small type legible even on the blue end of the gradient. */
-.need-kitchen .need-category { color: #ffc64f; }
-.need-copy p { color: var(--brand); }
-.need-card h3 {
-  margin-block: .14em .2em;
-  font-size: clamp(40px, min(5.15vw, 9svh), 94px);
-  line-height: 1.02;
-  letter-spacing: -.04em;
-  text-wrap: balance;
-}
-.need-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: clamp(18px, 2.8svh, 28px);
-  padding: 15px 24px;
-  background: var(--accent);
-  border-radius: 40px;
-  color: #0a1b3d;
-  font-weight: 800;
-  font-size: clamp(15px, 1.1vw, 19px);
-  line-height: 1.3;
-}
-.need-cta:hover, .need-card:focus-visible .need-cta { background: var(--brand); }
-.need-cta svg {
-  width: 1.2em;
-  height: 1.2em;
-  width: round(nearest, 1.2em, 1px);
-  height: round(nearest, 1.2em, 1px);
-}
-/* The visible bounds occupy x=719..1325 on the 1440px canvas.
-   Centre the product, leaving the transparent lead-in outside the box. */
-.need-picture {
-  position: relative;
-  display: block;
-  justify-self: center;
-  width: min(100%, 76svh);
-  aspect-ratio: 1;
-  pointer-events: none;
-}
-.need-picture::before, .need-picture::after {
-  content: "";
-  position: absolute;
-  inset: -8%;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 48%, transparent), color-mix(in srgb, var(--accent) 16%, transparent) 48%, transparent 71%);
-}
-.need-picture::after {
-  inset: 86% 6% 0;
-  background: radial-gradient(ellipse, #03153888, transparent 70%);
-}
-.need-picture .need-motif {
-  position: absolute;
-  inset: -16%;
-  width: 132%;
-  height: 132%;
-  color: var(--accent);
-  opacity: .32;
-  /* Fade the enlarged drawing inside the product column on the copy side. */
-  mask-image:
-    radial-gradient(ellipse 49% 45%, black 72%, transparent 100%),
-    linear-gradient(to right, transparent 12.5%, black 21%, black 82%, transparent 94%);
-  mask-composite: intersect;
-}
-.need-picture img {
-  position: absolute;
-  z-index: 1;
-  height: 100%;
-  width: auto;
-  max-width: none;
-  left: 50%;
-  transform: translateX(-71%);
-}
-.need-controls {
-  position: absolute;
-  z-index: 1;
-  left: var(--edge);
-  bottom: var(--space);
-  width: min(38vw, 396px);
-  gap: 10px;
-}
-.need-controls[hidden] { display: none; }
-.need-controls button { cursor: pointer; height: 44px; }
-.need-controls > button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  border-radius: 50%;
-  border: 1px solid #e8eef6;
-}
-.need-controls > button:not([aria-disabled=true]):hover { background: white; color: #0a1b3d; }
-.need-controls > button[aria-disabled=true] { opacity: .52; cursor: default; }
-.need-controls svg { width: 21px; height: 21px; }
-.need-bars { display: flex; flex: 1; margin-right: 8px; }
-.need-bars button { flex: 1; padding-inline: 3px; }
-.need-bars button::after { content: ""; display: block; height: 4px; background: #bcd7f6; border-radius: 5px; }
-.need-bars button[aria-current]::after { height: 7px; background: var(--accent, white); }
-.need-bars button:not([aria-current]):hover::after { background: white; }
-.need-controls button:focus-visible, .need-card:focus-visible .need-cta {
-  outline: 3px solid white;
-  outline-offset: 4px;
-}
-.need-slide[aria-hidden=true] :is(.need-copy, .need-picture),
-.need-slide[aria-hidden=true] .need-card::before { opacity: 0; }
 
-/* Leave room for storefront support and the optional cart bar. */
-@media (max-width: 1023.98px) {
-  .jojo-storefront:has([data-qa="mobile-dock"]) .need-layout {
-    --legacy-dock: 81px;
+@media (width >= 1024px) {
+  .need-title { display: none; }
+  .showroom-home #shop-by-need {
+    scroll-margin-top: var(--showroom-nav-height);
+    background: #0a1b3d;
+    color: white;
   }
+  .showroom-needs > .showroom-wrap { padding-block: 64px; }
+  .need-layout {
+    --edge: max(6vw, (100vw - 1480px) / 2);
+    --space: clamp(24px, 6svh, 80px);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .need-heading, .need-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .need-heading {
+    margin-bottom: clamp(16px, 2.8svh, 28px);
+    font: 700 clamp(13px, 1vw, 17px)/1.4 Archivo, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+    pointer-events: none;
+  }
+  .need-heading::before { content: ""; width: 36px; height: 3px; background: var(--accent); }
+  .need-heading > span:last-child { color: #e8eef6; border-left: 1px solid; padding-left: 14px; }
+  .need-stage { display: grid; }
+  .need-slide { grid-area: 1/1; min-width: 0; }
+  .need-card {
+    display: grid;
+    grid-template-columns: 49% 51%;
+    align-items: center;
+    min-height: calc(100svh - var(--showroom-nav-height));
+    min-height: calc(100dvh - var(--showroom-nav-height));
+    height: 100%;
+    padding-inline: var(--edge);
+    color: white;
+  }
+  .need-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, var(--sea) 5%, var(--light));
+  }
+  .need-copy {
+    padding-block: calc(var(--space) + 52px) calc(var(--space) + 76px);
+    overflow-wrap: anywhere;
+  }
+  .need-category, .need-copy p {
+    font-size: clamp(17px, 1.45vw, 26px);
+    font-weight: 650;
+  }
+  .need-category { color: var(--accent); font-weight: 800; }
+  /* A lighter orange keeps small type legible even on the blue end of the gradient. */
+  .need-kitchen .need-category { color: #ffc64f; }
+  .need-copy p { color: var(--brand); }
+  .need-card h3 {
+    margin-block: .14em .2em;
+    font-size: clamp(40px, min(5.15vw, 9svh), 94px);
+    line-height: 1.02;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .need-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: clamp(18px, 2.8svh, 28px);
+    padding: 15px 24px;
+    background: var(--accent);
+    border-radius: 40px;
+    color: #0a1b3d;
+    font-weight: 800;
+    font-size: clamp(15px, 1.1vw, 19px);
+    line-height: 1.3;
+  }
+  .need-cta:hover, .need-card:focus-visible .need-cta { background: var(--brand); }
+  .need-cta svg {
+    width: 1.2em;
+    height: 1.2em;
+    width: round(nearest, 1.2em, 1px);
+    height: round(nearest, 1.2em, 1px);
+  }
+  /* The visible bounds occupy x=719..1325 on the 1440px canvas.
+     Centre the product, leaving the transparent lead-in outside the box. */
+  .need-picture {
+    position: relative;
+    display: block;
+    justify-self: center;
+    width: min(100%, 76svh);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .need-picture::before, .need-picture::after {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 48%, transparent), color-mix(in srgb, var(--accent) 16%, transparent) 48%, transparent 71%);
+  }
+  .need-picture::after {
+    inset: 86% 6% 0;
+    background: radial-gradient(ellipse, #03153888, transparent 70%);
+  }
+  .need-picture .need-motif {
+    position: absolute;
+    inset: -16%;
+    width: 132%;
+    height: 132%;
+    color: var(--accent);
+    opacity: .32;
+    /* Fade the enlarged drawing inside the product column on the copy side. */
+    mask-image:
+      radial-gradient(ellipse 49% 45%, black 72%, transparent 100%),
+      linear-gradient(to right, transparent 12.5%, black 21%, black 82%, transparent 94%);
+    mask-composite: intersect;
+  }
+  .need-picture img {
+    position: absolute;
+    z-index: 1;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    left: 50%;
+    transform: translateX(-71%);
+  }
+  .need-controls {
+    position: absolute;
+    z-index: 1;
+    left: var(--edge);
+    bottom: var(--space);
+    width: min(38vw, 396px);
+    gap: 10px;
+  }
+  .need-controls[hidden] { display: none; }
+  .need-controls button { cursor: pointer; height: 44px; }
+  .need-controls > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    border-radius: 50%;
+    border: 1px solid #e8eef6;
+  }
+  .need-controls > button:not([aria-disabled=true]):hover { background: white; color: #0a1b3d; }
+  .need-controls > button[aria-disabled=true] { opacity: .52; cursor: default; }
+  .need-controls svg { width: 21px; height: 21px; }
+  .need-bars { display: flex; flex: 1; margin-right: 8px; }
+  .need-bars button { flex: 1; padding-inline: 3px; }
+  .need-bars button::after { content: ""; display: block; height: 4px; background: #bcd7f6; border-radius: 5px; }
+  .need-bars button[aria-current]::after { height: 7px; background: var(--accent, white); }
+  .need-bars button:not([aria-current]):hover::after { background: white; }
+  .need-controls button:focus-visible, .need-card:focus-visible .need-cta {
+    outline: 3px solid white;
+    outline-offset: 4px;
+  }
+  .need-slide[aria-hidden=true] :is(.need-copy, .need-picture),
+  .need-slide[aria-hidden=true] .need-card::before { opacity: 0; }
 }
 
-@media (min-height: 680px) and (prefers-reduced-motion: no-preference),
-       (max-width: 1023.98px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+@media (width >= 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
   .showroom-needs[data-pin=true]::after {
     content: "";
     display: block;
@@ -221,108 +217,80 @@
   }
 }
 
-/* Reserve the copy and navigation first. The remaining grid row sizes the art. */
-@media (max-width: 1023.98px) {
-  /* The mobile root already applies 78px plus the top inset to hash links. */
-  .showroom-home #shop-by-need {
-    scroll-margin-top: calc(var(--showroom-nav-height) - 78px - env(safe-area-inset-top));
+@media (width < 1024px) {
+  .showroom-home #shop-by-need { padding-top: 24px; color: var(--shop-ink); background: none; }
+  .need-title { padding-inline: var(--shop-gutter); margin-bottom: 12px; }
+  .need-title p { color: var(--shop-muted); font-size: var(--shop-text-small); }
+  .need-stage {
+    --card: min(82vw, 330px);
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--shop-gutter);
+    /* Leave a snap position for the last card even on wide tablets. */
+    padding: 4px calc(100% - var(--card) - var(--shop-gutter)) 8px var(--shop-gutter);
   }
-  /* Offset the following shelf's negative margin so it cannot cover controls. */
-  .showroom-needs:has(+ .showroom-shelf) { margin-bottom: 32px; }
-  .need-layout {
-    --edge: max(5vw, env(safe-area-inset-left), env(safe-area-inset-right));
-    --space: clamp(8px, 2svh, 24px);
-    --bottom: calc(var(--space) + var(--bottom-bar-h, var(--legacy-dock, 0px)) + env(safe-area-inset-bottom));
-    --rail: min(5vw, (100% - 324px) / 2);
-    --art-limit: calc(100vw - 2 * var(--edge) - 16px);
-  }
+  .need-slide { flex: 0 0 var(--card); scroll-snap-align: start; scroll-snap-stop: always; }
   .need-card {
-    /* Keep the viewport minimum, but let long copy grow the deck. */
-    height: auto;
-    grid-template-columns: minmax(0, 1fr);
-    /* At least 18px above raised arrows: 68 + 6 + 52 - 64 - 44. */
-    grid-template-rows: auto minmax(68px, 1fr);
-    padding-block: calc(var(--space) + 4px) calc(var(--bottom) + 52px);
-    row-gap: clamp(6px, 1.4svh, 16px);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 372px;
+    padding: 16px;
+    overflow: hidden;
+    border-radius: 20px;
+    color: white;
+    background: radial-gradient(120% 90% at 85% 100%, var(--light), var(--sea));
+    font-size: var(--shop-text-small);
   }
-  .need-copy { padding: 0; }
-  /* Fade mobile copy without sliding the CTA into the controls. */
-  .showroom-needs[data-pin=true] [aria-hidden=true] .need-copy { transform: none; }
-  .need-heading { gap: 8px; margin-bottom: clamp(6px, 1.3svh, 14px); letter-spacing: .01em; }
-  .need-heading::before { width: clamp(16px, 6vw, 36px); }
-  .need-heading > span:last-child { padding-left: 8px; white-space: nowrap; }
-  .need-category, .need-copy p { font-size: clamp(14px, 3.7vw, 20px); line-height: 1.3; }
-  .need-category { display: block; }
-  .need-card h3 { font-size: clamp(24px, min(9vw, 5.1svh), 60px); }
-  .need-cta { margin-top: clamp(7px, 1.6svh, 18px); min-height: 44px; gap: 10px; padding: 10px 15px; }
-  .need-picture { width: auto; height: 100%; min-height: 0; max-height: var(--art-limit); }
-  .need-controls {
-    left: var(--rail);
-    bottom: var(--bottom);
-    width: min(440px, calc(100% - 2 * var(--rail)));
+  .need-copy { position: relative; z-index: 1; }
+  .need-category { color: var(--accent); font-weight: 600; }
+  .need-heading { float: right; font-variant-numeric: tabular-nums; }
+  .need-heading > :first-child { display: none; }
+  .need-card h3 {
+    clear: both;
+    margin-block: 10px 4px;
+    font: 800 var(--shop-text-section)/1.2 var(--font-display), sans-serif;
+  }
+  .need-copy p { color: #c9d6ea; }
+  .need-cta {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
+    margin-top: 12px;
+    padding-inline: 16px;
+    min-height: 44px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--shop-ink);
+    font-weight: 600;
   }
-  .need-bars { margin-right: 0; }
-  .need-bars button { min-width: 44px; min-height: 44px; padding-inline: 4px; }
-  .need-controls > button { flex: 0 0 44px; }
+  .need-picture { position: relative; margin: auto 0 -10px -12%; width: 112%; }
+  .need-picture img { position: relative; width: 100%; height: auto; }
   .need-picture .need-motif {
-    inset: -7%;
-    width: 114%;
-    height: 114%;
-    mask-image: radial-gradient(circle closest-side, black 68%, transparent 90%);
+    position: absolute;
+    top: 50%;
+    left: 71%;
+    width: 74%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    color: var(--accent);
+    opacity: .34;
+    mask-image: radial-gradient(closest-side, black 62%, transparent 100%);
   }
+  .need-picture .need-motif [stroke-width] { stroke-width: 3; }
+  .need-controls > button { display: none; }
+  .need-bars { display: flex; justify-content: center; }
+  .need-bars button { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+  .need-bars button::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #96aac6; }
+  .need-bars button[aria-current]::after { width: 18px; border-radius: 8px; background: var(--shop-blue); }
+  :is(.need-card, .need-bars button):focus-visible { outline: 3px solid var(--shop-blue); outline-offset: 1px; }
 }
-@media (max-width: 1023.98px) and (max-height: 679.98px) and (orientation: portrait) {
-  .need-layout { --space: 8px; }
-  .need-heading { margin-bottom: 6px; }
-  .need-card h3 { margin-block: .12em; }
-  .need-cta { font-size: 14px; margin-top: 7px; }
-}
-
-/* When seven 44px targets won't fit in one row, flank the picture with arrows. */
-@media (max-width: 349.98px) {
-  .need-layout { --rail: 12px; --art-limit: calc(100vw - 105px); }
-  .need-controls > button { position: absolute; bottom: 64px; }
-  .need-controls > button:last-child { right: 0; }
-  .need-controls > button:not(:last-child) { left: 0; }
-}
-@media (max-width: 459.98px) {
-  .jojo-storefront:has([data-qa="support-button"]) .need-layout {
-    --rail: 5vw;
-    --art-limit: calc(100vw - 106px);
-  }
-  .jojo-storefront:has([data-qa="support-button"]) .need-bars { margin-right: 66px; }
-  .jojo-storefront:has([data-qa="support-button"]) .need-controls > button { position: absolute; bottom: 64px; }
-  .jojo-storefront:has([data-qa="support-button"]) .need-controls > button:last-child { right: 0; }
-  .jojo-storefront:has([data-qa="support-button"]) .need-controls > button:not(:last-child) { left: 0; }
-}
-@media (min-width: 460px) and (max-width: 1023.98px) {
-  .need-controls { width: min(440px, calc(100% - var(--edge) - 94px)); }
-}
-@media (min-width: 640px) and (max-width: 1023.98px) and (orientation: portrait) {
-  .need-layout { --edge: 7vw; --space: 3svh; }
-  .need-heading { font-size: 15px; }
-  .need-cta { padding: 14px 22px; font-size: 17px; }
-  .need-controls { left: var(--edge); width: min(540px, 74%); }
-}
-@media (min-width: 600px) and (max-width: 1023.98px) and (orientation: landscape) {
-  .need-layout { --space: clamp(5px, 2svh, 18px); }
-  .need-card {
-    grid-template-columns: 55% 45%;
-    grid-template-rows: minmax(0, 1fr);
-    padding-block: var(--space) var(--bottom);
-  }
-  .need-copy { padding-bottom: 60px; }
-  .need-picture { max-height: min(36vw, 100%); }
-  .need-card h3 { font-size: clamp(22px, 7.4svh, 44px); }
-  .need-controls { left: var(--edge); width: clamp(324px, 45vw, 420px); }
-  .need-heading { margin-bottom: 5px; }
-  .need-category, .need-copy p { font-size: clamp(14px, 4svh, 18px); }
-  .need-cta { margin-top: 7px; font-size: 14px; }
-}
-
-/* Overlapping slides all count as in view for native lazy loading.
-   Keep the active image and its neighbours ready without fetching the rest. */
-@media (max-width: 699.98px), (max-width: 1023.98px) and (max-height: 500px) {
-  .need-slide[data-near="false"] picture { display: none; }
+@media (600px <= width < 1024px) {
+  .need-stage { gap: 16px; }
 }

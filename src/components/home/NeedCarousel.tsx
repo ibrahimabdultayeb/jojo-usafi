@@ -34,6 +34,7 @@ SOFTWARE. */
 
 import { Children, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
+import { useMobileNavigation } from "@/components/layout/useMobileNavigation";
 import { Icon } from "@/components/ui/Icon";
 import type { Locale } from "@/lib/i18n";
 import { showroomCopy } from "./showroom-copy";
@@ -60,11 +61,24 @@ export function needStop(section: Element) {
 }
 
 export function restoreNeed(section: HTMLElement, stop: number) {
-  const range = scrollRange(section);
-  // In landscape or reduced motion the deck can be unpinned. Its React
-  // selection is already correct, so just bring it back into view.
+  const stage = section.querySelector<HTMLElement>(".need-stage");
+  const mobile = matchMedia("(width < 1024px)").matches;
+  if (stage && mobile) {
+    const index = needIndex(stop, stage.children.length);
+    slideTo(stage, index, "instant");
+  }
+  const range = mobile ? null : scrollRange(section);
   const top = range ? range.top + range.distance * stop : section.getBoundingClientRect().top - 64;
   window.scrollBy({ top, behavior: "instant" });
+}
+
+function stride(stage: HTMLElement) {
+  const [first, second] = stage.children;
+  return second ? second.getBoundingClientRect().left - first.getBoundingClientRect().left : 0;
+}
+
+function slideTo(stage: HTMLElement, index: number, behavior: ScrollBehavior) {
+  stage.scrollTo({ left: stride(stage) * index, behavior });
 }
 
 export function NeedCarousel({ children, intro, labels, locale }: {
@@ -74,6 +88,8 @@ export function NeedCarousel({ children, intro, labels, locale }: {
   locale: Locale;
 }) {
   const copy = showroomCopy(locale);
+  const mobile = useMobileNavigation();
+  const stage = useRef<HTMLDivElement>(null);
   const count = labels.length;
   const [active, setActive] = useState(0);
   const { reduced } = useShowroomMotion();
@@ -82,7 +98,7 @@ export function NeedCarousel({ children, intro, labels, locale }: {
   const position = (i: number) => copy.needPosition.replace("{n}", String(i + 1)).replace("{total}", String(count));
   useEffect(() => {
     const root = section.current;
-    if (!root || reduced || count < 2) return;
+    if (!root || mobile || reduced || count < 2) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -103,10 +119,26 @@ export function NeedCarousel({ children, intro, labels, locale }: {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [count, reduced]);
+  }, [count, mobile, reduced]);
+
+  // CSS snap positions follow a resize within mobile. On entering from the
+  // desktop deck, align the native rail to the last selected slide.
+  useEffect(() => {
+    const rail = stage.current;
+    if (!mobile || !rail) return;
+    const selected = rail.querySelector("[data-active]");
+    if (selected) slideTo(rail, [...rail.children].indexOf(selected), "instant");
+    const update = () => {
+      const step = stride(rail);
+      if (step) setActive(Math.min(count - 1, Math.max(0, Math.round(rail.scrollLeft / step))));
+    };
+    rail.addEventListener("scroll", update, { passive: true });
+    return () => rail.removeEventListener("scroll", update);
+  }, [mobile, count]);
 
   function move(index: number) {
     if (index < 0 || index >= count) return;
+    if (mobile && stage.current) return slideTo(stage.current, index, reduced ? "instant" : "smooth");
     const range = section.current && scrollRange(section.current);
     if (!range || reduced || count < 2) setActive(index);
     else window.scrollBy({ top: range.top + range.distance * index / (count - 1), behavior: "smooth" });
@@ -114,10 +146,16 @@ export function NeedCarousel({ children, intro, labels, locale }: {
 
   return (
     <section className="showroom-needs" ref={section} style={{ "--steps": count - 1 } as CSSProperties}
-      data-pin={!reduced && count > 1} id="shop-by-need" aria-labelledby="showroom-needs-title">
+      data-pin={!mobile && !reduced && count > 1} id="shop-by-need" aria-labelledby="showroom-needs-title">
       <div className="need-pin">
         <div className="need-layout">
-          <div className="sr-only">{intro}</div>
+          <div className="need-intro">
+            <div className="sr-only">{intro}</div>
+            <div className="need-title">
+              <h2>{copy.needs}</h2>
+              <p>{copy.needsTitle.join(" ")}</p>
+            </div>
+          </div>
           <span className="sr-only" aria-live="polite" aria-atomic="true">
             {position(active)} · {labels[active]}
           </span>
@@ -131,11 +169,11 @@ export function NeedCarousel({ children, intro, labels, locale }: {
               move(active + (event.key === "ArrowLeft" ? -1 : 1));
             }
           }}>
-            <div className="need-stage">
+            <div className="need-stage" ref={stage}>
               {Children.map(children, (card, i) => (
                 <div className="need-slide" style={{ "--offset": Math.sign(i - active) } as CSSProperties}
-                  role="group" aria-label={position(i)} data-near={Math.abs(i - active) <= 1}
-                  inert={i !== active} aria-hidden={i !== active}>
+                  role="group" aria-label={position(i)} data-active={i === active ? "" : undefined}
+                  inert={!mobile && i !== active} aria-hidden={!mobile && i !== active}>
                   {card}
                 </div>
               ))}

@@ -200,7 +200,7 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
           <div className="need-picture">
             <NeedMotif theme={theme} />
             <picture>
-              <source media="(max-width: 767px)" srcSet={showroomAsset(`needs/${theme}-720`)} />
+              <source media="(width < 1024px)" srcSet={showroomAsset(`needs/${theme}-720`)} />
               <Image src={showroomAsset(`needs/${theme}`)} alt="" width={1440} height={847} unoptimized />
             </picture>
           </div>

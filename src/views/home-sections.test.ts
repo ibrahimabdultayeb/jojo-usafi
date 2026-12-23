@@ -43,6 +43,7 @@ const common = {
 };
 const carousel = loadSource("src/components/home/NeedCarousel.tsx", {
   ...common, "./need-carousel.css": {},
+  "@/components/layout/useMobileNavigation": { useMobileNavigation: () => false },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
 });
 const { needIndex } = carousel as unknown as typeof import("@/components/home/NeedCarousel");
