@@ -62,3 +62,19 @@ No [Cart photo shift](../REDESIGN-STARTUP/REPORT.md) in Chromium, including 36 e
 Run `node tests/qa/cart-checkout-loading.mjs new-run.jsonl 3` on local port 3406. An earlier WebKit connection reset and a tap timeout both passed on repeat.
 
 Passed typecheck, ESLint on src and the new test, i18n (2,560 keys), Vitest (1,940), build, 32/32 checkout cases without orders and 8/8 reduced-motion empty and retry checks. Local Supabase only. Port 3406 stopped. No push or deployment.
+
+## Empty Checkout and saved carts · 23 December 2026
+
+After merging setup `79968908` in `e1842253`, the [earlier form flash](../REDESIGN-STARTUP/REPORT.md) did not recur in 32 empty Checkout starts. The existing draft loader was already in place. **All 24 narrow empty visits still jumped** when the full header returned. The main region moved 60px at 320/390 and 66px at 820. Cart showed the right state and held its position in all 96 starts, so its code is unchanged.
+
+`f82be49e` keeps the slim header through the empty state and shows steps only after the storage checks. Receipt and recovery take priority. Checkout waits for the cart read and the tab read, allowing the tab read to fail visibly. Waiting for product details here would hide Retry. Waiting indefinitely for blocked session storage would strand the shopper.
+
+| 320px Kiswahili before | After |
+|---|---|
+| ![Empty checkout with the full header](evidence/before-empty-320-sw.png) | ![Empty checkout with the stable slim header](evidence/after-empty-320-sw.png) |
+
+[Results by case](evidence/restoration.csv) from `tests/qa/checkout-restoration.mjs` on the local production build cover the following checks.
+
+- **576/576 views** across 192 cases, each checked cold, on refresh and on browser Back. Both pages, 0/1/20 lines, 320/390/820/1440px, EN/SW, Chromium/WebKit, normal and 700ms delayed scripts. No incorrect empty or filled view, and 0px movement of the main region. The 1440px Kiswahili empty screenshots matched pixel for pixel.
+- **40/40 additional checks** at 390px covered blocked or corrupt storage, failed lookups with a tap on Retry, and tab fixtures for Order Received and offline recovery. Both fixtures appeared directly after loading with product lookup blocked. The fixtures never submitted an order.
+- Passed typecheck, ESLint on src and the new test, i18n (2,560 keys), Vitest (1,939), build and 32/32 checkout tests without orders. Local Supabase only. Port 3406 stopped. No push or deployment.
