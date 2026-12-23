@@ -42,7 +42,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sho
       </div>
       <a className="shop-btn shop-btn-third" href={"?" + other}>{locale === "sw" ? "English" : "Kiswahili"}</a>
     </header>
-    <ShopPaging locale={locale} preferences={preferences}
+    <ShopPaging copy={t.shop.paging} preferences={preferences}
       position={{ total, page, pages, from, to, perPage }}>
       {!total && <p>{t.shop.emptyTitle} <a href={"?lang=" + locale}>{t.shop.clearResults}</a></p>}
       {families.map(family => {

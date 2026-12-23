@@ -3,7 +3,7 @@
 import { useContext, useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SectionLoader } from "@/components/ui/Loader";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n";
 import { fitPageSize, shopHref, type PerPage, type ShopQuery } from "@/lib/catalogue/shop-address";
 import { bands, laptopQuery, remember, type Preferences } from "./preferences";
 import { PageSize, Pager, Range, RowPicker, type Position } from "./Controls";
@@ -14,13 +14,14 @@ import { useReadingPlace } from "./rotation";
 import { shopViewport } from "./viewport";
 import styles from "./paging.module.css";
 
-export function ShopPaging({ locale, position, preferences, children }: {
-  locale: Locale;
+// The server already knows the language. Keep complete dictionaries out of
+// the client pager, including the standalone bilingual development sample.
+export function ShopPaging({ copy: t, position, preferences, children }: {
+  copy: Dictionary["shop"]["paging"];
   position: Position;
   preferences: Preferences;
   children: ReactNode;
 }) {
-  const t = getDictionary(locale).shop.paging;
   const router = useRouter();
   const path = usePathname();
   const params = useSearchParams();
