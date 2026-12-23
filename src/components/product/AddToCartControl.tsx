@@ -2,7 +2,7 @@
 
 import "./mobile-card.css";
 import styles from "./CardStepper.module.css";
-import { useCallback, useId, useLayoutEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
+import { useCallback, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type RefObject } from "react";
 import { takePendingAdds } from "./early-add";
 import { PdpAddBar } from "./PdpAddBar";
 
@@ -21,6 +21,9 @@ import { useLocale } from "@/lib/i18n/client";
 
 /** The most the product-page picker offers at once; the cart itself allows up to 99 (and never more than is in stock). */
 const PAGE_QUANTITY_CAP = 20;
+const subscribeToMount = () => () => {};
+const mounted = () => true;
+const serverMount = () => false;
 
 /** Event-owned feedback: no effects/subscriptions and no background-cart announcements. */
 function useControlFeedback(name: string, template: string, quantity: number) {
@@ -85,7 +88,11 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   noteId?: string;
   onAdd?: () => void;
 }) {
-  const { quantityOf, add, setQuantity, hydrated } = useCart();
+  const { quantityOf, add, setQuantity, hydrated: cartReady } = useCart();
+  // A lower card can hydrate after the root has already restored the cart.
+  // Match that card's server snapshot until React finishes attaching it.
+  const attached = useSyncExternalStore(subscribeToMount, mounted, serverMount);
+  const hydrated = attached && cartReady;
   const { sku } = product;
   const quantity = hydrated ? quantityOf(sku) : 0;
   const limit = cartQuantityLimit(product);
