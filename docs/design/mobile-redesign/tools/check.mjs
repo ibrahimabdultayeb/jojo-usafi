@@ -63,9 +63,13 @@ for (const size of sizes) {
         // Sideways scrollers may run past the edge; a panel body (.sh-b) scrolls only up and down,
         // so anything in it must stay inside the panel's own left and right edges.
         const hScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .rs-strip, .v-now");
+        // The quantity bar clips its own moving parts on purpose (CardStepper's overflow: clip): the
+        // plus slides inside a box as wide as the bar, so only the part inside the bar counts. Any
+        // other clipping still counts as running off (a panel that cuts its content off is a fault).
+        const seen = el => { const r = el.getBoundingClientRect(), q = el.parentElement?.closest(".qs"); if (!q) return r; const b = q.getBoundingClientRect(); return { left: Math.max(r.left, b.left), right: Math.min(r.right, b.right) }; };
         for (const el of scope.querySelectorAll("*")) {
           if (!visible(el) || hScroller(el) || el.closest(".hero-canvas, .mclip, .tart")) continue; // decorative layers clipped by their tile
-          const r = el.getBoundingClientRect();
+          const r = seen(el); if (r.right <= r.left) continue;
           const box = el.parentElement?.closest(".sh-b"), lim = box ? box.getBoundingClientRect() : { left: 0, right: vw };
           if (r.right > lim.right + 0.5 || r.left < lim.left - 0.5) offscreen.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${Math.round(r.left)}..${Math.round(r.right)}${box ? " (panel)" : ""}`);
         }
@@ -235,7 +239,8 @@ for (const size of sizes) {
           else {
             const rg = document.createRange(); rg.selectNodeContents(amt); const a = rg.getBoundingClientRect();
             let s = sizeEl.getBoundingClientRect();
-            if (sizeEl.matches(".pc-one")) { const r2 = document.createRange(); r2.selectNodeContents(sizeEl); s = r2.getBoundingClientRect(); }
+            // A single size is plain text: its text's right edge for the gap, its 44px line for the row.
+            if (sizeEl.matches(".pc-one")) { const r2 = document.createRange(); r2.selectNodeContents(sizeEl); s = { ...s.toJSON(), right: r2.getBoundingClientRect().right }; }
             if (sizeEl.matches(".sizes")) { const last = [...sizeEl.querySelectorAll(".chip > span")].at(-1).getBoundingClientRect(); s = { ...s.toJSON(), right: last.right }; if (sizeEl.scrollWidth > sizeEl.clientWidth + 1) clipped.push(`card ${id}: the size chips do not fit (they would swipe)`); }
             if (a.left - s.right < 3.5) overlaps.push(`card ${id}: price ${(a.left - s.right).toFixed(1)}px from the size (4px needed)`);
             if (a.top < s.top - .5 || a.bottom > s.bottom + .5) overlaps.push(`card ${id}: size and price not on one row`);

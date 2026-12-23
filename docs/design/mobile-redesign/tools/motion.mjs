@@ -8,7 +8,7 @@
  *          not on leave, not under a still pointer while scrolling, no restart mid-play; touch tap.
  * drawer - menu and cart side drawers: layered colour panels, panel, stagger (opening and closing).
  * paging - shop range roll, cards cross-sliding, the page pill gliding, and the grid reflow.
- * qty    - the card quantity pill opening and closing (AddToCartControl's timing), 360/390/820/1440.
+ * qty    - the card's quantity bar morphing in place, open and closed (CardStepper's timing), 360/390/820/1440.
  * gsel   - Glide Select (products per page): corner opening, gliding highlight, closing, placement.
  * audit  - brain/ANIMATIONS.md, everything else: Rubber Segment, product page size and add to cart,
  *          filter sheet, folds, search, cart lines, loaders, logo loop, PC hero button, PC Shop By Need.
@@ -257,9 +257,13 @@ if (want("paging")) {
 }
 
 if (want("qty")) {
-  // The card quantity pill = AddToCartControl's CardStepper: width 300ms cubic-bezier(.34,1.45,.64,1),
-  // the plus fades out in 200ms, the stepper fades in 200ms after 100ms; its right edge stays put.
-  for (const [w, h, cls, dens, where] of [[360, 800, "phone", 3, "3 per row, on the photo"], [390, 844, "phone", 2, "2 per row, on the photo"], [820, 1180, "tablet", 3, "tablet, price row"], [1440, 900, "laptop", 4, "laptop, price row"]]) {
+  // The card's quantity bar = CardStepper (brain/ANIMATIONS.md): one mounted bar that never changes
+  // size or place. Opening: the plus glides from the centre to the right end in 300ms with
+  // cubic-bezier(.34,1.45,.64,1) (a little past it, then back) as the blue eases to the tint
+  // (300ms); the bin and the count come in from the left over 200ms after 100ms. Closing: they fade
+  // in 100ms and slide back in 160ms while the plus returns to the centre and the blue fills in.
+  // Reduced motion and a saved quantity show no movement.
+  for (const [w, h, cls, dens, where] of [[360, 800, "phone", 3, "3 per row"], [390, 844, "phone", 2, "2 per row"], [820, 1180, "tablet", 3, "tablet, 3 per row"], [1440, 900, "laptop", 4, "laptop, 4 per row"]]) {
     for (const lang of ["en", "sw"]) {
       const touch = w < 1280;
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, ...(touch ? { isMobile: true, hasTouch: true, userAgent: devices[w < 600 ? "iPhone 14 Pro" : "iPad Pro 11"].userAgent } : {}) });
@@ -270,16 +274,19 @@ if (want("qty")) {
       const CARD = ".grid[data-grid] > .pc";
       await page.evaluate(s => { const c = document.querySelector(s); c.scrollIntoView({ block: "center", behavior: "instant" }); window.__q = c.querySelector(".qs"); window.__c = c; }, CARD);
       await page.waitForTimeout(250);
-      const geo = () => page.evaluate(() => { const q = window.__q, r = q.getBoundingClientRect(), c = window.__c.getBoundingClientRect(); return { w: +r.width.toFixed(1), right: +r.right.toFixed(1), card: [c.left, c.top, c.width, c.height].map(v => Math.round(v)).join(","), inner: +(+getComputedStyle(q.querySelector(".qs-in")).opacity).toFixed(2), plus: +(+getComputedStyle(q.querySelector(".qs-add")).opacity).toFixed(2) }; });
+      // The bar's box and the card's; the plus's centre from the bar's left edge; the count's opacity; the painted colour.
+      const geo = () => page.evaluate(() => { const q = window.__q, r = q.getBoundingClientRect(), c = window.__c.getBoundingClientRect(), p = q.querySelector(".qs-pi svg").getBoundingClientRect();
+        return { bar: [r.left, r.top, r.width, r.height].map(v => v.toFixed(1)).join(","), w: r.width, card: [c.left, c.top, c.width, c.height].map(v => Math.round(v)).join(","), plus: +((p.left + p.right) / 2 - r.left).toFixed(1), inner: +(+getComputedStyle(q.querySelector(".qs-n")).opacity).toFixed(2), bg: getComputedStyle(q, "::before").backgroundColor }; });
       const clip = await page.evaluate(() => { const r = window.__c.getBoundingClientRect(); return { x: Math.max(0, r.left - 8), y: Math.max(0, r.top - 8), width: Math.min(innerWidth - Math.max(0, r.left - 8), r.width + 16), height: r.height + 16 }; });
       const press = async part => { const b = await page.evaluate(s => { const r = window.__q.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, part); if (touch) await page.touchscreen.tap(b.x, b.y); else await page.mouse.click(b.x, b.y); };
+      const times = () => page.evaluate(() => window.__q.getAnimations({ subtree: true }).map(a => { const t = a.effect.getComputedTiming(), tg = a.effect.target; return { el: (tg.className.baseVal ?? tg.className).split(" ")[0] + (a.effect.pseudoElement || ""), prop: a.transitionProperty, duration: t.duration, delay: t.delay, easing: t.easing }; }));
       const g0 = await geo();
       // Open.
       await press(".qs-add");
       const pop = await page.evaluate(() => !!document.querySelector("[data-badge].pop"));
       await freeze(page, CARD);
-      const timing = await page.evaluate(() => window.__q.getAnimations({ subtree: true }).map(a => { const t = a.effect.getComputedTiming(); return { el: (a.effect.target.className.baseVal ?? a.effect.target.className).split(" ")[0] + (a.effect.pseudoElement || ""), prop: a.transitionProperty, duration: t.duration, delay: t.delay, easing: t.easing }; }));
-      const tw = timing.find(x => x.el === "qs" && x.prop === "width"), ti = timing.find(x => x.el === "qs-in" && x.prop === "opacity"), tp = timing.find(x => x.el === "qs-add" && x.prop === "opacity");
+      const to = await times();
+      const tb = to.find(x => x.el === "qs::before" && x.prop === "background-color"), tp = to.find(x => x.el === "qs-pi" && x.prop === "transform"), tn = to.find(x => x.el === "qs-n" && x.prop === "opacity"), tm = to.find(x => x.el === "qs-n" && x.prop === "transform");
       const frames = [], gs = [];
       for (const ms of [0, 50, 100, 150, 200, 250, 300, 450]) { await seek(page, ms); gs.push({ ms, ...(await geo()) }); frames.push({ label: `open ${ms} ms`, buf: await page.screenshot({ scale: "css", clip }) }); }
       await finish(page); await page.waitForTimeout(80);
@@ -287,25 +294,33 @@ if (want("qty")) {
       // Close: the bin at quantity 1.
       await press(".qs-dec");
       await freeze(page, CARD);
+      const tc = await times(), cn = tc.find(x => x.el === "qs-n" && x.prop === "opacity"), cm = tc.find(x => x.el === "qs-n" && x.prop === "transform");
       const cs = [];
       for (const ms of [0, 50, 100, 150, 200, 300]) { await seek(page, ms); cs.push({ ms, ...(await geo()) }); frames.push({ label: `close ${ms} ms`, buf: await page.screenshot({ scale: "css", clip }) }); }
       await finish(page); await page.waitForTimeout(80);
+      // With a mouse, the pointer still rests on the bar and shows its hover blue: move it away first.
+      if (!touch) { await page.mouse.move(2, 2); await page.waitForTimeout(400); }
       const g2 = await geo();
-      await strip(frames, `qty-${w}-${lang}.jpg`, `Quantity pill at ${w}x${h} (${lang.toUpperCase()}, ${where}): the plus springs open leftwards into [ bin 1 + ] (300ms, contents from 100ms), then the bin closes it`, w < 600 ? 150 : 220);
-      const tag = `${w} ${lang.toUpperCase()}`;
-      ok(`${tag}: width 300ms cubic-bezier(0.34,1.45,0.64,1); plus fades 200ms; stepper fades 200ms after 100ms`, tw?.duration === 300 && /0\.34, 1\.45, 0\.64, 1/.test(tw?.easing) && tp?.duration === 200 && ti?.duration === 200 && ti?.delay === 100, JSON.stringify({ tw, tp, ti }));
-      const all = [...gs, ...cs];
-      ok(`${tag}: right edge stays put while the width animates; the card never moves or resizes`, all.every(g => Math.abs(g.right - g0.right) <= .5 && g.card === g0.card), all.map(g => `${g.ms}:${g.w}@${g.right}`).join(" "));
-      ok(`${tag}: springs past its open width, then settles (opening); back to the round plus at zero`, Math.max(...gs.map(g => g.w)) > g1.w + 1 && g1.w > g0.w && g2.w === g0.w, `open ${g1.w}, widest ${Math.max(...gs.map(g => g.w))}, closed ${g2.w}`);
-      ok(`${tag}: the stepper stays hidden for the first 100ms, then shows; the plus is gone`, gs.filter(g => g.ms <= 100).every(g => g.inner === 0) && gs.at(-1).inner === 1 && gs.at(-1).plus === 0 && cs.at(-1).inner === 0 && cs.at(-1).plus === 1, gs.map(g => `${g.ms}:${g.inner}`).join(" "));
+      await strip(frames, `qty-${w}-${lang}.jpg`, `Quantity bar at ${w}x${h} (${lang.toUpperCase()}, ${where}): the same bar morphs in place: the plus glides to the right end as the blue turns to the tint, the bin and count come in after 100ms; then the bin closes it`, w < 600 ? 150 : 220);
+      const tag = `${w} ${lang.toUpperCase()}`, all = [...gs, ...cs], end = g0.w - 22;
+      ok(`${tag}: opening: the plus glides 300ms cubic-bezier(0.34,1.45,0.64,1); blue to tint 300ms; bin and count 200ms after 100ms`, tp?.duration === 300 && /0\.34, 1\.45, 0\.64, 1/.test(tp?.easing) && tb?.duration === 300 && tn?.duration === 200 && tn?.delay === 100 && tm?.duration === 200 && tm?.delay === 100, JSON.stringify({ tp, tb, tn, tm }));
+      ok(`${tag}: closing: the bin and count fade in 100ms and slide back in 160ms`, cn?.duration === 100 && cm?.duration === 160 && cn.delay === 0, JSON.stringify({ cn, cm }));
+      ok(`${tag}: one bar, the same size and place in every frame (${Math.round(g0.w)}x44); the card never moves or resizes`, all.every(g => g.bar === g0.bar && g.card === g0.card) && /,44\.0$/.test(g0.bar), [...new Set(all.map(g => g.bar))].join(" | "));
+      ok(`${tag}: the plus starts in the centre, glides a little past the right end, settles 22px from it, and returns to the centre at zero`, Math.abs(g0.plus - g0.w / 2) < 1 && Math.max(...gs.map(g => g.plus)) > end + 1 && Math.abs(g1.plus - end) < .6 && Math.abs(g2.plus - g0.w / 2) < 1, `${gs.map(g => `${g.ms}:${g.plus}`).join(" ")} | closed ${g2.plus}`);
+      ok(`${tag}: the bin and count stay hidden for the first 100ms, then show; gone by 100ms on closing; blue → tint → blue`, gs.filter(g => g.ms <= 100).every(g => g.inner === 0) && gs.at(-1).inner === 1 && cs.filter(g => g.ms >= 100).every(g => g.inner === 0) && g0.bg !== g1.bg && g2.bg === g0.bg, `${gs.map(g => `${g.ms}:${g.inner}`).join(" ")} | ${cs.map(g => `${g.ms}:${g.inner}`).join(" ")} | ${g0.bg} → ${g1.bg} → ${g2.bg}`);
       ok(`${tag}: the cart badge pulses on add`, pop);
-      // Reduced motion: instant (no transition), already at its open width.
+      // A saved quantity shows the open bar with no movement (after a reload with it in the cart).
+      await press(".qs-add"); await page.waitForTimeout(400);
+      await page.reload(); await page.waitForTimeout(900);
+      const saved = await page.evaluate(s => { const q = document.querySelector(s).querySelector(".qs"); return { open: q.dataset.open, motion: q.hasAttribute("data-motion"), running: q.getAnimations({ subtree: true }).length }; }, CARD);
+      ok(`${tag}: a saved quantity shows the open bar without any movement`, saved.open === "true" && !saved.motion && saved.running === 0, JSON.stringify(saved));
+      // Reduced motion: instant (no transition).
       await page.evaluate(() => window.postMessage({ jojo: "cmd", reduce: true }, "*")); await page.waitForTimeout(400);
       await page.evaluate(s => { const c = document.querySelectorAll(s)[1]; c.scrollIntoView({ block: "center", behavior: "instant" }); window.__q = c.querySelector(".qs"); window.__c = c; }, CARD);
       await page.waitForTimeout(150);
       await press(".qs-add");
       const rm = await page.evaluate(() => ({ running: window.__q.getAnimations({ subtree: true }).length, w: Math.round(window.__q.getBoundingClientRect().width), open: window.__q.dataset.open }));
-      ok(`${tag}: reduced motion opens it instantly`, rm.running === 0 && rm.open === "true" && rm.w > 44, JSON.stringify(rm));
+      ok(`${tag}: reduced motion opens it instantly`, rm.running === 0 && rm.open === "true", JSON.stringify(rm));
       ok(`${tag}: no page errors`, errors.length === 0, errors.join("; "));
       await ctx.close();
     }
