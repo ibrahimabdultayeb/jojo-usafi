@@ -168,6 +168,30 @@ for (const [w, h] of SIZES) {
   }
 }
 
+/* The desktop Shop By Need slides must look as before: each slide's computed colours must be the
+   values it had before the colours moved to need-themes.css, and the section is photographed. */
+{
+  const before = {
+    laundry: ["#0a1b3d", "#224f92", "#7aeaff", "#c4f5ff"], kitchen: ["#0c2147", "#25579e", "#ff9514", "#ffcf80"],
+    washroom: ["#0f2752", "#2b5fae", "#ffe488", "#fff1b9"], housekeeping: ["#0e244d", "#2959a5", "#e0cfff", "#e9dfff"],
+    personal: ["#0b1f44", "#245296", "#ffbada", "#ffdaec"],
+  };
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+  await ctx.addInitScript(() => localStorage.setItem("jojo-usafi.locale.v1", "en"));
+  const page = await ctx.newPage();
+  await page.goto(`${base}/`, { waitUntil: "networkidle" });
+  const seen = await page.evaluate(() => [...document.querySelectorAll(".need-card")].map(card => {
+    const cs = getComputedStyle(card); const theme = [...card.classList].find(c => /^need-(?!card)/.test(c)).slice(5);
+    return [theme, ["--sea", "--light", "--accent", "--brand"].map(v => cs.getPropertyValue(v).trim().toLowerCase())];
+  }));
+  const same = seen.length === 5 && seen.every(([theme, vals]) => JSON.stringify(vals) === JSON.stringify(before[theme]));
+  report.push({ where: "desktop slides 1440", desktopColoursUnchanged: same, seen, ...(same ? {} : { error: "desktop slide colours changed" }) });
+  await page.evaluate(() => document.querySelector("#shop-by-need")?.scrollIntoView({ block: "start", behavior: "instant" }));
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: path.join(out, "desktop-shop-by-need-1440.png") });
+  await ctx.close();
+}
+
 /* Owner's screenshots beside the tiles: each slide's drawing next to its regular and compact tile. */
 const pairs = [["kitchen", "kitchen.png"], ["washroom-and-surface-care", "washroom.png"], ["housekeeping", "housekeeping.png"], ["personal-care", "personal-care.png"]];
 const ownerDir = path.join(root, "docs/design/mobile-redesign/review/owner-patterns");

@@ -48,7 +48,7 @@ const browser = await chromium.launch();
   await page.screenshot({ path: path.join(out, "viewer-3b-laptop-shop.jpg"), type: "jpeg", quality: 70 });
   await page.click("[data-k=v][data-v=new]"); await page.click("[data-k=l][data-v=en]"); await page.click("[data-k=d][data-v='390x844']");
   await page.click("[data-screen=home]"); await page.waitForTimeout(700);
-  const hero = await appFrame().evaluate(() => ({ circles: document.querySelectorAll(".cue").length, button: !!document.querySelector(".hero .btn-hero.btn-p"), tags: document.querySelectorAll(".hero .ptag").length, tilePhotos: document.querySelectorAll(".tile img").length, patterns: document.querySelectorAll(".tile .motif").length }));
+  const hero = await appFrame().evaluate(() => ({ circles: document.querySelectorAll(".cue").length, button: !!document.querySelector(".hero .btn-hero.btn-p"), tags: document.querySelectorAll(".hero .ptag").length, tilePhotos: document.querySelectorAll(".tile img").length, patterns: document.querySelectorAll(".tile .tmotif").length }));
   ok("Hero: no arrow circles, a solid blue Shop All Products button, three price tags (A)", hero.circles === 0 && hero.button && hero.tags === 3, JSON.stringify(hero));
   ok("Category tiles: no product photos, a line pattern on each of the six", hero.tilePhotos === 0 && hero.patterns === 6, JSON.stringify(hero));
   await page.click("[data-k=top][data-v=b]"); await page.waitForTimeout(700);

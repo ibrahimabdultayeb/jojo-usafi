@@ -127,7 +127,7 @@ These are the rules the build would follow. Everything in the mockup obeys them,
 - **Muted `#52637F`:** secondary text. Its contrast on white is above 5:1.
 - **Light page `#F3F6FA`** with white cards. Tints: `#EAF1FD` for selected chips and soft panels; amber for "Only N left"; green for "In Cart" and "In Stock".
 - **The product colours (yellow Multix, orange Chap Chap, pink Bubbles…) carry the page.** Nothing competes with them.
-- **The category tiles keep the 404 page's gradients;** Vehicle Care gets a teal one. Each carries its need's line drawing in that need's accent colour (Vehicle Care: mint). The Shop By Need cards keep each need's accent colour on a blue scene, with the same drawings behind the products.
+- **The category tiles are small desktop Shop By Need slides** (owner, after approval: "brighter, like the website"; built as `src/components/ui/CategoryTile`, 23 Dec). Each tile has the slide's blue gradient, its category's accent glow, and one clear crop of its drawing: the citrus wheel, tiles with a sparkle, orbit lines with stars, bubbles, laundry waves, and for Vehicle Care a wheel in mint. The arrow sits top-left in the accent and the name is white at the bottom. No green tiles, no photos. Colours come from one place, `src/components/home/need-themes.css`. The comparison with the owner's screenshots is in `docs/qa/REDESIGN-TILES/`. The Shop By Need cards keep each need's accent colour on a blue scene, with the same drawings behind the products.
 - **Money is written TZS** (owner, 23 Dec).
 
 **Spacing.**

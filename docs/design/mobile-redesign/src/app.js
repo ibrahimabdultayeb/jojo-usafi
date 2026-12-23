@@ -159,10 +159,12 @@
   // The clip layer keeps the enlarged drawing from adding any overflow to its tile or card.
   const motif = k => `<span class="mclip" aria-hidden="true"><svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">${MOTIF[k] || ""}</svg></span>`;
 
-  /* Category tiles: no product photo; the need's line pattern behind. Number, ArrowSwap and the
-     name each have their own grid cell. */
+  /* Category tiles = src/components/ui/CategoryTile (owner, 23 Dec: "brighter, like the desktop
+     slides"). The slide's blue gradient, the theme's accent glow and its drawing cropped to one
+     clear motif (CATEGORY_TILE_CROPS), ArrowSwap top-left, the name in white. No product photo. */
+  const CROPS = { laundry: "150 150 340 340", kitchen: "2 48 290 290", washroom: "300 160 320 320", housekeeping: "40 34 330 330", personal: "14 132 300 300", vehicle: "196 140 456 456" };
   function tiles(cls = "tiles") {
-    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost>${motif(k)}<span class="num">${String(i + 1).padStart(2, "0")}</span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
+    return `<div class="${cls}">${CAT_ORDER.map(c => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost><span class="tart" aria-hidden="true"><svg class="tmotif" viewBox="${CROPS[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">${MOTIF[k]}</svg></span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
   }
 
   /* ---------- Home ---------- */

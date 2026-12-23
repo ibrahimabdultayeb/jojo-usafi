@@ -20,7 +20,9 @@
   min-height: var(--category-tile-height, 132px);
   padding: 14px var(--pad) var(--pad);
   overflow: hidden;
-  border-radius: 16px;
+  /* Shop tokens (src/app/shop-tokens.css), with fallbacks: the recovery pages may render
+     without the storefront layout that loads them. */
+  border-radius: var(--shop-radius, 16px);
   /* The slide's gradient, dark on the left where the name starts and bright behind the
      drawing; shifted so more of a small tile shows the bright blue (white text stays 6:1+). */
   background: linear-gradient(110deg, var(--sea) -8%, var(--light) 76%);
@@ -82,7 +84,7 @@
   position: relative;
   grid-row: 3;
   max-width: 100%;
-  font: 800 16px/1.2 Archivo, system-ui, sans-serif;
+  font: 800 var(--shop-text-body, 16px)/1.2 Archivo, system-ui, sans-serif;
   letter-spacing: -.01em;
   overflow-wrap: break-word;
   text-shadow: 0 1px 2px rgb(4 14 36 / 45%);
@@ -108,13 +110,17 @@
   border-radius: 14px;
 }
 /* "Housekeeping" fits a 118 px tile (276 px panel) whole; long Kiswahili names wrap to two lines. */
-.tile[data-size="compact"] .label { font-size: 14px; line-height: 1.25; letter-spacing: -.02em; }
+.tile[data-size="compact"] .label { font-size: var(--shop-text-small, 14px); line-height: 1.25; letter-spacing: -.02em; }
 .tile[data-size="compact"] .motif { stroke-width: 1.4; }
 .tile[data-size="compact"] .motif [stroke-width] { stroke-width: 2.4; }
 
 @media (min-width: 600px) {
   .tile[data-size="regular"] { --art: min(86cqw, 196px); min-height: var(--category-tile-height, 148px); }
-  .tile[data-size="regular"] .label { font-size: 18px; }
+  .tile[data-size="regular"] .label { font-size: var(--shop-text-section, 20px); }
+}
+/* A narrow tile (two per row on a 320 phone, about 138 px) keeps "Housekeeping" whole. */
+@container (max-width: 150px) {
+  .label { font-size: var(--shop-text-small, 14px); letter-spacing: -.02em; }
 }
 
 .tile:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
