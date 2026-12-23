@@ -316,7 +316,14 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
             <button
               type="button"
-              onClick={openCart}
+              aria-haspopup="dialog"
+              aria-expanded={isOpen}
+              onClick={event => {
+                // WebKit leaves clicked buttons unfocused. Give the dialog a
+                // return target even when the opener was tapped on a tablet.
+                if (mobile) event.currentTarget.focus({ preventScroll: true });
+                openCart();
+              }}
               aria-label={t.meta.cartTitle + ", " + fill(count === 1 ? t.cart.itemsOne : t.cart.itemsMany, { count })}
               data-qa-anchor="cart"
               className="showroom-cart-button relative flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors"
@@ -331,7 +338,11 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
             <button
               type="button"
-              onClick={event => { menuOpener.current = event.currentTarget; setMenuOpen(true); }}
+              onClick={event => {
+                menuOpener.current = event.currentTarget;
+                if (mobile) menuOpener.current.focus({ preventScroll: true });
+                setMenuOpen(true);
+              }}
               aria-label={t.header.openMenu}
               ref={menuButton}
               aria-expanded={Boolean(menuOpen)}
