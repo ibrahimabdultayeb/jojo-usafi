@@ -413,6 +413,12 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   Track Order offline. No migrations. Checks: typecheck, eslint src (0 errors), i18n 2,529 keys, 1,739 tests, build. Evidence:
   docs/qa/MOBILE-FIX-*/. Watch: Shop By Need changed category once on a rotation test, not reproduced. Real phones untested. New SW
   copy pending native review. Next: owner approval of docs/design/mobile-redesign/ (Group 3).
+- Wave 23 LIVE (22 Dec): `dpl_HJ87tMaPtyyyZ7rgyaf1E4vwD69W`, commit `a46fd50b`. Sized cut-outs for the Home shelf and 404 tiles.
+- Wave 24 LIVE (23 Dec): `dpl_BJ1SWoZcByVzPbkyPRWmtHZmV8pD`, commit `f4bfd2d2`. Owner feedback of 23 Dec: storefront money as TZS
+  (docs/qa/TZS/); arrow swap plays once over 620 ms from a small hover area; phone and tablet menu and cart use the desktop side
+  drawer; no arrow circles on the phone hero (docs/qa/OWNER-DEC23-MOTION/). No migrations. Checks: typecheck, eslint src (0 errors),
+  i18n, 1,804 tests, build. Watch: one WebKit 320 SW language switch lost the shelf position, not reproduced. Real phones untested.
+  Still a mockup awaiting approval: category patterns, new hero, shop paging and grid density (docs/design/mobile-redesign/).
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).

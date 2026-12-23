@@ -33,6 +33,13 @@ latest implemented checkpoint; reproduce each reported issue before fixing it.
 - 2026-12-23 owner: category tiles carry no product photo; use the Shop By Need background
   patterns and the arrow-swap hover. The arrow plays once, slowly and smoothly, from a small
   hover area. No large white arrow circles on the phone hero.
+- 2026-12-23 owner APPROVED the mobile redesign (docs/design/mobile-redesign/, Home version A).
+  The new Shop page, with paging, products per row and one card per product, is for every width
+  including laptops; 12 per page on phones and tablets, 24 on laptops. Desktop Home stays as it
+  is. Values live in src/app/shop-tokens.css.
+- 2026-12-23 owner: category tiles must look as bright as the desktop Shop By Need slides: the
+  same blue gradient, each category's accent colour, its soft glow and clear illustration
+  (reference: docs/design/mobile-redesign/review/owner-patterns/).
 - 2026-12-23 owner: the menu and cart drawer on phones animate like the desktop side drawer.
 - 2026-12-23 owner: the shop shows a page range (e.g. 1–12 of 84), a per-page choice, a grid
   density choice and a page switcher, all animated.

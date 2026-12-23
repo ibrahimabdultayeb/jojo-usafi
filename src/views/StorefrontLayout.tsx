@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fragment, type ReactNode } from "react";
 import "@/app/globals.css";
+import "@/app/shop-tokens.css";
 import "./showroom.css";
 // The general error page (error.tsx -> PageRecovery) is most often seen on a failing
 // connection, so its styles load with every page instead of on demand (audit S6a):

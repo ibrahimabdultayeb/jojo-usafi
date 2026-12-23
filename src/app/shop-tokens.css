@@ -1,0 +1,54 @@
+/* Storefront redesign rules, approved 23 December 2026.
+   Source: docs/design/mobile-redesign/NOTES.md. Use these; do not add one-off values. */
+:root {
+  --shop-blue: #1e5fd0;
+  --shop-blue-press: #184fb0;
+  --shop-ink: #0a1b3d;
+  --shop-muted: #52637f;
+  --shop-page: #f3f6fa;
+  --shop-card: #fff;
+  --shop-tint: #eaf1fd;
+  --shop-line: #d9e2ef;
+
+  --shop-text-hero: 34px;
+  --shop-text-title: 26px;
+  --shop-text-section: 20px;
+  --shop-text-body: 16px;
+  --shop-text-small: 14px;
+  --shop-text-tag: 12px;
+
+  --shop-gutter: 16px;
+  --shop-radius: 16px;
+  --shop-shadow: 0 2px 10px rgb(10 27 61 / 7%);
+}
+@media (min-width: 600px) { :root { --shop-gutter: 24px; } }
+@media (min-width: 1024px) { :root { --shop-gutter: 32px; } }
+
+/* One button style: main, second (outlined) and third (text). */
+.shop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1.5px solid var(--shop-blue);
+  border-radius: 999px;
+  background: var(--shop-blue);
+  color: #fff;
+  font-size: var(--shop-text-body);
+  font-weight: 600;
+  transition: background-color 180ms, border-color 180ms;
+}
+.shop-btn:active { background: var(--shop-blue-press); border-color: var(--shop-blue-press); }
+.shop-btn:focus-visible { outline: 3px solid var(--shop-ink); outline-offset: 2px; }
+.shop-btn:is(:disabled, [aria-disabled="true"]) { opacity: .5; cursor: not-allowed; }
+.shop-btn-second { background: #fff; color: var(--shop-blue); }
+.shop-btn-second:active { background: var(--shop-tint); border-color: var(--shop-blue); }
+.shop-btn-third { min-height: 44px; padding: 0; border-color: transparent; background: none; color: var(--shop-blue); }
+.shop-btn-third:active { background: none; border-color: transparent; color: var(--shop-blue-press); }
+@media (hover: hover) {
+  .shop-btn:not(.shop-btn-second, .shop-btn-third, :disabled, [aria-disabled="true"]):hover { background: var(--shop-blue-press); border-color: var(--shop-blue-press); }
+  .shop-btn-second:hover { background: var(--shop-tint); }
+  .shop-btn-third:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
