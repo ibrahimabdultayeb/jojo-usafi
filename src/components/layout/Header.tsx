@@ -20,6 +20,7 @@ import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
 import { restoreLanguagePosition } from "./language-position";
+import { LanguageChooser } from "./LanguageGate";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
 import type { SiteLogo } from "@/lib/site-logo";
@@ -55,6 +56,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const menuOpener = useRef<HTMLButtonElement | null>(null);
   const lastPath = useRef(pathname);
   const searchOpener = useRef<HTMLButtonElement | null>(null);
+  const [languageOpen, setLanguageOpen] = useState(false);
+  usePanelHistory("language", languageOpen, setLanguageOpen);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
   const mobile = useMobileNavigation();
@@ -333,7 +336,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       </header>
 
       <MobileDock onMenu={button => { menuOpener.current = button; setMenuOpen(true); }} />
-      <StaggeredMenu key={sheet || isOpen ? "transferred" : "menu"} mobile={mobile}
+      <LanguageChooser fromMenu open={languageOpen} onClose={() => setLanguageOpen(false)} />
+      <StaggeredMenu onLanguage={() => setLanguageOpen(true)} key={sheet || languageOpen || isOpen ? "transferred" : "menu"} mobile={mobile}
         onSearch={() => { searchOpener.current = menuOpener.current; setSearchOpen(true); }} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
     </>
   );

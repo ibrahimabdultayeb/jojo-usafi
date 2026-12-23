@@ -38,11 +38,9 @@ import styles from "./LanguageGate.module.css";
 const SESSION_APPLIED_KEY = "jojo-usafi.locale.applied.v1";
 
 export function LanguageGate() {
-  const { locale, t } = useLocale();
+  const { locale } = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [changing, setChanging] = useState<Locale | null>(null);
-  const dialog = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let stored: string | null = null;
@@ -78,7 +76,19 @@ export function LanguageGate() {
     setOpen(true);
   }, [locale, pathname]);
 
-  useModalScrollLock(dialog, open, () => setOpen(false));
+  return <LanguageChooser open={open} onClose={() => setOpen(false)} />;
+}
+
+export function LanguageChooser({ open, onClose, fromMenu = false }: {
+  open: boolean;
+  onClose: () => void;
+  fromMenu?: boolean;
+}) {
+  const { locale, t } = useLocale();
+  const pathname = usePathname();
+  const [changing, setChanging] = useState<Locale | null>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  useModalScrollLock(dialog, open, onClose);
   useLayoutEffect(() => {
     const card = dialog.current;
     const layer = card?.parentElement;
@@ -127,14 +137,14 @@ export function LanguageGate() {
     if (chosen === locale) {
       const exit = animateChooser(card.parentElement, card, true);
       exit.onfinish = () => {
-        setOpen(false);
+        onClose();
         setChanging(null);
       };
       return;
     }
     // A different locale replaces the document. Keep progress visible
     // until it arrives, without delaying navigation for an animation.
-    try { switchLocale(chosen, pathname); } catch { setChanging(null); }
+    try { switchLocale(chosen, pathname, fromMenu ? true : undefined); } catch { setChanging(null); }
   }
 
   if (!open) return null;
@@ -167,7 +177,7 @@ export function LanguageGate() {
         </h2>
         <p lang={other} className={styles.subtitle}>{secondary.chooserTitle}</p>
 
-        <div className={styles.choices}>
+        <div className={styles.choices} data-language-switch={fromMenu ? "chooser" : undefined}>
           {locales.map((option) => {
             const pending = changing === option && option !== locale;
             return (
@@ -175,6 +185,7 @@ export function LanguageGate() {
                 key={option}
                 type="button"
                 lang={option}
+                aria-pressed={fromMenu ? option === locale : undefined}
                 onClick={() => choose(option)}
                 disabled={changing !== null}
                 aria-busy={pending}

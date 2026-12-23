@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { afterPageUnlock } from "./scroll-lock";
 
-type Panel = "menu" | "cart" | "search" | "filter" | "photo";
+type Panel = "menu" | "cart" | "search" | "filter" | "photo" | "language";
 type Entry = { panel: Panel; url: string; y: number; originalUrl?: string };
 type Toggle = (open: boolean) => void;
 
