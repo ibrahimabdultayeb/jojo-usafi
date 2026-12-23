@@ -74,7 +74,18 @@ export function PdpAddBar({ target, price, packSize, quantity, soldOut, hydrated
 
   const show = phone && rowAbove;
   useEffect(() => { lastShown = show; }, [show]);
-  useBottomBarSlot("pdp-add", show, BAR_HEIGHT);
+  // One bar at a time: the dock steps aside as this slides in; on the way out this keeps the
+  // slot until it has slid away (240ms, none under reduced motion), then the dock returns.
+  const [leaving, setLeaving] = useState(false);
+  const [wasShown, setWasShown] = useState(show);
+  if (wasShown !== show) { setWasShown(show); if (!show) setLeaving(true); }
+  useEffect(() => {
+    if (!leaving) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
+    const timer = setTimeout(() => setLeaving(false), reduced ? 0 : 240);
+    return () => clearTimeout(timer);
+  }, [leaving]);
+  useBottomBarSlot("pdp-add", show || (phone && leaving), BAR_HEIGHT);
 
   if (!mounted) return null;
 
@@ -88,7 +99,8 @@ export function PdpAddBar({ target, price, packSize, quantity, soldOut, hydrated
       aria-hidden={!show}
       inert={!show}
       // Slides up from the bottom edge as in the approved mockup (240ms); instant under reduced motion.
-      className={`pdp-bar fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_18px_rgb(10_27_61/0.08)] transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none sm:hidden ${show ? "translate-y-0" : "translate-y-[110%]"}`}
+      // Once slid away it is also invisible, so nothing waits just below the screen.
+      className={`pdp-bar fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_18px_rgb(10_27_61/0.08)] transition-[transform,visibility] duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none sm:hidden ${show ? "visible translate-y-0" : "invisible translate-y-[110%]"}`}
     >
       <div className="shell flex items-center gap-3" style={{ height: BAR_HEIGHT }}>
         <div className="min-w-0 flex-1 leading-tight">

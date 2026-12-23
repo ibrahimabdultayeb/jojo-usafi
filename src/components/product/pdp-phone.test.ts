@@ -9,7 +9,8 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 describe("product page on phones and tablets (redesign approved 23 Dec 2026)", () => {
   it("the sticky Add bar appears only once the in-page Add has scrolled away above, on phones only", () => {
     const bar = read("src/components/product/PdpAddBar.tsx");
-    expect(bar).toContain('useBottomBarSlot("pdp-add", show, BAR_HEIGHT)');
+    // Claims the slot while shown, and keeps it while sliding away so the dock never overlaps it.
+    expect(bar).toContain('useBottomBarSlot("pdp-add", show || (phone && leaving), BAR_HEIGHT)');
     expect(bar).toContain("const show = phone && rowAbove");
     // Below the screen does not count: only a row wholly above the header line.
     expect(bar).toContain("!entry.isIntersecting && entry.boundingClientRect.bottom <= top + 1");

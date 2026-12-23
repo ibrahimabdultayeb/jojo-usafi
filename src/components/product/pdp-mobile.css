@@ -291,7 +291,7 @@
 
   /* Preserve the observed rectangle while the sticky action owns the slot.
      A focused quantity field stays usable when the keyboard resizes the page. */
-  html[data-bottom-bar="pdp-add"] .pdp-actions:not(:focus-within) > :is(.pdp-add-row, button) { visibility: hidden; }
+  html[data-bottom-bar="pdp-add"]:has([data-pdp-bar][data-visible="true"]) .pdp-actions:not(:focus-within) > :is(.pdp-add-row, button) { visibility: hidden; }
   /* Hidden = moved below the screen (inert and aria-hidden), so it can slide in and out. */
   html[data-showroom-reduced] [data-pdp-bar] { transition: none; }
   .pdp-bar-price [data-kind="cart"] { color: #1f7a37; }
