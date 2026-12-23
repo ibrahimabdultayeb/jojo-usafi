@@ -9,11 +9,13 @@ import { PageSize, Pager, Range, RowPicker, type Position } from "./Controls";
 import { ResultsTransition } from "./ResultsTransition";
 import styles from "./paging.module.css";
 
-export function ShopPaging({ locale, position, preferences, children }: {
+export function ShopPaging({ locale, position, preferences, children, narrowPhoneMax = 3 }: {
   locale: Locale;
   position: Position;
   preferences: Preferences;
   children: ReactNode;
+  /** Limit the smallest phones (<360px) without losing the wider saved choice. */
+  narrowPhoneMax?: 2 | 3;
 }) {
   const t = getDictionary(locale).shop.paging;
   const router = useRouter();
@@ -82,7 +84,7 @@ export function ShopPaging({ locale, position, preferences, children }: {
   const pager = { position, t, href: (n: number) => href({ page: n }), onPage: go };
   const summary = `${from}–${to} ${t.of} ${total}. ${t.page} ${page} ${t.of} ${pages}.`;
   return <section className={styles.results} aria-label={t.results}
-    data-default={preferences.automatic ? perPage : undefined}>
+    data-narrow-max={narrowPhoneMax} data-default={preferences.automatic ? perPage : undefined}>
     <p role="status" className={styles.sizing}>{t.loading}</p>
     <div className={styles.tools} ref={top} tabIndex={-1} role="group" aria-label={summary}>
       <span role="status" aria-atomic="true">
@@ -90,7 +92,7 @@ export function ShopPaging({ locale, position, preferences, children }: {
         <span aria-hidden="true"><Range position={position} t={t} /></span>
       </span>
       <PageSize position={position} t={t} onChange={resize} />
-      <RowPicker rows={rows} t={t} onChange={next => {
+      <RowPicker narrowPhoneMax={narrowPhoneMax} rows={rows} t={t} onChange={next => {
         remember("rows", bands.map(band => next[band]).join(""));
         setRows(next);
       }} />

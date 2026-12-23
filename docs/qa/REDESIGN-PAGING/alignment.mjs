@@ -73,6 +73,9 @@ async function run(width,lang) {
     await p.locator("[role=combobox]").waitFor();
     await p.evaluate(()=>document.fonts.ready);
     const record = {width,lang,long,...await p.evaluate(measure)};
+    const density = p.locator("button[aria-pressed]:visible");
+    assert.equal(await density.count(),3);
+    assert.equal(await density.nth(1).getAttribute("aria-pressed"),"true");
     records.push(record);
     const bar = await p.locator("section > [role=group]").boundingBox();
     const foot = await p.locator("section > nav").boundingBox();
@@ -89,7 +92,12 @@ async function run(width,lang) {
       if (record.footerError>.5 || !record.above) fail("bottom");
       if (record.clearance<2 || record.overflow>0 || record.minTarget<44) fail("fit");
       if (record.topPager!==(width>=600)) fail("mini");
-      if (long && !record.range.includes("121–144")) fail("long");
+      if (long && (!record.range.includes("121–144") || !record.range.includes("201"))) fail("long");
+      const full = (long ? "121–144" : width >= 1024 ? "1–24" : "1–12") +
+        (lang === "sw" ? " kati ya " : " of ") + (long ? 201 : 48);
+      if (!record.range.includes("/") && record.range.replaceAll("\u00a0"," ") !== full) fail("range");
+      if (!(await p.getByRole("status").first().textContent()).includes(full)) fail("spoken range");
+      if ((await p.locator("section > nav > span").innerText()).replace(/\s+/g,"") !== full.replaceAll(" ","")) fail("footer range");
       const button = p.getByRole("combobox");
       if (width<600 && !/^\d+$/.test(record.trigger)) fail("short");
       const per = lang==="en" ? "per page" : "kwa ukurasa";
@@ -98,7 +106,7 @@ async function run(width,lang) {
       const options = await p.getByRole("option").allInnerTexts();
       assert.deepEqual(options,[12,24,48].map(n=>n+" "+per));
       await p.keyboard.press("Escape");
-      for (const row of await p.locator("button[aria-pressed]:visible").all()) {
+      for (const row of [density.first(),density.last(),density.nth(1)]) {
         await row.click();
         const stats=await p.evaluate(measure);
         if(stats.pillError>.5 || stats.iconError>.5 || stats.edges>.5 || stats.centres>.5) fail("choice");
@@ -109,6 +117,28 @@ async function run(width,lang) {
   const frames=strips.map(({input,height:h})=>{const top=height; height+=h+4; return {input,top,left:0};});
   images.set(phase+"-"+lang+"-"+width+".jpg",await sharp({create:{width,height:height-4,channels:3,background:"#d9e2ef"}})
     .composite(frames).jpeg({quality:88}).toBuffer());
+  if (!before && width === 820) {
+    // Check the boundary where the full page-size label first appears.
+    for (const w of [600,688,710,768,1024]) {
+      await p.setViewportSize({width:w,height:820});
+      const stats=await p.evaluate(measure);
+      assert(stats.edges<=.5 && stats.centres<=.5 && stats.topPager && !stats.overflow, JSON.stringify(stats));
+    }
+  }
+  if (!before && width === 320) {
+    // Start with three saved, then apply the optional limit across a resize.
+    await p.locator("button[aria-pressed]:visible").last().click();
+    await p.goto("http://127.0.0.1:3404/dev/shop-paging?lang="+lang+"&narrow=2&page=2");
+    for (const w of [320,360,320]) {
+      await p.setViewportSize({width:w,height:820});
+      const expected=w===320 ? 2 : 3;
+      const actual=await p.evaluate(measure);
+      assert.equal(actual.count,expected);
+      assert(actual.pillError<=.5 && actual.edges<=.5 && actual.centres<=.5);
+      assert.equal(await p.locator("[data-shop-grid]").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length),expected);
+    }
+    console.log("Narrow option OK",lang);
+  }
   await p.close();
   console.log(phase,width,lang);
 }

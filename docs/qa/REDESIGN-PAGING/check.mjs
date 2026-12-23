@@ -14,7 +14,7 @@ const images = new Map();
 const grid = "[data-shop-grid]:not([inert] *)";
 const cards = grid + " > [data-family]";
 const screenshot = { type: "jpeg", quality: 82, style: "nextjs-portal{display:none!important}" };
-const viewport = { 320: 568, 390: 844, 820: 1180, 1180: 820, 1440: 900 };
+const viewport = { 320: 568, 360: 800, 390: 844, 430: 932, 820: 1180, 1180: 820, 1440: 900 };
 
 async function visit(width, lang, options = {}, query = "") {
   const p = await browser.newPage({ viewport: { width, height: viewport[width] }, ...options });
@@ -93,9 +93,9 @@ async function check(width, lang) {
   assert(summary.includes(lang === "sw" ? "kati ya" : "of"));
   await dimensions(p);
   images.set(lang + "-" + width + ".jpg",await p.screenshot(screenshot));
-  const top = p.locator("section nav").first();
+  const pager = p.locator("section nav:visible").first();
   const bottom = p.locator("section nav").last();
-  await top.locator('[rel="next"]').focus();
+  await pager.locator('[rel="next"]').focus();
   await p.keyboard.press("Enter");
   await p.waitForURL(/page=2/);
   await settled(p);
@@ -147,9 +147,9 @@ async function check(width, lang) {
 async function additional() {
   for (const lang of ["en","sw"]) {
     const p = await visit(390,lang,{javaScriptEnabled:false});
-    const top = p.locator("section nav").first();
+    const pager = p.locator("section nav:visible").first();
     const bottom = p.locator("section nav").last();
-    await top.locator('[rel="next"]').click();
+    await pager.locator('[rel="next"]').click();
     await p.waitForURL(/page=2/);
     assert.equal(await p.locator(cards).count(),12);
     await bottom.locator("a:visible").filter({ hasText: /^3$/ }).click();
@@ -167,7 +167,7 @@ async function additional() {
   const shared = await visit(390, "en", { storageState: { cookies: [
     {name:"jojo_shop_per", value:"48", domain:"127.0.0.1", path:"/", expires:-1, secure:false, httpOnly:false, sameSite:"Lax"},
   ], origins:[] } }, "&per=12");
-  await shared.locator('section nav [rel="next"]').first().click();
+  await shared.locator('section nav:visible [rel="next"]').first().click();
   await shared.waitForURL(/page=2/);
   assert.equal(await shared.locator(cards).count(),12);
   await shared.close();
@@ -175,7 +175,7 @@ async function additional() {
 }
 
 // Pause actual Web Animations at known times. Crop the top and footer from
-// the same rendered frame, so the two pagers are visible together.
+// the same rendered frame, showing the range and page switch together.
 async function motion(width,lang,reduced = false) {
   const p = await visit(width,lang,{ reducedMotion: reduced ? "reduce" : "no-preference" });
   const prefix = lang + "-" + width + (reduced ? "-reduced" : "");
@@ -210,6 +210,10 @@ async function motion(width,lang,reduced = false) {
     for (const time of times) {
       await p.evaluate(ms => window.sampled.forEach(a => { a.currentTime = ms; }), time);
       const file = await p.screenshot({ ...screenshot, fullPage:true });
+      if (name === "per") {
+        frames.push(await sharp(file).extract({left:0,top:78,width,height:487}).png().toBuffer());
+        continue;
+      }
       const {height} = await sharp(file).metadata();
       const top = await sharp(file).extract({left:0,top:78,width,height:362}).toBuffer();
       const foot = await sharp(file).extract({left:0,top:height-158,width,height:125}).toBuffer();
@@ -229,11 +233,11 @@ async function motion(width,lang,reduced = false) {
     await p.waitForFunction(() => !document.querySelector("[inert] article"));
     report.push({width,lang,reduced,name,durations,times});
   }
-  const top = p.locator("section nav").first();
-  await top.locator('[rel="next"]').click();
+  const pager = p.locator("section nav:visible").first();
+  await pager.locator('[rel="next"]').click();
   await p.waitForURL(/page=2/);
   await capture("next",reduced ? [0,80,160] : [0,80,200,640],reduced ? [160] : [300,380,460,520]);
-  await top.locator('[rel="prev"]').click();
+  await pager.locator('[rel="prev"]').click();
   await p.waitForURL(u => !u.searchParams.has("page"));
   await capture("back",reduced ? [] : [0,120,440], reduced ? [160] : [300,380,460,520]);
   await p.locator("button[aria-pressed]:visible").last().click();

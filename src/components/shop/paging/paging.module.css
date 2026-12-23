@@ -34,25 +34,30 @@
 }
 
 .tools {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  grid-template-areas: "range mini" "per rows";
+  display: flex;
   align-items: center;
-  gap: 8px 12px;
+  gap: 12px;
   margin: 4px 0 14px;
   scroll-margin-top: var(--shop-results-offset, 12px);
 }
 .tools:focus { outline: none; }
-.tools > [role="status"] { grid-area: range; }
-.tools:not(:has(.mini)) { grid-template-areas: "range range" "per rows"; }
-.range { display: inline-block; white-space: nowrap; color: var(--shop-muted); line-height: 1.3; }
-.tools .range { font-size: var(--shop-text-body); }
+.tools > [role="status"] { display: flex; margin-right: auto; }
+.tools > * { flex: none; }
+.range {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--shop-muted);
+  line-height: 1.3;
+}
+.tools .range { height: 44px; font-size: var(--shop-text-body); }
+.short { display: none; }
+.of { display: var(--range-words, inline); }
+.slash { display: var(--range-slash, none); }
 .roll { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; font-weight: 600; color: var(--shop-ink); }
 .roll > span { display: block; }
 .roll > span + span { position: absolute; right: 0; top: 0; opacity: 0; }
 .tools .select {
-  grid-area: per;
-  justify-self: start;
   --gs-surface: var(--shop-card);
   --gs-highlight: var(--shop-tint);
   --gs-text: var(--shop-ink);
@@ -66,8 +71,6 @@
   box-shadow: var(--outline);
 }
 .density {
-  grid-area: rows;
-  justify-self: end;
   background: var(--shop-card);
   box-shadow: var(--outline);
   border-radius: 999px;
@@ -91,12 +94,13 @@
   justify-content: center;
   min-width: 44px;
   height: 44px;
+  padding: 0;
   border-radius: 999px;
   cursor: pointer;
   text-decoration: none;
   transition: color 200ms, background-color 180ms;
 }
-.track button { color: var(--shop-muted); }
+.track button { width: 44px; color: var(--shop-muted); }
 .track [aria-pressed="true"] { color: var(--shop-blue); }
 .track [data-pill] {
   position: absolute;
@@ -111,8 +115,8 @@
   outline: 3px solid var(--shop-ink);
   outline-offset: 2px;
 }
-.mini { grid-area: mini; gap: 2px; justify-self: end; }
-.counter { min-width: 40px; text-align: center; white-space: nowrap; color: var(--shop-muted); }
+.mini { gap: 2px; }
+.counter { min-width: 40px; line-height: 20px; text-align: center; white-space: nowrap; color: var(--shop-muted); }
 .step { gap: 4px; background: var(--shop-card); }
 .step[aria-disabled] { color: var(--shop-muted); opacity: .5; cursor: default; }
 @media (hover:hover) {
@@ -121,41 +125,74 @@
   }
 }
 
-.full { flex-wrap: wrap; gap: 8px; padding: 24px 0 4px; }
-.full .step { box-shadow: var(--outline); }
+.full {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 0 4px;
+}
+.full .range { grid-column: 1 / -1; justify-self: center; font-weight: 400; }
+.full .step { width: 140px; box-shadow: var(--outline); }
 .full .track { gap: 4px; font-size: var(--shop-text-body); }
 .full [aria-current] { color: var(--shop-card); }
 .full [data-pill] { inset: 0; background: var(--shop-blue); box-shadow: var(--shop-shadow); }
-.gap { width: 20px; color: var(--shop-muted); text-align: center; }
-.full .range { flex-basis: 100%; font-weight: 400; text-align: center; }
+.gap { width: 16px; color: var(--shop-muted); text-align: center; }
+
+@media (width < 600px) {
+  .tools .mini { display: none; }
+}
+@media (width < 360px) {
+  .results[data-narrow-max="2"] [data-band="phone"] { display: none; }
+  .results[data-narrow-max="2"] [data-band="narrow"] { display: block; }
+  .results[data-narrow-max="2"] .grid[data-phone="3"] { --cols: 2; }
+}
 @container paging (min-width: 632px) {
-  .tools { display: flex; }
-  .tools > [role="status"] { margin-right: auto; }
   .full [data-compact="true"] { display: none; }
-  .full .step { padding: 0 14px; }
+}
+@container paging (width < 672px) {
+  .counter > span { display: none; }
 }
 @container paging (width < 632px) {
   .full [data-compact="false"], .step span { display: none; }
-}
-@container paging (width < 400px) {
-  .counter > span { display: none; }
+  .full .step { width: 44px; }
+  .tools { gap: 8px; }
+  .tools .range { font-size: var(--shop-text-small); }
+  /* Shorten only the trigger. The listbox lives outside .select. */
+  .select .wording { display: none; }
+  .select .short { display: inline; }
+  .tools .select { width: 54px; }
+  .select [role="combobox"] { padding: 0 7px; gap: 3px; }
+  .select :global(.glide-select__label) { text-align: center; }
 }
 @container paging (width < 344px) {
-  .tools { column-gap: 6px; }
-  .tools .range { font-size: var(--shop-text-small); }
-  .select [role="combobox"] { gap: 4px; padding: 0 9px; }
-  .full { gap: 6px; }
-  .full .track { gap: 2px; }
-  .full:not([data-pages="2"],[data-pages="3"],[data-pages="4"]) .track {
-    flex-basis: 100%;
-    order: -1;
+  .full, .full .track { column-gap: 2px; }
+  .tools { gap: 4px; }
+  .tools .select { width: 48px; }
+  .select [role="combobox"] { padding: 0 5px; gap: 2px; }
+  .tools .range { letter-spacing: -.25px; }
+}
+@container paging (width < 318px) {
+  .tools { gap: 3px; }
+  .tools .select { width: 44px; }
+  .select [role="combobox"] { padding: 0 4px; }
+  .tools .range:is([data-digits="6"],[data-digits="7"],[data-digits="8"],[data-digits="9"]) {
+    letter-spacing: -.45px;
+    word-spacing: -1px;
+  }
+  /* Keep the full spoken range and footer when three-digit counts are tight. */
+  .results[data-narrow-max="3"] .tools .range:lang(sw):is([data-digits="7"],[data-digits="8"],[data-digits="9"]) {
+    --range-words: none;
+    --range-slash: inline;
   }
 }
 @container paging (width < 280px) {
-  .tools { grid-template-areas: "range" "mini" "per" "rows"; grid-template-columns: 1fr; }
-  .tools:not(:has(.mini)) { grid-template-areas: "range" "per" "rows"; }
-  .tools > * { justify-self: center; }
-  .full .track { flex-basis: 100%; order: -1; }
+  .tools .range:not([data-digits="5"]) {
+    --range-words: none;
+    --range-slash: inline;
+  }
+  .full, .full .track { column-gap: 1px; }
 }
 
 .stage { position: relative; overflow: clip; overflow-clip-margin: 10px; }
@@ -178,5 +215,4 @@
 :global([data-showroom-reduced]) .results :is(button,a) { transition: none; }
 @media (scripting: none) {
   .tools .select, .density { display: none; }
-  .tools { display: flex; justify-content: space-between; }
 }
