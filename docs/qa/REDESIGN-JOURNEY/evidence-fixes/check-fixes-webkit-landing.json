@@ -1,15 +1,15 @@
 {
- "when": "2026-12-23T17:44:27.686Z",
- "passed": 173,
- "failed": 1,
+ "when": "2026-12-23T18:35:28.627Z",
+ "passed": 172,
+ "failed": 2,
  "results": [
   {
    "browser": "webkit",
    "size": "320x568",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "webkit",
@@ -71,9 +71,9 @@
    "browser": "webkit",
    "size": "390x844",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "webkit",
@@ -135,9 +135,9 @@
    "browser": "webkit",
    "size": "430x932",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "webkit",
@@ -199,9 +199,9 @@
    "browser": "webkit",
    "size": "844x390",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -263,9 +263,9 @@
    "browser": "webkit",
    "size": "768x1024",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -312,8 +312,8 @@
    "size": "768x1024",
    "lang": "en",
    "what": "turning the screen keeps the product being read on screen",
-   "ok": true,
-   "detail": "13–24 of 48. Page 2 of 4. · product read before turning still on screen: true"
+   "ok": false,
+   "detail": "1–12 of 48. Page 1 of 4. · product read before turning still on screen: false"
   },
   {
    "browser": "webkit",
@@ -327,9 +327,9 @@
    "browser": "webkit",
    "size": "820x1180",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -391,9 +391,9 @@
    "browser": "webkit",
    "size": "1024x768",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -447,9 +447,9 @@
    "browser": "webkit",
    "size": "1440x900",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "webkit",
@@ -503,9 +503,9 @@
    "browser": "webkit",
    "size": "1920x1080",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "webkit",
@@ -559,9 +559,9 @@
    "browser": "webkit",
    "size": "1024x768 keyboard",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -607,9 +607,9 @@
    "browser": "webkit",
    "size": "1440x900 keyboard",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "webkit",
@@ -655,9 +655,9 @@
    "browser": "webkit",
    "size": "390x844 keyboard",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "webkit",
@@ -703,9 +703,9 @@
    "browser": "webkit",
    "size": "320x568",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "webkit",
@@ -767,9 +767,9 @@
    "browser": "webkit",
    "size": "390x844",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "webkit",
@@ -831,9 +831,9 @@
    "browser": "webkit",
    "size": "430x932",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "webkit",
@@ -895,9 +895,9 @@
    "browser": "webkit",
    "size": "844x390",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -959,9 +959,9 @@
    "browser": "webkit",
    "size": "768x1024",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -1023,9 +1023,9 @@
    "browser": "webkit",
    "size": "820x1180",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -1087,9 +1087,9 @@
    "browser": "webkit",
    "size": "1024x768",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -1143,9 +1143,9 @@
    "browser": "webkit",
    "size": "1440x900",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "webkit",
@@ -1199,9 +1199,9 @@
    "browser": "webkit",
    "size": "1920x1080",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "webkit",
@@ -1255,9 +1255,9 @@
    "browser": "webkit",
    "size": "1024x768 keyboard",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "webkit",
@@ -1303,9 +1303,9 @@
    "browser": "webkit",
    "size": "1440x900 keyboard",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "webkit",
@@ -1351,9 +1351,9 @@
    "browser": "webkit",
    "size": "390x844 keyboard",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "webkit",

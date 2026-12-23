@@ -207,10 +207,13 @@ async function landingChecks(engine, name, size, lang, keyboard) {
     const shadow = cs.boxShadow === "none" ? [] : cs.boxShadow.split(/,(?![^(]*\))/).map(x => x.trim());
     const ring = (cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0)
       || shadow.some(x => !/^rgba\(0, 0, 0, 0\)|transparent/.test(x) && / [1-9]\d*(\.\d+)?px$/.test(x));
-    return { titleClear: title.bottom <= 0 || !covers.length, title: [Math.round(title.top), Math.round(title.bottom)], rowOnScreen: rr.top >= 0 && rr.bottom <= floor, cardOnScreen: card.top < floor - 60 && card.bottom > 0,
+    // Nothing cut at the top either: the header is stuck at the top, or the page is at its very top.
+    const headerTop = document.querySelector(".showroom-header").getBoundingClientRect().top;
+    const sliver = headerTop > 0.5 && scrollY > 0.5;
+    return { titleClear: (title.bottom <= 0 || !covers.length) && !sliver, title: [Math.round(title.top), Math.round(title.bottom), sliver ? `sliver above the header ${Math.round(headerTop)}px` : ""], rowOnScreen: rr.top >= 0 && rr.bottom <= floor, cardOnScreen: card.top < floor - 60 && card.bottom > 0,
       focusOnRow: active === row, ring, range: row.getAttribute("aria-label"), scrollY: Math.round(scrollY) };
   });
-  record(name, tag, lang, "landing: title whole, nothing over it", m.titleClear, `title at ${m.title.join("–")}px`);
+  record(name, tag, lang, "landing: title whole, nothing over it, nothing cut at the top", m.titleClear, `title at ${m.title.slice(0, 2).join("–")}px ${m.title[2]}`);
   record(name, tag, lang, "landing: range row and new products on screen", m.rowOnScreen && m.cardOnScreen, `row ${m.rowOnScreen}, first product ${m.cardOnScreen}`);
   record(name, tag, lang, "landing: focus moved to the results row", m.focusOnRow, m.focusOnRow ? "" : "focus elsewhere");
   record(name, tag, lang, keyboard ? "landing: focus ring shown for keyboard" : "landing: no focus ring after a tap/click", keyboard ? m.ring : !m.ring, `ring ${m.ring}`);
@@ -235,7 +238,10 @@ async function landingChecks(engine, name, size, lang, keyboard) {
     // The Shop keeps the product being read (the one mid-screen) across a turn. A turn into the
     // laptop width also changes the page size (12 → 24), so the page number may change with it.
     const middle = () => page.evaluate(() => [...document.querySelectorAll("article[data-family]")].find(a => { const r = a.getBoundingClientRect(); return r.top <= innerHeight / 2 + 16 && r.bottom >= innerHeight / 2 - 16; })?.dataset.family ?? null);
-    await page.evaluate(() => window.scrollBy({ top: 300, behavior: "instant" })); await page.waitForTimeout(500); // reading a little way down
+    // Reading a little way down: by default 300px below the landing; --read-at=N reads from an absolute offset.
+    const readAt = arg("read-at", "");
+    await page.evaluate(y => y === "" ? window.scrollBy({ top: 300, behavior: "instant" }) : window.scrollTo({ top: Number(y), behavior: "instant" }), readAt);
+    await page.waitForTimeout(500);
     const reading = await middle();
     // A turn into the laptop width fetches the 24-per-page slice, then places the product again:
     // give each turn time to settle, as a person would between turns.

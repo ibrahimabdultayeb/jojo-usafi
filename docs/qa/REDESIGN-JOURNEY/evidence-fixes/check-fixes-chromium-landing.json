@@ -1,5 +1,5 @@
 {
- "when": "2026-12-23T17:44:10.463Z",
+ "when": "2026-12-23T18:35:14.380Z",
  "passed": 174,
  "failed": 0,
  "results": [
@@ -7,9 +7,9 @@
    "browser": "chromium",
    "size": "320x568",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "chromium",
@@ -71,9 +71,9 @@
    "browser": "chromium",
    "size": "390x844",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "chromium",
@@ -135,9 +135,9 @@
    "browser": "chromium",
    "size": "430x932",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "chromium",
@@ -199,9 +199,9 @@
    "browser": "chromium",
    "size": "844x390",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "chromium",
@@ -263,9 +263,9 @@
    "browser": "chromium",
    "size": "768x1024",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "chromium",
@@ -327,9 +327,9 @@
    "browser": "chromium",
    "size": "820x1180",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "chromium",
@@ -391,9 +391,9 @@
    "browser": "chromium",
    "size": "1024x768",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -447,9 +447,9 @@
    "browser": "chromium",
    "size": "1440x900",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -503,9 +503,9 @@
    "browser": "chromium",
    "size": "1920x1080",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -559,9 +559,9 @@
    "browser": "chromium",
    "size": "1024x768 keyboard",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -607,9 +607,9 @@
    "browser": "chromium",
    "size": "1440x900 keyboard",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -655,9 +655,9 @@
    "browser": "chromium",
    "size": "390x844 keyboard",
    "lang": "en",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "chromium",
@@ -703,9 +703,9 @@
    "browser": "chromium",
    "size": "320x568",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "chromium",
@@ -767,9 +767,9 @@
    "browser": "chromium",
    "size": "390x844",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "chromium",
@@ -831,9 +831,9 @@
    "browser": "chromium",
    "size": "430x932",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "chromium",
@@ -895,9 +895,9 @@
    "browser": "chromium",
    "size": "844x390",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "chromium",
@@ -959,9 +959,9 @@
    "browser": "chromium",
    "size": "768x1024",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "chromium",
@@ -1023,9 +1023,9 @@
    "browser": "chromium",
    "size": "820x1180",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 64–114px"
+   "detail": "title at 64–114px "
   },
   {
    "browser": "chromium",
@@ -1087,9 +1087,9 @@
    "browser": "chromium",
    "size": "1024x768",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -1143,9 +1143,9 @@
    "browser": "chromium",
    "size": "1440x900",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -1199,9 +1199,9 @@
    "browser": "chromium",
    "size": "1920x1080",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -1255,9 +1255,9 @@
    "browser": "chromium",
    "size": "1024x768 keyboard",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -1303,9 +1303,9 @@
    "browser": "chromium",
    "size": "1440x900 keyboard",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 142–192px"
+   "detail": "title at 172–222px "
   },
   {
    "browser": "chromium",
@@ -1351,9 +1351,9 @@
    "browser": "chromium",
    "size": "390x844 keyboard",
    "lang": "sw",
-   "what": "landing: title whole, nothing over it",
+   "what": "landing: title whole, nothing over it, nothing cut at the top",
    "ok": true,
-   "detail": "title at 56–106px"
+   "detail": "title at 56–106px "
   },
   {
    "browser": "chromium",

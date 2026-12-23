@@ -38,6 +38,10 @@ function revealTitle(row: HTMLElement) {
     if (!cover) break;
     window.scrollBy({ top: box.top - cover - 8, behavior: "instant" });
   }
+  // Ending between the top and the point where the header sticks would leave a
+  // sliver of the strip above it (e.g. the laptop announcement): show the top.
+  const header = document.querySelector<HTMLElement>(".showroom-header");
+  if (header && header.getBoundingClientRect().top > 0.5 && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
   const { bottom } = row.getBoundingClientRect();
   if (bottom > Math.min(innerHeight, shopViewport().bottom)) window.scrollTo({ top: start, behavior: "instant" });
 }
