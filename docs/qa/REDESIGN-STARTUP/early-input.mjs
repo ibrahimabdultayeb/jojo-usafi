@@ -10,7 +10,7 @@ const seeds = "EP20-A09 EP01-B02 EP01-B06 EP01-C02 EP04-D02 EP05-A02 EP05-B02 EP
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch();
   try {
-    for (const lang of ["en","sw"]) for (const lines of [0,20]) for (const name of ["shop","product"]) {
+    for (const lang of ["en","sw"]) for (const lines of [0,20]) for (const name of ["shop","product","home"]) {
       const context = await browser.newContext({ viewport:{width:360,height:640},isMobile:true,hasTouch:true,serviceWorkers:"block" });
       let release;
       const gate = new Promise(resolve => { release = resolve; });
@@ -34,9 +34,10 @@ for (const engine of [chromium, webkit]) {
           localStorage.setItem(key, JSON.stringify(seed.map(sku=>({sku,quantity:1}))));
           localStorage.setItem("jojo-usafi.locale.v1",lang);
         },{lang,key,seed:seeds.slice(0,lines)});
-        const pathname = name==="shop"?"/shop":"/product/ozone-liquid-laundry-detergent-white-breeze-1500ml";
+        const pathname = {shop:"/shop",product:"/product/ozone-liquid-laundry-detergent-white-breeze-1500ml",home:lang==="sw"?"":"/"}[name];
         await p.goto(origin+(lang==="sw"?"/sw":"")+pathname,{waitUntil:"commit"});
-        const button=p.locator(name==="shop"?".product-tile [data-pending-add]":".pdp-add-row > [data-pending-add]").first();
+        const scope={shop:".product-tile",product:".pdp-add-row",home:".showroom-shelf-card"}[name];
+        const button=p.locator(scope+" [data-pending-add]").first();
         await button.waitFor({state:"attached"});
         const sku=await button.getAttribute("data-pending-add");
         await button.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));

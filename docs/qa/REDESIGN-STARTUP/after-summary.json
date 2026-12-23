@@ -5,24 +5,24 @@
       "name": "home",
       "runs": 8,
       "actionMs": {
-        "median": 4812.5,
-        "min": 4700,
-        "max": 5079
+        "median": 4641.5,
+        "min": 4203,
+        "max": 5023
       },
       "earlyBytes": {
-        "median": 183107,
-        "min": 183104,
-        "max": 183110
+        "median": 183115,
+        "min": 183112,
+        "max": 183118
       },
       "scriptBytes": {
-        "median": 183107,
-        "min": 183104,
-        "max": 183110
+        "median": 183115,
+        "min": 183112,
+        "max": 183118
       },
       "routeBytes": {
-        "median": 183010,
-        "min": 182910,
-        "max": 183110
+        "median": 183018,
+        "min": 182918,
+        "max": 183118
       },
       "outsideRouteBytes": {
         "median": 97,
@@ -30,9 +30,9 @@
         "max": 194
       },
       "earlyRouteBytes": {
-        "median": 183010,
-        "min": 182910,
-        "max": 183110
+        "median": 183018,
+        "min": 182918,
+        "max": 183118
       },
       "earlyOutsideBytes": {
         "median": 97,
@@ -45,14 +45,14 @@
         "max": 0
       },
       "blockingMs": {
-        "median": 1140.5,
-        "min": 720,
-        "max": 1726
+        "median": 821.5,
+        "min": 717,
+        "max": 1157
       },
       "longestMs": {
-        "median": 534.5,
-        "min": 277,
-        "max": 621
+        "median": 447,
+        "min": 336,
+        "max": 595
       },
       "cls": {
         "median": 0.0033847406175401473,
@@ -65,24 +65,24 @@
       "name": "shop",
       "runs": 8,
       "actionMs": {
-        "median": 6469.5,
-        "min": 5806,
-        "max": 6936
+        "median": 6318,
+        "min": 5925,
+        "max": 6634
       },
       "earlyBytes": {
-        "median": 238009,
-        "min": 238006,
-        "max": 238012
+        "median": 238017,
+        "min": 238014,
+        "max": 238020
       },
       "scriptBytes": {
-        "median": 238009,
-        "min": 238006,
-        "max": 238012
+        "median": 238017,
+        "min": 238014,
+        "max": 238020
       },
       "routeBytes": {
-        "median": 223550.5,
-        "min": 223451,
-        "max": 223650
+        "median": 223558.5,
+        "min": 223459,
+        "max": 223658
       },
       "outsideRouteBytes": {
         "median": 14458.5,
@@ -90,9 +90,9 @@
         "max": 14555
       },
       "earlyRouteBytes": {
-        "median": 223550.5,
-        "min": 223451,
-        "max": 223650
+        "median": 223558.5,
+        "min": 223459,
+        "max": 223658
       },
       "earlyOutsideBytes": {
         "median": 14458.5,
@@ -105,19 +105,19 @@
         "max": 0
       },
       "blockingMs": {
-        "median": 1156.5,
-        "min": 927,
-        "max": 1527
+        "median": 987,
+        "min": 738,
+        "max": 1412
       },
       "longestMs": {
-        "median": 320,
-        "min": 276,
-        "max": 507
+        "median": 292.5,
+        "min": 211,
+        "max": 371
       },
       "cls": {
-        "median": 0.0029731898837619354,
-        "min": 0.0028303430345323352,
-        "max": 0.0030971493191189236
+        "median": 0.0028765381707085503,
+        "min": 0.002641809251573351,
+        "max": 0.003022830539279514
       }
     },
     {
@@ -125,24 +125,24 @@
       "name": "product",
       "runs": 8,
       "actionMs": {
-        "median": 3606.5,
-        "min": 3509,
-        "max": 3697
+        "median": 3564,
+        "min": 3015,
+        "max": 4279
       },
       "earlyBytes": {
-        "median": 187265,
-        "min": 187262,
-        "max": 187268
+        "median": 187273,
+        "min": 187270,
+        "max": 187276
       },
       "scriptBytes": {
-        "median": 187265,
-        "min": 187262,
-        "max": 187268
+        "median": 187273,
+        "min": 187270,
+        "max": 187276
       },
       "routeBytes": {
-        "median": 172806.5,
-        "min": 172707,
-        "max": 172906
+        "median": 172814.5,
+        "min": 172715,
+        "max": 172914
       },
       "outsideRouteBytes": {
         "median": 14458.5,
@@ -150,9 +150,9 @@
         "max": 14555
       },
       "earlyRouteBytes": {
-        "median": 172806.5,
-        "min": 172707,
-        "max": 172906
+        "median": 172814.5,
+        "min": 172715,
+        "max": 172914
       },
       "earlyOutsideBytes": {
         "median": 14458.5,
@@ -165,19 +165,19 @@
         "max": 1
       },
       "blockingMs": {
-        "median": 649.5,
-        "min": 577,
-        "max": 936
+        "median": 817.5,
+        "min": 574,
+        "max": 1227
       },
       "longestMs": {
-        "median": 297,
-        "min": 266,
-        "max": 502
+        "median": 341.5,
+        "min": 331,
+        "max": 579
       },
       "cls": {
-        "median": 0.008100697623358834,
-        "min": 0.00809404860602485,
-        "max": 0.008177049424913195
+        "median": 0.008104009522332086,
+        "min": 0.008096488104926216,
+        "max": 0.008181357913547092
       }
     },
     {
@@ -185,24 +185,24 @@
       "name": "cart",
       "runs": 8,
       "actionMs": {
-        "median": 3141,
-        "min": 2731,
-        "max": 3398
+        "median": 2789.5,
+        "min": 2740,
+        "max": 3315
       },
       "earlyBytes": {
-        "median": 195993,
-        "min": 195990,
-        "max": 195996
+        "median": 196001,
+        "min": 195998,
+        "max": 196004
       },
       "scriptBytes": {
-        "median": 195993,
-        "min": 195990,
-        "max": 195996
+        "median": 196001,
+        "min": 195998,
+        "max": 196004
       },
       "routeBytes": {
-        "median": 177116.5,
-        "min": 177017,
-        "max": 177216
+        "median": 177124.5,
+        "min": 177025,
+        "max": 177224
       },
       "outsideRouteBytes": {
         "median": 18876.5,
@@ -210,9 +210,9 @@
         "max": 18973
       },
       "earlyRouteBytes": {
-        "median": 177116.5,
-        "min": 177017,
-        "max": 177216
+        "median": 177124.5,
+        "min": 177025,
+        "max": 177224
       },
       "earlyOutsideBytes": {
         "median": 18876.5,
@@ -225,14 +225,14 @@
         "max": 0
       },
       "blockingMs": {
-        "median": 609.5,
-        "min": 353,
-        "max": 781
+        "median": 454,
+        "min": 296,
+        "max": 712
       },
       "longestMs": {
-        "median": 321,
-        "min": 281,
-        "max": 393
+        "median": 287.5,
+        "min": 181,
+        "max": 371
       },
       "cls": {
         "median": 0.034188532511393234,
@@ -245,24 +245,24 @@
       "name": "checkout",
       "runs": 8,
       "actionMs": {
-        "median": 3663.5,
-        "min": 3479,
-        "max": 3958
+        "median": 3482,
+        "min": 3411,
+        "max": 3825
       },
       "earlyBytes": {
-        "median": 300251,
-        "min": 300248,
-        "max": 300254
+        "median": 300259,
+        "min": 300256,
+        "max": 300262
       },
       "scriptBytes": {
-        "median": 300251,
-        "min": 300248,
-        "max": 300254
+        "median": 300259,
+        "min": 300256,
+        "max": 300262
       },
       "routeBytes": {
-        "median": 281374.5,
-        "min": 281275,
-        "max": 281474
+        "median": 281382.5,
+        "min": 281283,
+        "max": 281482
       },
       "outsideRouteBytes": {
         "median": 18876.5,
@@ -270,9 +270,9 @@
         "max": 18973
       },
       "earlyRouteBytes": {
-        "median": 281374.5,
-        "min": 281275,
-        "max": 281474
+        "median": 281382.5,
+        "min": 281283,
+        "max": 281482
       },
       "earlyOutsideBytes": {
         "median": 18876.5,
@@ -285,19 +285,19 @@
         "max": 0
       },
       "blockingMs": {
-        "median": 688,
-        "min": 593,
-        "max": 911
+        "median": 766,
+        "min": 594,
+        "max": 930
       },
       "longestMs": {
-        "median": 287.5,
-        "min": 242,
-        "max": 354
+        "median": 300.5,
+        "min": 244,
+        "max": 373
       },
       "cls": {
-        "median": 0.09451284514533148,
+        "median": 0.04763784514533149,
         "min": 0.0006387085384792752,
-        "max": 0.1883869817521837
+        "max": 0.0946369817521837
       }
     },
     {
@@ -305,24 +305,24 @@
       "name": "home",
       "runs": 8,
       "actionMs": {
-        "median": 1356,
-        "min": 1170,
-        "max": 1799
+        "median": 1263,
+        "min": 1177,
+        "max": 1882
       },
       "earlyBytes": {
-        "median": 183107,
-        "min": 183104,
-        "max": 183110
+        "median": 183115,
+        "min": 183112,
+        "max": 183118
       },
       "scriptBytes": {
-        "median": 183107,
-        "min": 183104,
-        "max": 183110
+        "median": 183115,
+        "min": 183112,
+        "max": 183118
       },
       "routeBytes": {
-        "median": 183010,
-        "min": 182910,
-        "max": 183110
+        "median": 183018,
+        "min": 182918,
+        "max": 183118
       },
       "outsideRouteBytes": {
         "median": 97,
@@ -330,9 +330,9 @@
         "max": 194
       },
       "earlyRouteBytes": {
-        "median": 183010,
-        "min": 182910,
-        "max": 183110
+        "median": 183018,
+        "min": 182918,
+        "max": 183118
       },
       "earlyOutsideBytes": {
         "median": 97,
@@ -360,24 +360,24 @@
       "name": "shop",
       "runs": 8,
       "actionMs": {
-        "median": 1216,
-        "min": 1096,
-        "max": 1782
+        "median": 1118,
+        "min": 1001,
+        "max": 1187
       },
       "earlyBytes": {
-        "median": 238009,
-        "min": 238006,
-        "max": 238012
+        "median": 238017,
+        "min": 238014,
+        "max": 238020
       },
       "scriptBytes": {
-        "median": 238009,
-        "min": 238006,
-        "max": 238012
+        "median": 238017,
+        "min": 238014,
+        "max": 238020
       },
       "routeBytes": {
-        "median": 223550.5,
-        "min": 223451,
-        "max": 223650
+        "median": 223558.5,
+        "min": 223459,
+        "max": 223658
       },
       "outsideRouteBytes": {
         "median": 14458.5,
@@ -385,9 +385,9 @@
         "max": 14555
       },
       "earlyRouteBytes": {
-        "median": 223550.5,
-        "min": 223451,
-        "max": 223650
+        "median": 223558.5,
+        "min": 223459,
+        "max": 223658
       },
       "earlyOutsideBytes": {
         "median": 14458.5,
@@ -415,24 +415,24 @@
       "name": "product",
       "runs": 8,
       "actionMs": {
-        "median": 800.5,
-        "min": 589,
-        "max": 1792
+        "median": 794,
+        "min": 545,
+        "max": 1238
       },
       "earlyBytes": {
-        "median": 187265,
-        "min": 187262,
-        "max": 187268
+        "median": 187273,
+        "min": 187270,
+        "max": 187276
       },
       "scriptBytes": {
-        "median": 187265,
-        "min": 187262,
-        "max": 187268
+        "median": 187273,
+        "min": 187270,
+        "max": 187276
       },
       "routeBytes": {
-        "median": 172806.5,
-        "min": 172707,
-        "max": 172906
+        "median": 172814.5,
+        "min": 172715,
+        "max": 172914
       },
       "outsideRouteBytes": {
         "median": 14458.5,
@@ -440,9 +440,9 @@
         "max": 14555
       },
       "earlyRouteBytes": {
-        "median": 172806.5,
-        "min": 172707,
-        "max": 172906
+        "median": 172814.5,
+        "min": 172715,
+        "max": 172914
       },
       "earlyOutsideBytes": {
         "median": 14458.5,
@@ -470,24 +470,24 @@
       "name": "cart",
       "runs": 8,
       "actionMs": {
-        "median": 970,
-        "min": 524,
-        "max": 1159
+        "median": 700,
+        "min": 387,
+        "max": 1031
       },
       "earlyBytes": {
-        "median": 195993,
-        "min": 195990,
-        "max": 195996
+        "median": 196001,
+        "min": 195998,
+        "max": 196004
       },
       "scriptBytes": {
-        "median": 195993,
-        "min": 195990,
-        "max": 195996
+        "median": 196001,
+        "min": 195998,
+        "max": 196004
       },
       "routeBytes": {
-        "median": 177116.5,
-        "min": 177017,
-        "max": 177216
+        "median": 177124.5,
+        "min": 177025,
+        "max": 177224
       },
       "outsideRouteBytes": {
         "median": 18876.5,
@@ -495,9 +495,9 @@
         "max": 18973
       },
       "earlyRouteBytes": {
-        "median": 177116.5,
-        "min": 177017,
-        "max": 177216
+        "median": 177124.5,
+        "min": 177025,
+        "max": 177224
       },
       "earlyOutsideBytes": {
         "median": 18876.5,
@@ -525,24 +525,24 @@
       "name": "checkout",
       "runs": 8,
       "actionMs": {
-        "median": 1012,
-        "min": 451,
-        "max": 2019
+        "median": 991,
+        "min": 441,
+        "max": 1080
       },
       "earlyBytes": {
-        "median": 300251,
-        "min": 300248,
-        "max": 300254
+        "median": 300259,
+        "min": 300256,
+        "max": 300262
       },
       "scriptBytes": {
-        "median": 300251,
-        "min": 300248,
-        "max": 300254
+        "median": 300259,
+        "min": 300256,
+        "max": 300262
       },
       "routeBytes": {
-        "median": 281374.5,
-        "min": 281275,
-        "max": 281474
+        "median": 281382.5,
+        "min": 281283,
+        "max": 281482
       },
       "outsideRouteBytes": {
         "median": 18876.5,
@@ -550,9 +550,9 @@
         "max": 18973
       },
       "earlyRouteBytes": {
-        "median": 281374.5,
-        "min": 281275,
-        "max": 281474
+        "median": 281382.5,
+        "min": 281283,
+        "max": 281482
       },
       "earlyOutsideBytes": {
         "median": 18876.5,
@@ -588,8 +588,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -636,8 +636,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(en)/layout-715b5ea1ec254bf4.js",
@@ -680,8 +680,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -728,8 +728,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(sw)/layout-ef325ece4f5efe98.js",
@@ -772,8 +772,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -820,8 +820,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(en)/layout-715b5ea1ec254bf4.js",
@@ -876,8 +876,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -924,8 +924,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(sw)/layout-ef325ece4f5efe98.js",
@@ -979,8 +979,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -1027,8 +1027,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(en)/layout-715b5ea1ec254bf4.js",
@@ -1066,8 +1066,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -1114,8 +1114,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(sw)/layout-ef325ece4f5efe98.js",
@@ -1154,8 +1154,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -1202,8 +1202,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(en)/layout-715b5ea1ec254bf4.js",
@@ -1246,8 +1246,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -1294,8 +1294,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(sw)/layout-ef325ece4f5efe98.js",
@@ -1338,8 +1338,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -1386,8 +1386,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(en)/layout-715b5ea1ec254bf4.js",
@@ -1450,8 +1450,8 @@
       ],
       "required": [
         [
-          "webpack-d19254172a457566.js",
-          2246
+          "webpack-9aba5563c01b7bff.js",
+          2250
         ],
         [
           "4bd1b696-7e449e826346e301.js",
@@ -1498,8 +1498,8 @@
           6154
         ],
         [
-          "9575-60f07cd5fdc472a4.js",
-          19809
+          "9575-2cd85875de4fc356.js",
+          19813
         ],
         [
           "app/(sw)/layout-ef325ece4f5efe98.js",
