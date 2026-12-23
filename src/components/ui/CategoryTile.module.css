@@ -6,7 +6,9 @@
   --accent: var(--need-housekeeping-accent);
   --brand: var(--need-housekeeping-brand);
   --pad: 16px;
-  --art: min(90cqw, 176px);
+  /* The drawing's size and the height of its centre. */
+  --art: min(92cqw, 172px);
+  --art-y: 46%;
   position: relative;
   isolation: isolate;
   container-type: inline-size;
@@ -19,8 +21,9 @@
   padding: 14px var(--pad) var(--pad);
   overflow: hidden;
   border-radius: 16px;
-  /* The slide's gradient: dark on the left, where the name sits, bright behind the drawing. */
-  background: linear-gradient(110deg, var(--sea) 5%, var(--light));
+  /* The slide's gradient, dark on the left where the name starts and bright behind the
+     drawing; shifted so more of a small tile shows the bright blue (white text stays 6:1+). */
+  background: linear-gradient(110deg, var(--sea) -8%, var(--light) 76%);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%);
   color: #fff;
   text-decoration: none;
@@ -33,25 +36,29 @@
 .tile[data-theme="personal"] { --sea: var(--need-personal-sea); --light: var(--need-personal-light); --accent: var(--need-personal-accent); --brand: var(--need-personal-brand); }
 .tile[data-theme="vehicle"] { --sea: var(--need-vehicle-sea); --light: var(--need-vehicle-light); --accent: var(--need-vehicle-accent); --brand: var(--need-vehicle-brand); }
 
-/* The drawing and its glow, on the right like the slide's picture. */
+/* The drawing and its glow on the right, large and clear, like the slide's picture. */
 .art {
   position: absolute;
   z-index: -1;
-  top: 50%;
-  right: calc(var(--art) * -0.2);
+  top: var(--art-y);
+  right: calc(var(--art) * -0.18);
   width: var(--art);
   aspect-ratio: 1;
   transform: translateY(-50%);
   pointer-events: none;
 }
-/* The slide's glow (need-carousel.css .need-picture::before), in the accent colour. */
+/* The slide's glow (need-carousel.css .need-picture::before): a light halo tinted with the
+   accent, so warm accents stay bright instead of turning brown over the blue. It fades out
+   inside its own box, so it never shows an edge. */
 .art::before {
   content: "";
   position: absolute;
-  inset: -10%;
+  inset: -26%;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 48%, transparent),
-    color-mix(in srgb, var(--accent) 16%, transparent) 48%, transparent 71%);
+  background:
+    radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 46%, transparent),
+      color-mix(in srgb, var(--accent) 16%, transparent) 55%, transparent 100%),
+    radial-gradient(circle closest-side, rgb(140 192 255 / 38%), transparent 100%);
 }
 .motif {
   position: absolute;
@@ -60,10 +67,10 @@
   height: 100%;
   overflow: visible;
   color: var(--accent);
-  opacity: .78;
-  stroke-width: 1.6;
-  -webkit-mask-image: radial-gradient(circle closest-side, #000 70%, transparent 100%);
-  mask-image: radial-gradient(circle closest-side, #000 70%, transparent 100%);
+  opacity: .95;
+  stroke-width: 1.7;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
 }
 /* Lines keep the same weight at every tile size; the bubble highlights stay heavier. */
 .motif :is(path, circle, ellipse, rect) { vector-effect: non-scaling-stroke; }
@@ -72,23 +79,36 @@
 .arrow { color: var(--accent); }
 
 .label {
+  position: relative;
   grid-row: 3;
   max-width: 100%;
   font: 800 16px/1.2 Archivo, system-ui, sans-serif;
   letter-spacing: -.01em;
   overflow-wrap: break-word;
-  /* Keeps the name at 4.5:1 or better where it crosses the glow. */
-  text-shadow: 0 1px 2px rgb(4 14 36 / 55%), 0 0 12px rgb(4 14 36 / 35%);
+  text-shadow: 0 1px 2px rgb(4 14 36 / 45%);
+}
+/* A soft dark shadow behind the name only (not a band across the tile), so the tile stays
+   bright and the name keeps 4.5:1 or better even where the drawing passes behind it. */
+.label::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px -22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sea) 74%, transparent);
+  filter: blur(13px);
 }
 
 .tile[data-size="compact"] {
-  --pad: 12px;
-  --art: min(96cqw, 120px);
-  min-height: var(--category-tile-height, 88px);
+  --pad: 10px;
+  --art: min(92cqw, 110px);
+  --art-y: 44%;
+  min-height: var(--category-tile-height, 96px);
   padding: 10px var(--pad) 12px;
   border-radius: 14px;
 }
-.tile[data-size="compact"] .label { font-size: 14px; line-height: 1.25; }
+/* "Housekeeping" fits a 118 px tile (276 px panel) whole; long Kiswahili names wrap to two lines. */
+.tile[data-size="compact"] .label { font-size: 14px; line-height: 1.25; letter-spacing: -.02em; }
 .tile[data-size="compact"] .motif { stroke-width: 1.4; }
 .tile[data-size="compact"] .motif [stroke-width] { stroke-width: 2.4; }
 

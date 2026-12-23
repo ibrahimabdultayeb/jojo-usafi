@@ -7,8 +7,7 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { getDictionary, localePath } from "@/lib/i18n";
 import { showroomCopy } from "./showroom-copy";
-import * as cutoutFiles from "./cutout-files";
-import { cutoutAspect, cutoutFile, cutoutImage, cutoutWidths, shelfSizes, tileSizes, type CutoutImage } from "./cutout-files";
+import { cutoutAspect, cutoutFile, cutoutWidths, shelfSizes, tileSizes, type CutoutImage } from "./cutout-files";
 import { heroCutouts } from "./hero-cutouts";
 
 /**
@@ -128,7 +127,7 @@ describe("cut-out sizes", () => {
   });
 });
 
-/** Render RecoverySurface with stand-ins for Next and the icon set (it is provider-free). */
+/** Render RecoverySurface with stand-ins for Next, the icon set and the category tile (it is provider-free). */
 function recoverySurface() {
   const source = readFileSync(file("src/components/ui/RecoverySurface.tsx"), "utf8");
   const code = ts.transpileModule(source, { compilerOptions: { esModuleInterop: false, jsx: ts.JsxEmit.React, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -137,7 +136,8 @@ function recoverySurface() {
     "./Icon": { Icon: () => null },
     "@/lib/i18n": { getDictionary, localePath },
     "@/components/home/showroom-copy": { showroomCopy },
-    "@/components/home/cutout-files": cutoutFiles,
+    "./CategoryTile": { CategoryTile: ({ category, label, href, size = "regular" }: Record<string, string>) =>
+      React.createElement("a", { "data-category": category, "data-size": size, href }, label) },
     "./recovery.css": {},
   };
   const exports: Record<string, (props: Record<string, unknown>) => React.ReactElement> = {};
@@ -148,30 +148,35 @@ function recoverySurface() {
   return exports.RecoverySurface;
 }
 
+// Owner, 23 Dec 2026: category tiles carry no product photo. The recovery pages (404 and error)
+// now use the shared CategoryTile; tileSizes above stays only for its measured sizing rules.
 describe("recovery tiles markup", () => {
   const RecoverySurface = recoverySurface();
-  const tiles = (error: boolean) => [...renderToStaticMarkup(React.createElement(RecoverySurface, { locale: "en", error })).matchAll(/<img[^>]*>/g)].map((m) => m[0]);
-  const order = ["ozone-15l", "chap-chap-750ml", "quack-750ml", "multix-5l", "softi-500ml"] as const;
+  const tiles = (locale: "en" | "sw", error: boolean) => {
+    const html = renderToStaticMarkup(React.createElement(RecoverySurface, { locale, error }));
+    return { html, tiles: [...html.matchAll(/<a data-category="([^"]+)" data-size="([^"]+)" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => m.slice(1)) };
+  };
 
-  it.each([[false], [true]])("error=%s: five lazy tiles with sized files, srcset and sizes, never the originals", (error) => {
-    const tags = tiles(error);
-    expect(tags).toHaveLength(5);
-    for (const [index, image] of order.entries()) {
-      const tag = tags[index];
-      const expected = cutoutImage(image, tileSizes(image, { notFound: !error, last: index === 4 }));
-      expect(tag).toContain(`src="${expected.src}"`);
-      expect(tag).toContain(`srcSet="${expected.srcSet}"`);
-      expect(tag).toContain(`sizes="${expected.sizes}"`);
-      expect(tag).toContain('loading="lazy"');
-      expect(tag).toContain('width="100"');
-      expect(tag).toContain('height="150"');
-      expect(tag).not.toContain(`/showroom/${image}.webp`);
-    }
+  it.each([[false], [true]])("error=%s: five regular category tiles in the slides' order, no product photos", (error) => {
+    const { html, tiles: found } = tiles("en", error);
+    expect(html).not.toMatch(/<img/);
+    expect(found).toEqual([
+      ["laundry-care", "regular", "/shop?category=laundry-care", "Laundry Care"],
+      ["kitchen", "regular", "/shop?need=kitchen", "Kitchen"],
+      ["washroom-and-surface-care", "regular", "/shop?category=washroom-and-surface-care", "Washroom"],
+      ["housekeeping", "regular", "/shop?category=housekeeping", "Housekeeping"],
+      ["personal-care", "regular", "/shop?category=personal-care", "Personal Care"],
+    ]);
   });
 
-  it("only the 404 page offers the compact phone size", () => {
-    expect(tiles(false).every((tag) => tag.includes("(max-height: 779.98px)"))).toBe(true);
-    expect(tiles(true).some((tag) => tag.includes("(max-height: 779.98px)"))).toBe(false);
+  it("Kiswahili: the same tiles, Kiswahili names and /sw links", () => {
+    expect(tiles("sw", false).tiles.map(([, , href, label]) => [href, label])).toEqual([
+      ["/sw/shop?category=laundry-care", "Kufulia"],
+      ["/sw/shop?need=kitchen", "Jikoni"],
+      ["/sw/shop?category=washroom-and-surface-care", "Bafuni"],
+      ["/sw/shop?category=housekeeping", "Usafi Wa Nyumba"],
+      ["/sw/shop?category=personal-care", "Kujitunza"],
+    ]);
   });
 });
 

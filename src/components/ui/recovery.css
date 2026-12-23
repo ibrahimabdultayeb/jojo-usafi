@@ -54,6 +54,6 @@
     .recovery-contact { margin-top: 10px; padding-block: 0; }
     .recovery-paths { margin-top: 10px; }
     h2 { margin-bottom: 10px; font-size: 19px; }
-    .recovery-tiles { gap: 8px; --category-tile-height: 72px; }
+    .recovery-tiles { gap: 8px; }
   }
 }
