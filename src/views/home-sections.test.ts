@@ -80,7 +80,12 @@ const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
   "./ShelfScrollbar": { ShelfScrollbar: () => null },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
 });
+const surfexPlayer = loadSource("src/components/home/SurfexPlayer.tsx", {
+  ...common, "@/components/ui/Spinner": { Spinner: () => null },
+});
 const surfexStory = loadSource("src/components/home/SurfexStory.tsx", {
+  "./SurfexPlayer": surfexPlayer,
+  "@/components/layout/useMobileNavigation": { useMobileNavigation: () => false },
   ...common, "./Showroom": showroom,
   "@/components/product/AddToCartControl": { AddToCartControl: () => null },
   "@/components/product/Price": { Price: () => null },
@@ -311,6 +316,16 @@ describe.each(["en", "sw"] as const)("footer labels and Owner ordering %s", loca
 });
 
 describe.each(["en", "sw"] as const)("Surfex caption %s", locale => {
+  it("offers one localised play action with no movie source until activation", () => {
+    const html = renderToStaticMarkup(React.createElement(surfexPlayer.SurfexPlayer, {
+      locale, poster: "/poster.webp", clip: { src: "/demo.mp4", hasAudio: false },
+    }));
+    expect(html).toContain('poster="/poster.webp"');
+    expect(html).toContain('preload="none"');
+    expect(html).toContain(showroomCopy(locale).videoPlay);
+    expect(html.match(/<button/g)).toHaveLength(1);
+    expect(html).not.toMatch(/demo\.mp4|autoplay|controls/i);
+  });
   const catalogue = () => ({
     products: [{ ...catalogues.productDefaults, ...catalogues.surfexProduct,
       family: "Surface Sanitizer", variant: "", packSize: "500ML" } as Product],
