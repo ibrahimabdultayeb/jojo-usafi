@@ -16,6 +16,8 @@ note in the same piece of work.
 | Add to cart on a product card | The plus that opens into − 1 + | `AddToCartControl` in `src/components/product/AddToCartControl.tsx` | One pill that never unmounts; 300ms `cubic-bezier(0.34,1.45,0.64,1)`; bin at quantity 1; opens leftwards. Every device. |
 | Add to cart on the product page | The quantity and button gliding widths together | `AddToCartButton`, same file | 380ms `cubic-bezier(0.32,0.72,0,1)`; nothing below moves. |
 | Changing size on the product page | Smooth photo cross-fade and gentle scroll | `src/components/product/variant-switch.ts` | Loader in the centre while a photo loads; never snaps to the top. |
+| Product photos on phones and tablets | Swipe between sizes; the photo follows the finger and settles | `src/components/product/`, see `docs/qa/REDESIGN-PRODUCT/REPORT.md` | From the approved mockup. One size per swipe; dots follow. |
+| Add bar on the product page | Slides up once Add To Cart has scrolled away | `src/components/product/PdpAddBar.tsx` | 240ms, from the approved mockup. Only one bottom bar at a time. |
 | Menu and cart opening | The layered side drawer from the right | `src/components/ui/SlideOver.tsx`, `src/components/layout/StaggeredMenu.tsx` | Blue and green layers, then the panel, then items one after another. Same on phones, tablets and PC. |
 | Arrows on links and category tiles | Arrow swap | `src/components/ui/ArrowSwap.tsx` | One forward pass, 620ms, small hover area, never replays on leaving. Once on tap on phones. |
 | Shop By Need on PC | The scroll-driven slides with drawn backgrounds | `src/components/home/NeedCarousel.tsx`, `NeedMotif.tsx` | "I love the animation." Do not change on PC. On phones and tablets: a swipe row that never holds the scroll. |
