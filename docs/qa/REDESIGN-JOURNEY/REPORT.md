@@ -23,7 +23,31 @@ No dependency changes since the last round. One production build on 127.0.0.1:34
 (pending)
 
 ### 3. WebKit link taps
-(pending)
+
+The suite confirms every link tap by the address it reaches. If nothing happens within 8 seconds, it records a dead tap and taps once more.
+
+**In the full run: 16 dead taps, all in WebKit at phone and tablet sizes** (none at 1024 or wider, none in Chromium). Most stayed dead after the second tap, so those journeys stopped before checkout.
+
+| Link | Dead taps (size) |
+|---|---|
+| View Cart in the cart drawer | 5 (320, 390, 430, 768, 844×390) |
+| Contact in the menu | 6 (320, 390, 430, 768, 820, 844×390) |
+| Home category tile | 3 (320, 820, 844×390) |
+| Checkout on the cart page | 2 (360, 820) |
+
+In addition, "Next page" failed 5 times with WebKit's "Navigation canceled by policy check". That step still waited for the browser's own navigation; the same suite fix as for links applies.
+
+**Is it this release's code? No.** Same machine, quiet, same probe ([`probe-webkit-links.mjs`](tools/probe-webkit-links.mjs)): phone 390, page left still 3 seconds, then a Home tile or the cart's Checkout, 12 taps per round:
+
+| Build | Dead taps |
+|---|---|
+| Release candidate `4f597f65`, the server the full run used | 9 of 24 (7 of 12 after 3 s, 2 of 12 after 0.6 s) |
+| Previous round's code `eeef8592` (built temporarily) | 8 of 48 (4, 0, 1, 3) |
+| Release candidate `4f597f65`, fresh rebuild | **0 of 36** |
+
+In every dead tap the app's link handler never took the click (`prevented=false`) and WebKit did not follow the link: the same signature as item A of the Combined round. The Accessibility & Performance worker saw 0 of 356 on earlier builds ([their report](../REDESIGN-LINK-TAPS/REPORT.md)). So this WebKit-on-Windows behaviour comes and goes with the browser or server session, not with the code. It is still unexplained, and a real iPhone remains the deciding test (see the verdict).
+
+The seven cut-short WebKit journeys (320, 360, 390, 430, 844×390, 768, 820) were re-run on the fresh server: RERUN_RESULT
 
 ### 4. Local orders
 (pending)
