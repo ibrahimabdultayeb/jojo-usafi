@@ -51,28 +51,6 @@ export function shopPacks({ products, brands, categories }: Catalogue, query: Sh
   return sort === "featured" ? list : sortProducts(list, sort);
 }
 
-// Counts are all the filter sheet needs. Keep the query and kitchen rules
-// identical to the grid without shipping records for unopened pages.
-export type ShopCounts = Record<string, Record<string, number>>;
-export function shopCounts({ products, brands, categories }: Catalogue, query: string): ShopCounts {
-  const byId = new Map(brands.map(b => [b.id, b]));
-  const groups = new Map(categories.map(c => [c.id, c.slug]));
-  const matches = searchProducts(products, query, byId, categories);
-  const kitchen = new Set(kitchenProducts(matches, brands));
-  const counts: ShopCounts = {};
-  for (const product of matches) {
-    const brand = byId.get(product.brandId)?.slug;
-    if (!brand) continue;
-    const keys = ["all", "category:" + groups.get(product.categoryId)];
-    if (kitchen.has(product)) keys.push("need:kitchen");
-    for (const key of keys) {
-      const group = counts[key] ??= {};
-      group[brand] = (group[brand] ?? 0) + 1;
-    }
-  }
-  return counts;
-}
-
 export function readShelf(catalogue: Catalogue, request: ShelfRequest): ShelfPage {
   const products = catalogue.products.filter(p => p.publishable);
   const visible = { ...catalogue, products };
