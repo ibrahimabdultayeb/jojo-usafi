@@ -22,9 +22,13 @@
 }
 
 .grid[data-grid="list"], .grid[data-fixture] { --columns: 1; }
-.grid[data-grid="compact"] { --columns: 3; gap: 8px; }
+.grid[data-grid="compact"] { --columns: 2; gap: 8px; }
+/* Keep room for the two 44px quantity controls and a two-digit count. */
+@media (min-width: 360px) {
+  .grid[data-grid="compact"] { --columns: 3; }
+}
 .grid[data-fixture] { max-width: 340px; }
-.grid[data-fixture] > [data-density="compact"] { width: 100px; }
+.grid[data-fixture] > [data-density="compact"] { width: 114px; }
 .grid[data-fixture] > [data-density="regular"] { width: 160px; }
 
 @media (min-width: 600px) {
@@ -35,8 +39,8 @@
 }
 
 @media (min-width: 1000px) {
-  .review { /* Match the shop's results width after the sidebar and gap. */
-    width: calc(min(100%, 1180px) - 256px); }
+  /* Match the shop's results width after the sidebar and gap. */
+  .review { width: calc(min(100%, 1180px) - 256px); }
 }
 
 @media (min-width: 1280px) {

@@ -74,11 +74,47 @@ const motifs = {
       ))}
     </>
   ),
+  // Vehicle Care (no desktop slide): a tyre with tread, a rim with five spoke slots,
+  // speed lines and shine glints, in the same linework as the others.
+  vehicle: (
+    <>
+      <g transform="translate(430 372)">
+        <circle r="176" />
+        <circle r="160" />
+        {Array.from({ length: 30 }, (_, i) => (
+          <path key={i} transform={`rotate(${i * 12})`} d="M0-162V-174" />
+        ))}
+        <circle r="108" />
+        <circle r="26" fill="currentColor" fillOpacity=".14" />
+        {Array.from({ length: 5 }, (_, i) => (
+          <path key={i} transform={`rotate(${i * 72 + 18})`}
+            d="M-9-40Q0-44 9-40L20-84Q21-90 15-91A92 92 0 0 0-15-91Q-21-90-20-84Z"
+            fill="currentColor" fillOpacity=".14" />
+        ))}
+      </g>
+      <path d="M24 300H196" />
+      <path d="M64 344H220" />
+      <path d="M8 388H204" />
+      <path d="M76 432H218" />
+      <circle cx="96" cy="214" r="12" />
+      <circle cx="128" cy="246" r="6" />
+      <Glint x={150} y={158} size={28} />
+      <Glint x={214} y={110} size={12} />
+      <Glint x={604} y={140} size={16} />
+    </>
+  ),
 };
 
-export function NeedMotif({ theme }: { theme: keyof typeof motifs }) {
+export type NeedTheme = keyof typeof motifs;
+
+/** `viewBox` crops the 640 × 640 drawing (category tiles); the desktop slides use it whole. */
+export function NeedMotif({ theme, viewBox = "0 0 640 640", className = "need-motif" }: {
+  theme: NeedTheme;
+  viewBox?: string;
+  className?: string;
+}) {
   return (
-    <svg className="need-motif" aria-hidden="true" focusable="false" viewBox="0 0 640 640"
+    <svg className={className} aria-hidden="true" focusable="false" viewBox={viewBox}
       fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
       {motifs[theme]}
     </svg>

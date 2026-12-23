@@ -1,0 +1,730 @@
+[
+  {
+    "width": 320,
+    "lang": "sw",
+    "long": false,
+    "range": "1 – 12 kati ya 48",
+    "trigger": "12",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 32.72,
+    "overflow": 0,
+    "count": 2
+  },
+  {
+    "width": 320,
+    "lang": "en",
+    "long": false,
+    "range": "1 – 12 of 48",
+    "trigger": "12",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 60.75,
+    "overflow": 0,
+    "count": 2
+  },
+  {
+    "width": 320,
+    "lang": "sw",
+    "long": true,
+    "range": "121 – 144 kati ya 201",
+    "trigger": "24",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 11.31,
+    "overflow": 0,
+    "count": 2
+  },
+  {
+    "width": 320,
+    "lang": "en",
+    "long": true,
+    "range": "121 – 144 of 201",
+    "trigger": "24",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 36.09,
+    "overflow": 0,
+    "count": 2
+  },
+  {
+    "width": 360,
+    "lang": "en",
+    "long": false,
+    "range": "1 – 12 of 48",
+    "trigger": "12",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 56.75,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 360,
+    "lang": "sw",
+    "long": false,
+    "range": "1 – 12 kati ya 48",
+    "trigger": "12",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 28.72,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 360,
+    "lang": "sw",
+    "long": true,
+    "range": "121 – 144 kati ya 201",
+    "trigger": "24",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 7.31,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 360,
+    "lang": "en",
+    "long": true,
+    "range": "121 – 144 of 201",
+    "trigger": "24",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 32.09,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 390,
+    "lang": "en",
+    "long": false,
+    "range": "1 – 12 of 48",
+    "trigger": "12",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 81.75,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 390,
+    "lang": "sw",
+    "long": false,
+    "range": "1 – 12 kati ya 48",
+    "trigger": "12",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 53.72,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 390,
+    "lang": "en",
+    "long": true,
+    "range": "121 – 144 of 201",
+    "trigger": "24",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 54.09,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 390,
+    "lang": "sw",
+    "long": true,
+    "range": "121 – 144 kati ya 201",
+    "trigger": "24",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 28.06,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 430,
+    "lang": "en",
+    "long": false,
+    "range": "1 – 12 of 48",
+    "trigger": "12",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 107.75,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 430,
+    "lang": "sw",
+    "long": false,
+    "range": "1 – 12 kati ya 48",
+    "trigger": "12",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 79.72,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 430,
+    "lang": "sw",
+    "long": true,
+    "range": "121 – 144 kati ya 201",
+    "trigger": "24",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 45.02,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 430,
+    "lang": "en",
+    "long": true,
+    "range": "121 – 144 of 201",
+    "trigger": "24",
+    "barHeight": 44,
+    "topPager": false,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 73.05,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 820,
+    "lang": "sw",
+    "long": false,
+    "range": "1 – 12 kati ya 48",
+    "trigger": "12 kwa ukurasa",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 149.2,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 820,
+    "lang": "en",
+    "long": false,
+    "range": "1 – 12 of 48",
+    "trigger": "12 per page",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 225.98,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 820,
+    "lang": "sw",
+    "long": true,
+    "range": "121 – 144 kati ya 201",
+    "trigger": "24 kwa ukurasa",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 109.5,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 820,
+    "lang": "en",
+    "long": true,
+    "range": "121 – 144 of 201",
+    "trigger": "24 per page",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 186.28,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 1180,
+    "lang": "en",
+    "long": false,
+    "range": "1 – 24 of 48",
+    "trigger": "24 per page",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 569.98,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 1180,
+    "lang": "sw",
+    "long": false,
+    "range": "1 – 24 kati ya 48",
+    "trigger": "24 kwa ukurasa",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 493.2,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 1180,
+    "lang": "en",
+    "long": true,
+    "range": "121 – 144 of 201",
+    "trigger": "24 per page",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 530.28,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 1180,
+    "lang": "sw",
+    "long": true,
+    "range": "121 – 144 kati ya 201",
+    "trigger": "24 kwa ukurasa",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 453.5,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 1440,
+    "lang": "sw",
+    "long": false,
+    "range": "1 – 24 kati ya 48",
+    "trigger": "24 kwa ukurasa",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 705.2,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 1440,
+    "lang": "en",
+    "long": false,
+    "range": "1 – 24 of 48",
+    "trigger": "24 per page",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 781.98,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 1440,
+    "lang": "en",
+    "long": true,
+    "range": "121 – 144 of 201",
+    "trigger": "24 per page",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 742.28,
+    "overflow": 0,
+    "count": 3
+  },
+  {
+    "width": 1440,
+    "lang": "sw",
+    "long": true,
+    "range": "121 – 144 kati ya 201",
+    "trigger": "24 kwa ukurasa",
+    "barHeight": 44,
+    "topPager": true,
+    "centres": 0,
+    "edges": 0,
+    "iconError": 0,
+    "iconSizes": [
+      "20/18/1.6px"
+    ],
+    "pillError": 0,
+    "labelError": 0,
+    "footerError": 0.008,
+    "above": true,
+    "heights": [
+      44
+    ],
+    "minTarget": 44,
+    "clearance": 665.5,
+    "overflow": 0,
+    "count": 3
+  }
+]

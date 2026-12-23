@@ -1,18 +1,42 @@
 [
   {
     "width": 320,
-    "lang": "en",
+    "lang": "sw",
     "per": 12,
     "cols": 2,
-    "initialTop": 243,
+    "initialTop": 151,
     "firstFrames": 12
   },
   {
     "width": 320,
+    "lang": "en",
+    "per": 12,
+    "cols": 2,
+    "initialTop": 151,
+    "firstFrames": 12
+  },
+  {
+    "width": 360,
+    "lang": "en",
+    "per": 12,
+    "cols": 2,
+    "initialTop": 151,
+    "firstFrames": 12
+  },
+  {
+    "width": 360,
     "lang": "sw",
     "per": 12,
     "cols": 2,
-    "initialTop": 243,
+    "initialTop": 151,
+    "firstFrames": 12
+  },
+  {
+    "width": 390,
+    "lang": "en",
+    "per": 12,
+    "cols": 2,
+    "initialTop": 151,
     "firstFrames": 12
   },
   {
@@ -20,15 +44,23 @@
     "lang": "sw",
     "per": 12,
     "cols": 2,
-    "initialTop": 243,
+    "initialTop": 151,
     "firstFrames": 12
   },
   {
-    "width": 390,
+    "width": 430,
+    "lang": "sw",
+    "per": 12,
+    "cols": 2,
+    "initialTop": 151,
+    "firstFrames": 12
+  },
+  {
+    "width": 430,
     "lang": "en",
     "per": 12,
     "cols": 2,
-    "initialTop": 243,
+    "initialTop": 151,
     "firstFrames": 12
   },
   {
@@ -36,7 +68,7 @@
     "lang": "en",
     "per": 12,
     "cols": 3,
-    "initialTop": 204.1875,
+    "initialTop": 158.1875,
     "firstFrames": 12
   },
   {
@@ -44,15 +76,7 @@
     "lang": "sw",
     "per": 12,
     "cols": 3,
-    "initialTop": 204.1875,
-    "firstFrames": 12
-  },
-  {
-    "width": 1180,
-    "lang": "en",
-    "per": 24,
-    "cols": 4,
-    "initialTop": 204.1875,
+    "initialTop": 158.1875,
     "firstFrames": 12
   },
   {
@@ -60,7 +84,15 @@
     "lang": "sw",
     "per": 24,
     "cols": 4,
-    "initialTop": 204.1875,
+    "initialTop": 158.1875,
+    "firstFrames": 12
+  },
+  {
+    "width": 1180,
+    "lang": "en",
+    "per": 24,
+    "cols": 4,
+    "initialTop": 158.1875,
     "firstFrames": 12
   },
   {
@@ -68,7 +100,7 @@
     "lang": "sw",
     "per": 24,
     "cols": 4,
-    "initialTop": 204.1875,
+    "initialTop": 158.1875,
     "firstFrames": 12
   },
   {
@@ -76,7 +108,7 @@
     "lang": "en",
     "per": 24,
     "cols": 4,
-    "initialTop": 204.1875,
+    "initialTop": 158.1875,
     "firstFrames": 12
   },
   {
@@ -85,7 +117,6 @@
     "reduced": false,
     "name": "next",
     "durations": [
-      90,
       300,
       380,
       460,
@@ -104,7 +135,6 @@
     "reduced": false,
     "name": "back",
     "durations": [
-      90,
       300,
       380,
       460,
@@ -122,7 +152,6 @@
     "reduced": false,
     "name": "rows",
     "durations": [
-      160,
       380,
       480
     ],
@@ -155,7 +184,6 @@
     "reduced": false,
     "name": "next",
     "durations": [
-      90,
       300,
       380,
       460,
@@ -174,7 +202,6 @@
     "reduced": false,
     "name": "back",
     "durations": [
-      90,
       300,
       380,
       460,
@@ -194,6 +221,7 @@
     "durations": [
       160,
       380,
+      460,
       480
     ],
     "times": [

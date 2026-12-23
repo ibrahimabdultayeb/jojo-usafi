@@ -48,7 +48,7 @@ const browser = await chromium.launch();
   await page.screenshot({ path: path.join(out, "viewer-3b-laptop-shop.jpg"), type: "jpeg", quality: 70 });
   await page.click("[data-k=v][data-v=new]"); await page.click("[data-k=l][data-v=en]"); await page.click("[data-k=d][data-v='390x844']");
   await page.click("[data-screen=home]"); await page.waitForTimeout(700);
-  const hero = await appFrame().evaluate(() => ({ circles: document.querySelectorAll(".cue").length, button: !!document.querySelector(".hero .btn-hero.btn-p"), tags: document.querySelectorAll(".hero .ptag").length, tilePhotos: document.querySelectorAll(".tile img").length, patterns: document.querySelectorAll(".tile .motif").length }));
+  const hero = await appFrame().evaluate(() => ({ circles: document.querySelectorAll(".cue").length, button: !!document.querySelector(".hero .btn-hero.btn-p"), tags: document.querySelectorAll(".hero .ptag").length, tilePhotos: document.querySelectorAll(".tile img").length, patterns: document.querySelectorAll(".tile .tmotif").length }));
   ok("Hero: no arrow circles, a solid blue Shop All Products button, three price tags (A)", hero.circles === 0 && hero.button && hero.tags === 3, JSON.stringify(hero));
   ok("Category tiles: no product photos, a line pattern on each of the six", hero.tilePhotos === 0 && hero.patterns === 6, JSON.stringify(hero));
   await page.click("[data-k=top][data-v=b]"); await page.waitForTimeout(700);
@@ -80,14 +80,35 @@ const browser = await chromium.launch();
   ok("Add updates the cart badge and the card", badge.trim() === "1" && /In Cart/.test(note), `badge ${badge}, note ${note}`);
   const shown = await page.evaluate(() => document.body.innerText + [...document.querySelectorAll("[aria-label]")].map(e => e.getAttribute("aria-label")).join(" "));
   ok("Prices are written TZS, never TSh", /TZS/.test(shown) && !/TSh/.test(shown));
-  ok("Shop opens on 1–12 of 48 with a compact pager and a full pager", (await page.locator(".ptools .range").textContent()).replace(/\s+/g, " ").trim() === "1–12 of 48" && await page.locator(".pmini").count() === 1 && await page.locator(".pager .pg-nums button").count() === 4);
-  await page.locator(".pmini [data-step='1']").tap(); await page.waitForTimeout(800);
-  ok("Next page reads 13–24 of 48", (await page.locator(".ptools .range").textContent()).replace(/\s+/g, " ").trim() === "13–24 of 48");
-  await page.locator(".pmini [data-step='-1']").tap(); await page.waitForTimeout(800);
+  // Phones (Lead, 23 Dec, cd405bdb): one control row and no small top pager; the page switcher
+  // is below the products only; no group headings inside the grid.
+  // The range in words ("1–12 of 48"); the "/" of the narrow-phone form is left out.
+  const range = () => page.evaluate(() => { const c = document.querySelector(".ptools .range").cloneNode(true); c.querySelector(".r-slash")?.remove(); return c.textContent.replace(/\s+/g, " ").trim(); });
+  const tools = await page.evaluate(() => {
+    const shown = [...document.querySelectorAll(".ptools > *")].filter(e => getComputedStyle(e).display !== "none").map(e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
+    return { topPager: getComputedStyle(document.querySelector(".pmini")).display, rowSpread: Math.round(Math.max(...shown) - Math.min(...shown)), numbers: document.querySelectorAll(".pager .pg-nums button").length, headings: document.querySelectorAll(".grid .gsplit").length };
+  });
+  ok("Phone Shop: 1–12 of 48, the controls on one row, no top pager, the pager below the products, no group headings",
+    (await range()) === "1–12 of 48" && tools.topPager === "none" && tools.rowSpread <= 2 && tools.numbers === 4 && tools.headings === 0, JSON.stringify(tools));
+  const pagerStep = async d => { const b = page.locator(`.pager [data-step='${d}']`); await b.scrollIntoViewIfNeeded(); await b.tap(); await page.waitForTimeout(900); };
+  await pagerStep(1);
+  const toolsTop = await page.evaluate(() => Math.round(document.querySelector(".ptools").getBoundingClientRect().top));
+  ok("Next below the products reads 13–24 of 48 and brings the top of the results into view", (await range()) === "13–24 of 48" && toolsTop >= 0 && toolsTop < 300, `${await range()}, controls at ${toolsTop}px`);
+  await pagerStep(-1);
+  ok("Previous returns to 1–12 of 48", (await range()) === "1–12 of 48", await range());
   await page.locator(".ptools [data-act=dens][data-n='3']").tap(); await page.waitForTimeout(700);
-  const compact = await page.evaluate(() => { const c = document.querySelector(".pc"); return { w: Math.round(c.getBoundingClientRect().width), sizeLine: getComputedStyle(c.querySelector(".psz")).display, add: getComputedStyle(c.querySelector(".addtx")).display }; });
-  ok("Three per row on a phone uses the compact card (size line, full-width Add)", compact.w < 132 && compact.sizeLine === "block" && compact.add !== "none", JSON.stringify(compact));
+  const compact = await page.evaluate(() => {
+    const c = document.querySelector(".pc"), photo = c.querySelector(".pc-photo").getBoundingClientRect(), add = c.querySelector("[data-act=add]").getBoundingClientRect();
+    return { w: Math.round(c.getBoundingClientRect().width), sizeLine: getComputedStyle(c.querySelector(".psz")).display,
+      plusOnPhoto: add.top >= photo.top && add.bottom <= photo.bottom + .5 && add.right <= photo.right + .5 && Math.abs(add.width - add.height) < .5 };
+  });
+  ok("Three per row on a phone: the compact card with its size line and a round plus on the photo", compact.w < 132 && compact.sizeLine === "block" && compact.plusOnPhoto, JSON.stringify(compact));
   await page.locator(".ptools [data-act=dens][data-n='2']").tap(); await page.waitForTimeout(700);
+  // Below 360px there is no three-per-row choice.
+  await page.setViewportSize({ width: 340, height: 740 }); await page.waitForTimeout(500);
+  const narrow = await page.evaluate(() => [...document.querySelectorAll(".ptools [data-act=dens]")].map(b => b.dataset.n).join(","));
+  ok("Below 360px the per-row choice is 1 or 2 only", narrow === "1,2", narrow);
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(500);
   const outCard = page.locator(".pc", { has: page.locator(".chip.out") }).first();
   await outCard.locator(".chip.out").first().tap(); await page.waitForTimeout(300);
   ok("An out-of-stock size disables Add and says Sold Out", await page.locator(".pc", { has: page.locator(".chip.out[aria-pressed=true]") }).first().locator("[data-act=add]").isDisabled());

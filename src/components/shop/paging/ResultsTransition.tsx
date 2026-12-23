@@ -66,11 +66,6 @@ export class ResultsTransition extends Component<Props, object, Snapshot> {
     if (snapshot.kind === "slide") {
       const { old, direction } = snapshot;
       this.overlay.current!.append(old);
-      // Keep section titles legible while the two layers overlap.
-      for (const heading of old.querySelectorAll(":scope > :not([data-family])")) {
-        this.animations.push(heading.animate([{ opacity: 1 }, { opacity: 0 }],
-          { duration: 90, fill: "forwards" }));
-      }
       const out = old.animate([
         { transform: "none", opacity: 1 }, { transform: "translateX(" + -direction * 48 + "px)", opacity: 0 },
       ], { duration: 300, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
@@ -78,7 +73,7 @@ export class ResultsTransition extends Component<Props, object, Snapshot> {
       this.animations.push(out);
       cards.forEach((card, index) => this.animations.push(card.animate([
         { transform: "translateX(" + direction * 56 + "px)", opacity: 0 }, { transform: "none", opacity: 1 },
-      ], { duration: 520, delay: card.hasAttribute("data-family") ? 60 + Math.min(index, 8) * 30 : 90, easing, fill: "backwards" })));
+      ], { duration: 520, delay: 60 + Math.min(index, 8) * 30, easing, fill: "backwards" })));
       return;
     }
 

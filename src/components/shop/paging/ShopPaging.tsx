@@ -1,12 +1,14 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { SectionLoader } from "@/components/ui/Loader";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { shopHref, type PerPage, type ShopQuery } from "@/lib/catalogue/shop-address";
+import { fitPageSize, shopHref, type PerPage, type ShopQuery } from "@/lib/catalogue/shop-address";
 import { bands, laptopQuery, remember, type Preferences } from "./preferences";
 import { PageSize, Pager, Range, RowPicker, type Position } from "./Controls";
 import { ResultsTransition } from "./ResultsTransition";
+import { shopViewport } from "./viewport";
 import styles from "./paging.module.css";
 
 export function ShopPaging({ locale, position, preferences, children }: {
@@ -19,12 +21,19 @@ export function ShopPaging({ locale, position, preferences, children }: {
   const router = useRouter();
   const path = usePathname();
   const params = useSearchParams();
-  const [rows, setRows] = useState(preferences.rows);
+  const [savedRows, setRows] = useState(preferences.rows);
   const [pending, start] = useTransition();
   const [defaultPer, setDefaultPer] = useState(preferences.defaultPer);
   const top = useRef<HTMLDivElement>(null);
   const landing = useRef<"top" | "bottom" | null>(null);
   const { page, pages, from, to, total, perPage } = position;
+  // Back/forward can restore a server slice from before a density change.
+  // Keep its columns compatible until the next request uses the saved choice.
+  const rows = useMemo(() => {
+    if (perPage !== fitPageSize(perPage, false)) return { ...savedRows, laptop: 5 };
+    if (preferences.defaultPer === 24 && savedRows.laptop === 5) return { ...savedRows, laptop: 4 };
+    return savedRows;
+  }, [perPage, preferences.defaultPer, savedRows]);
   const current = new URLSearchParams(params.toString());
   // An explicit shared size wins over a different device preference, even
   // when that size happens to be the breakpoint default.
@@ -42,11 +51,12 @@ export function ShopPaging({ locale, position, preferences, children }: {
       const per = media.matches ? 24 : 12;
       setDefaultPer(per);
       const stored = remember("wide", media.matches ? "1" : "0");
-      if (preferences.automatic && per !== perPage) {
+      const size = fitPageSize(preferences.automatic ? per : perPage, media.matches && rows.laptop === 5);
+      if (size !== perPage) {
         if (stored) router.refresh();
         else {
           const query = new URLSearchParams(location.search);
-          query.set("per", String(per));
+          query.set("per", String(size));
           router.replace(path + "?" + query, { scroll: false });
         }
       }
@@ -54,7 +64,7 @@ export function ShopPaging({ locale, position, preferences, children }: {
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
-  }, [path, preferences.automatic, perPage, router]);
+  }, [path, preferences.automatic, perPage, rows.laptop, router]);
 
   useLayoutEffect(() => {
     if (pending || !landing.current) return;
@@ -62,8 +72,15 @@ export function ShopPaging({ locale, position, preferences, children }: {
     if (landing.current === "bottom" || document.activeElement?.getAttribute("aria-disabled") === "true") {
       node.focus({ preventScroll: true });
     }
-    if (landing.current === "bottom" || node.getBoundingClientRect().top < 0)
-      node.scrollIntoView({ block: "start", behavior: "instant" });
+    const y = node.getBoundingClientRect().top;
+    const ceiling = shopViewport().top;
+    if (landing.current === "bottom" || y < ceiling) {
+      // Keep the existing scroll margin and page padding, but never land
+      // behind a sticky bar, even after filters wrap onto a second line.
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const margin = parseFloat(getComputedStyle(node).scrollMarginTop) || 0;
+      window.scrollBy({ top: y - Math.max(ceiling + 12, padding + margin), behavior: "instant" });
+    }
     landing.current = null;
   }, [page, pending]);
 
@@ -72,31 +89,40 @@ export function ShopPaging({ locale, position, preferences, children }: {
     start(() => router.push(url, { scroll: false }));
   }
   function resize(n: PerPage) {
-    const saved = remember("per", String(n));
+    const saved = remember("per", String(fitPageSize(n, false)));
     const url = shopHref(path, current, position, saved ? defaultPer : undefined, { perPage: n });
     start(() => {
       if (url === path + location.search) router.refresh();
       else router.push(url, { scroll: false });
     });
   }
-  const pager = { position, t, href: (n: number) => href({ page: n }), onPage: go };
+  function changeRows(next: typeof rows) {
+    remember("rows", bands.map(band => next[band]).join(""));
+    const size = fitPageSize(perPage, matchMedia(laptopQuery).matches && next.laptop === 5);
+    if (size === perPage) return setRows(next);
+    // Commit new columns and their server slice together, including on slow connections.
+    const url = href({ perPage: size });
+    start(() => {
+      setRows(next);
+      if (url === path + location.search) router.refresh();
+      else router.replace(url, { scroll: false });
+    });
+  }
+  const pager = { position, t, pending, href: (n: number) => href({ page: n }), onPage: go };
   const summary = `${from}–${to} ${t.of} ${total}. ${t.page} ${page} ${t.of} ${pages}.`;
   return <section className={styles.results} aria-label={t.results}
-    data-default={preferences.automatic ? perPage : undefined}>
-    <p role="status" className={styles.sizing}>{t.loading}</p>
+    data-default={preferences.automatic || rows.laptop === 5 ? preferences.defaultPer : undefined}>
+    <div className={styles.sizing}><SectionLoader label={t.loading} /></div>
     <div className={styles.tools} ref={top} tabIndex={-1} role="group" aria-label={summary}>
       <span role="status" aria-atomic="true">
         <span className="sr-only">{pending ? t.loading : summary}</span>
-        <span aria-hidden="true"><Range position={position} t={t} /></span>
+        <span aria-hidden="true"><Range position={position} t={t} pending={pending} /></span>
       </span>
       <PageSize position={position} t={t} onChange={resize} />
-      <RowPicker rows={rows} t={t} onChange={next => {
-        remember("rows", bands.map(band => next[band]).join(""));
-        setRows(next);
-      }} />
+      <RowPicker rows={rows} t={t} onChange={changeRows} />
       <Pager compact {...pager} />
     </div>
-    <div aria-busy={pending} className={styles.body}>
+    <div aria-busy={pending}>
       <ResultsTransition rows={rows} page={page} perPage={perPage} filterKey={filters.toString()}>
         {children}
       </ResultsTransition>

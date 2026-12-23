@@ -4,13 +4,14 @@ import Image from "next/image";
 import { useId, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/LoadingLink";
+import { useCart } from "@/lib/cart";
 import { cartQuantityLimit } from "@/lib/cart-lines";
 import type { ProductFamily } from "@/lib/catalogue/families";
 import { BADGE_LABELS } from "@/lib/catalogue/labels";
 import type { Product } from "@/lib/catalogue/types";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
-import { useCardCart } from "./AddToCartControl";
+import { CardStepper } from "./AddToCartControl";
 import { cardImageSizes, cardName, cardNote, packFrame, selectedSize, type CardDensity } from "./family-card";
 import { Price } from "./Price";
 import styles from "./FamilyCard.module.css";
@@ -65,30 +66,32 @@ export function FamilyCard({
   const product = selectedSize(family, sku);
   const { main, type } = cardName(brandName, product);
   const name = [main, type, product.packSize].filter(Boolean).join(" ");
-  const { quantity, hydrated, feedback, atLimit, addOne } = useCardCart(product, name, t.product.quantityStatus);
-  const note = cardNote(product, quantity, t);
+  const { hydrated } = useCart();
+  const compact = density === "compact";
+  const note = cardNote(product, t);
+  const tag = compact && note.kind === "low" ? fill(t.product.leftShort, { count: product.stockQty }) : note.text;
   const noteId = useId();
   const href = localePath(language, `/product/${product.slug}`);
-  const compact = density === "compact";
-  const badge = bestSellerTag && family.bestSeller;
+  const badge = bestSellerTag && family.bestSeller && !note.text;
 
   return (
     <article className={styles.card} data-density={density} data-family={family.id} data-sku={product.sku}>
       <Link href={href} prefetch={false} className={styles.photo} tabIndex={-1} aria-hidden="true">
-        {badge && <span className={styles.badge}>{BADGE_LABELS[language].bestSeller}</span>}
         <span className={styles.frame}>
           <PackPhoto key={product.image?.src ?? product.sku} product={product} priority={priority}
             density={density} missing={t.product.noPhoto} />
         </span>
       </Link>
+      <span className={styles.tag} data-note={note.kind} id={noteId}>
+        {badge ? BADGE_LABELS[language].bestSeller : tag}
+      </span>
       <div className={styles.body}>
-        <Link href={href} prefetch={false} className={styles.name} aria-label={name}>
+        <Link href={href} prefetch={false} className={styles.name} aria-label={name} title={compact ? name : undefined}>
           <strong>{main}</strong>
           <span>{compact ? product.packSize : type}</span>
         </Link>
-        {badge && <span className="sr-only">{BADGE_LABELS[language].bestSeller}</span>}
         {!compact && (
-          <div className={styles.sizes} role="group" aria-label={`${t.product.chooseSize} · ${main}`}>
+          <div className={styles.sizes} role="group" data-count={family.sizes.length} aria-label={`${t.product.chooseSize} · ${main}`}>
             {family.sizes.map(size => {
               const out = cartQuantityLimit(size) === 0;
               const label = out ? `${size.packSize} · ${t.product.soldOut}` : size.packSize;
@@ -113,22 +116,13 @@ export function FamilyCard({
           </div>
         )}
         <div className={styles.buy}>
-          <div className={styles.amount}>
-            <span aria-live="polite" aria-atomic="true">
-              <span key={product.sku} className={styles.swap}>
-                <Price amount={product.price} stacked={compact} />
-              </span>
+          <span aria-live="polite" aria-atomic="true">
+            <span key={product.sku} className={styles.swap}>
+              <Price amount={product.price} />
             </span>
-            <span className={styles.note} data-note={note.kind} id={noteId}>
-              {note.kind === "cart" && <span aria-hidden="true">✓ </span>}{note.text}
-            </span>
-          </div>
-          <button type="button" className={styles.add} aria-label={fill(t.product.addAria, { name })}
-            disabled={!hydrated || atLimit} aria-busy={!hydrated} aria-describedby={noteId} onClick={addOne}>
-            <Icon name="plus" width={compact ? 20 : 24} height={compact ? 20 : 24} />
-            {compact && t.product.addShort}
-          </button>
-          {feedback.status}
+          </span>
+          <CardStepper className={styles.stepper} product={product} t={t} name={name}
+            noteId={note.text ? noteId : undefined} />
         </div>
       </div>
     </article>

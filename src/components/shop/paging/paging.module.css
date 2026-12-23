@@ -1,4 +1,5 @@
 .results {
+  position: relative;
   width: 100%;
   min-width: 0;
   container: paging / inline-size;
@@ -9,50 +10,47 @@
 }
 
 .sizing { display: none; }
-.body { position: relative; }
-.body[aria-busy="true"]::before {
-  content: "";
-  position: absolute;
-  inset: -8px 0 auto;
-  height: 2px;
-  background: var(--shop-blue);
-  animation: pending 1s ease-in-out infinite alternate;
-}
-@keyframes pending { from { opacity: .2; } to { opacity: 1; } }
+.range[data-pending] > :not(.progress) { opacity: 0; }
+.range .progress { position: absolute; inset: 0; margin: auto; color: var(--shop-blue); }
 
 /* When hints are unavailable, don't paint a wrong default then swap it out.
    Without scripting, the server page and its normal links stay visible. */
 @media (scripting: enabled) and (width >= 1024px) {
   .results[data-default="12"] { min-height: 100vh; }
   .results[data-default="12"] > :not(.sizing) { visibility: hidden; }
-  .results[data-default="12"] .sizing { display: block; position: absolute; padding-block: 12px; }
+  .results[data-default="12"] .sizing { display: block; position: absolute; width: 100%; }
 }
 @media (scripting: enabled) and (width < 1024px) {
   .results[data-default="24"] { min-height: 100vh; }
   .results[data-default="24"] > :not(.sizing) { visibility: hidden; }
-  .results[data-default="24"] .sizing { display: block; position: absolute; padding-block: 12px; }
+  .results[data-default="24"] .sizing { display: block; position: absolute; width: 100%; }
 }
 
 .tools {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  grid-template-areas: "range mini" "per rows";
+  display: flex;
   align-items: center;
-  gap: 8px 12px;
+  gap: 12px;
   margin: 4px 0 14px;
   scroll-margin-top: var(--shop-results-offset, 12px);
 }
 .tools:focus { outline: none; }
-.tools > [role="status"] { grid-area: range; }
-.tools:not(:has(.mini)) { grid-template-areas: "range range" "per rows"; }
-.range { display: inline-block; white-space: nowrap; color: var(--shop-muted); line-height: 1.3; }
-.tools .range { font-size: var(--shop-text-body); }
+.tools > [role="status"] { display: flex; margin-right: auto; }
+.tools > * { flex: none; }
+.range {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  color: var(--shop-muted);
+  line-height: 1.3;
+}
+.tools .range { height: 44px; font-size: var(--shop-text-body); }
+.short { display: none; }
 .roll { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; font-weight: 600; color: var(--shop-ink); }
 .roll > span { display: block; }
 .roll > span + span { position: absolute; right: 0; top: 0; opacity: 0; }
 .tools .select {
-  grid-area: per;
-  justify-self: start;
   --gs-surface: var(--shop-card);
   --gs-highlight: var(--shop-tint);
   --gs-text: var(--shop-ink);
@@ -66,14 +64,13 @@
   box-shadow: var(--outline);
 }
 .density {
-  grid-area: rows;
-  justify-self: end;
+  padding-inline: 4px;
   background: var(--shop-card);
   box-shadow: var(--outline);
   border-radius: 999px;
 }
 .density > div { display: none; }
-@media (width < 600px) { .density [data-band="phone"] { display: block; } }
+@media (360px <= width < 600px) { .density [data-band="phone"] { display: block; } }
 @media (600px <= width < 1024px) { .density [data-band="tablet"] { display: block; } }
 @media (width >= 1024px) { .density [data-band="laptop"] { display: block; } }
 
@@ -86,11 +83,13 @@
 .track { position: relative; isolation: isolate; }
 .track :is(button,a), .step {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  width: 44px;
   min-width: 44px;
   height: 44px;
+  padding: 0;
   border-radius: 999px;
   cursor: pointer;
   text-decoration: none;
@@ -111,9 +110,9 @@
   outline: 3px solid var(--shop-ink);
   outline-offset: 2px;
 }
-.mini { grid-area: mini; gap: 2px; justify-self: end; }
-.counter { min-width: 40px; text-align: center; white-space: nowrap; color: var(--shop-muted); }
-.step { gap: 4px; background: var(--shop-card); }
+.mini { gap: 2px; }
+.counter { min-width: 40px; line-height: 20px; text-align: center; white-space: nowrap; color: var(--shop-muted); }
+.step { background: var(--shop-card); }
 .step[aria-disabled] { color: var(--shop-muted); opacity: .5; cursor: default; }
 @media (hover:hover) {
   .step[href]:hover, .track a:not([aria-current]):hover, .track button[aria-pressed="false"]:hover {
@@ -121,41 +120,62 @@
   }
 }
 
-.full { flex-wrap: wrap; gap: 8px; padding: 24px 0 4px; }
+.full {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 0 4px;
+}
+.full .range { line-height: 20px; grid-column: 1 / -1; justify-self: center; font-weight: 400; }
 .full .step { box-shadow: var(--outline); }
-.full .track { gap: 4px; font-size: var(--shop-text-body); }
+.full .track { gap: 4px; font-variant-numeric: normal; }
 .full [aria-current] { color: var(--shop-card); }
 .full [data-pill] { inset: 0; background: var(--shop-blue); box-shadow: var(--shop-shadow); }
-.gap { width: 20px; color: var(--shop-muted); text-align: center; }
-.full .range { flex-basis: 100%; font-weight: 400; text-align: center; }
+.gap { width: 16px; color: var(--shop-muted); text-align: center; }
+
+@media (width < 600px) {
+  .tools .mini { display: none; }
+}
+@media (width < 360px) {
+  .density [data-band="narrow"] { display: block; }
+  .grid[data-phone="3"] { --cols: 2; }
+}
 @container paging (min-width: 632px) {
-  .tools { display: flex; }
-  .tools > [role="status"] { margin-right: auto; }
   .full [data-compact="true"] { display: none; }
-  .full .step { padding: 0 14px; }
 }
-@container paging (width < 632px) {
-  .full [data-compact="false"], .step span { display: none; }
-}
-@container paging (width < 400px) {
+@container paging (width < 672px) {
   .counter > span { display: none; }
 }
-@container paging (width < 344px) {
-  .tools { column-gap: 6px; }
+@container paging (width < 632px) {
+  .full [data-compact="false"] { display: none; }
+  .tools { gap: 8px; }
   .tools .range { font-size: var(--shop-text-small); }
-  .select [role="combobox"] { gap: 4px; padding: 0 9px; }
-  .full { gap: 6px; }
-  .full .track { gap: 2px; }
-  .full:not([data-pages="2"],[data-pages="3"],[data-pages="4"]) .track {
-    flex-basis: 100%;
-    order: -1;
-  }
+  /* Shorten only the trigger. The listbox lives outside .select. */
+  .select .wording { display: none; }
+  .select .short { display: inline; }
+  .tools .select { width: 54px; }
+  .select [role="combobox"] { padding: 0 7px; gap: 3px; }
+  .select :global(.glide-select__label) { text-align: center; }
+}
+@container paging (width < 364px) {
+  .full, .full .track { column-gap: 2px; }
+  .tools { gap: 4px; }
+  .tools .select { width: 48px; }
+  .select [role="combobox"] { padding: 0 5px; gap: 2px; }
+  .tools .range { gap: 3px; }
+  .tools .range:is([data-digits="8"],[data-digits="9"]) { gap: 3px; font-size: 13px; }
+  .tools .range:is([data-digits="10"],[data-digits="11"],[data-digits="12"]) { gap: 2px; font-size: 12px; letter-spacing: -.3px; }
+}
+@container paging (width < 336px) {
+  .tools { gap: 3px; }
+  .tools .range:is([data-digits="8"],[data-digits="9"]) { gap: 3px; letter-spacing: -.25px; }
+  .tools .select { width: 44px; }
+  .select [role="combobox"] { padding: 0 4px; }
 }
 @container paging (width < 280px) {
-  .tools { grid-template-areas: "range" "mini" "per" "rows"; grid-template-columns: 1fr; }
-  .tools:not(:has(.mini)) { grid-template-areas: "range" "per" "rows"; }
-  .tools > * { justify-self: center; }
-  .full .track { flex-basis: 100%; order: -1; }
+  .full, .full .track { column-gap: 1px; }
 }
 
 .stage { position: relative; overflow: clip; overflow-clip-margin: 10px; }
@@ -173,10 +193,8 @@
 @media (min-width: 1024px) { .grid { --cols: var(--laptop); } }
 @media (prefers-reduced-motion: reduce) {
   .track :is(button,a), .step { transition: none; }
-  .body[aria-busy="true"]::before { animation: none; }
 }
 :global([data-showroom-reduced]) .results :is(button,a) { transition: none; }
 @media (scripting: none) {
   .tools .select, .density { display: none; }
-  .tools { display: flex; justify-content: space-between; }
 }

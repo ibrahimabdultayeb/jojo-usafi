@@ -159,10 +159,12 @@
   // The clip layer keeps the enlarged drawing from adding any overflow to its tile or card.
   const motif = k => `<span class="mclip" aria-hidden="true"><svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">${MOTIF[k] || ""}</svg></span>`;
 
-  /* Category tiles: no product photo; the need's line pattern behind. Number, ArrowSwap and the
-     name each have their own grid cell. */
+  /* Category tiles = src/components/ui/CategoryTile (owner, 23 Dec: "brighter, like the desktop
+     slides"). The slide's blue gradient, the theme's accent glow and its drawing cropped to one
+     clear motif (CATEGORY_TILE_CROPS), ArrowSwap top-left, the name in white. No product photo. */
+  const CROPS = { laundry: "150 150 340 340", kitchen: "2 48 290 290", washroom: "300 160 320 320", housekeeping: "40 34 330 330", personal: "14 132 300 300", vehicle: "196 140 456 456" };
   function tiles(cls = "tiles") {
-    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost>${motif(k)}<span class="num">${String(i + 1).padStart(2, "0")}</span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
+    return `<div class="${cls}">${CAT_ORDER.map(c => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost><span class="tart" aria-hidden="true"><svg class="tmotif" viewBox="${CROPS[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">${MOTIF[k]}</svg></span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
   }
 
   /* ---------- Home ---------- */
@@ -250,7 +252,13 @@
   };
   /* Grid density icons: n columns of cells in two rows (1 = a list). */
   const densIcon = n => { const g = 2, w = (20 - g * (n - 1)) / n; let r = ""; for (let row = 0; row < 2; row++) for (let c = 0; c < n; c++) r += `<rect x="${2 + c * (w + g)}" y="${3 + row * 10}" width="${w}" height="8" rx="1.6"/>`; return `<svg class="ic-s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${r}</svg>`; };
-  const rangeTxt = (pi, k) => t("rangeOf", { from: `<b data-roll="${k}from">${pi.from}</b>`, to: `<b data-roll="${k}to">${pi.to}</b>`, total: `<b>${pi.total}</b>` });
+  // "1–12 of 48". The word between the range and the total is its own span, so a narrow phone
+  // can show the owner's short form "1–12 / 48" (the word stays for screen readers).
+  const rangeTxt = (pi, k) => {
+    const [head, tail] = t("rangeOf").split("{total}");
+    const [lead, word] = head.split("{to}");
+    return `${lead.replace("{from}", `<b data-roll="${k}from">${pi.from}</b>`)}<b data-roll="${k}to">${pi.to}</b><span class="r-of">${word}</span><span class="r-slash" aria-hidden="true">/</span><b>${pi.total}</b>${tail}`;
+  };
   const stepBtn = (pi, d, cls = "ibtn ibtn-soft", label = false) => { const p = pi.page + d, off = p < 1 || p > pi.pages; return `<button class="${cls}" data-act="page" data-p="${p}" data-step="${d}" ${off ? "disabled" : ""} aria-label="${t(d < 0 ? "prevPageAria" : "nextPageAria")}">${d < 0 ? I("chevronLeft", "ic-s") : ""}${label ? `<span class="pg-txt">${t(d < 0 ? "prevPage" : "nextPage")}</span>` : ""}${d > 0 ? I("chevronRight", "ic-s") : ""}</button>`; };
   function toolsHTML(pi) {
     const d = dens(), c = devClass();

@@ -74,7 +74,7 @@ async function check(browser, locale) {
     await page.waitForTimeout(500);
     const before = await position();
     // Activate without asking Playwright to scroll the trigger into view.
-    await page.locator('[data-qa-anchor="menu"]').first().evaluate(button => button.click());
+    await page.locator('[data-qa-anchor="menu"]:visible').first().evaluate(button => button.click());
     const menu = page.locator("dialog.slide-over[open]");
     await menu.waitFor();
     assert.deepEqual(await position(), before, "Page jumped on open");

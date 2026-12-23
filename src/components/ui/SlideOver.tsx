@@ -47,7 +47,7 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
     if (!dialog) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     dialog.showModal();
-    const selection = restoreLanguage ? dialog.querySelector<HTMLButtonElement>('button[aria-pressed="true"]') : null;
+    const selection = restoreLanguage ? dialog.querySelector<HTMLButtonElement>('button[aria-pressed="true"], [data-choose-language]') : null;
     const restoreFocus = containModal(dialog, selection ?? dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
     selection?.scrollIntoView({ block: "nearest", behavior: "instant" });
     return () => {

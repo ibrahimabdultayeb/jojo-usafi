@@ -1,5 +1,7 @@
 "use client";
 
+import { visibleHeader } from "./KeepFieldVisible";
+
 import { useEffect, useId, useRef, useState } from "react";
 import { deliverySlots } from "@/lib/commerce/delivery-time";
 import { Icon } from "@/components/ui/Icon";
@@ -43,7 +45,7 @@ export function TimeChips({ value, onChange, empty, label, hint, groups, disable
         ?? window.innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bottom-bar-h")) || 0);
       const overflow = times.getBoundingClientRect().bottom - (Math.min(barTop, window.innerHeight) - 12);
       if (overflow <= 0) return;
-      const header = document.querySelector("header");
+      const header = visibleHeader();
       const pinned = header && ["sticky", "fixed"].includes(getComputedStyle(header).position);
       const room = row.getBoundingClientRect().top - (pinned ? header.getBoundingClientRect().bottom : 0) - 12;
       const delta = Math.min(overflow, Math.max(0, room));
