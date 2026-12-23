@@ -6,7 +6,103 @@ import {origin, localOnly} from "./loopback.mjs";
 const shelf = await fetch(origin + "/api/shelf?mode=search", { redirect: "error" });
 const { products } = await shelf.json();
 assert.equal(products.length, 95);
-const widths = [320, 360, 390, 430, 768, 820, 1024, 1180, 1440, 1920];
+const families = Object.groupBy(products.map(({ familyId, sku, packSize, price }) =>
+  ({ familyId, sku, packSize, price })), p => p.familyId || p.sku);
+assert.equal(Object.keys(families).length, 48);
+const widths = [320, 360, 390, 430, 768, 820, 844, 1024, 1180, 1440, 1920];
+if (process.argv[4]) assert.ok(widths.includes(Number(process.argv[4])));
+
+// A clipped Range can already be ellipsized in WebKit. Measure a sibling with
+// the same font and tracking but no width constraint or padding. Keep fractions.
+async function checkPacks({ selector, families, stress }) {
+  const box = el => el.getBoundingClientRect();
+  const cards = [...document.querySelectorAll(selector)];
+  const seen = new Set();
+  const errors = {};
+  const spare = {};
+  const fail = (reason, sku, details) => {
+    const group = errors[reason] ??= { count: 0, sku, details };
+    group.count++;
+  };
+  function fit(el, text, kind, sku) {
+    const style = getComputedStyle(el);
+    const available = box(el).width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+    const copy = el.cloneNode(false);
+    copy.textContent = text;
+    copy.style.cssText = "position:absolute;visibility:hidden;display:block;width:max-content;" +
+      "min-width:0;max-width:none;overflow:visible;white-space:nowrap;border:0;padding:0;animation:none";
+    el.after(copy);
+    const natural = box(copy).width;
+    copy.remove();
+    const room = available - natural;
+    spare[kind] = Math.min(spare[kind] ?? Infinity, room);
+    if (!natural || room < 0) fail(kind + " clipped", sku, { text, natural, available });
+    else if (kind === "picker" && room < 3) fail("picker reserve", sku, { text, natural, available });
+  }
+
+  for (const card of cards) {
+    const q = s => card.querySelector(s);
+    const packs = families[card.dataset.family];
+    const initial = card.dataset.sku;
+    const trigger = q("[role=combobox]");
+    const picker = trigger && box(trigger).width ? trigger : null;
+    const chips = [...card.querySelectorAll("button[aria-pressed]")].filter(el => box(el).width);
+    const single = q('[class*="single"]');
+    const first = picker ?? chips[0] ?? single;
+    const last = picker ?? chips.at(-1) ?? single;
+    const bar = q("[data-open]");
+    const amount = () => q('[data-size="regular"]');
+    const tracks = () => [box(card).height, box(first).left, box(last).right, box(first).top,
+      box(amount()).right, box(amount()).top, box(bar).top, box(bar).width, box(bar).height];
+    const before = tracks();
+    if (!packs?.some(pack => pack.sku === initial)) throw Error("Unknown card " + initial);
+
+    async function select(pack) {
+      if (card.dataset.sku === pack.sku) return;
+      let choices = chips;
+      if (picker) {
+        picker.click();
+        await Promise.resolve();
+        const menu = document.getElementById(picker.getAttribute("aria-controls"));
+        choices = [...menu.querySelectorAll("[role=option]")];
+      }
+      const choice = choices.find(el => el.querySelector(".glide-select__name, span").textContent === pack.packSize);
+      if (!choice) throw Error("Missing choice " + pack.sku);
+      choice.click();
+      await Promise.resolve();
+      if (card.dataset.sku !== pack.sku) throw Error("Selection failed " + pack.sku);
+    }
+
+    for (const pack of packs) {
+      await select(pack);
+      const { sku, packSize } = pack;
+      seen.add(sku);
+      const label = picker?.querySelector(".glide-select__label") ??
+        chips.find(el => el.getAttribute("aria-pressed") === "true")?.firstElementChild ?? single;
+      const price = amount();
+      const expected = (stress ? 888888 : pack.price).toLocaleString("en-US");
+      if (label?.textContent !== packSize || price.textContent.trim() !== "TZS " + expected) {
+        fail("wrong size or price", sku, [label?.textContent, price.textContent]);
+      }
+      // Check every label even when the most expensive SKU has a shorter name.
+      if (picker) {
+        for (const option of packs) fit(label, option.packSize, "picker", sku);
+      } else if (chips.length) {
+        for (const chip of chips) {
+          fit(chip.firstElementChild, chip.textContent, "chip", sku);
+          const group = box(chip.parentElement);
+          if (box(chip).left < group.left || box(chip).right > group.right) fail("hidden chip", sku);
+        }
+      } else fit(single, packSize, "single", sku);
+      if (box(last).right > box(price).left || box(price).right > box(card).right ||
+          box(price).bottom > box(bar).top) fail("price collision", sku);
+      if (tracks().some((v, i) => Math.abs(v - before[i]) > .5)) fail("movement", sku, [before, tracks()]);
+    }
+    await select(packs.find(pack => pack.sku === initial));
+  }
+  return { errors, spare, skus: seen.size, families: cards.length };
+}
 
 function measure({ columns, stress }) {
   const box = el => el.getBoundingClientRect();
@@ -58,7 +154,6 @@ function measure({ columns, stress }) {
       const multi = [...card.querySelectorAll("[role=combobox], [aria-pressed]")].filter(el => el.offsetWidth);
       const size = multi[0]?.querySelector(".glide-select__label, [aria-pressed] > span") ?? q('[class*="single"]');
       const type = multi[0]?.getAttribute("role") || (multi.length ? "chips" : "one");
-      const sizeBox = box(size);
       const controls = [...multi, plus];
       if (pill.dataset.open === "true") controls.push(minus);
       for (const button of controls) {
@@ -78,7 +173,6 @@ function measure({ columns, stress }) {
       if (box(tag).width && tag.scrollWidth > tag.clientWidth + 1) fail("tag text", tag.textContent);
       if (density !== "compact" && name.scrollHeight > name.clientHeight + 1) fail("name", name.innerText);
       if (box(amount).right > rect.right + .5) fail("price outside", box(amount).right - rect.right);
-      if (size.scrollWidth > size.clientWidth + 1 || sizeBox.width === 0) fail("size clip", [size.textContent,size.clientWidth,size.scrollWidth]);
       const last = multi.at(-1) ?? size;
       if (box(last).right > box(amount).left + .5) fail("size and price overlap");
       if (box(pill).width + .5 < box(name).width) fail("bar width");
@@ -104,7 +198,7 @@ function measure({ columns, stress }) {
 for (const engine of [chromium, webkit]) {
   if (process.argv[2] && process.argv[2] !== engine.name()) continue;
   const browser = await engine.launch();
-  const totals = { cases: 0, rows: 0, cards: 0, worst: 0 };
+  const totals = { cases: 0, grids: 0, skus: 0, rows: 0, cards: 0, worst: 0 };
   try {
     for (const lang of ["en","sw"]) for (const stress of [false,true]) {
       if (process.argv[3] && lang !== process.argv[3]) continue;
@@ -117,7 +211,8 @@ for (const engine of [chromium, webkit]) {
       await p.waitForFunction(() => document.querySelectorAll("[data-grid] [data-open] > button[aria-busy=false]").length === 144);
       await p.evaluate(() => document.fonts.ready);
       for (const width of widths) {
-        await p.setViewportSize({ width, height: 910 });
+        if (process.argv[4] && width !== Number(process.argv[4])) continue;
+        await p.setViewportSize({ width, height: width === 844 ? 390 : 910 });
         await p.waitForFunction(w => innerWidth === w, width);
         await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
         const columns = width < 600 ? { list:1, regular:2, compact:width < 360 ? 2 : 3 }
@@ -127,6 +222,16 @@ for (const engine of [chromium, webkit]) {
         for (const columns of grids) {
           const result = await p.evaluate(measure, {columns, stress});
           const {problems, stats, gaps, info} = result;
+          for (const density of Object.keys(columns)) {
+            const selector = "[data-grid=" + density + "] > [data-family]";
+            const packs = await p.evaluate(checkPacks, { selector, families, stress });
+            assert.equal(packs.families, 48);
+            assert.equal(packs.skus, 95);
+            if (Object.keys(packs.errors).length) problems[density] = packs.errors;
+            info[density].push(packs.spare);
+            totals.grids++;
+            totals.skus += packs.skus;
+          }
           const ok = Object.keys(problems).length === 0;
           console.log(ok ? "PASS" : "FAIL", lang, stress, width, JSON.stringify({info,stats,gaps,problems}));
           if (!ok) process.exitCode = 1;
