@@ -26,6 +26,9 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
     function place(saved: Anchor) {
       const item = cards().find(el => el.dataset.family === saved.id);
       if (!item || !item.offsetWidth || anchor.current?.id !== saved.id) return;
+      // A slow 24-to-12 (or 12-to-24) request leaves the old grid in
+      // layout but hidden. Keep the anchor for the incoming server page.
+      if (getComputedStyle(item).visibility === "hidden") return;
       const { top, height } = item.getBoundingClientRect();
       const y = Math.max(shopViewport().top + 8, (innerHeight - height) / 2);
       window.scrollBy({ top: top - y, behavior: "instant" });

@@ -32,7 +32,11 @@ export class ResultsTransition extends Component<Props, object, Snapshot> {
     const grid = this.grid.current!;
     if (prev.page === page && prev.perPage === perPage && prev.filterKey === filterKey &&
         prev.rows === rows) return null;
-    if (reducedMotion() || filterKey !== prev.filterKey) return { kind: "fade" };
+    // The hidden, wrong-sized server page has no visible positions to
+    // animate from. A transform here would also distort the scroll anchor.
+    if (reducedMotion() || filterKey !== prev.filterKey || getComputedStyle(grid).visibility === "hidden") {
+      return { kind: "fade" };
+    }
     if (prev.perPage === perPage && prev.page !== page) {
       const old = grid.cloneNode(true) as HTMLElement;
       old.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
