@@ -2,6 +2,7 @@
 
 import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
 import { useShopPosition } from "./ShopReturn";
+import type { ShopCounts } from "@/lib/catalogue/shelf-request";
 import { ShopSheet } from "./ShopSheet";
 import "./shop.css";
 import { shopCategories } from "./shop-categories";
@@ -19,6 +20,7 @@ import { useLocale } from "@/lib/i18n/client";
 type FilterChange = { href: string; filter?: string; sort?: string };
 
 interface ShopControlsProps {
+  counts: ShopCounts;
   resultsKey: string;
   categories: Category[];
   activeCategory?: string;
@@ -30,7 +32,7 @@ interface ShopControlsProps {
 }
 
 // All-products and sort labels reserve their widest translation; categories use canonical localized names.
-export function ShopControls({ resultsKey, categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
+export function ShopControls({ counts, resultsKey, categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
@@ -200,7 +202,7 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
         }}
       />
     </div>
-    <ShopSheet active={active} selected={selected.map(b => b.slug)} sort={activeSort} options={sortOptions}
+    <ShopSheet counts={counts} active={active} selected={selected.map(b => b.slug)} sort={activeSort} options={sortOptions}
       categories={[{ value: "all", label: t.shop.filterAll }, ...choices.map(c => ({ value: c.filter + ":" + c.key, label: c.label }))]}
       pending={sorting || filtering} apply={next => {
         // Replacing the results can move the viewport even with scroll: false.

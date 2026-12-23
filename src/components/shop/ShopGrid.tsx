@@ -2,7 +2,7 @@
 
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { replacePageUrl } from "@/lib/a11y/panel-history";
 import { keepOnRotation } from "@/lib/a11y/rotation";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -10,7 +10,9 @@ import type { Product } from "@/lib/catalogue/types";
 import { fill, type Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 
-const batch = 24;
+import { SKU_BATCH as batch } from "@/lib/catalogue/shelf";
+import { useShelf } from "@/lib/catalogue/use-shelf";
+import { ShelfProgress } from "@/components/ui/ShelfProgress";
 const desktop = () => matchMedia("(min-width: 1024px)").matches;
 function subscribe(update: () => void) {
   const query = matchMedia("(min-width: 1024px)");
@@ -18,13 +20,22 @@ function subscribe(update: () => void) {
   return () => query.removeEventListener("change", update);
 }
 
-export function ShopGrid({ products, locale }: { products: Product[]; locale: Locale }) {
+export function ShopGrid({ products: initial, total, continuation, locale }: {
+  products: Product[]; total: number; continuation: string; locale: Locale;
+}) {
   const { t } = useLocale();
   const params = useSearchParams();
   const wide = useSyncExternalStore(subscribe, desktop, () => false);
   const page = Number(params.get("page"));
-  const limit = wide ? products.length : batch * (Number.isSafeInteger(page) && page > 0 ? page : 1);
-  const left = products.length - limit;
+  const limit = wide ? total : Math.min(total, batch * (Number.isSafeInteger(page) && page > 0 ? page : 1));
+  const remaining = Math.max(0, limit - initial.length);
+  const extra = useShelf(remaining ? continuation : null, remaining);
+  const products = useMemo(() => {
+    const bySku = new Map(initial.map(p => [p.sku, p]));
+    for (const product of extra.products) bySku.set(product.sku, product);
+    return Array.from(bySku.values());
+  }, [initial, extra.products]);
+  const left = total - limit;
   const grid = useRef<HTMLDivElement>(null);
   const nextFocus = useRef<number | null>(null);
   const [toolbar, setToolbar] = useState<HTMLElement | null>(null);
@@ -72,14 +83,15 @@ export function ShopGrid({ products, locale }: { products: Product[]; locale: Lo
   }, [wide]);
 
   useEffect(() => {
-    if (nextFocus.current === null) return;
+    if (nextFocus.current === null || products.length <= nextFocus.current) return;
     grid.current?.querySelectorAll<HTMLElement>(".product-card-title-link")[nextFocus.current]?.focus({ preventScroll: true });
     nextFocus.current = null;
-  }, [limit]);
+  }, [limit, products.length]);
 
   return <div ref={grid}>
     <ProductGrid products={products.slice(0, limit)} locale={locale} priorityCount={6} shop />
-    {left > 0 && <button type="button" className="mt-6 min-h-12 w-full rounded-full bg-slate-900 px-3 font-bold text-white lg:hidden"
+    <ShelfProgress status={extra.status} retry={extra.retry} />
+    {left > 0 && extra.status === "ready" && <button type="button" className="mt-6 min-h-12 w-full rounded-full bg-slate-900 px-3 font-bold text-white lg:hidden"
       onClick={() => {
         const url = new URL(location.href);
         url.searchParams.set("page", String(limit / batch + 1));

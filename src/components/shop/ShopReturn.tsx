@@ -84,13 +84,21 @@ export function ShopResults({ children }: { children: ReactNode }) {
     if (!visit || visit.list !== currentList() || !Number.isFinite(visit.y)) return;
 
     // Wait for the actual grid to mount, then run after the router's focus handling.
-    const frame = requestAnimationFrame(() => {
-      window.scrollTo({ top: visit.y, behavior: "instant" });
+    // A visited card can belong to a later batch. Restore after that card
+    // arrives, before painting, instead of clamping to the first batch.
+    const { product, y } = visit;
+    const observer = new MutationObserver(restore);
+    function restore() {
       const link = Array.from(grid.current?.querySelectorAll<HTMLAnchorElement>("a.product-card-title-link") ?? [])
-        .find(item => item.pathname === visit.product);
+        .find(item => item.pathname === product);
+      if (!link && grid.current?.querySelector("[data-shelf]")) return;
+      observer.disconnect();
+      window.scrollTo({ top: y, behavior: "instant" });
       link?.focus({ preventScroll: true });
-    });
-    return () => cancelAnimationFrame(frame);
+    }
+    if (grid.current) observer.observe(grid.current, { childList: true, subtree: true });
+    const frame = requestAnimationFrame(restore);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
 
   return <div ref={grid} onClickCapture={event => {
