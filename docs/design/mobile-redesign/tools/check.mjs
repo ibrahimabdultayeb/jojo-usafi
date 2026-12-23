@@ -22,6 +22,7 @@ const only = (args.find(a => a.startsWith("--only=")) || "").slice(7).split(",")
 const sizes = ((args.find(a => a.startsWith("--sizes=")) || "").slice(8) || "320x568,360x800,390x844,430x932,820x1180,1180x820,1440x900").split(",");
 const langs = ((args.find(a => a.startsWith("--langs=")) || "").slice(8) || "en,sw").split(",");
 const extraCss = (args.find(a => a.startsWith("--css=")) || "").slice(6); // e.g. to prove a check catches a known fault
+const centreTol = +((args.find(a => a.startsWith("--centre=")) || "").slice(9) || 1); // px a button's content may sit off centre
 fs.mkdirSync(out, { recursive: true });
 // shopPage2: the second page; shopLo / shopHi: the fewest and most products per row for the screen.
 const SCREENS = ["home", "shop", "shopPage2", "shopLo", "shopHi", "filter", "product", "search", "menu", "drawer", "cart", "checkout1", "checkout2", "checkout3", "order", "track", "contact", "homeB", "lang"].filter(s => !only.length || only.includes(s));
@@ -50,7 +51,7 @@ for (const size of sizes) {
       if (screen === "lang") { await page.click("[data-ov='lang']"); await page.waitForTimeout(350); }
       await page.evaluate(() => Promise.all([...document.images].filter(i => !i.complete && i.loading !== "lazy").map(i => new Promise(r => { i.onload = i.onerror = r; }))));
       await page.waitForTimeout(150);
-      const m = await page.evaluate(() => {
+      const m = await page.evaluate(centreTol => {
         const vw = innerWidth, vh = innerHeight;
         const visible = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && r.bottom > 0 && r.top < vh; };
         const inScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .stb .cats, .sh-b, .v-now");
@@ -71,6 +72,7 @@ for (const size of sizes) {
           // A category tile's box is wider than its text because its drawing bleeds off the edge on
           // purpose; its name is checked line by line below instead.
           if (!visible(el) || inScroller(el) || !el.textContent.trim() || el.closest(".mclip, .tart") || el.matches(".tile")) continue;
+          { const vr = el.getBoundingClientRect(); if (vr.width <= 1 && vr.height <= 1) continue; } // visually hidden on purpose (for screen readers)
           const cs = getComputedStyle(el);
           if (cs.textOverflow === "ellipsis" || el.closest(".note, .srow, .mini .nm, .pbar, .abar, .hsearch")) continue;
           if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== "visible") clipped.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${el.textContent.trim().slice(0, 30)}"`);
@@ -90,14 +92,21 @@ for (const size of sizes) {
           if (partly && raw.width >= 43.5 && raw.height >= 43.5) { rects.push([el, r]); continue; }
           if (inScroller(el) && (r.right > vw || r.left < 0)) continue;
           const inline = el.closest("p") && el.tagName === "A";
-          const hitArea = el.matches(".stand"); // 44px hit area drawn by ::after
-          if (!inline && !hitArea && (r.width < 43.5 || r.height < 43.5)) small.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${(el.getAttribute("aria-label") || el.textContent).trim().slice(0, 24)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
+          // A larger tap area drawn by an absolutely positioned ::after (the hero bottles, the
+          // compact card's round plus) counts at its real size.
+          const after = getComputedStyle(el, "::after");
+          const hitW = after.content !== "none" && after.position === "absolute" ? Math.max(r.width, parseFloat(after.width) || 0) : r.width;
+          const hitH = after.content !== "none" && after.position === "absolute" ? Math.max(r.height, parseFloat(after.height) || 0) : r.height;
+          if (!inline && (hitW < 43.5 || hitH < 43.5)) small.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${(el.getAttribute("aria-label") || el.textContent).trim().slice(0, 24)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
           rects.push([el, r]);
         }
         const overlaps = [];
         for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
           const [a, ra] = rects[i], [b, rb] = rects[j];
           if (a.contains(b) || b.contains(a)) continue;
+          // The compact card's round plus sits on its own photo by design (cd405bdb); it must be
+          // the thing a tap there reaches, which is checked below.
+          if (a.closest(".pc") === b.closest(".pc") && [a, b].some(e => e.matches(".pc-photo")) && [a, b].some(e => e.matches(".pc .buy .ibtn"))) continue;
           // Page content scrolling under a fixed or sticky bar is normal: the bar is on top.
           if (!!a.closest(CHROME) !== !!b.closest(CHROME)) continue;
           const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
@@ -115,6 +124,39 @@ for (const size of sizes) {
             if (x > 1 && y > 1) overlaps.push(`text "${tx.textContent.trim().slice(0, 16)}" under ${btn.className || btn.tagName} (${Math.round(x)}x${Math.round(y)})`);
           }
         }
+        // Centring (from tools/check-centres.mjs, every screen): in every button that shows only a
+        // number, an icon or a short label (6 characters or fewer), the visible content's centre must
+        // sit within 1px of the centre of the visible button, across and down. The visible button
+        // is the pill for chips and filter pills (whose hit area is larger). Badges and visually
+        // hidden text are not content.
+        const offCentre = [];
+        const shownText = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === "none" || cs.visibility === "hidden" || n.matches(".vh, .badge, [data-badge]")) return false; } return true; };
+        for (const el of scope.querySelectorAll("button, a.ibtn, a.btn, a.pg-step, .dock a")) {
+          // List rows are laid out left to right on purpose (sidebar, menu list, radios, folds).
+          if (el.matches(".side button, .mlist > *, .radio, .opt, .check, .acc > button, .lchoice, .hsearch, .srow *, .scrim, .dscrim")) continue;
+          // Every rendered button on the page counts, above or below the fold (centring does not
+          // depend on scrolling); only those cut off sideways in a swipe row are skipped.
+          const r0 = el.getBoundingClientRect(), cs0 = getComputedStyle(el);
+          if (!r0.width || !r0.height || cs0.visibility === "hidden" || el.closest("[aria-hidden=true], .tart, .mclip")) continue;
+          if (r0.left < 0 || r0.right > vw) continue;
+          const sc = el.parentElement?.closest(".rail, .cats, .gal-track, .sizes, .catnav"); if (sc) { const s = sc.getBoundingClientRect(); if (r0.left < s.left || r0.right > s.right) continue; }
+          const parts = [];
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          let text = "";
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            if (!n.textContent.trim() || !shownText(n.parentElement)) continue;
+            text += n.textContent.trim();
+            const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect(); if (r.width) parts.push(r);
+          }
+          const icons = [...el.querySelectorAll("svg")].filter(s => shownText(s) && s.getBoundingClientRect().width > 0 && !s.closest(".tart, .mclip"));
+          if (text.replace(/\s/g, "").length > 6 || (!text && !icons.length)) continue;
+          parts.push(...icons.map(s => s.getBoundingClientRect()));
+          if (!parts.length) continue;
+          const c = { l: Math.min(...parts.map(p => p.left)), r: Math.max(...parts.map(p => p.right)), t: Math.min(...parts.map(p => p.top)), b: Math.max(...parts.map(p => p.bottom)) };
+          const box = (el.matches(".chip, .pill") && el.firstElementChild ? el.firstElementChild : el).getBoundingClientRect();
+          const dx = (c.l + c.r) / 2 - (box.left + box.right) / 2, dy = (c.t + c.b) / 2 - (box.top + box.bottom) / 2;
+          if (Math.abs(dx) > centreTol || Math.abs(dy) > centreTol) offCentre.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0] || el.dataset.act || ""} "${(text || el.getAttribute("aria-label") || "").slice(0, 14)}" ${dx > 0 ? "+" : ""}${dx.toFixed(1)},${dy > 0 ? "+" : ""}${dy.toFixed(1)}px`);
+        }
         // Shop toolbar: the range text must not touch any control beside it.
         for (const bar of scope.querySelectorAll(".ptools")) {
           const rg = document.createRange(); const rangeEl = bar.querySelector(".range"); if (!rangeEl || !visible(bar)) continue;
@@ -123,6 +165,27 @@ for (const size of sizes) {
             const b = c.getBoundingClientRect(), x = Math.min(r.right, b.right) - Math.max(r.left, b.left), y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
             if (x > -2 && y > 0) overlaps.push(`range text touches ${c.tagName.toLowerCase()}.${c.className || c.dataset.act} (${Math.round(x)}px)`);
           }
+        }
+        // Product rows: across each row of a grid, every card's name, size and price start at the
+        // same height (within 1px), whatever the length of the names.
+        for (const grid of scope.querySelectorAll(".grid[data-grid]")) {
+          const rows = new Map();
+          for (const pc of grid.querySelectorAll(":scope > .pc")) { const top = Math.round(pc.getBoundingClientRect().top); rows.set(top, [...(rows.get(top) || []), pc]); }
+          for (const cards of rows.values()) {
+            if (cards.length < 2 || !cards[0].getBoundingClientRect().height) continue; // every row, above or below the fold
+            const part = (pc, sel) => { const el = [...pc.querySelectorAll(sel)].find(e => getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height); return el ? el.getBoundingClientRect().top : null; };
+            for (const [name, sel] of [["name", ".pc-name b"], ["size", ".pc-name .psz, .pc .sizes"], ["price", ".pc .price"]]) {
+              const tops = cards.map(pc => part(pc, sel)).filter(v => v !== null);
+              if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 1) overlaps.push(`row of ${cards.length} (${cards.map(c => c.dataset.card).join(",")}): ${name} out of line by ${(Math.max(...tops) - Math.min(...tops)).toFixed(1)}px`);
+            }
+          }
+        }
+        // The page switcher below the products is one line: Previous, the numbers and Next never
+        // wrap apart (on phones it is the only page switcher).
+        for (const pager of scope.querySelectorAll(".pager")) {
+          const parts = [...pager.querySelectorAll(".pg-step, .pg-nums button, .pg-gap")].filter(e => e.getBoundingClientRect().height);
+          const mids = parts.map(e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+          if (mids.length > 1 && Math.max(...mids) - Math.min(...mids) > 1) overlaps.push(`page switcher wraps onto ${new Set(mids.map(Math.round)).size} lines`);
         }
         // Category tiles: every line of the name stays inside the tile's padding.
         for (const tile of scope.querySelectorAll(".tile")) {
@@ -136,7 +199,18 @@ for (const size of sizes) {
           for (const el of pc.querySelectorAll(".pc-name b, .pc-name span, .pc-name .psz, .price, .note, .chip > span, .buy .ibtn")) {
             if (getComputedStyle(el).display === "none") continue; const r = el.getBoundingClientRect(); if (!r.width) continue;
             if (el.closest(".sizes") && el.closest(".sizes").scrollWidth > el.closest(".sizes").clientWidth) continue; // size chips may swipe
-            if (r.left < cr.left - .5 || r.right > cr.right + .5 || el.scrollWidth > el.clientWidth + 1) clipped.push(`card ${pc.dataset.card}: ${el.className || el.tagName} "${el.textContent.trim().slice(0, 20)}" not whole`);
+            // Text is clipped when it is wider than its box; a button's invisible larger tap area
+            // (::after) widens its scrollWidth without clipping anything, so buttons use their box only.
+            const textCut = !el.matches(".ibtn") && el.scrollWidth > el.clientWidth + 1;
+            if (r.left < cr.left - .5 || r.right > cr.right + .5 || textCut) clipped.push(`card ${pc.dataset.card}: ${el.className || el.tagName} "${el.textContent.trim().slice(0, 20)}" not whole`);
+          }
+          // A plus placed on the photo must be what a tap on it reaches.
+          const plus = pc.querySelector(".buy .ibtn"), pr = plus?.getBoundingClientRect(), photo = pc.querySelector(".pc-photo")?.getBoundingClientRect();
+          const onPhoto = plus && photo && pr.width && pr.top < photo.bottom && pr.bottom > photo.top && pr.left < photo.right && pr.right > photo.left;
+          if (onPhoto && pr.top >= 0 && pr.bottom <= vh) {
+            const hit = document.elementFromPoint(pr.left + pr.width / 2, pr.top + pr.height / 2);
+            // The fixed bars may pass over a card while scrolling; that is not the photo covering it.
+            if (!hit || (!plus.contains(hit) && !hit.closest(CHROME))) clipped.push(`card ${pc.dataset.card}: the plus on the photo is covered`);
           }
         }
         // Hero: the copy keeps 8px clear of every bottle, price tag, the arch and the ribbed panel.
@@ -170,8 +244,8 @@ for (const size of sizes) {
         const dockTop = document.querySelector(".dock") && visible(document.querySelector(".dock")) ? document.querySelector(".dock").getBoundingClientRect().top : vh;
         const buy = [...document.querySelectorAll(".pc .buy, .stand-strip .mini .row")].find(visible);
         if (buy) { const r = buy.getBoundingClientRect(); firstBuy = { bottom: Math.round(r.bottom), dockTop: Math.round(dockTop), clear: r.bottom <= dockTop }; }
-        return { overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth, offscreen: offscreen.slice(0, 6), clipped: clipped.slice(0, 6), small: small.slice(0, 8), overlaps: overlaps.slice(0, 6), fontset, bars, firstBuy, pageH: document.documentElement.scrollHeight };
-      });
+        return { overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth, offscreen: offscreen.slice(0, 6), clipped: clipped.slice(0, 6), small: small.slice(0, 8), overlaps: overlaps.slice(0, 6), offCentre: [...new Set(offCentre)].slice(0, 12), fontset, bars, firstBuy, pageH: document.documentElement.scrollHeight };
+      }, centreTol);
       for (const [k, v] of Object.entries(m.fontset)) fonts.set(k, (fonts.get(k) || 0) + v);
       const file = path.join(out, `${size}_${lang}_${screen}.jpg`);
       await page.screenshot({ path: file, type: "jpeg", quality: 70 });
@@ -199,6 +273,7 @@ for (const r of report) {
   if (r.clipped.length) issues.push(`clipped: ${r.clipped.join("; ")}`);
   if (r.overlaps.length) issues.push(`overlap: ${r.overlaps.join("; ")}`);
   if (r.small.length) issues.push(`small targets: ${r.small.join("; ")}`);
+  if (r.offCentre.length) issues.push(`off centre: ${r.offCentre.join("; ")}`);
   if (r.errors.length) issues.push(`errors: ${r.errors.join("; ")}`);
   if (issues.length) { problems++; console.log(`${r.size} ${r.lang} ${r.screen}: ${issues.join(" | ")}`); }
 }

@@ -212,26 +212,46 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .pc-name .psz { display: none; font-style: normal; color: var(--muted); }
 .pc .sizes { margin-top: auto; padding-top: 2px; }
 .addtx { display: none; }
-/* Three per row on a phone (cards ~90-127px): its own compact layout. Name in full, the chosen
-   size as a line (the other sizes are on the product page), price above a full-width Add. */
-@container (max-width: 132px) {
-  .pc-photo { height: 92cqw; padding: 8px 8px 6px; }
-  .pc-photo .tag { top: 4px; left: 4px; max-width: calc(100% - 8px); height: auto; min-height: 20px; padding: 2px 6px; white-space: normal; line-height: 1.2; }
-  .pc-body { padding: 6px 7px 8px; }
-  .pc-name { min-height: 0; padding-block: 2px 2px; }
-  .pc-name b { min-height: 38px; }
-  .pc-name span { display: none; }
-  .pc-name .psz { display: block; }
-  .pc .sizes { display: none; }
+/* Every card keeps the stock-note line, empty or not, so a note ("Only 3 left") never lifts
+   its price above the prices beside it. */
+.pc .buy .note:empty { display: block; height: 1.2em; }
+/* Three per row on a phone (screens up to 444px, cards about 90-127px): its own compact layout.
+   Name in full, the chosen size as a line (the other sizes are on the product page), the price,
+   and a round plus on the photo's corner (cd405bdb).
+   Each card spans four rows of the grid and lays its photo, name, size and price on them
+   (subgrid), so a three-line name moves its whole row: names, sizes and prices stay in line.
+   Subgrid is switched off inside a size container, so here the grid is the size container
+   instead of each card, and a card's width (--cw) is a third of the grid less its two gaps. */
+@media (max-width: 444px) {
+  .grid.d3 { container-type: inline-size; row-gap: 0; }
+  .grid.d3 > .pc { --cw: calc((100cqw - 16px) / 3); container-type: normal; overflow: clip; grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 8px; }
+  .grid.d3 > .pc > .pc-body { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; padding: 6px 7px 8px; }
+  .grid.d3 .pc-name { grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; min-height: 0; padding-block: 2px; }
+  .grid.d3 .pc-photo { height: calc(var(--cw) * .92); padding: 8px 8px 6px; }
+  .grid.d3 .pc-photo .tag { top: 4px; left: 4px; max-width: calc(100% - 8px); height: auto; min-height: 20px; padding: 2px 6px; white-space: normal; line-height: 1.2; }
+  .grid.d3 .pc-name b { min-height: 38px; }
+  .grid.d3 .pc-name span { display: none; }
+  .grid.d3 .pc-name .psz { display: block; }
+  .grid.d3 .pc .sizes { display: none; }
   /* A round plus on the photo's corner replaces the wide button; the price stays on one line. */
-  .pc .buy { display: block; min-height: 0; margin-top: auto; }
-  .pc .buy .pr { min-height: 0; }
-  .pc .pr .price { font-size: 14px; white-space: nowrap; }
-  .pc .note { min-height: 16px; font-size: 12px; line-height: 16px; white-space: nowrap; }
-  .pc .note:empty { display: block; }
-  .pc .buy .ibtn { position: absolute; top: calc(92cqw - 38px); right: 4px; width: 36px; height: 36px; }
-  .pc .buy .ibtn::after { content: ""; position: absolute; inset: -4px; }
-  .pc .buy .ibtn .ic { width: 20px; height: 20px; }
+  .grid.d3 .pc .buy { display: block; min-height: 0; margin-top: auto; }
+  .grid.d3 .pc .buy .pr { min-height: 0; }
+  .grid.d3 .pc .pr .price { font-size: 14px; white-space: nowrap; }
+  .grid.d3 .pc .note, .grid.d3 .pc .note:empty { display: block; height: auto; min-height: 16px; font-size: 12px; line-height: 16px; white-space: nowrap; }
+  .grid.d3 .pc .buy .ibtn { position: absolute; top: calc(var(--cw) * .92 - 38px); right: 4px; width: 36px; height: 36px; }
+  .grid.d3 .pc .buy .ibtn::after { content: ""; position: absolute; inset: -4px; }
+  .grid.d3 .pc .buy .ibtn .ic { width: 20px; height: 20px; }
+}
+/* Two per row on a 320 phone (cards about 139px): the stock note gets its own full-width line
+   under the price and Add, so "Zimebaki 3 tu" is never cut; every card keeps that line, so
+   prices still line up across the row. */
+@container (min-width: 133px) and (max-width: 150px) {
+  .pc .buy { flex-wrap: wrap; row-gap: 0; }
+  .pc .buy .pr { display: contents; }
+  .pc .buy .price { order: 1; flex: 1; min-width: 0; }
+  .pc .buy .ibtn { order: 2; }
+  .pc .buy .note { order: 3; flex-basis: 100%; min-height: 14px; }
+  .pc .buy .note:empty { display: block; }
 }
 /* One per row on a phone: a list row, photo beside the details. */
 .grid.d1 .pc { flex-direction: row; }
@@ -405,6 +425,14 @@ html[data-head="hidden"] .stb { top: 0; }
 .range { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .range b { margin: 0 .28em; color: var(--ink); font-weight: 600; }
 .range b:first-child { margin-left: 0; }
+.r-slash { display: none; }
+/* Narrow phones: "1–12 / 48" (the owner's own notation) keeps the one control row from
+   running off the screen, which Kiswahili's longer "kati ya" did at 360. The word stays for
+   screen readers. */
+@media (max-width: 379px) {
+  .ptools .r-of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ptools .r-slash { display: inline; color: var(--muted); }
+}
 .range:focus { outline: 0; }
 .perpage { position: relative; display: inline-flex; align-items: center; }
 .perpage select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 36px 0 14px; border-radius: 999px; border: 0; box-shadow: inset 0 0 0 1px var(--line-2); background: #fff; font: 600 14px/1 var(--sans); color: var(--ink); cursor: pointer; }
@@ -428,6 +456,9 @@ html[data-head="hidden"] .stb { top: 0; }
 .pg-nums button[aria-current="page"] { color: #fff; }
 .pg-nums .glide { top: 0; bottom: 0; background: var(--blue); box-shadow: 0 4px 10px -6px rgb(10 27 61 / 45%); }
 .pg-gap { display: grid; place-items: center; width: 20px; color: var(--muted); }
+/* The 320 phone: Previous, four numbers and Next need 292px with 8px gaps; at 4px they fit the
+   288px column on one line instead of Next dropping below the numbers. */
+@media (max-width: 359px) { .pager { column-gap: 4px; } }
 .pg-sum { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .pg-sum b { margin: 0 .12em; color: var(--ink); font-weight: 600; }
 @media (max-width: 599px) { .pg-txt { display: none; } .pg-step { width: 44px; padding: 0; } }
@@ -1197,7 +1228,13 @@ if (document.documentElement.classList.contains("app")) {
   };
   /* Grid density icons: n columns of cells in two rows (1 = a list). */
   const densIcon = n => { const g = 2, w = (20 - g * (n - 1)) / n; let r = ""; for (let row = 0; row < 2; row++) for (let c = 0; c < n; c++) r += `<rect x="${2 + c * (w + g)}" y="${3 + row * 10}" width="${w}" height="8" rx="1.6"/>`; return `<svg class="ic-s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${r}</svg>`; };
-  const rangeTxt = (pi, k) => t("rangeOf", { from: `<b data-roll="${k}from">${pi.from}</b>`, to: `<b data-roll="${k}to">${pi.to}</b>`, total: `<b>${pi.total}</b>` });
+  // "1–12 of 48". The word between the range and the total is its own span, so a narrow phone
+  // can show the owner's short form "1–12 / 48" (the word stays for screen readers).
+  const rangeTxt = (pi, k) => {
+    const [head, tail] = t("rangeOf").split("{total}");
+    const [lead, word] = head.split("{to}");
+    return `${lead.replace("{from}", `<b data-roll="${k}from">${pi.from}</b>`)}<b data-roll="${k}to">${pi.to}</b><span class="r-of">${word}</span><span class="r-slash" aria-hidden="true">/</span><b>${pi.total}</b>${tail}`;
+  };
   const stepBtn = (pi, d, cls = "ibtn ibtn-soft", label = false) => { const p = pi.page + d, off = p < 1 || p > pi.pages; return `<button class="${cls}" data-act="page" data-p="${p}" data-step="${d}" ${off ? "disabled" : ""} aria-label="${t(d < 0 ? "prevPageAria" : "nextPageAria")}">${d < 0 ? I("chevronLeft", "ic-s") : ""}${label ? `<span class="pg-txt">${t(d < 0 ? "prevPage" : "nextPage")}</span>` : ""}${d > 0 ? I("chevronRight", "ic-s") : ""}</button>`; };
   function toolsHTML(pi) {
     const d = dens(), c = devClass();
