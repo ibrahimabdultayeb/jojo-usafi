@@ -10,6 +10,8 @@
   touch-action: manipulation;
 }
 
+.pill, .contents { transition-property: none; }
+
 .pill {
   position: absolute;
   inset: 0 0 0 auto;
@@ -55,6 +57,7 @@
 }
 
 .pill .plus { left: auto; right: 0; }
+.pill button:active { scale: 1 !important; }
 .pill button:disabled { cursor: not-allowed; }
 .pill button:focus-visible { outline: 3px solid var(--shop-ink); outline-offset: -4px; }
 
@@ -78,9 +81,10 @@
     transition: width 300ms cubic-bezier(.34, 1.45, .64, 1);
   }
   :global(html:not([data-showroom-reduced])) .pill[data-motion] .contents {
-    transition: opacity 200ms;
+    /* Clear the count before the shrinking pill reaches the plus. */
+    transition: opacity 50ms ease-out;
   }
   :global(html:not([data-showroom-reduced])) .pill[data-motion][data-open="true"] .contents {
-    transition-delay: 100ms;
+    transition: opacity 200ms 100ms;
   }
 }

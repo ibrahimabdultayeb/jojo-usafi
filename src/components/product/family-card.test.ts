@@ -47,7 +47,7 @@ describe("family card", () => {
   });
 
   it("allows lazy layout sizing and accounts for the padded original for eager requests", () => {
-    expect(cardImageSizes("list", 1.25, false)).toBe("auto, (max-width: 375px) calc(96px * 1.125), calc(140px * 1.125)");
+    expect(cardImageSizes("list", 1.25, false)).toBe("auto, (max-width: 347px) calc(90px * 1.125), calc(140px * 1.125)");
     expect(cardImageSizes("compact", 1.25, true)).toContain("(min-width: 360px) calc(((100vw - 48px) / 3 - 42px) * 1.125)");
     expect(cardImageSizes("regular", 1.25, true)).toMatch(/^\(min-width: 1280px\).*1\.125/);
   });

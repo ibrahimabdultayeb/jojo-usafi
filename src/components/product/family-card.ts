@@ -57,7 +57,7 @@ export function packFrame({ image, sku }: Pick<Product, "image" | "sku">) {
 export function cardImageSizes(density: CardDensity, scale: number, priority: boolean) {
   const ratio = (scale * .9).toFixed(3);
   const size = (height: string) => `calc(${height} * ${ratio})`;
-  const sizes = density === "list" ? `(max-width: 375px) ${size("96px")}, ${size("140px")}` : density === "compact" ? [
+  const sizes = density === "list" ? `(max-width: 347px) ${size("90px")}, ${size("140px")}` : density === "compact" ? [
     // The square frame has 4px above and 38px below the measured pack.
     `(min-width: 1280px) ${size("((min(100vw, 1320px) - 400px) / 5 - 42px)")}`,
     `(min-width: 1000px) ${size("((min(100vw, 1180px) - 352px) / 4 - 42px)")}`,

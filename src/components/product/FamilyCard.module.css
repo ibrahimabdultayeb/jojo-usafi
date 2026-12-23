@@ -218,7 +218,16 @@
   max-width: 100%;
 }
 
-.card[data-density="compact"]:has([data-open="true"]) .tag[data-note="low"] { display: none; }
+.card[data-density="compact"]:has([data-open="true"]) .tag:is([data-note="low"], [data-note="out"]) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Restore the stock tag once the retreating pill has cleared it. */
+  :global(html:not([data-showroom-reduced])) .card[data-density="compact"]:has([data-motion][data-open="false"]) .tag {
+    transition: visibility 0s 160ms;
+  }
+}
 
 @container (min-width: 112px) {
   .card[data-density="compact"] .stepper {
@@ -235,15 +244,20 @@
   }
 }
 
-/* List cards have a fixed photo column to the left of the price. */
-@container (width < 344px) {
+/* A narrower list photo and pill still leave room for the price. */
+@container (316px <= width < 344px) {
+  .card[data-density="list"] .photo { width: 100px; }
+  .card[data-density="list"] .stepper { width: 104px; }
+}
+
+@container (width < 316px) {
   .card[data-density="list"] .stepper {
     position: absolute;
-    left: 0;
-    top: calc(50% + 26px);
-    width: 112px;
+    left: 4px;
+    top: calc(50% + 20px);
+    width: 104px;
   }
-  .card[data-density="list"] .frame { margin-bottom: 44px; }
+  .card[data-density="list"] .frame { margin-bottom: 50px; }
   .card[data-density="list"] .buy { min-height: 26px; }
 }
 

@@ -105,9 +105,6 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
         className={styles.pill}
         data-open={open}
         data-motion={motion ? "" : undefined}
-        onTransitionEnd={event => {
-          if (event.target === event.currentTarget && event.propertyName === "width") setMotion(null);
-        }}
       >
         <div className={styles.contents} inert={!open}>
           <button type="button" ref={open ? element => feedback.focusControl(element) : undefined}

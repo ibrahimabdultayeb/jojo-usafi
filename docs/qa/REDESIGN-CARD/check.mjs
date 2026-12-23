@@ -62,12 +62,26 @@ async function measure({ bySku, frames, quantities, lang }) {
         const img = photo.querySelector("img");
         const btn = card.querySelector('button[aria-busy]:not([inert]):not([inert] *)');
         const size = compact ? name.querySelector("span") : card.querySelector('[role="group"] > :first-child > span');
-        const qty = card.querySelector('[data-open="true"]');
+        const pill = card.querySelector("[data-open]");
+        const qty = pill.dataset.open === "true";
+        const slot = box(pill.parentElement);
+        const corner = slot.top < box(photo).bottom && slot.left < box(photo).right;
+        const mustUseCorner = density === "list" ? bounds.width < 316 : innerWidth < 600 || bounds.width < 232;
+        if (corner !== mustUseCorner || (corner && !contains(box(photo),slot))) fail("corner");
+        if (!corner && slot.left - box(price).right < 8) fail("price clearance");
+        if (!contains(slot,box(pill)) || Math.abs(box(btn).right - slot.right) > .5) fail("pill anchor");
+        if (qty !== !!q || (qty && Number(pill.querySelector('div > span > [aria-hidden="true"]').textContent) !== q)) fail("quantity");
+        if (qty) {
+          const minus = pill.querySelector("div button");
+          const digits = textBox(pill.querySelector('div > span > [aria-hidden="true"]'));
+          if (!contains(slot,digits) || box(minus).right > box(btn).left || digits.width > slot.width - 70) fail("adjuster");
+        }
         const path = (lang === "sw" ? "/sw" : "") + "/product/" + product.slug;
         if (product.family_id !== card.dataset.family || photo.pathname !== path || name.pathname !== path) fail("link");
         if (!img?.src.endsWith(product.image_path) || !img.naturalWidth) fail("image");
-        const expected = !product.in_stock ? "out" : q ? "cart" : product.low_stock ? "low" : "empty";
+        const expected = !product.in_stock ? "out" : product.low_stock ? "low" : "empty";
         if (expected !== "empty") states[expected]++;
+        if (q) states.cart++;
         if (note.dataset.note !== expected || btn.disabled !== (!product.in_stock || q >= Math.min(99,product.available))) fail("stock");
         if (price.textContent !== "TZS " + (product.effective_price_tzs ?? product.price_tzs).toLocaleString("en-US")) fail("price");
         if (Math.abs(textBox(price.firstElementChild).bottom - textBox(price.lastElementChild).bottom)>3) fail("currency wrapped");
@@ -75,11 +89,10 @@ async function measure({ bySku, frames, quantities, lang }) {
           if (Math.abs(box(photo).width-box(photo).height)>.5 || Math.abs(box(photo).width-bounds.width)>.5) fail("square");
           if ([360,390].includes(innerWidth) && bounds.height / bounds.width > 1.751) fail("aspect");
           if (size.textContent !== product.pack_size_label || box(name.querySelector("strong")).height !== 32) fail("name or size");
-          if (!!qty !== !!q || (qty && Number(qty.querySelector('div > span > [aria-hidden="true"]').textContent) !== q)) fail("quantity");
           const painted = getComputedStyle(btn.closest("[data-open]"),"::before");
           if (painted.height !== "36px" || (!q && painted.width !== "36px")) fail("painted size");
           if (i === 0) compactSize = [bounds.width,bounds.height];
-        } else if (box(price).right > box(btn).left + .5) fail("price/button overlap");
+        }
         if (box(note).width && (note.scrollWidth>note.clientWidth+1 || !contains(bounds,box(note)))) fail("tag");
         if (compact && box(note).width && box(note).right > box(btn).left + .5) fail("tag/button overlap");
         for (const el of [name,price,size,...card.querySelectorAll('[role="group"] > *')]) {
@@ -94,7 +107,7 @@ async function measure({ bySku, frames, quantities, lang }) {
         const pack = {left:r.x+r.width*x/w,top:r.y+r.height*y/h,
           right:r.x+r.width*(x+pw)/w,bottom:r.y+r.height*(y+ph)/h};
         if (!contains(box(img.parentElement),pack)) fail("pack cropped");
-        if (compact && pack.bottom > box(btn).top+4.5) fail("pack under control");
+        if (corner && pack.bottom > slot.top + (compact ? 4.5 : .5)) fail("pack under control");
         const positions = {
           top:bounds.top, bottom:bounds.bottom, photo:box(photo).bottom, pack:pack.bottom,
           name:textBox(name.querySelector("strong")).top, size:textBox(size).top,
