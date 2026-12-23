@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
-import { ShopView, type ShopSearchParams } from "@/views/ShopView";
-import { getDictionary, localeAlternates } from "@/lib/i18n";
+import { shopMetadata, ShopView, type ShopSearchParams } from "@/views/ShopView";
 
 const locale = "sw" as const;
 
-export const metadata: Metadata = {
-  title: getDictionary(locale).meta.shopTitle,
-  description: getDictionary(locale).meta.shopDescription,
-  alternates: localeAlternates(locale, "/shop"),
-};
+export function generateMetadata({ searchParams }: { searchParams: ShopSearchParams }) {
+  return shopMetadata({ locale, searchParams });
+}
 
 export default function Page({ searchParams }: { searchParams: ShopSearchParams }) {
   return <ShopView locale={locale} searchParams={searchParams} />;

@@ -2,6 +2,7 @@
 
 import { Component, createRef, type CSSProperties, type ReactNode } from "react";
 import { easing, fade, reducedMotion } from "./motion";
+import { GridRows } from "./layout";
 import type { Rows } from "./preferences";
 import styles from "./paging.module.css";
 
@@ -98,7 +99,9 @@ export class ResultsTransition extends Component<Props, object, Snapshot> {
     const style = { "--phone": rows.phone, "--tablet": rows.tablet, "--laptop": rows.laptop } as CSSProperties;
     return <div className={styles.stage}>
       <div ref={this.overlay} className={styles.overlay} inert aria-hidden="true" />
-      <div ref={this.grid} className={styles.grid} data-shop-grid="" data-phone={rows.phone} style={style}>{children}</div>
+      <div ref={this.grid} className={styles.grid} data-shop-grid="" data-phone={rows.phone} style={style}>
+        <GridRows.Provider value={rows}>{children}</GridRows.Provider>
+      </div>
     </div>;
   }
 }
