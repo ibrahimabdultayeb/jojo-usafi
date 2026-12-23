@@ -112,6 +112,8 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Keep a named helper import from retaining the staff dictionary on shop routes.
+  experimental: { optimizePackageImports: ["@/lib/i18n"] },
   webpack(config, { dev, isServer }) {
     if (!dev && !isServer) {
       config.module.rules.push({
