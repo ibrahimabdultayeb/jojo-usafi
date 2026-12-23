@@ -1,0 +1,46 @@
+{
+  "captured": "2026-12-23",
+  "viewport": "390x844, Kiswahili, local dev server",
+  "shots": {
+    "card-low": {
+      "file": "card-low.jpg",
+      "refs": {
+        "app:product.leftShort": "{count} tu"
+      }
+    },
+    "card-nophoto": {
+      "file": "card-nophoto.jpg",
+      "refs": {
+        "app:product.noPhoto": "Hakuna picha"
+      }
+    },
+    "shop-top": {
+      "file": "shop-top.jpg",
+      "refs": {
+        "app:shop.paging.of": "kati ya",
+        "app:shop.paging.page": "Ukurasa"
+      }
+    },
+    "shop-bottom": {
+      "file": "shop-bottom.jpg",
+      "refs": {
+        "app:shop.paging.previousPage": "Ukurasa uliotangulia",
+        "app:shop.paging.nextPage": "Ukurasa unaofuata"
+      }
+    },
+    "track-empty": {
+      "file": "track-empty.jpg",
+      "refs": {
+        "app:issue.orderRequired": "Weka namba ya agizo lako.",
+        "app:issue.phoneRequired": "Weka namba ya simu uliyotumia kuagiza."
+      }
+    },
+    "contact-empty": {
+      "file": "contact-empty.jpg",
+      "refs": {
+        "app:issue.kindRequired": "Chagua tatizo lililotokea.",
+        "app:issue.messageRequired": "Eleza tatizo kwa maneno machache."
+      }
+    }
+  }
+}
