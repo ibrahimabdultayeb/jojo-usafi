@@ -152,8 +152,8 @@ async function search(p,lang) {
   }
   assert.deepEqual(requests,["search"]);
   assert.ok(Math.max(...times)<200,JSON.stringify(times));
-  await rows.first().locator("button").tap();
-  await rows.first().locator("[data-qa=in-cart]").waitFor();
+  await rows.first().locator(".quick-buy [data-open] > button").tap();
+  await rows.first().locator(".quick-buy [data-open=true]").waitFor();
   await p.goBack();
   await input.waitFor({state:"hidden"});
   assert.equal((await saved(p)).length,1);

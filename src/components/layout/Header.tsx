@@ -263,7 +263,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               if (event.defaultPrevented || event.nativeEvent.isComposing) return;
               event.preventDefault();
               setSearchOpen(true);
-              const links = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(sheet ? ".mobile-results a, .mobile-results button:enabled" : "a"));
+              const links = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(sheet ? ".mobile-results a, .mobile-results button:enabled:not([inert] *)" : "a"));
               if (sheet) {
                 const index = links.indexOf(event.target as HTMLElement);
                 const step = event.key === "ArrowDown" ? 1 : -1;
