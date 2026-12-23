@@ -131,11 +131,18 @@ it("tags a visit that lands on a tagged link for the whole tab, first touch only
 });
 
 it("stores an unknown tag as other, never its text, and leaves untagged visits without one", () => {
+  // A random UUID can contain the phone fragments checked in both JSON strings.
+  const session = { session_id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee", source: "campaign", device: "mobile", campaign: "other" };
+  vi.stubGlobal("crypto", { randomUUID: () => session.session_id });
   vi.stubGlobal("location", new URL("https://shop.example/shop?src=Asha%20%2B255%20712%20234%20567"));
   const unknown = createTracker();
   unknown.track({ event: "page_view" });
   unknown.flush();
-  expect(JSON.parse(bodyOf(0))).toMatchObject({ source: "campaign", campaign: "other" });
+  expect(send).toHaveBeenCalledTimes(1);
+  expect(JSON.parse(bodyOf(0))).toEqual({ ...session, events: [
+    { event: "session_start", path: "/shop", locale: "en" },
+    { event: "page_view", path: "/shop", locale: "en" },
+  ] });
   expect(bodyOf(0)).not.toMatch(/Asha|255|712/);
   expect(storage.get("jojo.tab.v1")).not.toMatch(/Asha|255|712/);
 
