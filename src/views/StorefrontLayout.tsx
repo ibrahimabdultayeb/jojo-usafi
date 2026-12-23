@@ -1,3 +1,4 @@
+import { earlyAddScript } from "@/components/product/early-add";
 import type { Metadata, Viewport } from "next";
 import { Fragment, type ComponentType, type ReactNode } from "react";
 import "@/app/globals.css";
@@ -88,6 +89,7 @@ export async function StorefrontLayout({
   return (
     <html lang={localeTag[locale]}>
       <body className="jojo-storefront min-h-screen antialiased selection:bg-brand-100">
+        <script dangerouslySetInnerHTML={{ __html: earlyAddScript }} />
         <LocaleRoot>
         <ShowroomMotion>
           <CatalogueProvider catalogue={catalogue}>

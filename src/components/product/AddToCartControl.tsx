@@ -2,7 +2,8 @@
 
 import "./mobile-card.css";
 import styles from "./CardStepper.module.css";
-import { useCallback, useId, useRef, useState, type MouseEvent, type RefObject } from "react";
+import { useCallback, useId, useLayoutEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
+import { takePendingAdds } from "./early-add";
 import { PdpAddBar } from "./PdpAddBar";
 
 
@@ -37,6 +38,16 @@ function useControlFeedback(name: string, template: string, quantity: number) {
     setAnnouncement(current => ({ name, text: fill(template, { name, count: next }), revision: current.revision + 1 }));
   }
   return { focusControl, change, status: <span className="sr-only left-0 top-0" role="status" aria-live="polite" aria-atomic="true"><span key={announcement.revision}>{announcement.name === name && announcement.text}</span></span> };
+}
+
+function usePendingAdd(sku: string, hydrated: boolean, add: (sku: string, quantity: number) => void) {
+  const button = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (!hydrated) return;
+    const amount = takePendingAdds(button.current);
+    if (amount) add(sku, amount);
+  }, [sku, hydrated, add]);
+  return button;
 }
 
 /** Cards share one cart action and one live region. The product page keeps its own picker. */
@@ -76,6 +87,7 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
 }) {
   const { quantityOf, add, setQuantity, hydrated } = useCart();
   const { sku } = product;
+  const pendingAdd = usePendingAdd(sku, hydrated, add);
   const quantity = hydrated ? quantityOf(sku) : 0;
   const limit = cartQuantityLimit(product);
   const open = quantity > 0;
@@ -117,10 +129,13 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
             <span className="sr-only">{fill(t.mobileNav.inCart, { count: quantity })}</span>
           </span>
         </div>
-        <button type="button" ref={open ? undefined : feedback.focusControl}
+        <button type="button" ref={element => {
+          pendingAdd.current = element;
+          if (!open) feedback.focusControl(element);
+        }} data-pending-add={hydrated ? undefined : sku}
           className={styles.plus} onClick={event => change(event, 1)}
           aria-describedby={noteId}
-          disabled={!hydrated || atLimit} aria-busy={!hydrated}
+          disabled={atLimit} aria-busy={!hydrated}
           aria-label={fill(open ? t.product.increaseAria : t.product.addAria, { name })}>
           {!hydrated ? <Spinner /> : <Icon name="plus" className="size-5" />}
         </button>
@@ -134,6 +149,7 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
 export function AddToCartButton({ product }: { product: Product }) {
   const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
   const { t } = useLocale();
+  const pendingAdd = usePendingAdd(product.sku, hydrated, add);
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);
   const limit = cartQuantityLimit(product);
@@ -231,7 +247,7 @@ export function AddToCartButton({ product }: { product: Product }) {
           <Icon name="plus" className="h-4 w-4" />
         </button>
       </div>
-      <button id={addId}
+      <button id={addId} ref={pendingAdd} data-pending-add={hydrated ? undefined : product.sku}
         type="button"
         style={{ width: inCart ? "var(--pdp-btn, 8rem)" : "calc(100% - var(--pdp-stp, 9rem) - 0.75rem)" }}
         onClick={event => {
@@ -245,7 +261,7 @@ export function AddToCartButton({ product }: { product: Product }) {
             setRequested(1);
           });
         }}
-        disabled={!hydrated || (!inCart && quantity >= limit)} aria-busy={!hydrated}
+        disabled={!inCart && quantity >= limit} aria-busy={!hydrated}
         className={`instant-action relative h-14 shrink-0 overflow-hidden rounded-full bg-slate-900 font-display text-base font-bold whitespace-nowrap text-white shadow-lg transition-[width,background-color,scale]! duration-[380ms]! ease-[cubic-bezier(0.32,0.72,0,1)]! motion-reduce:transition-none! hover:bg-brand-600`}
       >
         <span aria-hidden={inCart} className={`${fade} gap-2 px-3 pdp-label ${inCart ? "opacity-0" : "opacity-100"}`}>
