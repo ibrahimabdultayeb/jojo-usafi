@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckoutBar } from "@/components/checkout/CheckoutBar";
+import { ArrowSwap } from "@/components/ui/ArrowSwap";
+import { PriceText } from "@/components/checkout/PriceText";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionLoader } from "@/components/ui/Loader";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -43,34 +45,17 @@ export function CartView() {
 
   const itemsLabel = fill(count === 1 ? t.cart.itemsOne : t.cart.itemsMany, { count });
 
-  // Phones: a sticky Checkout bar appears while the real Checkout button is scrolled out of view.
-  const checkoutSlot = useRef<HTMLDivElement>(null);
-  const [checkoutInView, setCheckoutInView] = useState(true);
-  useEffect(() => {
-    const el = checkoutSlot.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setCheckoutInView(entry.isIntersecting), { threshold: 0.6 });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hydrated, items.length]);
-
   return (
-    <div className="shell py-8 max-lg:pt-5 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
+    <div className="purchase-page cart-page shell py-8 max-lg:pt-5 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
       {phone && <span role="status" className="sr-only">{changed?.message}</span>}
       <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.cart.title} />
-      {/* Phones and tablets: Continue Shopping sits beside the title, so it is on screen before the summary. */}
-      <div className="max-lg:flex max-lg:flex-wrap max-lg:items-center max-lg:justify-between max-lg:gap-x-4">
+      <div className="cart-heading">
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
           {t.cart.title}
         </h1>
-        {hydrated && items.length > 0 && (
-          <Link href={path("/shop")} className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-brand-700 underline underline-offset-4 lg:hidden">
-            <Icon name="arrowRight" className="h-4 w-4 rotate-180" />
-            {t.cart.continueShopping}
-          </Link>
-        )}
+        {hydrated && count > 0 && <span className="lg:hidden">{itemsLabel}</span>}
       </div>
-      <p className="mt-2 text-sm font-medium text-slate-500 md:text-base">{t.cart.subtitle}</p>
+      <p className="mt-2 text-sm font-medium text-slate-500 md:text-base max-lg:hidden">{t.cart.subtitle}</p>
 
       {!hydrated ? (
         <SectionLoader label={t.cart.loading} />
@@ -85,25 +70,29 @@ export function CartView() {
           </div>
           <Link
             href={path("/shop")}
-            className="storefront-action flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
+            className="purchase-start storefront-action flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
           >
             {t.cart.startShopping}
           </Link>
         </div>
       ) : (
-        <div className="mt-8 max-lg:mt-4 grid gap-8 max-lg:gap-5 lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-10">
-          <AnimatedList as="ul" className="space-y-3">
+        <div className="cart-layout mt-8 max-lg:mt-4 grid gap-8 max-lg:gap-5 lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-10">
+          <AnimatedList as="ul" className="cart-lines space-y-3">
             {items.map(({ product, quantity, lineTotal }) => {
               const name = productName(product);
+              const brand = brandsById.get(product.brandId)?.name;
+              const limit = cartQuantityLimit(product);
+              // The per-line cap isn't a stock count.
+              const atStockLimit = quantity >= limit && product.stockQty === limit;
               const updated = phone && changed?.sku === product.sku;
               return (
                 <li
                   key={product.sku}
-                  className="flex max-sm:grid max-sm:grid-cols-[4rem_minmax(0,1fr)] gap-3 rounded-3xl border border-slate-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4"
+                  className="cart-line flex max-sm:grid max-sm:grid-cols-[4rem_minmax(0,1fr)] gap-3 rounded-3xl border border-slate-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4"
                 >
                   <Link
                     href={path(`/product/${product.slug}`)}
-                    className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-slate-100 bg-white sm:h-28 sm:w-28"
+                    className="cart-photo h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-slate-100 bg-white sm:h-28 sm:w-28"
                   >
                     <ProductPhoto
                       product={product}
@@ -112,41 +101,41 @@ export function CartView() {
                     />
                   </Link>
 
-                  <div className="flex min-w-0 flex-1 flex-col max-sm:contents">
+                  <div className="flex min-w-0 flex-1 flex-col max-lg:contents">
                     <div className="flex items-start justify-between gap-2 max-lg:gap-4">
                       <div className="min-w-0">
-                        <p className="text-[10px] font-black tracking-widest text-brand-700 uppercase">
-                          {brandsById.get(product.brandId)?.name}
+                        <p className="max-lg:hidden text-[10px] font-black tracking-widest text-brand-700 uppercase">
+                          {brand}
                         </p>
                         <Link
                           href={path(`/product/${product.slug}`)}
-                          className="inline-flex min-h-11 items-center font-display text-sm font-bold text-slate-900 hover:text-brand-700 sm:text-base"
+                          className="cart-name inline-flex min-h-11 items-center font-display text-sm font-bold text-slate-900 hover:text-brand-700 sm:text-base"
                         >
-                          {name}
+                          <span>{brand && <span className="lg:hidden">{brand} </span>}{name}</span>
                         </Link>
-                        <p className="text-xs max-lg:text-sm font-semibold text-slate-500">
-                          {product.packSize} · {formatPrice(product.price)} {t.cart.each}
+                        <p className="cart-unit text-xs max-lg:text-sm font-semibold text-slate-500">
+                          {product.packSize} · <PriceText value={formatPrice(product.price)} /> {t.cart.each}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => remove(product.sku)}
                         aria-label={fill(t.product.removeAria, { name })}
-                        className="instant-action flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 max-lg:border max-lg:border-slate-200 max-lg:bg-slate-50 max-lg:text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                        className="instant-action max-lg:hidden flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-slate-100 hover:text-slate-600"
                       >
                         <Icon name="close" className="h-4 w-4" />
                       </button>
                     </div>
 
-                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-3 max-sm:col-span-2 max-sm:pt-0">
-                      <div className="flex h-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
+                    <div className="cart-controls mt-auto flex flex-wrap items-center gap-3 pt-3">
+                      <div className="cart-quantity flex h-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
                         <button
                           type="button"
                           onClick={() => {
                             setQuantity(product.sku, quantity - 1);
                             announceQuantity(product.sku, name, quantity - 1);
                           }}
-                          aria-label={fill(t.product.reduceAria, { name })}
+                          aria-label={fill(quantity === 1 ? t.product.removeAria : t.product.reduceAria, { name })}
                           className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Icon name={quantity === 1 ? "trash" : "minus"} className="h-4 w-4" />
@@ -160,16 +149,21 @@ export function CartView() {
                             add(product.sku);
                             announceQuantity(product.sku, name, quantity + 1);
                           }}
-                          disabled={quantity >= cartQuantityLimit(product)}
+                          disabled={quantity >= limit}
                           aria-label={fill(t.product.increaseAria, { name })}
                           className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Icon name="plus" className="h-4 w-4" />
                         </button>
                       </div>
-                      <span className={`ml-auto font-display text-base font-black whitespace-nowrap ${updated ? "text-brand-700" : "text-slate-900"}`}>
+                      {atStockLimit && (
+                        <span className="cart-limit lg:hidden">
+                          {limit ? fill(t.product.onlyLeft, { count: limit }) : t.product.soldOut}
+                        </span>
+                      )}
+                      <span className={`cart-amount ml-auto font-display text-base font-black whitespace-nowrap ${updated ? "text-brand-700" : "text-slate-900"}`}>
                         {updated && <Icon name="check" className="mr-1 inline-block size-4" />}
-                        {formatPrice(lineTotal)}
+                        <PriceText value={formatPrice(lineTotal)} />
                       </span>
                     </div>
                   </div>
@@ -177,15 +171,19 @@ export function CartView() {
               );
             })}
           </AnimatedList>
+          <Link href={path("/shop")} className="cart-continue shop-btn shop-btn-third lg:hidden">
+            <ArrowSwap horizontal className="rotate-180" />
+            {t.cart.continueShopping}
+          </Link>
 
-          <aside className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-28">
+          <aside className="purchase-panel rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-28">
             <h2 className="font-display text-lg font-bold text-slate-900">{t.cart.orderSummary}</h2>
 
             <dl className="mt-4 space-y-2.5 text-sm">
               <div className="flex justify-between gap-3 font-semibold text-slate-600">
-                <dt>{fill(t.cart.subtotalWithCount, { items: itemsLabel })}</dt>
+                <dt><span className="max-lg:hidden">{fill(t.cart.subtotalWithCount, { items: itemsLabel })}</span><span className="lg:hidden">{t.cart.subtotal}</span></dt>
                 <dd className="font-black whitespace-nowrap text-slate-900">
-                  {formatPrice(subtotal)}
+                  <PriceText value={formatPrice(subtotal)} />
                 </dd>
               </div>
               <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-semibold text-slate-600">
@@ -201,11 +199,11 @@ export function CartView() {
                 {t.cart.totalSoFar}
               </span>
               <span className="font-display text-2xl font-black whitespace-nowrap text-slate-900">
-                {formatPrice(subtotal)}
+                <PriceText value={formatPrice(subtotal)} />
               </span>
             </div>
 
-            <div ref={checkoutSlot}>
+            <div className="max-lg:hidden">
             <Link
               href={path("/checkout")}
               className="storefront-action mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
@@ -217,12 +215,12 @@ export function CartView() {
 
             <Link
               href={path("/shop")}
-              className={`${items.length < 3 ? "max-lg:hidden" : ""} mt-2 flex min-h-12 w-full items-center justify-center rounded-full text-sm font-bold text-slate-600 transition-colors hover:text-slate-900 max-lg:border-2 max-lg:border-slate-200 max-lg:bg-white max-lg:text-base max-lg:text-slate-800`}
+              className="mt-2 hidden min-h-12 w-full items-center justify-center rounded-full text-sm font-bold text-slate-600 transition-colors hover:text-slate-900 lg:flex"
             >
               {t.cart.continueShopping}
             </Link>
 
-            <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs max-lg:text-sm leading-relaxed font-semibold text-slate-500">
+            <p className="mt-4 hidden lg:flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs max-lg:text-sm leading-relaxed font-semibold text-slate-500">
               <Icon name="wallet" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
               {fill(t.cart.payNoteFull, { area: t.serviceArea })}
             </p>
@@ -230,10 +228,9 @@ export function CartView() {
         </div>
       )}
       <CheckoutBar
-        visible={hydrated && items.length > 0 && !checkoutInView}
-        totalLabel={phone ? t.cart.subtotal : t.cart.totalSoFar}
-        note={phone ? t.cart.pendingFee : undefined}
-        total={formatPrice(subtotal)}
+        visible={hydrated && items.length > 0}
+        totalLabel={t.cart.subtotal}
+        total=<PriceText value={formatPrice(subtotal)} />
         label={t.cart.checkout}
         href={path("/checkout")}
       />
