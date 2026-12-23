@@ -1,3 +1,4 @@
+import { groupFamilies } from "@/lib/catalogue/families";
 import { shopCategories } from "@/components/shop/shop-categories";
 import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
@@ -71,6 +72,8 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
+  "@/components/product/FamilyCard": { FamilyCard: ({ initialSku }: { initialSku: string }) => React.createElement("article", { "data-sku": initialSku }) },
+  "@/lib/catalogue/families": { groupFamilies },
   ...common, "./Showroom": showroom, "./cutout-files": cutoutFiles,
   "@/components/product/AddToCartControl": { AddToCartControl: () => null },
   "./ShelfScrollbar": { ShelfScrollbar: () => null },
@@ -125,6 +128,7 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
       const html = renderToStaticMarkup(React.createElement(shelf.FeaturedShelf, { products: [...catalogue.products].reverse(), locale }));
       const slugs = [...html.matchAll(/class="showroom-shelf-product" href="[^"]*\/product\/([^"]+)"/g)].map(m => m[1]);
       expect(slugs.map(slug => catalogue.products.find(p => p.slug === slug)?.sku)).toEqual(test.expect.shelfSkus ?? []);
+      expect([...html.matchAll(/<article data-sku="([^"]+)"/g)].map(m => m[1])).toEqual(test.expect.shelfSkus ?? []);
       if (test.id === "C-05") {
         // The approved cut-outs, as sized copies with a srcset (never the full originals), still lazy.
         const names = ["multix-5l","ozone-15l","softi-500ml","chap-chap-750ml","quack-750ml","tashu-15l"] as const;

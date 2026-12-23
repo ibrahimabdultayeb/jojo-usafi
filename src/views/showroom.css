@@ -147,7 +147,7 @@
 }
 
 .showroom-label::before { content: ""; flex: 0 0 26px; height: 2px; background: var(--showroom-green); }
-.showroom-home svg { width: 19px; height: 19px; flex-shrink: 0; }
+.showroom-home svg:where(:not([data-family] *, [data-category-tile] *)) { width: 19px; height: 19px; flex-shrink: 0; }
 .showroom-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; }
 .showroom-button {
   display: inline-flex;
@@ -563,7 +563,6 @@
   .showroom-button { padding-inline: 16px; font-size: 13px; min-height: 48px; }
   .showroom-text-link { font-size: 13px; }
   .showroom-section-heading { align-items: start; flex-direction: column; }
-  .showroom-shelf-nav { width: 100%; justify-content: space-between; }
   /* Keep mobile headings above cut-outs; brand copy and art share separate columns. */
   .showroom-tile-copy { display: contents; }
   .showroom-tile-copy > span, .showroom-tile-copy h3 { grid-column: 1 / -1; }
@@ -600,7 +599,6 @@
   .showroom-logo > span { font-size: 14px; }
   .showroom-logo > img { width: 28px; height: 28px; }
   .showroom-wrap { padding-inline: 12px; }
-  .showroom-shelf-rail { margin-inline: -12px; padding-inline: 12px; scroll-padding: 12px; }
 }
 
 .showroom-home [data-reveal] { transition: opacity 550ms ease, translate 550ms cubic-bezier(.22,.75,.24,1); }
@@ -632,13 +630,9 @@
   /* Small eyebrow labels and captions: never under 12px. */
   .showroom-shelf .showroom-label, .showroom-surfex .showroom-label,
   .showroom-ordering .showroom-label, .showroom-closing .showroom-label { font-size: 12px; }
-  .showroom-shelf-product > span { font-size: 12px; }
   .showroom-step-number { font-size: 12px; }
   .showroom-surfex figcaption span { font-size: 12px; }
   .showroom-order-steps p { font-size: 14px; }
-  /* Add-to-cart and quantity buttons: comfortable thumb targets. */
-  .showroom-shelf-price button { min-width: 44px; min-height: 44px; }
-  .showroom-shelf-buttons button { touch-action: manipulation; }
   /* A vertical swipe that starts on the shelf scrollbar must still scroll the page (it used to be trapped by touch-action: none). Horizontal finger drags still move the thumb. */
   .showroom-shelf-bar, .showroom-shelf-thumb { touch-action: pan-y; }
   /* Keep the last footer line clear of the home indicator. */
@@ -659,9 +653,6 @@
 }
 
 @media (max-width: 639px) {
-  /* About 1.35 cards in view so it is obvious the shelf swipes. */
-  .showroom-shelf-card { flex-basis: clamp(200px, calc((100vw - 16px) / 1.35 - 20px), 300px); }
-  .showroom-shelf .showroom-text-link,
   .showroom-surfex .showroom-button, .showroom-surfex .showroom-text-link,
   .showroom-closing .showroom-button, .showroom-closing .showroom-text-link { font-size: 14px; }
   .showroom-surfex-layout > div > p:not(.showroom-label) { font-size: 15px; }
@@ -731,15 +722,6 @@
 }
 
 @media (max-width: 639px) {
-  /* Shelf: about 2.3 cards in view; the slim bar below shows progress. */
-  .showroom-shelf-rail { gap: 12px; }
-  .showroom-shelf-card { flex-basis: calc((100vw - 41px) / 2.3); padding: 12px; border-radius: 16px; }
-  .showroom-shelf-image { height: clamp(132px, 40vw, 176px); }
-  .showroom-shelf-image img { padding: 2px 4px; }
-  .showroom-shelf-product h3 { font-size: 14px; line-height: 1.25; }
-  .showroom-shelf-price { margin-top: 8px; gap: 6px; }
-  .showroom-shelf-price strong { font-size: 16px; }
-
   /* Closing band: the main button is full width. */
   .showroom-closing .showroom-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
   .showroom-closing .showroom-button { width: 100%; min-height: 56px; justify-content: center; }
@@ -891,4 +873,44 @@
   .showroom-hero-copy { padding-block: 16px; }
   .showroom-hero-lede:not([data-custom]), .showroom-hero .shop-btn-third { display: none; }
   .showroom-canvas { bottom: -5vw; }
+}
+
+@media (width >= 1024px) {
+  .showroom-shelf :is(.shop-btn, [data-family]) { display: none; }
+}
+@media (width < 1024px) {
+  /* Keep the desktop slide sequence and its neighbours intact in the markup. */
+  .showroom-home { display: flex; flex-direction: column; }
+  .showroom-home > section { flex: none; min-width: 0; }
+  .showroom-home h2 {
+    margin: 0;
+    font: 800 var(--shop-text-section)/1.2 var(--font-display), sans-serif;
+    letter-spacing: -.02em;
+  }
+  .showroom-home .showroom-shelf { padding-block: 24px 0; margin: 0; box-shadow: none; background: none; }
+  .showroom-shelf > .showroom-wrap { padding-block: 0; }
+  .showroom-shelf :is(.showroom-label, .showroom-shelf-nav, .showroom-shelf-product, .showroom-shelf-price) { display: none; }
+  .showroom-shelf .showroom-section-heading { flex-direction: row; align-items: center; gap: 12px; }
+  .showroom-shelf .shop-btn { flex: none; font-size: var(--shop-text-small); }
+  .showroom-shelf-rail {
+    margin: 12px calc(-1 * var(--shop-gutter)) 0;
+    padding: 4px var(--shop-gutter) 8px;
+    scroll-padding-inline: var(--shop-gutter);
+    gap: 10px;
+    overscroll-behavior-inline: contain;
+  }
+  .showroom-shelf .showroom-shelf-card {
+    flex-basis: 172px;
+    padding: 0;
+    box-shadow: none;
+    background: none;
+    transition: none;
+  }
+  .showroom-shelf-card [data-family] { flex: 1; }
+  .showroom-shelf-thumb { top: 11px; bottom: 11px; background: var(--shop-blue); }
+  .showroom-shelf-track { inset-block: 11px; background: var(--shop-line); }
+}
+@media (600px <= width < 1024px) {
+  .showroom-shelf-rail { gap: 16px; }
+  .showroom-shelf .showroom-shelf-card { flex-basis: 220px; }
 }
