@@ -287,6 +287,7 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
         "@/lib/catalogue/shop-page": { shopPage },
         "@/lib/catalogue/shelf": shelfData,
         "@/components/shop/paging/request": { shopRequest: async () => ({
+          preferences: { firstRow: 2 },
           query: { need: "kitchen", brand: [], sort: "featured", search: "" },
         }) },
         "@/components/shop/paging/ShopPaging": { ShopPaging: ({ children }: { children: React.ReactNode }) => children },

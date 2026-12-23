@@ -25,7 +25,9 @@ export function shopPreferences(
   });
   if (explicit && explicit !== fitPageSize(explicit, false)) rows.laptop = 5;
   const perPage = fitPageSize(override ?? defaultPer, wide && rows.laptop === 5);
-  return { rows, remembered, defaultPer, perPage, automatic: !override };
+  const firstRow = wide ? rows.laptop : width >= 600 ? rows.tablet
+    : width < 360 ? Math.min(rows.phone, 2) : rows.phone;
+  return { rows, firstRow, remembered, defaultPer, perPage, automatic: !override };
 }
 
 export type Preferences = ReturnType<typeof shopPreferences>;

@@ -6,6 +6,14 @@ describe("Shop first render", () => {
   const read = (width: string | null, cookies: Record<string, string> = {}, per: string | null = null) =>
     shopPreferences(width, name => cookies[name], per);
 
+  it("prioritises exactly the first visible row, including saved layouts", () => {
+    for (const [width, expected] of [[320, 2], [360, 3], [599, 3], [600, 4], [1023, 4], [1024, 5]]) {
+      expect(read(String(width), { jojo_shop_rows: "345" }).firstRow).toBe(expected);
+    }
+    expect(read(null, { jojo_shop_wide: "1" }).firstRow).toBe(4);
+    expect(read(null).firstRow).toBe(2);
+  });
+
   it("uses the viewport hint ahead of a stale session cookie", () => {
     expect(read("1023", { jojo_shop_wide: "1" }).perPage).toBe(12);
     expect(read("1024", { jojo_shop_wide: "0" }).perPage).toBe(24);

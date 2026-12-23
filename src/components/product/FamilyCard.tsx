@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useId, useState, type Ref } from "react";
 import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/LoadingLink";
 import { useCart } from "@/lib/cart";
@@ -15,6 +15,7 @@ import { CardStepper } from "./AddToCartControl";
 import { cardImageSizes, cardName, cardNote, packFrame, selectedSize, type CardDensity } from "./family-card";
 import { Price } from "./Price";
 import styles from "./FamilyCard.module.css";
+import stepper from "./CardStepper.module.css";
 
 export interface FamilyCardProps {
   family: ProductFamily;
@@ -24,6 +25,8 @@ export interface FamilyCardProps {
   bestSellerTag?: boolean;
   initialSku?: string;
   priority?: boolean;
+  /** Shop can observe distant rows before mounting the photo and quantity control. */
+  standby?: Ref<HTMLElement>;
   /** Lets a results grid remember the shown SKU for sorting and paging. */
   onSkuChange?: (sku: string) => void;
 }
@@ -57,7 +60,7 @@ function PackPhoto({ product, density, priority, missing }: {
 }
 
 export function FamilyCard({
-  family, brandName, locale, density, bestSellerTag = false, initialSku, priority = false, onSkuChange,
+  family, brandName, locale, density, bestSellerTag = false, initialSku, priority = false, onSkuChange, standby,
 }: FamilyCardProps) {
   const context = useLocale();
   const language = locale ?? context.locale;
@@ -75,12 +78,14 @@ export function FamilyCard({
   const href = localePath(language, `/product/${product.slug}`);
   const badge = bestSellerTag && family.bestSeller && !note.text;
 
+  const photo = <PackPhoto key={product.image?.src ?? product.sku} product={product} priority={priority}
+    density={density} missing={t.product.noPhoto} />;
+
   return (
-    <article className={styles.card} data-density={density} data-family={family.id} data-sku={product.sku}>
+    <article ref={standby} className={styles.card} data-density={density} data-family={family.id} data-sku={product.sku}>
       <Link href={href} prefetch={false} className={styles.photo} tabIndex={-1} aria-hidden="true">
         <span className={styles.frame}>
-          <PackPhoto key={product.image?.src ?? product.sku} product={product} priority={priority}
-            density={density} missing={t.product.noPhoto} />
+          {standby ? <noscript>{photo}</noscript> : photo}
         </span>
       </Link>
       <span className={styles.tag} data-note={note.kind} id={noteId}>
@@ -122,8 +127,9 @@ export function FamilyCard({
               <Price amount={product.price} />
             </span>
           </span>
-          <CardStepper className={styles.stepper} product={product} t={t} name={name}
-            noteId={note.text ? noteId : undefined} />
+          {standby ? <span aria-hidden="true" className={`${stepper.slot} ${styles.stepper}`} />
+            : <CardStepper className={styles.stepper} product={product} t={t} name={name}
+                noteId={note.text ? noteId : undefined} />}
         </div>
       </div>
     </article>

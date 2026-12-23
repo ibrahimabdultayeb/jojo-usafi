@@ -1,6 +1,7 @@
 "use client";
 
-import { FamilyCard } from "@/components/product/FamilyCard";
+import { useCallback, useState } from "react";
+import { FamilyCard, type FamilyCardProps } from "@/components/product/FamilyCard";
 import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/LoadingLink";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
@@ -24,7 +25,42 @@ function rememberSize(family: CardFamily, sku: string) {
   } catch { /* Sorting falls back to opening sizes when cookies are blocked. */ }
 }
 
-export function ShopGrid({ families, showBadges }: { families: CardFamily[]; showBadges: boolean }) {
+// Native image lazy-loading can look several screens ahead on a slow phone.
+// Keep the real grid, links, dimensions and all size choices in the HTML.
+// Once activated, a card stays active even after scrolling or changing rows.
+const waiting = new WeakMap<Element, () => void>();
+let observer: IntersectionObserver | undefined;
+
+function ShopCard(props: FamilyCardProps) {
+  const [active, setActive] = useState(!!props.priority);
+  const watch = useCallback((element: HTMLElement | null) => {
+    if (!element) return;
+    if (!window.IntersectionObserver) return setActive(true);
+    const enable = () => setActive(true);
+    observer ??= new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) waiting.get(entry.target)?.();
+      }
+    }, { rootMargin: "144px 0px" });
+    waiting.set(element, enable);
+    observer.observe(element);
+    element.addEventListener("focusin", enable);
+    element.addEventListener("pointerenter", enable);
+    return () => {
+      observer?.unobserve(element);
+      waiting.delete(element);
+      element.removeEventListener("focusin", enable);
+      element.removeEventListener("pointerenter", enable);
+    };
+  }, []);
+  return <FamilyCard {...props} standby={active || props.priority ? undefined : watch} />;
+}
+
+export function ShopGrid({ families, firstRow, showBadges }: {
+  families: CardFamily[];
+  firstRow: number;
+  showBadges: boolean;
+}) {
   const { locale, t } = useLocale();
   const { brandsById } = useCatalogue();
   const density = useCardDensity();
@@ -32,12 +68,12 @@ export function ShopGrid({ families, showBadges }: { families: CardFamily[]; sho
     <Icon name="search" width={32} height={32} />
     <h2 className="font-display">{t.shop.emptyTitle}</h2>
     <p>{t.shop.emptyBody}</p>
-    <Link href={localePath(locale, "/shop")} className="shop-btn">{t.shop.emptyCta}</Link>
+    <Link href={localePath(locale, "/shop")} prefetch={false} className="shop-btn">{t.shop.emptyCta}</Link>
   </div>;
 
   return families.map((family, index) =>
-    <FamilyCard key={family.id} family={{ ...family, sizes: family.sizes.map(displayProduct) }}
+    <ShopCard key={family.id} family={{ ...family, sizes: family.sizes.map(displayProduct) }}
       brandName={brandsById.get(family.brandId)?.name ?? ""}
       onSkuChange={sku => rememberSize(family, sku)}
-      density={density} bestSellerTag={showBadges} priority={index < 2} />);
+      density={density} bestSellerTag={showBadges} priority={index < firstRow} />);
 }
