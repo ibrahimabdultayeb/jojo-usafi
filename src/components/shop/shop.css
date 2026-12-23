@@ -44,6 +44,7 @@
 .shop-bar .rubber-segment {
   --rs-h: 50px !important;
   --rs-font: var(--shop-text-small) !important;
+  --rs-pad: 15px !important;
   --rs-track: transparent !important;
   --rs-thumb: var(--shop-ink) !important;
   --rs-ink: var(--shop-ink) !important;
@@ -52,7 +53,7 @@
   column-gap: 6px;
   margin-inline: -3px;
 }
-.shop-bar .rubber-segment__thumb { column-gap: 6px; border-block: 4px solid var(--shop-page); }
+.shop-bar .rubber-segment__thumb { column-gap: 6px; top: 7px; bottom: 7px; }
 .shop-bar .rubber-segment__item { position: relative; font-weight: 600; }
 .shop-bar button.rubber-segment__item::before {
   content: "";
@@ -135,8 +136,15 @@ html[data-nav-away] .shop-offline { top: calc(var(--nav-preview, 0px) + 56px); }
 }
 .shop-orders input:checked { border: 7px solid var(--shop-blue); }
 .shop-shell .bottom-sheet, .shop-shell .bottom-sheet > div { max-height: 92svh; }
+.shop-shell .bottom-sheet header { height: 68px; }
+.shop-shell .bottom-sheet h2 { font-size: var(--shop-text-section); font-weight: 800; }
 .shop-shell .bottom-sheet header button { background: var(--shop-page); }
-.shop-shell .bottom-sheet .shop-btn:not(.shop-btn-third) { padding-inline: clamp(10px,4vw,24px); min-height: 48px; }
+.shop-shell .bottom-sheet .shop-btn:not(.shop-btn-third) { padding-inline: clamp(10px,5vw,24px); min-height: 48px; }
+.shop-shell .bottom-sheet .shop-btn.flex-1 { padding-inline: 8px; font-weight: 800; }
+@media (max-height: 460px) {
+  .shop-shell .bottom-sheet header { height: 54px; }
+  .shop-shell .bottom-sheet > div > div:last-child { padding-block: 8px; }
+}
 
 @media (min-width: 1024px), (scripting: none) {
   .shop-bar { order: -1; background: white; border-bottom: 1px solid var(--shop-line); }
