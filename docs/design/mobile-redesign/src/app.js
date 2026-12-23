@@ -138,9 +138,26 @@
     return `<ul class="rail" data-rail data-drag aria-label="${esc(o.label || "")}">${fams.map(f => `<li>${card(f, o)}</li>`).join("")}</ul>${o.bar ? `<div class="sbar" data-sbar aria-hidden="true"><i></i></div>` : ""}`;
   }
 
-  /* Category tiles: no product photo. Number, ArrowSwap and the name, each in its own grid cell. */
+  /* Shop By Need line patterns, ported from src/components/home/NeedMotif.tsx (640 × 640 drawing,
+     2px round-capped lines, light fills). Vehicle Care had none on the site: a new drawing in the
+     same linework (a tyre with tread, a rim with five spoke slots, speed lines and shine glints). */
+  const glint = (x, y, size) => `<path transform="translate(${x} ${y}) scale(${size / 20})" fill="currentColor" stroke="none" d="M0-20Q2-2 16 0Q2 2 0 20Q-2 2-16 0Q-2-2 0-20Z"/>`;
+  const citrus = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 100})"><circle r="100"/><circle r="92"/>${Array.from({ length: 9 }, (_, i) => `<path transform="rotate(${i * 40 + 8})" d="M-4-15Q0-6 4-15L26-76Q28-82 21-84A86 86 0 0 0-21-84Q-28-82-26-76Z" fill="currentColor" fill-opacity=".14"/>`).join("")}</g>`;
+  const MOTIF = {
+    laundry: Array.from({ length: 10 }, (_, i) => `<path transform="translate(0 ${i * 15})" d="M-30 ${140 + i * 9} C160 ${-30 + i * 6} 370 ${640 - i * 28} 685 ${192 - i * 4}"/>`).join("") + `<path d="M0 436Q130 555 320 458T665 485"/>`,
+    kitchen: citrus(147, 193, 125) + citrus(520, 422, 102) + `<circle cx="534" cy="210" r="14"/><circle cx="568" cy="174" r="6"/><circle cx="96" cy="373" r="8"/>`,
+    washroom: `<g transform="rotate(-12 320 320)">${Array.from({ length: 64 }, (_, i) => `<rect x="${i % 8 * 80}" y="${Math.floor(i / 8) * 80}" width="75" height="75" rx="10" fill="currentColor" fill-opacity="${i % 7 === 0 ? ".32" : ".04"}"/>`).join("")}</g>` + glint(103, 202, 23) + glint(537, 374, 17),
+    housekeeping: Array.from({ length: 5 }, (_, i) => `<ellipse cx="320" cy="278" rx="${328 - i * 15}" ry="${154 - i * 9}" transform="rotate(${-26 + i * 2} 320 278)"/>`).join("") + glint(139, 134, 34) + glint(181, 101, 13) + glint(583, 379, 24) + glint(567, 422, 10),
+    personal: [[88, 320, 60], [148, 176, 31], [78, 223, 13], [177, 426, 46], [525, 210, 78], [573, 334, 20], [507, 397, 36], [128, 477, 11], [501, 91, 11]].map(([x, y, r]) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="currentColor" fill-opacity=".12"/><path d="M${-r * .78} 0A${r * .78} ${r * .78} 0 0 1 0 ${-r * .78}" stroke-width="4"/></g>`).join(""),
+    vehicle: `<g transform="translate(430 372)"><circle r="176"/><circle r="160"/>${Array.from({ length: 30 }, (_, i) => `<path transform="rotate(${i * 12})" d="M0-162V-174"/>`).join("")}<circle r="108"/><circle r="26" fill="currentColor" fill-opacity=".14"/>${Array.from({ length: 5 }, (_, i) => `<path transform="rotate(${i * 72 + 18})" d="M-9-40Q0-44 9-40L20-84Q21-90 15-91A92 92 0 0 0-15-91Q-21-90-20-84Z" fill="currentColor" fill-opacity=".14"/>`).join("")}</g>`
+      + `<path d="M24 300H196"/><path d="M64 344H220"/><path d="M8 388H204"/><path d="M76 432H218"/><circle cx="96" cy="214" r="12"/><circle cx="128" cy="246" r="6"/>` + glint(150, 158, 28) + glint(214, 110, 12) + glint(604, 140, 16),
+  };
+  const motif = k => `<svg class="motif" viewBox="0 0 640 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">${MOTIF[k] || ""}</svg>`;
+
+  /* Category tiles: no product photo; the need's line pattern behind. Number, ArrowSwap and the
+     name each have their own grid cell. */
   function tiles(cls = "tiles") {
-    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost><span class="num">${String(i + 1).padStart(2, "0")}</span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
+    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const k = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}" data-swaphost>${motif(k)}<span class="num">${String(i + 1).padStart(2, "0")}</span>${AS()}<span class="lbl">${catName(c)}</span></a>`; }).join("")}</div>`;
   }
 
   /* ---------- Home ---------- */
@@ -172,7 +189,7 @@
     const cards = t("needCards");
     return `<section class="sec" aria-labelledby="need-t"><div class="wrap sec-h"><div><h2 class="h-sec" id="need-t">${t("needs")}</h2><p class="t14 muted">${t("needsTitle")}</p></div></div>
       <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}" data-swaphost>
-        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${AS(true)}</span><img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></a></li>`).join("")}</ul>
+        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${AS(true)}</span><span class="pic">${motif(k)}<img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></span></a></li>`).join("")}</ul>
       <div class="dots" data-dotsfor="need">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></section>`;
   }
   function logosSec() {
