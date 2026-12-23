@@ -1,0 +1,18 @@
+Shop page 2, WebKit, 768x1024 (touch): read a product, turn to 1024x768 (24 per page), turn back.
+Check: the product that was mid-screen before turning is still on screen afterwards.
+Tool: node docs/qa/REDESIGN-JOURNEY/tools/check-fixes.mjs --browsers=webkit --only=landing --sizes=768x1024 --read-at=<px>
+Local production builds on 127.0.0.1:3403, 23 December 2026, 3 seconds per turn.
+
+Build WITHOUT the fixes (scroll-lock.ts, ShopPaging.tsx, paging.module.css as merged at 8ca5a194):
+  reading at 300px:  failed 4 of 4 (EN 2, SW 2): range "1-12 of 48. Page 1 of 4", product gone
+  reading at 420px:  passed 4 of 4
+  reading 300px below its own landing (it lands lower): passed 6 of 6
+
+Build WITH the fixes (commit 2bda3c4f):
+  reading at 300px:  failed 2 of 2 (EN, SW): same result
+  reading at 420px:  passed 2 of 2 (all 52 landing checks passed)
+  reading 300px below its own landing (it now lands at the top, so this is about 300px): failed 5 of 6
+
+Conclusion: the outcome depends on where the shopper is reading, identically on both builds.
+It is existing behaviour of the Shop's reading-place logic on that turn (src/components/shop/paging/rotation.ts),
+not caused by the fixes. Chromium passes at the same sizes. 820x1180 passes in WebKit.

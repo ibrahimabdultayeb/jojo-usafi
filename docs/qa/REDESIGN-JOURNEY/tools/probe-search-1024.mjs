@@ -39,6 +39,8 @@ for (const lang of ["sw", "en"]) {
     await page.waitForTimeout(1200);
     const after = await page.evaluate(() => { const f = document.querySelector('[data-qa-anchor="search"]'); return { open: f?.hasAttribute("data-open"), modal: f?.getAttribute("aria-modal"), expanded: document.querySelector('[data-qa-anchor="search-toggle"]')?.getAttribute("aria-expanded"), focus: document.activeElement?.tagName }; });
     out.push(`${which} wait ${1000 + i * 1500}ms width ${before.inner}/${before.client} mq<1024=${before.mq} → open=${after.open} modal=${after.modal} expanded=${after.expanded} focus=${after.focus}`);
+    const shot = process.argv.find(a => a.startsWith("--shot="))?.split("=")[1];
+    if (shot && i === 0) { await page.keyboard.type("chap", { delay: 40 }); await page.waitForTimeout(1200); await page.screenshot({ path: `${shot}-${lang}.jpg`, type: "jpeg", quality: 75 }); }
     if (process.argv[4] === "trace") { console.log((await page.evaluate(() => window.__trace.slice(-25))).join("\n")); break; }
     await page.keyboard.press("Escape"); await page.waitForTimeout(400);
   }

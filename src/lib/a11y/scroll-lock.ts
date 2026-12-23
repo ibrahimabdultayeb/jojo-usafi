@@ -88,15 +88,32 @@ function freezePage() {
   // scrollbar and replacing its space can reflow and re-anchor the page.
   const gutter = window.innerWidth - root.getBoundingClientRect().width;
   const padding = parseFloat(getComputedStyle(root).paddingRight);
+  // WebKit sizes media queries without a classic scrollbar. Hiding it would
+  // widen every breakpoint by the gutter (1016px becomes 1024px), switching
+  // the page behind the panel, and the header's search sheet, to the laptop
+  // layout. There, keep the scrollbar and hold the position instead.
+  const keepScrollbar = gutter > 0 && typeof matchMedia === "function"
+    && matchMedia(`(max-width: ${window.innerWidth - gutter / 2}px)`).matches;
 
   // Ignore late layout changes behind the overlay (e.g. Shop's sticky toolbar).
   style.overflowAnchor = "none";
-  style.overflow = "hidden";
   style.overscrollBehavior = "none";
-  style.scrollbarGutter = "auto";
-  if (gutter > 0) style.paddingRight = `${padding + gutter}px`;
+  if (!keepScrollbar) {
+    style.overflow = "hidden";
+    style.scrollbarGutter = "auto";
+    if (gutter > 0) style.paddingRight = `${padding + gutter}px`;
+  }
   // Cancel any smooth scroll at the original offset before the next paint.
   window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+  // With the scrollbar kept, wheel, touch and keys are still refused below.
+  // A drag on the scrollbar itself snaps back before it paints, unless a
+  // router has already moved to a new page or result.
+  const hold = () => {
+    if (location.href === url && (window.scrollX !== scrollX || window.scrollY !== scrollY)) {
+      window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+    }
+  };
+  if (keepScrollbar) window.addEventListener("scroll", hold, { passive: true });
 
   // Older iOS can pan a locked viewport. Only let a single finger move a
   // scroller with room in that direction. Leave multi-touch to native zoom.
@@ -140,6 +157,7 @@ function freezePage() {
     document.removeEventListener("touchmove", move, { capture: true });
     document.removeEventListener("wheel", onWheel, { capture: true });
     document.removeEventListener("keydown", onKey);
+    if (keepScrollbar) window.removeEventListener("scroll", hold);
     Object.assign(style, { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter });
     // WebKit can apply a late scroll anchor as the scrollbar returns. Restore
     // scrolling now, but wait for that layout before re-enabling anchoring.

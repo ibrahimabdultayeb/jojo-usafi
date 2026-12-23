@@ -1,0 +1,286 @@
+[
+ {
+  "browser": "chromium",
+  "size": "390x844",
+  "lang": "sw",
+  "keyboard": false,
+  "scrollY": 42,
+  "covered": 119.9,
+  "header": {
+   "top": 0,
+   "bottom": 56
+  },
+  "bar": {
+   "top": 63.9,
+   "bottom": 119.9
+  },
+  "title": {
+   "top": 30,
+   "bottom": 59.9
+  },
+  "tools": {
+   "top": 123.9,
+   "bottom": 167.9
+  },
+  "card": {
+   "top": 181.9,
+   "bottom": 416.6
+  },
+  "titleState": "fully hidden",
+  "toolsVisible": true,
+  "cardVisible": true,
+  "active": "div[role=group] 13–24 kati ya 48. Ukurasa 2 kati ya 4.",
+  "focusVisible": false,
+  "ringed": [],
+  "picture": "docs/qa/REDESIGN-JOURNEY/evidence-fixes/landing-before/chromium-390x844-sw.jpg"
+ },
+ {
+  "browser": "chromium",
+  "size": "320x568",
+  "lang": "sw",
+  "keyboard": false,
+  "scrollY": 42,
+  "covered": 119.9,
+  "header": {
+   "top": 0,
+   "bottom": 56
+  },
+  "bar": {
+   "top": 63.9,
+   "bottom": 119.9
+  },
+  "title": {
+   "top": 30,
+   "bottom": 59.9
+  },
+  "tools": {
+   "top": 123.9,
+   "bottom": 167.9
+  },
+  "card": {
+   "top": 181.9,
+   "bottom": 420.9
+  },
+  "titleState": "fully hidden",
+  "toolsVisible": true,
+  "cardVisible": true,
+  "active": "div[role=group] 13–24 kati ya 48. Ukurasa 2 kati ya 4.",
+  "focusVisible": false,
+  "ringed": [],
+  "picture": "docs/qa/REDESIGN-JOURNEY/evidence-fixes/landing-before/chromium-320x568-sw.jpg"
+ },
+ {
+  "browser": "chromium",
+  "size": "820x1180",
+  "lang": "sw",
+  "keyboard": false,
+  "scrollY": 0,
+  "covered": 169.9,
+  "header": {
+   "top": 0,
+   "bottom": 64
+  },
+  "bar": {
+   "top": 113.9,
+   "bottom": 169.9
+  },
+  "title": {
+   "top": 80,
+   "bottom": 109.9
+  },
+  "tools": {
+   "top": 173.9,
+   "bottom": 217.9
+  },
+  "card": {
+   "top": 231.9,
+   "bottom": 520
+  },
+  "titleState": "fully hidden",
+  "toolsVisible": true,
+  "cardVisible": true,
+  "active": "a[role=link] Ukurasa unaofuata",
+  "focusVisible": false,
+  "ringed": [],
+  "picture": "docs/qa/REDESIGN-JOURNEY/evidence-fixes/landing-before/chromium-820x1180-sw.jpg"
+ },
+ {
+  "browser": "chromium",
+  "size": "1440x900",
+  "lang": "sw",
+  "keyboard": false,
+  "scrollY": 0,
+  "covered": 172,
+  "header": {
+   "top": 38,
+   "bottom": 116
+  },
+  "bar": {
+   "top": 116,
+   "bottom": 172
+  },
+  "title": {
+   "top": 188,
+   "bottom": 217.9
+  },
+  "tools": {
+   "top": 225.9,
+   "bottom": 269.9
+  },
+  "card": {
+   "top": 283.9,
+   "bottom": 566.6
+  },
+  "titleState": "fully visible",
+  "toolsVisible": true,
+  "cardVisible": true,
+  "active": "div[role=group] 25–48 kati ya 48. Ukurasa 2 kati ya 2.",
+  "focusVisible": false,
+  "ringed": [],
+  "picture": "docs/qa/REDESIGN-JOURNEY/evidence-fixes/landing-before/chromium-1440x900-sw.jpg"
+ },
+ {
+  "browser": "webkit",
+  "size": "390x844",
+  "lang": "sw",
+  "keyboard": false,
+  "scrollY": 41,
+  "covered": 120.9,
+  "header": {
+   "top": 0,
+   "bottom": 56
+  },
+  "bar": {
+   "top": 64.9,
+   "bottom": 120.9
+  },
+  "title": {
+   "top": 31,
+   "bottom": 60.9
+  },
+  "tools": {
+   "top": 124.9,
+   "bottom": 168.9
+  },
+  "card": {
+   "top": 182.9,
+   "bottom": 417.6
+  },
+  "titleState": "fully hidden",
+  "toolsVisible": true,
+  "cardVisible": true,
+  "active": "div[role=group] 13–24 kati ya 48. Ukurasa 2 kati ya 4.",
+  "focusVisible": true,
+  "ringed": [
+   "div.paging_tools__PbvIi outline none 3px rgb(10, 27, 61)"
+  ],
+  "picture": "docs/qa/REDESIGN-JOURNEY/evidence-fixes/landing-before/webkit-390x844-sw.jpg"
+ },
+ {
+  "browser": "webkit",
+  "size": "320x568",
+  "lang": "sw",
+  "keyboard": false,
+  "scrollY": 41,
+  "covered": 120.9,
+  "header": {
+   "top": 0,
+   "bottom": 56
+  },
+  "bar": {
+   "top": 64.9,
+   "bottom": 120.9
+  },
+  "title": {
+   "top": 31,
+   "bottom": 60.9
+  },
+  "tools": {
+   "top": 124.9,
+   "bottom": 168.9
+  },
+  "card": {
+   "top": 182.9,
+   "bottom": 421.9
+  },
+  "titleState": "fully hidden",
+  "toolsVisible": true,
+  "cardVisible": true,
+  "active": "div[role=group] 13–24 kati ya 48. Ukurasa 2 kati ya 4.",
+  "focusVisible": true,
+  "ringed": [
+   "div.paging_tools__PbvIi outline none 3px rgb(10, 27, 61)"
+  ],
+  "picture": "docs/qa/REDESIGN-JOURNEY/evidence-fixes/landing-before/webkit-320x568-sw.jpg"
+ },
+ {
+  "browser": "webkit",
+  "size": "820x1180",
+  "lang": "sw",
+  "keyboard": false,
+  "scrollY": 0,
+  "covered": 169.9,
+  "header": {
+   "top": 0,
+   "bottom": 64
+  },
+  "bar": {
+   "top": 113.9,
+   "bottom": 169.9
+  },
+  "title": {
+   "top": 80,
+   "bottom": 109.9
+  },
+  "tools": {
+   "top": 173.9,
+   "bottom": 217.9
+  },
+  "card": {
+   "top": 231.9,
+   "bottom": 520
+  },
+  "titleState": "fully hidden",
+  "toolsVisible": true,
+  "cardVisible": true,
+  "active": "div[role=group] 13–24 kati ya 48. Ukurasa 2 kati ya 4.",
+  "focusVisible": false,
+  "ringed": [],
+  "picture": "docs/qa/REDESIGN-JOURNEY/evidence-fixes/landing-before/webkit-820x1180-sw.jpg"
+ },
+ {
+  "browser": "webkit",
+  "size": "1440x900",
+  "lang": "sw",
+  "keyboard": false,
+  "scrollY": 0,
+  "covered": 172,
+  "header": {
+   "top": 38,
+   "bottom": 116
+  },
+  "bar": {
+   "top": 116,
+   "bottom": 172
+  },
+  "title": {
+   "top": 188,
+   "bottom": 217.9
+  },
+  "tools": {
+   "top": 225.9,
+   "bottom": 269.9
+  },
+  "card": {
+   "top": 283.9,
+   "bottom": 566.6
+  },
+  "titleState": "fully visible",
+  "toolsVisible": true,
+  "cardVisible": true,
+  "active": "div[role=group] 25–48 kati ya 48. Ukurasa 2 kati ya 2.",
+  "focusVisible": false,
+  "ringed": [],
+  "picture": "docs/qa/REDESIGN-JOURNEY/evidence-fixes/landing-before/webkit-1440x900-sw.jpg"
+ }
+]

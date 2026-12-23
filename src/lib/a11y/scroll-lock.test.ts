@@ -100,6 +100,54 @@ describe("modal page scroll lock", () => {
     expect(reset).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps a classic scrollbar that media queries exclude, and holds the page instead", async () => {
+    const { page, style, initial, paint } = setup();
+    // WebKit: the 8px scrollbar is outside the media width (1192 of 1200).
+    const queries: string[] = [];
+    vi.stubGlobal("matchMedia", (query: string) => { queries.push(query); return { matches: true }; });
+    const scroll = new EventTarget();
+    Object.assign(page, { addEventListener: scroll.addEventListener.bind(scroll), removeEventListener: scroll.removeEventListener.bind(scroll) });
+    const unlock = lockPageScroll({} as HTMLElement);
+    expect(queries).toEqual(["(max-width: 1196px)"]);
+    expect(style.overflow).toBe("");
+    expect(style.paddingRight).toBe("2px");
+    expect(style.scrollbarGutter).toBe("stable");
+    expect(style.overflowAnchor).toBe("none");
+    // A drag on the scrollbar snaps back to the locked position.
+    page.scrollTo.mockClear();
+    page.scrollY = 900;
+    scroll.dispatchEvent(new Event("scroll"));
+    expect(page.scrollTo).toHaveBeenLastCalledWith({ left: 0, top: 712, behavior: "instant" });
+    // A router moving to another page is never pulled back.
+    page.scrollTo.mockClear();
+    location.href = "/shop?page=2";
+    page.scrollY = 0;
+    scroll.dispatchEvent(new Event("scroll"));
+    expect(page.scrollTo).not.toHaveBeenCalled();
+    location.href = "/shop";
+    unlock();
+    await Promise.resolve();
+    paint();
+    expect(style).toMatchObject(initial);
+    page.scrollTo.mockClear();
+    page.scrollY = 400;
+    scroll.dispatchEvent(new Event("scroll"));
+    expect(page.scrollTo).not.toHaveBeenCalled(); // the hold ends with the lock
+  });
+
+  it("hides the scrollbar and pads the page where media queries include it", async () => {
+    const { style, initial, paint } = setup();
+    vi.stubGlobal("matchMedia", () => ({ matches: false })); // Chromium and Firefox
+    const unlock = lockPageScroll({} as HTMLElement);
+    expect(style.overflow).toBe("hidden");
+    expect(style.scrollbarGutter).toBe("auto");
+    expect(style.paddingRight).toBe("10px");
+    unlock();
+    await Promise.resolve();
+    paint();
+    expect(style).toMatchObject(initial);
+  });
+
   it("cancels backdrop swipes and momentum without swallowing pinch zoom", async () => {
     const { doc, paint } = setup();
     vi.stubGlobal("Element", class {});

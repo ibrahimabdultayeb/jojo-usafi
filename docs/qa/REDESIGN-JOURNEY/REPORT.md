@@ -1,5 +1,103 @@
 # Redesign journey · 23 December 2026
 
+## Fixes round: header search at 1024px and the Shop page-2 landing
+
+`setup/granular-workspace-2026-12-09` merged first (fast-forward to `8ca5a194`, with QA's Cart/Checkout loading fixes). Local only: production builds on 127.0.0.1:3403 against the local Supabase; 3000 untouched; no push, deploy or migration. **No orders were placed this round** (the checks do not check out).
+
+### 1. Minor item 4: the search sheet opened and closed at once (and menu and cart flipped the page)
+
+**True cause: `src/lib/a11y/scroll-lock.ts`, not the header.**
+- To lock the page, the lock turned off the reserved scrollbar space and hid the scrollbar, padding the page by the same amount.
+- Chromium measures its width rules including the scrollbar, so nothing changed there.
+- WebKit measures them without it. With an 8px classic scrollbar, a 1024px window measures 1016px. Locking made it measure 1024px.
+- That switched **every** breakpoint behind the panel at once, not just the header's phone/tablet rule:
+  - search stopped being a sheet and closed about 20ms after opening (10 of 10 tries);
+  - with the menu or cart open, the page behind changed from the tablet to the laptop layout: the first product jumped from x=24 to x=288 as the sidebar appeared ([measurements](evidence-fixes/lock-width-1024.txt)).
+
+Changing only `useMobileNavigation.ts` or `Header.tsx` would have left the CSS flipping behind every panel. Keeping the space reserved doesn't work either: in WebKit any `overflow: hidden` on the page removes the space, as measured in the same file.
+
+**Fix (scroll-lock only).** When a classic scrollbar is present and the width rules exclude it (`matchMedia("(max-width: innerWidth − gutter/2)")`), the lock leaves the scrollbar and its space alone. It still blocks every way of scrolling:
+- the existing wheel, touch and key guards;
+- a drag on the scrollbar, which snaps back before it paints (only while the address is unchanged, so a page change during the lock is never pulled back).
+
+Everywhere else (Chromium, Firefox, and overlay scrollbars on phones, iPads and Macs by default) the lock is exactly as before. One lock serves search, menu and cart, so all three are fixed together. Two new unit tests cover both paths ([`scroll-lock.test.ts`](../../../src/lib/a11y/scroll-lock.test.ts)).
+
+| WebKit 1024×768, search box clicked 5 times per language | Before | After |
+|---|---|---|
+| Search sheet stays open | 0 of 10 | **10 of 10** ([log](evidence-fixes/search-1024-webkit-after.txt)) |
+| Page behind while a panel is open | switches to the laptop layout | unchanged |
+
+[Before: nothing opens](evidence-combined/search-did-not-open-1024x768-sw-webkit.jpg) · [After: sheet open with results, page locked behind](evidence-fixes/search-1024-webkit-after-sw.jpg)
+
+### 2. iPhone item B: the landing after Next on Shop page 2
+
+**Cause, in `ShopPaging.tsx`.** On phones the range row's own Next is hidden, so Next is always the bottom pager. That landing does two things:
+- it moves focus to the range row, for screen readers;
+- it scrolls the row under where the header and Shop bar would be once stuck.
+
+The Shop bar sits below the title and was not yet stuck. So the page stopped 41px down, with the big title sliced by the frosted header (the faint "Bidhaa Zote" showing through). WebKit also treats focus moved by code after a tap as keyboard focus. That is why the site-wide `:focus-visible` box-shadow drew the blue box, a style rule [I traced](tools/probe-focus-rule.mjs); Chromium does not.
+
+**Fix (`ShopPaging.tsx`, `paging.module.css`):**
+- **Landing.** After the existing scroll, if any sticky bar would cover or slice the title, the page moves up just enough to show the title whole (8px below the bars), but only while the range row stays on screen. This is measured after the move, because on laptops the category row sits above the title (`order: -1`). If that ends between the very top and the point where the header sticks, it goes to the very top, so no sliver of the strip above the header shows.
+- **Ring.** Focus still moves to the range row, so screen readers announce "13–24 of 48. Page 2 of 4". The ring is hidden only when the last input was a pointer (tap or click): the row gets `data-pointer` and `:focus-visible` there has no outline or shadow. A key press, or a keyboard landing, shows the ring.
+
+| Phone 390, WebKit, Kiswahili | Before | After |
+|---|---|---|
+| Landing | ![before](evidence-fixes/landing-before/webkit-390x844-sw.jpg) | ![after](evidence-fixes/landing-webkit-390x844-sw.jpg) |
+
+### Testing ([`tools/check-fixes.mjs`](tools/check-fixes.mjs), both browsers, both languages)
+
+**Panels: WebKit 352 of 352, Chromium 344 of 344.**
+- **What:** search, menu and cart on Shop scrolled down, at 320, 390, 844×390, 768, 820, 1024, 1030, 1440 and 1920.
+- **Each panel must:**
+  - stay open;
+  - move nothing sideways and flip no breakpoint;
+  - keep the page behind still against wheel, keys and a real drag on the classic scrollbar (20 drags, all in WebKit);
+  - restore the page exactly on close;
+  - close on Back without leaving the page;
+  - cause no page errors.
+- **Turning the screen** with the menu or search open (390, 820, 1024, both directions): it stays open, and the page is right afterwards with no leftover padding.
+- **Results:** [`check-fixes-webkit-panels-landing.json`](evidence-fixes/check-fixes-webkit-panels-landing.json) · [`chromium`](evidence-fixes/check-fixes-chromium-panels-landing.json)
+
+**Landing: Chromium 174 of 174, WebKit 172 of 174.**
+- **What:** Next on the bottom pager (by tap or click), at 320, 390, 430, 844×390, 768, 820, 1024, 1440 and 1920; by keyboard (Enter) at 390, 1024 and 1440.
+- **Each landing must:**
+  - show the title whole, with no bar over it and nothing cut at the top;
+  - keep the range row and new products on screen;
+  - move focus to the results row;
+  - show no ring after a tap or click, and a ring for the keyboard (a key press after a tap brings it back);
+  - return to page 1 on Back;
+  - cause no page errors.
+- **Turning the screen on page 2** (phones and tablets) must keep the product being read on screen.
+- **The 2 WebKit failures** are that turn at 768: the existing quirk below, identical without my changes.
+- **Results:** [`check-fixes-webkit-landing.json`](evidence-fixes/check-fixes-webkit-landing.json) · [`chromium`](evidence-fixes/check-fixes-chromium-landing.json)
+- **Before** (same probe, merged build): every phone landing in WebKit had focus-visible on the row, with the ring drawn ([`landing-before/`](evidence-fixes/landing-before/landing-tap.json)).
+
+![After: laptop 1440, WebKit, page 2](evidence-fixes/landing-webkit-1440x900-en.jpg)
+
+My first version of the check used Playwright's own tap, which scrolls a sticky button "into view" first, and that faked jumps. The check now taps where the control already is.
+
+### Found while testing (not changed here)
+- **Existing Shop reading-place quirk at WebKit 768.** Reading page 2 near its top in portrait (about 300px down), turning to landscape (24 per page) and back lands on page 1: the product being read is gone. It reproduces identically on the build **without** my changes (fails at 300px, passes at 420px on both; [A/B runs](evidence-fixes/rotation-768-ab.txt)). Chromium is fine. File: `src/components/shop/paging/rotation.ts` (Shop owner).
+- **Turning an iPad across 1024 with search open ends the search.** Above 1024 it becomes the laptop's inline field. This is existing design, and the page is right afterwards.
+- **For Frontend (FamilyCard):** at 360 in Kiswahili with 3 per row, a compact card cuts its essential product type ("Car Wash Sham…"), seen by the corrected "…" measure.
+- **Correction to my previous round:** see the Combined version below (JU-000162, and 15 stray pictures now removed).
+
+### Checks (fixes round)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | pass |
+| `npx eslint src` | 0 errors, 0 warnings |
+| `npm run i18n:check` | pass, 2,560 keys in sync |
+| `npx vitest run` | 1,941 / 1,941 in 180 files (2 new scroll-lock tests) |
+| `npm run build` (local Supabase) | pass |
+
+- **Files changed:** `src/lib/a11y/scroll-lock.ts`, `src/lib/a11y/scroll-lock.test.ts`, `src/components/shop/paging/ShopPaging.tsx`, `src/components/shop/paging/paging.module.css`.
+- **Not touched:** FamilyCard, checkout views, GlideSelect, link/loading code and admin.
+- **Server:** port 3403 stopped. No orders by this suite this round: the 63 local orders since then are QA's and the 3404 worker's.
+- **Full journey run:** not started, as asked.
+
 ## Combined version
 
 `setup/granular-workspace-2026-12-09` merged first (fast-forward to `ea49dad6`): the new Shop with paging and products per row, the redesigned card, the rotation fix, start-up and hydration work, header search fixes, checkout fixes and the old-Shop cleanup. Local only: a production build on 127.0.0.1:3403 against the local Supabase, stopped at the end; port 3000 untouched; no push, deploy or migration.
@@ -17,7 +115,9 @@
 
 The final full run with the exact "…" measure did not complete. I stopped its first launch after 4 journeys because its measure rounded and raised false alarms ("Search products..." needed 118.4px in a box I read as 118px). The corrected relaunch ended when my session paused. As you asked, I have not run it again; it waits for the must-fix and the Cart/Checkout changes. Raw run folders are not committed. The grouped findings and run totals are in [`evidence-combined/findings-grouped.txt`](evidence-combined/findings-grouped.txt) and [`runs.json`](evidence-combined/runs.json).
 
-**Local orders, all accounted for** ([`tools/orders-since.mjs`](tools/orders-since.mjs)). Today's work created **43 orders, JU-000119 to JU-000161**: 36 by "Journey Shopper" and 7 by "Offline Shopper", the suite's own shoppers. No other order appeared during these runs. (JU-000087–118 are the checkout worker's, from before.)
+**Local orders, all accounted for** ([`tools/orders-since.mjs`](tools/orders-since.mjs)). Today's work created **44 orders, JU-000119 to JU-000162**: 37 by "Journey Shopper" and 7 by "Offline Shopper", the suite's own shoppers. No other order appeared during these runs. (JU-000087–118 are the checkout worker's, from before. JU-000163 is another worker's, from port 3404.)
+
+> **Correction (fixes round):** I first reported 43 orders. The relaunched final run had not ended: a terminal glitch showed nothing when I checked. It went on to place JU-000162 at 16:46 UTC, confirmed on screen by its 320px journey. After I stopped the server, its remaining steps failed harmlessly. I found it and stopped it at the start of the next round, together with its browsers. It also wrote 15 failure pictures, which Granular's automatic commit `97fbc57f` saved into `combined-final/`. They are removed in the fixes round.
 
 | Orders | From | Confirmed on screen |
 |---|---|---|
@@ -25,6 +125,7 @@ The final full run with the exact "…" measure did not complete. I stopped its 
 | JU-000130–151 | full suite | 22 of 22; none saved without Order Received |
 | JU-000152–157 | re-run | 6 of 6 |
 | JU-000158–161 | the stopped final run: one per journey that finished before I stopped it | that run's end-of-run count was cut short |
+| JU-000162 | the relaunched final run (see the correction) | yes, by its 320px journey |
 
 Each offline test made exactly one order after reconnecting.
 
@@ -135,7 +236,7 @@ None of these is on the product page, so none was changed here.
 | 1 | **Kiswahili delivery-notes hint is cut** ("Rangi ya geti, ghorofa, muda mzuri wa kupiga…": "simu" is lost). It needs 367px; the field has 258–328px. | Checkout → Delivery, look at "Maelezo Ya Usafirishaji". 320, 360, 390, 768, 820, 844×390 · SW only · Chromium and WebKit · every time | `src/lib/i18n/dictionaries/storefront-sw.ts:354` (`notesPlaceholder`); the field is in `src/views/CheckoutView.tsx`. A shorter hint, or the hint as help text under the field, would fix it. | [320 SW](evidence-combined/placeholder-cut-320x568-sw-chromium.jpg) · [390 SW](evidence-combined/placeholder-cut-390x844-sw-chromium.jpg) |
 | 2 | **Order Received lists items without their brand:** "Multipurpose Detergent Lemon Fresh" where the cart said "Multix Multipurpose Detergent Lemon Fresh". With several brands of the same product type, a shopper cannot tell which they bought. Already like this in my earlier run (not listed then). | Place any order. Every size · both languages · both browsers | `src/components/checkout/OrderReceived.tsx` ("What You Ordered" uses the product name without the brand) | [390 SW](evidence-combined/order-received-no-brand-390x844-sw-chromium.jpg) |
 | 3 | **Safari on a Mac: Escape does not close a card's size list.** Safari does not focus a button that is clicked, so the key never reaches it. | Laptop Shop, click a size button, press Escape: the list stays open. Chromium closes it. 1024, 1440, 1920 · EN and SW · WebKit · every time. Phones and tablets have no Escape key; recorded only as a warning there. | `src/components/ui/GlideSelect.tsx:251–255` (Escape is handled only by the trigger's own key handler). Listening on the open list or on the document while open would fix it. | [WebKit: still open](evidence-combined/escape-size-list-1440x900-en-webkit.jpg) · [Chromium: closed](evidence-combined/escape-size-list-1440x900-en-chromium.jpg) |
-| 4 | **Header search opens and closes at once** for a window width just above 1024px with a classic scrollbar. Opening search locks the page, which hides the scrollbar. In WebKit the page then counts as 1024 wide instead of 1016, so the "phone/tablet" rule switches off. The search stops being a sheet and closes about 20ms after opening. | Click the search box on any page. WebKit at 1024×768 (in tests it measures 1016): 10 of 10 tries in EN and SW, and the journey's search step failed there in both runs. Chromium at the same width opens normally: it counts the scrollbar in both states. | `src/lib/a11y/scroll-lock.ts` (hides the scrollbar), `src/components/layout/useMobileNavigation.ts` and `Header.tsx` (`sheet = mobile && searchOpen`). Keeping `mobile` fixed while the search is open, or a stable scrollbar gutter while locked, would fix it. | [nothing opened](evidence-combined/search-did-not-open-1024x768-sw-webkit.jpg) · [`probe-search-1024.mjs`](tools/probe-search-1024.mjs) records the open, close and widths |
+| 4 | **[Fixed in the fixes round above; the true cause was the page lock.]** **Header search opens and closes at once** for a window width just above 1024px with a classic scrollbar. Opening search locks the page, which hides the scrollbar. In WebKit the page then counts as 1024 wide instead of 1016, so the "phone/tablet" rule switches off. The search stops being a sheet and closes about 20ms after opening. | Click the search box on any page. WebKit at 1024×768 (in tests it measures 1016): 10 of 10 tries in EN and SW, and the journey's search step failed there in both runs. Chromium at the same width opens normally: it counts the scrollbar in both states. | `src/lib/a11y/scroll-lock.ts` (hides the scrollbar), `src/components/layout/useMobileNavigation.ts` and `Header.tsx` (`sheet = mobile && searchOpen`). Keeping `mobile` fixed while the search is open, or a stable scrollbar gutter while locked, would fix it. | [nothing opened](evidence-combined/search-did-not-open-1024x768-sw-webkit.jpg) · [`probe-search-1024.mjs`](tools/probe-search-1024.mjs) records the open, close and widths |
 | 5 | **Small layout shift on laptop Home, Kiswahili only** (0.031–0.032, under the 0.1 limit; my earlier 1024 EN shift from the search form is gone). | Load `/sw` at 1024×768 (category links and text) or 1920×1080 (hero overlay text) · SW · Chromium measures it | `src/components/home/Showroom.tsx`, `src/views/showroom.css` | [`findings-grouped.txt`](evidence-combined/findings-grouped.txt) |
 | 6 | **Laptop pages keep the old style** (earlier item 8, unchanged, out of scope then): navy "Track This Order" and laptop "Add To Cart"; laptop product and cart prices in Manrope 600–900 instead of Archivo 800. | 1024, 1440, 1920 · both languages · both browsers | `src/components/checkout/OrderReceived.tsx`, the cart view, the laptop product page | style inventory in [`runs.json`](evidence-combined/runs.json) |
 
@@ -167,7 +268,7 @@ It came and went with machine load, while other workers were running. So I lean 
 
 **On an iPhone:** open Home, wait 5 seconds, tap a category tile. Then in the Cart, wait 5 seconds, tap Checkout. Repeat each 10 times.
 
-**B. After Next on Shop page 2 (phone, WebKit):**
+**B. [Fixed in the fixes round above.] After Next on Shop page 2 (phone, WebKit):**
 - the page lands with the big page title half-hidden behind the header, showing as a faint "Bidhaa Zote";
 - a blue focus box appears around the "13–24 of 48" row.
 
