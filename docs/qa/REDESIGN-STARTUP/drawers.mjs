@@ -10,6 +10,7 @@ assert.ok(["main", "combined", "retry", "matrix"].includes(phase));
 const compare = phase === "main" || phase === "combined";
 const filename = !compare && fs.readdirSync(".next/static/chunks").find(file => file.endsWith(".js") && fs.readFileSync(".next/static/chunks/" + file, "utf8").includes("cart-drawer-items min-h-0"));
 if (!compare) assert.ok(filename);
+const output = phase + (process.argv.includes("--repeat") ? "-repeat" : "") + "-drawer-opens.json";
 const results = [];
 const browser = await chromium.launch();
 try {
@@ -101,4 +102,4 @@ try {
       assert.notEqual(await page.evaluate(()=>document.documentElement.style.overflowY),"hidden");
     } finally {resume();await page.close();}
   }
-} finally {await browser.close();fs.writeFileSync(new URL(phase+"-drawer-opens.json",import.meta.url),JSON.stringify(results,null,2)+"\n");}
+} finally {await browser.close();fs.writeFileSync(new URL(output,import.meta.url),JSON.stringify(results,null,2)+"\n");}
