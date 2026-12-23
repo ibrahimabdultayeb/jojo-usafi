@@ -218,11 +218,12 @@ export function OrderingJourney({ locale }: { locale: Locale }) {
     <section className="showroom-ordering" id="how-ordering-works">
       <div className="showroom-wrap">
         <header className="showroom-section-heading">
+          <h2 className="home-order-title">{copy.ordering}</h2>
           <div><ShowroomLabel>{copy.ordering}</ShowroomLabel><h2>{copy.orderingTitle}</h2></div>
         </header>
         <ol className="showroom-order-steps">
           {copy.steps.map(([title, body], index) => (
-            <li key={title} data-current={index === 0 ? "" : undefined}>
+            <li key={title}>
               <span className="showroom-step-icon"><Icon name={stepIcons[index]} /></span>
               <span aria-hidden="true" className="showroom-step-line"><i /></span>
               <div className="showroom-step-text">

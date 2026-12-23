@@ -468,8 +468,6 @@
 .showroom-surfex figcaption { margin-top: 12px; font: 740 13px/1.4 Archivo, sans-serif; }
 .showroom-surfex figcaption span { color: #8fb6e8; font: 550 11px/1.4 Manrope, sans-serif; }
 
-
-
 .showroom-ordering { background: #f6fbfe; }
 .showroom-ordering > .showroom-wrap { padding-block: var(--showroom-spacing); }
 .showroom-order-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; margin-top: clamp(34px, 5vw, 60px); }
@@ -548,8 +546,6 @@
   .showroom-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-
-
 @media (max-width: 639px) {
   .jojo-storefront { --showroom-nav-height: 60px; }
   .showroom-wrap { padding-inline: 17px; }
@@ -560,21 +556,6 @@
   .showroom-button { padding-inline: 16px; font-size: 13px; min-height: 48px; }
   .showroom-text-link { font-size: 13px; }
   .showroom-section-heading { align-items: start; flex-direction: column; }
-  /* Keep mobile headings above cut-outs; brand copy and art share separate columns. */
-  .showroom-tile-copy { display: contents; }
-  .showroom-tile-copy > span, .showroom-tile-copy h3 { grid-column: 1 / -1; }
-  .showroom-tile-copy h3 { margin-top: 0; font-size: 18px; }
-  /* Reserve two eyebrow and three heading lines so paired mobile tiles align. */
-  .showroom-tile-copy p { grid-column: 1; grid-row: 3; max-width: 100%; margin-top: 0; font-size: 11px; }
-  .showroom-tile-art { position: static; grid-column: 2; grid-row: 3; height: 110px; width: 100%; }
-  .showroom-tile-link { grid-column: 1 / -1; font-size: 11px; }
-  .showroom-order-steps { grid-template-columns: 1fr; gap: 20px; }
-  .showroom-order-steps li { position: relative; padding: 0 0 0 61px; }
-  .showroom-step-icon { position: absolute; left: 0; top: 0; margin: 0; }
-  .showroom-step-line { position: absolute; left: 23px; top: 54px; bottom: -15px; height: auto; margin: 0; }
-  .showroom-step-line i { left: -1px; top: 0; width: 2px; height: 100%; }
-  .showroom-step-line i::before { transform-origin: top; transform: scaleY(var(--fill, 1)); }
-  .showroom-step-line::after { top: -8px; }
   .showroom-footer-grid { gap: 26px 16px; padding-block: 44px 32px; }
   .showroom-footer-brand { grid-column: 1 / -1; }
   .showroom-footer li, .showroom-footer li a { min-height: 44px; }
@@ -618,17 +599,7 @@
   transition:none;
   box-shadow:inset 0 0 0 2px currentColor;
 }
-/*
- * MOB-HOME-B: phone and tablet refinements for the Curated Shelf, Surfex, How Ordering Works,
- * the closing band and the footer. EVERYTHING here is inside max-width: 1023.98px, so laptops
- * and desktops (1024px and up) render exactly as before.
- */
 @media (max-width: 1023.98px) {
-  /* Small eyebrow labels and captions: never under 12px. */
-  .showroom-shelf .showroom-label, .showroom-surfex .showroom-label,
-  .showroom-ordering .showroom-label, .showroom-closing .showroom-label { font-size: 12px; }
-  .showroom-step-number { font-size: 12px; }
-  .showroom-order-steps p { font-size: 14px; }
   /* A vertical swipe that starts on the shelf scrollbar must still scroll the page (it used to be trapped by touch-action: none). Horizontal finger drags still move the thumb. */
   .showroom-shelf-bar, .showroom-shelf-thumb { touch-action: pan-y; }
   /* Keep the last footer line clear of the home indicator. */
@@ -638,14 +609,6 @@
 
 @media (max-width: 899px) {
   .showroom-footer li, .showroom-footer li a { min-height: 44px; }
-  /* Tablets and phone landscape: the five steps stack like on a phone (five squeezed columns were under 125px wide). */
-  .showroom-order-steps { grid-template-columns: 1fr; gap: 20px; max-width: 640px; margin-inline: auto; }
-  .showroom-order-steps li { position: relative; padding: 0 0 0 61px; }
-  .showroom-step-icon { position: absolute; left: 0; top: 0; margin: 0; }
-  .showroom-step-line { position: absolute; left: 23px; top: 54px; bottom: -15px; height: auto; margin: 0; }
-  .showroom-step-line i { left: -1px; top: 0; width: 2px; height: 100%; }
-  .showroom-step-line i::before { transform-origin: top; transform: scaleY(var(--fill, 1)); }
-  .showroom-step-line::after { top: -8px; }
 }
 
 @media (max-width: 639px) {
@@ -653,7 +616,6 @@
 }
 
 @media (max-width: 379px) {
-  .showroom-closing h2 { font-size: 36px; }
   .showroom-footer-grid { gap: 22px 12px; }
 }
 
@@ -690,11 +652,6 @@
   :root[data-showroom-reduced] .showroom-logo-strip .logoloop__list[aria-hidden] { display: none; }
 }
 
-/*
- * MOB-UX R1 HOME-B: shelf 2.3 cards, compact ordering stepper, footer accordions, full-width closing CTA,
- * bottom-bar reserve. Everything below is inside max-width (phones/tablets); laptops (1024px+) are untouched.
- * The footer phone header and the step text wrapper are neutral outside these queries.
- */
 .showroom-footer-title-phone { display: none; }
 .showroom-step-text { display: contents; }
 
@@ -713,11 +670,6 @@
 }
 
 @media (max-width: 639px) {
-  /* Closing band: the main button is full width. */
-  .showroom-closing .showroom-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
-  .showroom-closing .showroom-button { width: 100%; min-height: 56px; justify-content: center; }
-  .showroom-closing .showroom-text-link { align-self: center; min-height: 44px; display: inline-flex; align-items: center; }
-
   /* Footer: link groups are accordions, one open at a time. */
   .showroom-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 36px 4px; }
   .showroom-footer-brand { margin-bottom: 24px; }
@@ -744,40 +696,6 @@
   :root:not([data-showroom-motion="full"]) :is(.showroom-footer-panel, .showroom-footer-title-phone svg) { transition: none; }
 }
 :root[data-showroom-reduced] :is(.showroom-footer-panel, .showroom-footer-title-phone svg) { transition: none !important; }
-
-/* How Ordering Works as a compact stepper (motion on). With reduced motion the full stack stays, so all five texts are visible. */
-@media (max-width: 899px) {
-  html:not([data-showroom-reduced]) .showroom-order-steps {
-    counter-reset: step; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; row-gap: 16px;
-    max-width: 520px; margin-top: 28px;
-  }
-  html:not([data-showroom-reduced]) .showroom-order-steps li { display: contents; padding: 0; }
-  html:not([data-showroom-reduced]) .showroom-step-icon {
-    position: relative; z-index: 1; left: auto; top: auto; grid-row: 1; width: 44px; height: 44px; margin: 0 auto;
-    border-radius: 50%; cursor: pointer; counter-increment: step;
-  }
-  html:not([data-showroom-reduced]) .showroom-order-steps li:hover .showroom-step-icon,
-  html:not([data-showroom-reduced]) .showroom-order-steps li:not([data-upcoming]) .showroom-step-icon { transform: none; box-shadow: none; }
-  html:not([data-showroom-reduced]) .showroom-order-steps li[data-current] .showroom-step-icon { box-shadow: 0 0 0 4px #bcd5f7; }
-  html:not([data-showroom-reduced]) .showroom-step-icon svg { display: none; }
-  html:not([data-showroom-reduced]) .showroom-step-icon::after { content: counter(step); font: 800 16px/1 Archivo, sans-serif; }
-  html:not([data-showroom-reduced]) .showroom-step-line { position: relative; left: auto; top: auto; bottom: auto; grid-row: 1; height: 44px; margin: 0; }
-  html:not([data-showroom-reduced]) .showroom-step-line::after { display: none; }
-  html:not([data-showroom-reduced]) .showroom-step-line i { left: 50%; top: 20px; width: 100%; height: 4px; border-radius: 4px; }
-  html:not([data-showroom-reduced]) .showroom-step-line i::before { transform-origin: left; transform: scaleX(var(--fill, 1)); }
-  html:not([data-showroom-reduced]) .showroom-order-steps li:nth-child(1) > :is(.showroom-step-icon, .showroom-step-line) { grid-column: 1; }
-  html:not([data-showroom-reduced]) .showroom-order-steps li:nth-child(2) > :is(.showroom-step-icon, .showroom-step-line) { grid-column: 2; }
-  html:not([data-showroom-reduced]) .showroom-order-steps li:nth-child(3) > :is(.showroom-step-icon, .showroom-step-line) { grid-column: 3; }
-  html:not([data-showroom-reduced]) .showroom-order-steps li:nth-child(4) > :is(.showroom-step-icon, .showroom-step-line) { grid-column: 4; }
-  html:not([data-showroom-reduced]) .showroom-order-steps li:nth-child(5) > :is(.showroom-step-icon, .showroom-step-line) { grid-column: 5; }
-  /* All five texts share one cell (its height = the tallest), only the current one is visible: no layout jumps while scrolling. */
-  html:not([data-showroom-reduced]) .showroom-step-text {
-    display: block; grid-area: 2 / 1 / 3 / -1; width: 100%; max-width: 36ch; margin-inline: auto; text-align: center;
-    opacity: 0; pointer-events: none; transition: opacity 200ms ease-out;
-  }
-  html:not([data-showroom-reduced]) .showroom-order-steps li[data-current] .showroom-step-text { opacity: 1; pointer-events: auto; }
-  html:not([data-showroom-reduced]) .showroom-order-steps h3 { font-size: 18px; }
-}
 
 /* Home A. Copy occupies real space, even with a long website-settings override. */
 @media (width >= 1024px) {
@@ -967,4 +885,37 @@
   .showroom-surfex-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
   .showroom-surfex h2 { grid-column: 1 / -1; }
   .showroom-surfex figure { grid-row: 2 / 4; }
+}
+
+@media (width >= 1024px) {
+  .home-order-title { display: none; }
+}
+@media (width < 1024px) {
+  .showroom-ordering { background: none; }
+  .showroom-ordering > .showroom-wrap { padding-block: 24px 32px; }
+  .showroom-ordering :is(.showroom-section-heading > div, .showroom-step-icon, .showroom-step-line, .showroom-step-number) { display: none; }
+  .showroom-order-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 12px;
+    border-radius: var(--shop-radius);
+    box-shadow: var(--shop-shadow);
+    background: var(--shop-card);
+  }
+  .showroom-order-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .showroom-order-steps li + li { border-top: 1px solid var(--shop-line); }
+  .showroom-order-steps li::before {
+    content: counter(list-item);
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--shop-tint);
+    color: var(--shop-blue);
+    font: 800 var(--shop-text-body)/1 var(--font-display), sans-serif;
+  }
+  .showroom-order-steps .showroom-step-text { display: block; }
+  .showroom-order-steps h3 { margin: 0; font-size: var(--shop-text-body); }
+  .showroom-order-steps p { margin: 2px 0 0; font-size: var(--shop-text-small); line-height: 1.4; color: var(--shop-muted); }
 }
