@@ -161,7 +161,9 @@ async function checkPanel(page, panel, first) {
   await page.waitForFunction(id => history.state?.jojoPanel?.panel === id &&
     document.documentElement.style.overflowY === "hidden", panel);
   if (panel === "search") {
-    await page.locator("form[aria-modal] input").fill("multix");
+    const draft = page.locator("form[aria-modal] input");
+    await draft.fill("multix");
+    assert.equal(await draft.inputValue(), "multix");
   }
   await page.mouse.move(5, 6);
   await page.mouse.wheel(0, 450);
@@ -172,8 +174,42 @@ async function checkPanel(page, panel, first) {
   await back(page);
   assert.deepEqual(await sample(page), before, panel + " changed the page on Back");
   if (panel === "search") {
-    assert.equal(await page.locator("form[data-qa-anchor=search] input").inputValue(), "multix");
+    await checkHeaderSearch(page, new URL(before.url).searchParams.get("q") ?? "");
   }
+}
+
+async function checkHeaderSearch(page, expected) {
+  const input = page.locator("form[data-qa-anchor=search] input");
+  assert.equal(await input.inputValue(), expected);
+  if (page.viewportSize().width < 1024) {
+    const toggle = page.locator("header [data-qa-anchor=search-toggle]");
+    assert.equal(await toggle.innerText(), expected || await input.getAttribute("placeholder"));
+  }
+}
+
+async function checkResultsBack(page, locale) {
+  const prefix = locale === "sw" ? "/sw" : "";
+  const query = "chap chap";
+  const results = origin + prefix + "/shop?q=" + encodeURIComponent(query);
+  const response = await page.goto(results, { waitUntil: "domcontentloaded" });
+  assert.equal(response.status(), 200);
+  await page.locator("header .cart-count-feedback").waitFor({ state: "attached" });
+  const card = page.locator("[data-shop-grid]:not([inert] *) > [data-family]").first();
+  await card.waitFor();
+  await checkHeaderSearch(page, query);
+
+  // Discard the same draft over a non-empty query as well as on unsearched pages.
+  if (page.viewportSize().width < 1024) await checkPanel(page, "search", true);
+  await page.locator(trigger.cart).filter({ visible: true }).first().click();
+  await page.locator('.slide-over-panel a[href$="/cart"]:visible').first().click();
+  await page.waitForURL(origin + prefix + "/cart");
+  await page.locator('main a[href$="/checkout"]:visible, [data-checkout-bar] a:visible').first().waitFor();
+  await checkHeaderSearch(page, "");
+
+  await back(page);
+  await page.waitForURL(url => url.pathname === prefix + "/shop" && url.searchParams.get("q") === query);
+  await card.waitFor();
+  await checkHeaderSearch(page, query);
 }
 
 async function checkHistory(page, locale) {
@@ -249,6 +285,7 @@ async function visit(browser, engine, route, locale, width, height) {
     if (width <= 390 && route !== "product") await checkDock(page);
     const offsets = await checkLanguages(page, route, locale);
     if (width === 390 && route === "home") await checkHistory(page, locale);
+    if (route === "shop") await checkResultsBack(page, locale);
     console.log("PASS", engine.name(), width, locale, route, panels.join(","), offsets);
   } finally {
     await page.close();
