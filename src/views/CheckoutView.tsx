@@ -1,6 +1,7 @@
 "use client";
 
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { PriceText } from "@/components/checkout/PriceText";
@@ -401,11 +402,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   const stepTitle = [t.checkout.yourDetails, t.checkout.delivery, t.checkout.stepPayment];
   const zoneName = zones.find((zone) => zone.slug === zoneSlug)?.name ?? "";
-  const summaries = [
-    [details.fullName, details.phone].filter(Boolean).join(" · "),
-    [zoneName, details.address].filter(Boolean).join(" · "),
-    paymentPreference === "digital_on_delivery" ? t.checkout.paymentDigital : t.checkout.paymentCash,
-  ];
+  const contactSummary = [details.fullName, details.phone].filter(Boolean).join(" · ");
+  const deliverySummary = [zoneName, details.address].filter(Boolean).join(" · ");
   const bodyHide = (n: number) => (step === n ? "" : "min-[2px]:max-lg:hidden");
 
   function moveTo(n: CheckoutStep) {
@@ -555,7 +553,12 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         <span className="purchase-check"><Icon name="check" className="size-4" /></span>
         <div className="min-w-0 flex-1">
           <h2>{stepTitle[n - 1]}</h2>
-          <p className="truncate" title={summaries[n - 1]}>{summaries[n - 1]}</p>
+          {n === 1 ? (
+            <p className="flex gap-1" title={contactSummary}>
+              <span className="truncate">{details.fullName}</span>
+              <span className="max-w-full truncate shrink-0">· {details.phone}</span>
+            </p>
+          ) : <p className="truncate" title={deliverySummary}>{deliverySummary}</p>}
         </div>
         <button type="button" onClick={() => goStep(n)} aria-label={`${t.checkout.stepEdit}: ${stepTitle[n - 1]}`}
           className="shop-btn shop-btn-third min-w-11">
@@ -579,9 +582,12 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           </button>
         )}
         <h1>{t.checkout.title}</h1>
-        <Link href={path("/contact")} aria-label={t.mobileNav.help}>
-          <Icon name="message" className="size-5" />
-        </Link>
+        <div className="checkout-help">
+          <LanguageSwitcher className="checkout-language" />
+          <Link href={path("/contact")} aria-label={t.mobileNav.help}>
+            <Icon name="message" className="size-5" />
+          </Link>
+        </div>
       </header>
       <Breadcrumbs label={t.a11y.breadcrumb} links={[
         { href: path("/"), label: t.shop.breadcrumbHome },
@@ -907,7 +913,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
                   return (
                     <li key={product.sku} className="flex justify-between gap-3 text-sm">
-                      <span className="min-w-0 font-semibold text-slate-600">
+                      <div className="hidden w-10 shrink-0 md:max-lg:block">
+                        <ProductPhoto product={product} size="thumb" alt="" />
+                      </div>
+                      <span className="min-w-0 font-semibold text-slate-600 md:max-lg:flex-1">
                         <span className="max-lg:hidden text-slate-900">{quantity}×</span>{" "}
                         <span className="lg:hidden">{brandsById.get(product.brandId)?.name} </span>
                         {productName(product)}{" "}
@@ -988,9 +997,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             {fill(t.checkout.payNote, { area: t.serviceArea })}
           </p>
         </aside>
-      </div>
-      <div className="checkout-language lg:hidden">
-        <LanguageSwitcher className="inline-flex" />
       </div>
       <CheckoutBar
         visible={hydrated && items.length > 0}

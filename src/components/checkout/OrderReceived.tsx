@@ -26,6 +26,7 @@ export function OrderReceived({ order, name, phone }: Receipt) {
   const { t, path } = useLocale();
   const helpHref = useWhatsAppLink(fill(t.confirmation.whatsappMessage, { order: order.orderNumber }));
 
+  const [beforePhone, afterPhone] = t.confirmation.subtitle.split("{phone}");
   const [copied, setCopied] = useState(false);
   async function copyNumber() {
     try {
@@ -59,7 +60,7 @@ export function OrderReceived({ order, name, phone }: Receipt) {
             {t.confirmation.title}
           </h1>
           <p className="mt-2 wrap-anywhere text-base font-semibold text-slate-900">
-            {fill(t.confirmation.subtitle, { name, phone })}
+            {fill(beforePhone, { name })}<span className="max-lg:font-semibold">{phone}</span>{afterPhone}
           </p>
 
           <div className="receipt-number">
