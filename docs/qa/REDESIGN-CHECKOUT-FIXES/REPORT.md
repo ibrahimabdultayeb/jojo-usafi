@@ -29,3 +29,36 @@ I reproduced all three issues after merging setup at `4d8f0266`.
 `a51fb231` and `18aef743` cover CheckoutView, purchase.css, GlideSelect and the checkout test. Passed `npm run typecheck`, `npx eslint src`, `npm run i18n:check` (2,560 keys), `npx vitest run` (1,939 tests), `npm run build` and `node tests/qa/redesign-checkout-fixes.mjs --orders`. The browser test uses local Supabase and port 3406. Omit `--orders` for a run without orders.
 
 Port 3406 stopped. No push or deployment. One earlier trace caught a separate 56px loading transition before the first tap. Recheck that transition after the Header changes merge.
+
+## Cart and Checkout loading · 23 December 2026
+
+**The main region now moves 0px during loading on both pages.** After merging setup `9183726e` with Header `fb365821`, I reproduced the Checkout jump in 192/192 visits from Cart and 48/192 cold visits below 1024px. The 48 cold cases were all slow Chromium. Chromium reported a clipped 56px rectangle. Frame measurements showed the regular header briefly returning to the page flow.
+
+| Width | Checkout main, worst before → after | Cart main, both builds | Cart loader after route entry, before → after |
+|---|---:|---:|---:|
+| 320 | 60 → 0px | 0px | 142.1 → 0px |
+| 390 | 60 → 0px | 0px | 280.1 → 0px |
+| 768 | 66 → 0px | 0px | 370.1 → 0px |
+| 820 | 66 → 0px | 0px | 448.1 → 0px |
+| 1440 | 0 → 0px | 0px | 170 → 0px |
+
+`e161c101` and `f3994b5f` reuse each heading during loading and align Lattice across loading stages. Cart previously switched from a full-page loader to a 192px block. Checkout now shows the payment note with prices, avoiding a 37.7px drop at 768px with one item. No spacer remains. The approved animations are unchanged. Short landscape screens keep the loader in normal flow.
+
+The stepped header held at 56px, progress at y=72 and first field at y=217.8. The 68px fixed bar plus border replaces Cart’s 60px phone dock without pushing content. Navigating still switches once between Cart at y=56/64 and Checkout at y=0. Chromium can count that change on slow links. Both laptop pages start at y=116.
+
+[Checkout loading](evidence/checkout-loading-390-sw.png) · [Checkout ready](evidence/checkout-ready-390-sw.png) · [Cart loading](evidence/cart-loading-390-sw.png) · [Cart ready](evidence/cart-ready-390-sw.png). Chromium, 390px, Kiswahili, 20 lines. Scripts were held briefly for the loading pictures.
+
+### Remaining movement and ownership
+
+- **479/480 paired journeys passed the strict test.** One slow 768px Chromium return to Cart moved Lattice 38px between the outgoing overlay and shared loading screen. [Focused repeats](evidence/back-to-cart.csv) reproduced 34–38px movement in 5/36. Four tablet traces caught the shared screen before Cart markup or canonical links existed. The start-up owner can have `WorkspaceLoader.tsx` read `stripLocale(usePathname())`, mark the route loader with `data-purchase-route` on Cart and Checkout and use that attribute in `purchase.css` instead of the canonical selector. The test still flags this.
+- Font swaps widened the centred English Checkout title by 9px and moved shared search 7.34px. In `mobile-navigation.css`, the Header owner can reserve `min-inline-size: 6.167em` for the visible compact `.showroom-logo > span` (98.66px at 16px). Keep it hidden below 360px. The largest sum of pre-input shift scores per cold visit fell from 0.212399 to 0.000293.
+
+### Verification
+
+[All 320 combinations](evidence/loading.csv) had three repeats per build, 960 page visits each. Fresh starts and both link directions, EN/SW, 1 and 20 saved lines, normal and slow. Slow used 150ms and 200KB/s with 4× CPU slowdown in Chromium. WebKit used per-response delays and native CPU. WebKit clicked the same links after 93 baseline tap attempts reported cancelled navigation. Mobile Chromium tapped.
+
+No [Cart photo shift](../REDESIGN-STARTUP/REPORT.md) in Chromium, including 36 extra slow starts without frame reads. Both browsers recorded stable mobile offsets and up to 1px laptop rounding during row motion. All 16 laptop comparisons matched in the visible purchase area and overall dimensions. Some below-fold captures differed at entering rows and lazy photos.
+
+Run `node tests/qa/cart-checkout-loading.mjs new-run.jsonl 3` on local port 3406. An earlier WebKit connection reset and a tap timeout both passed on repeat.
+
+Passed typecheck, ESLint on src and the new test, i18n (2,560 keys), Vitest (1,940), build, 32/32 checkout cases without orders and 8/8 reduced-motion empty and retry checks. Local Supabase only. Port 3406 stopped. No push or deployment.
