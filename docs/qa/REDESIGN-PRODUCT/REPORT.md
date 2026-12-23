@@ -10,7 +10,7 @@ Setup `setup/granular-workspace-2026-12-09` merged first (fast-forward to `f3cce
 4. **Bottom bar** appears only after the in-page Add has scrolled away *above* (not when it is still below the screen, e.g. 320×568). It shows this product's name, size and **its price**, never the basket total, and now slides up (mockup, 240ms) instead of popping in.
 5. **Plain rows** for payment, delivery and genuine stock. **Description, Product Details and Returns** fold open. The **item code is hidden** below 1024px; it stays in the data, the cart and the structured data.
 6. **Tablets:** photo with thumbnails directly beneath on the left (sticky), details card on the right, no gap, title capped at 26px. **Sideways phones:** whole photo and price visible together.
-7. **Goes Well With** keeps the current cards; only its heading follows the redesign (20px, blue View All). FamilyCard, the card control, the header and the dock are not edited.
+7. **Goes Well With** follows the redesign's heading (20px, blue View All) and, since the final merge, uses FamilyCard below 1024px (see below); laptops keep today's cards. FamilyCard, the card control, the header and the dock are used as they are, not edited.
 
 ## How it compares with the mockup
 
@@ -50,6 +50,15 @@ All on the final production build (`next start -H 127.0.0.1 -p 3403`, local Supa
 | `npm run typecheck` · `npm run i18n:check` · `npm test` · `npm run build` | pass · pass (2,548 keys) · 1,825/1,825 · pass |
 | `npm run lint` | 0 errors; 17 warnings, all in other files (mine clean) |
 
+## After merging the final navigation, FamilyCard and pages
+
+Setup merged again (`76060c85`, no conflicts). One adaptation: the card's stock rule no longer includes "In Cart" (its shared quantity control shows that), so the page keeps "✓ N In Cart" beside the price itself.
+
+- **"Goes Well With" below 1024px uses the final FamilyCard**, regular density, in the mockup's swipe row (172px cards on phones, 220px on tablets, snapping, equal heights). Each card is the related product's whole family, opening on the suggested size. Laptops keep today's cards. ![](goes-well-with-familycard-en-390.jpg)
+- **One bottom bar at a time with the new dock:** the dock steps aside as the Add bar slides up; on the way out the Add bar keeps the slot until it has slid away, then hands it back, and is invisible once away. The in-page row is hidden only while the bar actually shows.
+- **Navigation check (`tools/navigation.mjs`), 15/15 on the final build:** photo under the new header at 320, 390, 820 and 844×390 (also after scrolling down and back); never two bottom bars in the same frame (86 frames sampled); bar Add → View Cart → cart drawer (no bar over it) → Escape brings the bar back; zoom shows no bar over it and Back closes it on the product; Menu → Language → Kiswahili opens the same product in Kiswahili (`lang="sw-TZ"`).
+- **Re-run on the merged code:** shopper checks **42/42**; laptops **30/30 pixel-identical** to the merged setup's own product page (built separately as the baseline); typecheck pass; ESLint 0 errors (16 warnings, none in these files); translations 2,557 keys in sync; **1,882/1,882** unit tests; build pass. Server on 127.0.0.1:3403 stopped.
+
 ## Decisions and notes for the owner
 
 - **Zoom is labelled, not icon-only.** The mockup has a round magnifier at top right; the brief says "labelled", and a worded pill there would cover wide 5-litre packs. "Zoom Photo" sits in the strip under the pack, beside the dots. On 320px phones and sideways phones the dots move to the left so the words never touch them.
@@ -62,4 +71,4 @@ All on the final production build (`next start -H 127.0.0.1 -p 3403`, local Supa
 
 ## Files
 
-`src/views/ProductView.tsx`; `src/components/product/`: `pdp-mobile.css`, `PdpGallery.tsx` (new), `PdpStockNote.tsx` (new), `PdpAddBar.tsx`, `ProductVariants.tsx`, `variant-switch.ts`, `PhotoZoom.tsx`, `ProductHeroPhoto.tsx`, `ProductAccordion.tsx`, `PdpDeliveryCard.tsx`, `pdp-phone.test.ts`; two strings in `src/lib/i18n/dictionaries/en.ts` and `sw.ts`. Tools in `tools/` (re-run with `. ./scripts/dev/Use-LocalSupabase.ps1` and a server on 127.0.0.1:3403).
+`src/views/ProductView.tsx`; `src/components/product/`: `pdp-mobile.css`, `PdpGallery.tsx` (new), `PdpStockNote.tsx` (new), `PdpAddBar.tsx`, `ProductVariants.tsx`, `variant-switch.ts`, `PhotoZoom.tsx`, `ProductHeroPhoto.tsx`, `ProductAccordion.tsx`, `PdpDeliveryCard.tsx`, `pdp-phone.test.ts`; two strings in `src/lib/i18n/dictionaries/en.ts` and `sw.ts`. Tools in `tools/`, including `navigation.mjs` for the merged navigation (re-run with `. ./scripts/dev/Use-LocalSupabase.ps1` and a server on 127.0.0.1:3403).
