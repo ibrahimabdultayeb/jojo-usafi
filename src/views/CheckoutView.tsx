@@ -400,8 +400,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   const stepTitle = [t.checkout.yourDetails, t.checkout.delivery, t.checkout.stepPayment];
   const zoneName = zones.find((zone) => zone.slug === zoneSlug)?.name ?? "";
-  const contactSummary = [details.fullName, details.phone].filter(Boolean).join(" · ");
-  const deliverySummary = [zoneName, details.address].filter(Boolean).join(" · ");
   const bodyHide = (n: number) => (step === n ? "" : "min-[2px]:max-lg:hidden");
 
   function moveTo(n: CheckoutStep) {
@@ -547,21 +545,28 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     }
     if (!done[n - 1] || n > step) return null;
     return (
-      <div className="checkout-done flex items-center gap-3 lg:hidden">
-        <span className="purchase-check"><Icon name="check" className="size-4" /></span>
-        <div className="min-w-0 flex-1">
-          <h2>{stepTitle[n - 1]}</h2>
-          {n === 1 ? (
-            <p className="flex gap-1" title={contactSummary}>
-              <span className="truncate">{details.fullName}</span>
-              <span className="max-w-full truncate shrink-0">· {details.phone}</span>
-            </p>
-          ) : <p className="truncate" title={deliverySummary}>{deliverySummary}</p>}
-        </div>
-        <button type="button" onClick={() => goStep(n)} aria-label={`${t.checkout.stepEdit}: ${stepTitle[n - 1]}`}
-          className="shop-btn shop-btn-third min-w-11">
-          {t.checkout.stepEdit}
-        </button>
+      <div className="checkout-done lg:hidden">
+        <h2>
+          <button type="button" onClick={() => goStep(n)} aria-label={`${t.checkout.stepEdit}: ${stepTitle[n - 1]}`}
+            className="flex min-h-11 w-full items-center gap-3 text-start max-[390px]:gap-2">
+            <span className="purchase-check"><Icon name="check" className="size-4" /></span>
+            <span className="flex-1">{stepTitle[n - 1]}</span>
+            <span className="shop-btn shop-btn-third min-w-11 shrink-0">{t.checkout.stepEdit}</span>
+          </button>
+        </h2>
+        {n === 1 ? (
+          <>
+            <p>{details.fullName}</p>
+            <p>{details.phone}</p>
+          </>
+        ) : (
+          <>
+            <p>{zoneName}</p>
+            <p className="whitespace-pre-line">{details.address}</p>
+            {details.instructions && <p>{details.instructions}</p>}
+            {time && <p>{t.checkout.preferredTime} · {time}</p>}
+          </>
+        )}
       </div>
     );
   }
@@ -702,10 +707,12 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   className={field}
                   placeholder={t.checkout.phonePlaceholder}
                 />
-                {fieldError("phone")}
-                <p className="mt-1.5 text-xs max-lg:text-sm font-semibold text-slate-600">
-                  {t.checkout.phoneHelp}
-                </p>
+                <div className="checkout-phone-message lg:contents">
+                  {fieldError("phone")}
+                  <p className={`mt-1.5 text-xs max-lg:text-sm font-semibold text-slate-600 ${errors.phone ? "max-lg:invisible" : ""}`}>
+                    {t.checkout.phoneHelp}
+                  </p>
+                </div>
               </div>
 
               <div>

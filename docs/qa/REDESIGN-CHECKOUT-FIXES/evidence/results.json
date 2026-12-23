@@ -1,0 +1,290 @@
+[
+  {
+    "engine": "chromium",
+    "width": 320,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000087"
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000088"
+  },
+  {
+    "engine": "chromium",
+    "width": 360,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000089"
+  },
+  {
+    "engine": "chromium",
+    "width": 360,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000090"
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000091"
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000092"
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000093"
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000094"
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000095"
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000096"
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000097"
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": 0,
+    "receipt": "JU-000098"
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "lang": "en",
+    "stepped": false,
+    "phoneCorrectionDeltaPx": 26,
+    "phoneLayoutShift": 0.006098151206970215,
+    "receipt": "JU-000099"
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "lang": "sw",
+    "stepped": false,
+    "phoneCorrectionDeltaPx": 26,
+    "phoneLayoutShift": 0.006098151206970215,
+    "receipt": "JU-000100"
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "lang": "en",
+    "stepped": false,
+    "phoneCorrectionDeltaPx": 26,
+    "phoneLayoutShift": 0.005462641460905349,
+    "receipt": "JU-000101"
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "lang": "sw",
+    "stepped": false,
+    "phoneCorrectionDeltaPx": 26,
+    "phoneLayoutShift": 0.005462641460905349,
+    "receipt": "JU-000102"
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000103"
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000104"
+  },
+  {
+    "engine": "webkit",
+    "width": 360,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000105"
+  },
+  {
+    "engine": "webkit",
+    "width": 360,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000106"
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000107"
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000108"
+  },
+  {
+    "engine": "webkit",
+    "width": 430,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000109"
+  },
+  {
+    "engine": "webkit",
+    "width": 430,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000110"
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000111"
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000112"
+  },
+  {
+    "engine": "webkit",
+    "width": 820,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000113"
+  },
+  {
+    "engine": "webkit",
+    "width": 820,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000114"
+  },
+  {
+    "engine": "webkit",
+    "width": 1440,
+    "lang": "en",
+    "stepped": false,
+    "phoneCorrectionDeltaPx": 26,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000115"
+  },
+  {
+    "engine": "webkit",
+    "width": 1440,
+    "lang": "sw",
+    "stepped": false,
+    "phoneCorrectionDeltaPx": 26,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000116"
+  },
+  {
+    "engine": "webkit",
+    "width": 1024,
+    "lang": "en",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000118"
+  },
+  {
+    "engine": "webkit",
+    "width": 1024,
+    "lang": "sw",
+    "stepped": true,
+    "phoneCorrectionDeltaPx": 0,
+    "phoneLayoutShift": null,
+    "receipt": "JU-000117"
+  }
+]
