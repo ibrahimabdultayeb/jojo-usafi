@@ -34,7 +34,10 @@ export function keepOnRotation<T>(
   }
 
   function remember() {
-    if (pending || width !== viewport.clientWidth) return;
+    // WebKit can deliver a rail scroll in landscape and coalesce two
+    // resizes into a single portrait event. Observe both width changes.
+    if (width !== viewport.clientWidth) return rotate();
+    if (pending) return;
     if (restoredY !== undefined) {
       // Ignore snap events from the rails and scroll anchoring from reflow.
       if (scrollY === restoredY || document.body.offsetHeight !== layoutHeight) return;
@@ -48,6 +51,7 @@ export function keepOnRotation<T>(
   function onRailScroll() {
     // Native snap can finish later than the resize and move another card
     // into view. The first input releases this protection before a new drag.
+    if (width !== viewport.clientWidth) return rotate();
     if (restoredY === scrollY && rails.some((rail, i) => rail?.scrollLeft !== restoredLeft[i])) {
       schedule();
     } else {

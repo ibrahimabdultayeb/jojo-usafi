@@ -80,6 +80,17 @@ describe("tablet rotation", () => {
     p.stop?.();
   });
 
+  it("handles a quick round trip with only the final resize event", () => {
+    const p = setup();
+    p.root.clientWidth = 1133;
+    p.read.mockReturnValue("Wrong section");
+    p.rail.dispatchEvent(new Event("scroll"));
+    p.resize(744);
+    p.settle();
+    expect(p.place.mock.calls).toEqual([["Laundry"]]);
+    p.stop?.();
+  });
+
   it("corrects late snap drift and releases the rail on a new touch", () => {
     const p = setup();
     p.rail.scrollLeft = 346;
