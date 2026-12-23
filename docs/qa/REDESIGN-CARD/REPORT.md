@@ -1,24 +1,26 @@
-# Family card · 23 December 2026
+# Family card review · 23 December 2026
 
-## Component and integration
+[Before and after at 390px](compact-comparison.png) · [Stock and cart states in Kiswahili](after-compact-360-sw.png)
 
-Setup fast-forwarded to `0d57cb79`. Checkpoint `c0bcf495`, implementation and tests `79ab05f1`. Shop, Home and ProductCard are unchanged.
+The first three rows at 390px take **231px less space**. The compact photo is square. The 36px plus has a 44px target and opens the existing quantity control. Shoppers can change the count in place. At one, the minus becomes a bin so removal is explicit. The card keeps its height. Compact names reserve two lines and show an ellipsis when necessary. The link retains the full name and size.
 
-- Use `FamilyCard` from `src/components/product` with `family`, `brandName` and `density` (regular, list or compact). Optional props are `locale` (defaults to the storefront), `initialSku`, `bestSellerTag`, `priority` and `onSkuChange`. Key by family ID. Pass the curated SKU on a shelf and remember the selected SKU when sorting by price. The parent grid sets column counts and stretches cards in each row.
-- `Price` uses `amount`, optional `stacked` and regular, medium or large `size`. Add retains the plus button and shows the selected line’s quantity. The existing cart owns limits, storage and analytics.
-- All 95 local ranks were blank. Fully unranked families use recognised pack labels for ordering. The catalogue now carries the public low-stock flag. No database changes.
+| Viewport | Columns | Compact card | Height ÷ width | Screenshots |
+|---|---:|---:|---:|---|
+| 320px | 2 | 140 × 218 | 1.56 | [Before](before-compact-320.png) · [After](after-compact-320.png) |
+| 360px | 3 | 104 × 179 | 1.72 | [Before](before-compact-360.png) · [After](after-compact-360.png) |
+| 390px | 3 | 114 × 192 | 1.68 | [Before](before-compact-390.png) · [After](after-compact-390.png) |
+| 1440px | 5 | 184 × 263 | 1.43 | [Before](before-compact-1440.png) · [After](after-compact-1440.png) |
 
-## Local verification
+The phone measurements use touch emulation. At 320px, three columns left only 91px per card. Two 44px targets would leave 3px for the quantity. The parent grid should cap the choice at two columns below 360px, as in the review page.
 
-With `. ./scripts/dev/Use-LocalSupabase.ps1` and Next bound to 127.0.0.1 on port 3402, `/dev/family-card` and `?lang=sw` served the local shelf with noindex. The missing-photo, all-sold-out example is labelled as a fixture.
+[Regular before](before-regular-390.png) · [Regular after](after-regular-390.png) · [List before](before-list-390.png) · [List after](after-list-390.png). Two visual revisions moved the quantity control clear of pack labels and the compact stock tags clear of bottle caps.
 
-- `node docs/qa/REDESIGN-CARD/check.mjs` passed 3,168 Chromium card checks and 4,092 chip activations. All 48 families, three densities and both languages at 320, 360, 390, 430, 768, 820, 1024, 1180, 1440, 1920 and 3440 px. No clipped names or prices, row drift, undersized controls or size-dependent height change.
-- `node docs/qa/REDESIGN-CARD/interactions.mjs` passed keyboard, live-region text, reduced motion, separate cart lines, stock limits, sold-out controls and 95 distinct destinations per language without JavaScript. Compared screenshots with the mockup at all six requested widths. [390 EN](compare-390.png) · [320 SW](compare-320.png).
-- All 95 storage originals matched the measured files byte for byte. Delayed, broken and replacement size images kept geometry stable. New upload paths use full containment. Regenerate original bounds with `node scripts/build-card-frames.mjs` if those originals change.
-- `npm run typecheck`, `npm run i18n:check` (2,531 keys), `npm test` (1,813 passed) and `npm run lint` passed. ESLint reported 17 existing warnings outside these changes. `npm run build` passed. Both local production URLs returned HTTP 404 with noindex and no card markup. Port 3402 was stopped.
+## Local evidence
 
-## Limits and handoff
+Merged setup `02fbb5ea` at `e1531947`. Implementation `97d17174`, tested revision `02a13730`. Ran `. ./scripts/dev/Use-LocalSupabase.ps1` and used port 3402 with the real 48 families and 95 sizes. No database writes.
 
-The screenshots use the approved mockup at task start. Setup later added a corner plus in `cd405bdb` and a stepper instruction in `02fbb5ea`. This card follows the explicit brief and original mockup with a full-width compact Add, a persistent plus and the quantity in the note slot.
+- `node docs/qa/REDESIGN-CARD/check.mjs` at 320, 360, 390, 430, 820, 1180 and 1440px, then `--touch` through 1180px. All three densities, EN and SW, opening sizes, low and sold-out sizes, mixed carts and carts at stock limits. **14,976 card measurements across 7,728 rows** including singletons. Maximum vertical difference **0.029px** against 0.5px allowed for photo and pack bottoms, first name line, sizes, prices, controls and card edges.
+- `node docs/qa/REDESIGN-CARD/interactions.mjs` passed keyboard focus, quantity changes, live-region text, stock limits, motion samples, reduced motion and 95 no-JavaScript destinations per language.
+- `npm run typecheck`, `npm run i18n:check` (2,532 keys), `npm test` (1,813 tests) and `npm run lint` passed. All 17 lint warnings were outside the changed files. `npm run build` passed. Both local production requests to `/dev/family-card` (default and `?lang=sw&stock=1`) returned 404 with noindex and no cards. Port 3402 was stopped.
 
-Image optimization stays opt-in. With it on locally, 2× Chromium at 390 px selected 384w regular, 256w compact and 384w list from 14 candidates for fresh images. The default configuration serves originals. No physical-device or screen-reader run, authenticated checkout, analytics delivery test, remote push or deployment. Next step is integration by the Shop and Home owners.
+Shop and Home are unchanged. Integration remains with their owners. Chromium emulation only. No physical device, screen reader, authenticated checkout or analytics delivery test. No push or deployment.
