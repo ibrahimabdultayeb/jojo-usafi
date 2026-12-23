@@ -1,8 +1,3 @@
-.shop-float {
-  position: fixed;
-  z-index: 50;
-  bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom) + 12px);
-}
 .tile-split-name { display: none; }
 /* Ignore the transient 1px viewport during a compositor resize. Otherwise
    returning to desktop interpolates every card border and shadow. */

@@ -211,42 +211,45 @@ async function offline(p,lang) {
   return "offline message, automatic reconnection, popular rows";
 }
 
-async function more(p,lang) {
+async function paging(p,lang) {
   const requests=[];
   p.on("request",r=>{if(r.url().startsWith(endpoint)) requests.push(r.url())});
-  await p.goto(path(lang,routes.shop+"?sort=price-asc"));
-  const cards=p.locator("a.product-card-title-link");
-  // Count the single committed grid. The streaming shell and its replacement
-  // can both be attached briefly. Still require exactly 24 links and no fetch.
-  await p.waitForFunction(() => document.querySelectorAll(".shop-shell").length === 1 &&
-    document.querySelectorAll("a.product-card-title-link").length === 24);
-  assert.equal(await cards.count(),24);
-  // Scroll before the separate filter toolbar has necessarily hydrated.
-  await p.evaluate(()=>scrollTo({top:document.body.scrollHeight-500,behavior:"instant"}));
-  assert.equal(requests.length,0);
-  await p.locator('.shop-shell button:visible').filter({hasText:/71/}).first().click();
-  await cards.nth(47).waitFor({state:"attached"});
-  assert.equal(requests.length,1);
-  assert.match(requests[0],/offset=24/);
-  const slugs=await cards.evaluateAll(els=>els.map(el=>el.pathname));
-  assert.equal(new Set(slugs).size,48);
-  const link=cards.nth(30);
+  const grid="[data-shop-grid]:not([inert] *) > [data-family]";
+  const cards=p.locator(grid);
+  const families=()=>cards.evaluateAll(els=>els.map(el=>el.dataset.family));
+  await p.goto(path(lang,routes.shop+"?sort=price-asc&per=12"));
+  await p.waitForFunction(grid=>history.state?.shopEntry && document.querySelectorAll(grid).length===12,grid);
+  const first=await families();
+  assert.equal(new Set(first).size,12);
+  await p.locator('a[rel=next]:visible').last().click();
+  await p.waitForURL(url=>url.searchParams.get("page")==="2");
+  await p.waitForFunction(([grid,id])=>document.querySelectorAll(grid).length===12 &&
+    document.querySelector(grid).dataset.family!==id,[grid,first[0]]);
+  const second=await families();
+  assert.equal(new Set([...first,...second]).size,24);
+  const list=p.url();
+  assert.equal(new URL(list).searchParams.get("sort"),"price-asc");
+  assert.deepEqual(requests,[],"Shop should page on the server without pack lookups");
+
+  const link=cards.nth(6).locator("a[aria-label]:not([aria-hidden])").first();
+  const product=new URL(await link.getAttribute("href"),list).href;
+  assert.match(product,/\/product\//);
   await link.click();
-  await p.waitForURL("**/product/*");
+  await p.waitForURL(product);
   await p.goBack();
-  await cards.nth(47).waitFor({state:"attached"});
-  assert.equal(await link.getAttribute("href"),slugs[30]);
-  await p.waitForFunction(href=>document.activeElement?.getAttribute("href")===href,slugs[30]);
+  await p.waitForURL(list);
+  await p.waitForFunction(href=>document.activeElement?.href===href,product);
+  assert.deepEqual(await families(),second);
   await p.goForward();
-  await p.waitForURL("**/product/*");
-  return "sorted grid 24 to 48, product Back and Forward";
+  await p.waitForURL(product);
+  return "sorted family pages, product Back with focus and Forward";
 }
 
 await contract();
 for (const engine of [chromium,webkit]) {
   const browser=await engine.launch();
   try {
-    for (const lang of ["en","sw"]) for (const check of [basket,recovery,checkout,search,offline,more,mergedHome,mergedReceipt]) {
+    for (const lang of ["en","sw"]) for (const check of [basket,recovery,checkout,search,offline,paging,mergedHome,mergedReceipt]) {
       const label=engine.name()+"-"+lang+"-"+check.name;
       if(process.argv[2]&&!label.includes(process.argv[2])) continue;
       const p=await phone(browser,lang,[basket,recovery,checkout].includes(check)?20:[mergedHome,mergedReceipt].includes(check)?1:0);
