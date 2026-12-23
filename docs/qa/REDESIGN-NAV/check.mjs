@@ -276,9 +276,35 @@ async function detailCheck(p,width,height,lang) {
   await p.locator(".mobile-results h2[role=status]").waitFor();
   await input.fill("multix");
   assert.ok(await results.count());
+  // A client-side route change doesn't reset the document's networkidle
+  // event. Let Shop finish its route prefetches before deliberately reloading
+  // or closing the page. WebKit reports cancelled fetches as page errors.
+  const pending=new Set();
+  let lastRequest=Date.now();
+  p.on("request",r=>{
+    if (new URL(r.url()).searchParams.has("_rsc")) {
+      pending.add(r);
+      lastRequest=Date.now();
+    }
+  });
+  const done=r=>{if(pending.delete(r)) lastRequest=Date.now()};
+  p.on("requestfinished",done);
+  p.on("requestfailed",done);
+  async function waitForResults() {
+    await match.waitFor();
+    lastRequest=Date.now();
+    const deadline=lastRequest+9000;
+    while(pending.size||Date.now()-lastRequest<500) {
+      assert.ok(Date.now()<deadline,"Shop prefetch still pending");
+      await p.waitForTimeout(100);
+    }
+  }
   await p.locator('.mobile-results button[type=submit]').tap();
   await p.waitForURL(origin+(lang==="sw"?"/sw":"")+"/shop?q=multix");
+  const match=p.locator('main a.product-card-title-link[href*="/product/multix"]').first();
+  await waitForResults();
   await p.reload({waitUntil:"domcontentloaded"});
+  await waitForResults();
   await p.waitForFunction(()=>document.querySelector('[data-qa-anchor=cart] .cart-count-feedback')?.textContent==="6");
   return "scroll,menu,language,cart,search,storage";
 }
