@@ -2583,6 +2583,11 @@ export const en = {
     needHelp: "Need Help?",
     retryEdit: "Check Your Details",
     retryAgain: "Try Again",
+    // Redesign 23 Dec: the stage timeline. Read out after each stage's name.
+    stageDone: "Done",
+    stageNow: "Current Stage",
+    stageNext: "Not Yet",
+    cancelledNote: "This order was cancelled, so it will not be delivered.",
   },
 
   issue: {
@@ -2600,6 +2605,11 @@ export const en = {
     sent: "Report submitted. For privacy, we cannot confirm a match here. The shop can review up to three reports per order per day if the details match.",
     invalid: "Check your order number and include a short description.",
     failed: "We could not send your report. Please try again.",
+    // Redesign 23 Dec: each message sits under its own field.
+    orderRequired: "Enter your order number.",
+    phoneRequired: "Enter the phone number you ordered with.",
+    kindRequired: "Choose what went wrong.",
+    messageRequired: "Describe the problem in a few words.",
   },
   contact: {
     title: "Talk To Us",
