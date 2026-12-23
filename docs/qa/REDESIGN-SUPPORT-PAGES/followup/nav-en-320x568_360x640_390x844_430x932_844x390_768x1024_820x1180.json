@@ -1,0 +1,954 @@
+[
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":68,\"align\":\"left\",\"size\":26} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "exactly one bottom bar",
+  "ok": true,
+  "detail": "nav[mobile-dock] 508"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "empty send: our messages under each field, focus on the first (visible), no lookup",
+  "ok": true,
+  "detail": "{\"focus\":\"order-number\",\"order\":\"Enter your order number.\",\"phone\":\"Enter the phone number you ordered with.\",\"invalid\":\"true\",\"lookups\":0,\"focusTop\":184}"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "bad phone: message under the phone field, focus there",
+  "ok": true,
+  "detail": "{\"focus\":\"phone\",\"phone\":\"Enter a Tanzanian mobile number, for example 0712 884 210.\",\"order\":false}"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "sticky header: hides scrolling down (phones), returns scrolling up",
+  "ok": true,
+  "detail": "down 0 up 56"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "What The Stages Mean opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "menu opens; Back closes it, same page, typed details kept",
+  "ok": true,
+  "detail": "{\"url\":\"/track-order\",\"open\":false,\"typed\":\"JU-900251\"}"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "language switch from the menu → sw",
+  "ok": true,
+  "detail": "{\"lang\":\"sw-TZ\",\"h1\":\"Fuatilia Agizo Lako\"}"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "track",
+  "name": "Back after the switch: closes the re-opened menu, then returns to the first language",
+  "ok": true,
+  "detail": "{\"menuAgain\":true,\"closed\":{\"path\":\"/sw/track-order\",\"open\":false},\"back\":{\"path\":\"/track-order\",\"lang\":\"en\"}}"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "contact",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":68,\"align\":\"left\",\"size\":26}"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "contact",
+  "name": "exactly one bottom bar",
+  "ok": true,
+  "detail": "nav[mobile-dock] 508"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "contact",
+  "name": "#report: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"bottom\":222,\"vh\":568} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "contact",
+  "name": "#delivery-areas: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":568} header 0"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "contact",
+  "name": "#returns: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":568} header 0"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "contact",
+  "name": "in-page #report link, tap 1: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":568} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "contact",
+  "name": "in-page #report link, tap 2: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":568} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "320x568",
+  "page": "contact",
+  "name": "Back from Contact returns to Track Order",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":68,\"align\":\"left\",\"size\":26} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "exactly one bottom bar",
+  "ok": true,
+  "detail": "nav[mobile-dock] 580"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "empty send: our messages under each field, focus on the first (visible), no lookup",
+  "ok": true,
+  "detail": "{\"focus\":\"order-number\",\"order\":\"Enter your order number.\",\"phone\":\"Enter the phone number you ordered with.\",\"invalid\":\"true\",\"lookups\":0,\"focusTop\":184}"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "bad phone: message under the phone field, focus there",
+  "ok": true,
+  "detail": "{\"focus\":\"phone\",\"phone\":\"Enter a Tanzanian mobile number, for example 0712 884 210.\",\"order\":false}"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "sticky header: hides scrolling down (phones), returns scrolling up",
+  "ok": true,
+  "detail": "down 0 up 56"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "What The Stages Mean opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "menu opens; Back closes it, same page, typed details kept",
+  "ok": true,
+  "detail": "{\"url\":\"/track-order\",\"open\":false,\"typed\":\"JU-900251\"}"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "language switch from the menu → sw",
+  "ok": true,
+  "detail": "{\"lang\":\"sw-TZ\",\"h1\":\"Fuatilia Agizo Lako\"}"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "track",
+  "name": "Back after the switch: closes the re-opened menu, then returns to the first language",
+  "ok": true,
+  "detail": "{\"menuAgain\":true,\"closed\":{\"path\":\"/sw/track-order\",\"open\":false},\"back\":{\"path\":\"/track-order\",\"lang\":\"en\"}}"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "contact",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":68,\"align\":\"left\",\"size\":26}"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "contact",
+  "name": "exactly one bottom bar",
+  "ok": true,
+  "detail": "nav[mobile-dock] 580"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "contact",
+  "name": "#report: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"bottom\":222,\"vh\":640} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "contact",
+  "name": "#delivery-areas: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":640} header 0"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "contact",
+  "name": "#returns: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":640} header 0"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "contact",
+  "name": "in-page #report link, tap 1: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":640} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "contact",
+  "name": "in-page #report link, tap 2: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":640} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "360x640",
+  "page": "contact",
+  "name": "Back from Contact returns to Track Order",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":72,\"align\":\"left\",\"size\":26} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "exactly one bottom bar",
+  "ok": true,
+  "detail": "nav[mobile-dock] 784"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "empty send: our messages under each field, focus on the first (visible), no lookup",
+  "ok": true,
+  "detail": "{\"focus\":\"order-number\",\"order\":\"Enter your order number.\",\"phone\":\"Enter the phone number you ordered with.\",\"invalid\":\"true\",\"lookups\":0,\"focusTop\":192}"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "bad phone: message under the phone field, focus there",
+  "ok": true,
+  "detail": "{\"focus\":\"phone\",\"phone\":\"Enter a Tanzanian mobile number, for example 0712 884 210.\",\"order\":false}"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "sticky header: hides scrolling down (phones), returns scrolling up",
+  "ok": true,
+  "detail": "down 0 up 56"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "What The Stages Mean opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "menu opens; Back closes it, same page, typed details kept",
+  "ok": true,
+  "detail": "{\"url\":\"/track-order\",\"open\":false,\"typed\":\"JU-900251\"}"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "language switch from the menu → sw",
+  "ok": true,
+  "detail": "{\"lang\":\"sw-TZ\",\"h1\":\"Fuatilia Agizo Lako\"}"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "track",
+  "name": "Back after the switch: closes the re-opened menu, then returns to the first language",
+  "ok": true,
+  "detail": "{\"menuAgain\":true,\"closed\":{\"path\":\"/sw/track-order\",\"open\":false},\"back\":{\"path\":\"/track-order\",\"lang\":\"en\"}}"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "contact",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":72,\"align\":\"left\",\"size\":26}"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "contact",
+  "name": "exactly one bottom bar",
+  "ok": true,
+  "detail": "nav[mobile-dock] 784"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "contact",
+  "name": "#report: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"bottom\":222,\"vh\":844} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "contact",
+  "name": "#delivery-areas: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":844} header 0"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "contact",
+  "name": "#returns: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":844} header 0"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "contact",
+  "name": "in-page #report link, tap 1: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":844} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "contact",
+  "name": "in-page #report link, tap 2: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":844} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "390x844",
+  "page": "contact",
+  "name": "Back from Contact returns to Track Order",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":72,\"align\":\"left\",\"size\":26} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "exactly one bottom bar",
+  "ok": true,
+  "detail": "nav[mobile-dock] 872"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "empty send: our messages under each field, focus on the first (visible), no lookup",
+  "ok": true,
+  "detail": "{\"focus\":\"order-number\",\"order\":\"Enter your order number.\",\"phone\":\"Enter the phone number you ordered with.\",\"invalid\":\"true\",\"lookups\":0,\"focusTop\":192}"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "bad phone: message under the phone field, focus there",
+  "ok": true,
+  "detail": "{\"focus\":\"phone\",\"phone\":\"Enter a Tanzanian mobile number, for example 0712 884 210.\",\"order\":false}"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "sticky header: hides scrolling down (phones), returns scrolling up",
+  "ok": true,
+  "detail": "down 0 up 56"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "What The Stages Mean opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "menu opens; Back closes it, same page, typed details kept",
+  "ok": true,
+  "detail": "{\"url\":\"/track-order\",\"open\":false,\"typed\":\"JU-900251\"}"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "language switch from the menu → sw",
+  "ok": true,
+  "detail": "{\"lang\":\"sw-TZ\",\"h1\":\"Fuatilia Agizo Lako\"}"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "track",
+  "name": "Back after the switch: closes the re-opened menu, then returns to the first language",
+  "ok": true,
+  "detail": "{\"menuAgain\":true,\"closed\":{\"path\":\"/sw/track-order\",\"open\":false},\"back\":{\"path\":\"/track-order\",\"lang\":\"en\"}}"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "contact",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":72,\"align\":\"left\",\"size\":26}"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "contact",
+  "name": "exactly one bottom bar",
+  "ok": true,
+  "detail": "nav[mobile-dock] 872"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "contact",
+  "name": "#report: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"bottom\":222,\"vh\":932} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "contact",
+  "name": "#delivery-areas: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":932} header 0"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "contact",
+  "name": "#returns: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":932} header 0"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "contact",
+  "name": "in-page #report link, tap 1: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":932} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "contact",
+  "name": "in-page #report link, tap 2: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":932} header 56"
+ },
+ {
+  "lang": "en",
+  "size": "430x932",
+  "page": "contact",
+  "name": "Back from Contact returns to Track Order",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":76,\"align\":\"left\",\"size\":26} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "at most one bottom bar (sideways and tablets use the header)",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "empty send: our messages under each field, focus on the first (visible), no lookup",
+  "ok": true,
+  "detail": "{\"focus\":\"order-number\",\"order\":\"Enter your order number.\",\"phone\":\"Enter the phone number you ordered with.\",\"invalid\":\"true\",\"lookups\":0,\"focusTop\":169}"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "bad phone: message under the phone field, focus there",
+  "ok": true,
+  "detail": "{\"focus\":\"phone\",\"phone\":\"Enter a Tanzanian mobile number, for example 0712 884 210.\",\"order\":false}"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "sticky header: hides scrolling down (phones), returns scrolling up",
+  "ok": true,
+  "detail": "down 64 up 64"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "What The Stages Mean opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "menu opens; Back closes it, same page, typed details kept",
+  "ok": true,
+  "detail": "{\"url\":\"/track-order\",\"open\":false,\"typed\":\"JU-900251\"}"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "language switch from the menu → sw",
+  "ok": true,
+  "detail": "{\"lang\":\"sw-TZ\",\"h1\":\"Fuatilia Agizo Lako\"}"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "track",
+  "name": "Back after the switch: closes the re-opened menu, then returns to the first language",
+  "ok": true,
+  "detail": "{\"menuAgain\":true,\"closed\":{\"path\":\"/sw/track-order\",\"open\":false},\"back\":{\"path\":\"/track-order\",\"lang\":\"en\"}}"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "contact",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":76,\"align\":\"left\",\"size\":26}"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "contact",
+  "name": "at most one bottom bar (sideways and tablets use the header)",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "contact",
+  "name": "#report: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"bottom\":222,\"vh\":390} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "contact",
+  "name": "#delivery-areas: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":390} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "contact",
+  "name": "#returns: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":390} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "contact",
+  "name": "in-page #report link, tap 1: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":390} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "contact",
+  "name": "in-page #report link, tap 2: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":390} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "844x390",
+  "page": "contact",
+  "name": "Back from Contact returns to Track Order",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":80,\"align\":\"left\",\"size\":26} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "at most one bottom bar (sideways and tablets use the header)",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "empty send: our messages under each field, focus on the first (visible), no lookup",
+  "ok": true,
+  "detail": "{\"focus\":\"order-number\",\"order\":\"Enter your order number.\",\"phone\":\"Enter the phone number you ordered with.\",\"invalid\":\"true\",\"lookups\":0,\"focusTop\":177}"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "bad phone: message under the phone field, focus there",
+  "ok": true,
+  "detail": "{\"focus\":\"phone\",\"phone\":\"Enter a Tanzanian mobile number, for example 0712 884 210.\",\"order\":false}"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "sticky header: hides scrolling down (phones), returns scrolling up",
+  "ok": true,
+  "detail": "down 64 up 64"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "What The Stages Mean opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "menu opens; Back closes it, same page, typed details kept",
+  "ok": true,
+  "detail": "{\"url\":\"/track-order\",\"open\":false,\"typed\":\"JU-900251\"}"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "language switch from the menu → sw",
+  "ok": true,
+  "detail": "{\"lang\":\"sw-TZ\",\"h1\":\"Fuatilia Agizo Lako\"}"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "track",
+  "name": "Back after the switch: closes the re-opened menu, then returns to the first language",
+  "ok": true,
+  "detail": "{\"menuAgain\":true,\"closed\":{\"path\":\"/sw/track-order\",\"open\":false},\"back\":{\"path\":\"/track-order\",\"lang\":\"en\"}}"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "contact",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":80,\"align\":\"left\",\"size\":26}"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "contact",
+  "name": "at most one bottom bar (sideways and tablets use the header)",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "contact",
+  "name": "#report: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"bottom\":222,\"vh\":1024} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "contact",
+  "name": "#delivery-areas: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":1024} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "contact",
+  "name": "#returns: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":1024} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "contact",
+  "name": "in-page #report link, tap 1: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":1024} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "contact",
+  "name": "in-page #report link, tap 2: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":1024} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "768x1024",
+  "page": "contact",
+  "name": "Back from Contact returns to Track Order",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":80,\"align\":\"left\",\"size\":26} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "at most one bottom bar (sideways and tablets use the header)",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "empty send: our messages under each field, focus on the first (visible), no lookup",
+  "ok": true,
+  "detail": "{\"focus\":\"order-number\",\"order\":\"Enter your order number.\",\"phone\":\"Enter the phone number you ordered with.\",\"invalid\":\"true\",\"lookups\":0,\"focusTop\":177}"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "bad phone: message under the phone field, focus there",
+  "ok": true,
+  "detail": "{\"focus\":\"phone\",\"phone\":\"Enter a Tanzanian mobile number, for example 0712 884 210.\",\"order\":false}"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "sticky header: hides scrolling down (phones), returns scrolling up",
+  "ok": true,
+  "detail": "down 64 up 64"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "What The Stages Mean opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "menu opens; Back closes it, same page, typed details kept",
+  "ok": true,
+  "detail": "{\"url\":\"/track-order\",\"open\":false,\"typed\":\"JU-900251\"}"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "language switch from the menu → sw",
+  "ok": true,
+  "detail": "{\"lang\":\"sw-TZ\",\"h1\":\"Fuatilia Agizo Lako\"}"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "track",
+  "name": "Back after the switch: closes the re-opened menu, then returns to the first language",
+  "ok": true,
+  "detail": "{\"menuAgain\":true,\"closed\":{\"path\":\"/sw/track-order\",\"open\":false},\"back\":{\"path\":\"/track-order\",\"lang\":\"en\"}}"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "contact",
+  "name": "title below the header, left-aligned, 26 px",
+  "ok": true,
+  "detail": "{\"top\":80,\"align\":\"left\",\"size\":26}"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "contact",
+  "name": "at most one bottom bar (sideways and tablets use the header)",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "contact",
+  "name": "#report: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"bottom\":222,\"vh\":1180} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "contact",
+  "name": "#delivery-areas: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":1180} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "contact",
+  "name": "#returns: opens, its heading below the header and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":167,\"bottom\":223,\"vh\":1180} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "contact",
+  "name": "in-page #report link, tap 1: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":1180} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "contact",
+  "name": "in-page #report link, tap 2: open, below the header",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":166,\"vh\":1180} header 64"
+ },
+ {
+  "lang": "en",
+  "size": "820x1180",
+  "page": "contact",
+  "name": "Back from Contact returns to Track Order",
+  "ok": true,
+  "detail": ""
+ }
+]

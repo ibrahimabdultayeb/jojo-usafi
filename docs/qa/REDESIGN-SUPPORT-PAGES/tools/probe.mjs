@@ -6,10 +6,10 @@ const [route = "/track-order", size = "390x844", y = "860", sels = ".sp-page,mai
 const [width, height] = size.split("x").map(Number);
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width, height }, isMobile: width < 1024, hasTouch: width < 1024, reducedMotion: "reduce" });
-await context.route("**/*", r => { const u = new URL(r.request().url()); return (u.port === "3403" || u.port === "54321") && u.pathname !== "/api/events" ? r.continue() : r.abort(); });
+await context.route("**/*", r => { const u = new URL(r.request().url()); return (u.port === "3407" || u.port === "54321") && u.pathname !== "/api/events" ? r.continue() : r.abort(); });
 await context.addInitScript(() => localStorage.setItem("jojo-usafi.locale.v1", "en"));
 const page = await context.newPage();
-await page.goto((process.env.SUPPORT_BASE ?? "http://[::1]:3403") + route, { waitUntil: "load" });
+await page.goto((process.env.SUPPORT_BASE ?? "http://[::1]:3407") + route, { waitUntil: "load" });
 await page.waitForTimeout(800);
 console.log(await page.evaluate(([y, sels]) => {
   const out = [];
