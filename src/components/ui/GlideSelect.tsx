@@ -97,6 +97,9 @@ export default function GlideSelect({
   }, [phase, size]);
   function open(last = false) {
     if (blocked || !options.length) return;
+    // Safari doesn't focus clicked buttons. Keep keyboard events on the
+    // combobox so Escape is handled here before it reaches a parent dialog.
+    trigger.current?.focus({ preventScroll: true });
     clearTimeout(closeTimer.current);
     const enabled = options.map((option, index) => option.disabled ? -1 : index).filter(index => index >= 0);
     revealActive.current = true;
