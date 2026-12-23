@@ -76,7 +76,7 @@
   border-radius: 999px;
 }
 .density > div { display: none; }
-@media (width < 600px) { .density [data-band="phone"] { display: block; } }
+@media (360px <= width < 600px) { .density [data-band="phone"] { display: block; } }
 @media (600px <= width < 1024px) { .density [data-band="tablet"] { display: block; } }
 @media (width >= 1024px) { .density [data-band="laptop"] { display: block; } }
 
@@ -144,9 +144,8 @@
   .tools .mini { display: none; }
 }
 @media (width < 360px) {
-  .results[data-narrow-max="2"] [data-band="phone"] { display: none; }
-  .results[data-narrow-max="2"] [data-band="narrow"] { display: block; }
-  .results[data-narrow-max="2"] .grid[data-phone="3"] { --cols: 2; }
+  .density [data-band="narrow"] { display: block; }
+  .grid[data-phone="3"] { --cols: 2; }
 }
 @container paging (min-width: 632px) {
   .full [data-compact="true"] { display: none; }

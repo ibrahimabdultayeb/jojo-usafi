@@ -3,19 +3,17 @@
 import { useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { shopHref, type PerPage, type ShopQuery } from "@/lib/catalogue/shop-address";
+import { fitPageSize, shopHref, type PerPage, type ShopQuery } from "@/lib/catalogue/shop-address";
 import { bands, laptopQuery, remember, type Preferences } from "./preferences";
 import { PageSize, Pager, Range, RowPicker, type Position } from "./Controls";
 import { ResultsTransition } from "./ResultsTransition";
 import styles from "./paging.module.css";
 
-export function ShopPaging({ locale, position, preferences, children, narrowPhoneMax = 3 }: {
+export function ShopPaging({ locale, position, preferences, children }: {
   locale: Locale;
   position: Position;
   preferences: Preferences;
   children: ReactNode;
-  /** Limit the smallest phones (<360px) without losing the wider saved choice. */
-  narrowPhoneMax?: 2 | 3;
 }) {
   const t = getDictionary(locale).shop.paging;
   const router = useRouter();
@@ -44,11 +42,12 @@ export function ShopPaging({ locale, position, preferences, children, narrowPhon
       const per = media.matches ? 24 : 12;
       setDefaultPer(per);
       const stored = remember("wide", media.matches ? "1" : "0");
-      if (preferences.automatic && per !== perPage) {
+      const size = fitPageSize(preferences.automatic ? per : perPage, media.matches && rows.laptop === 5);
+      if (size !== perPage) {
         if (stored) router.refresh();
         else {
           const query = new URLSearchParams(location.search);
-          query.set("per", String(per));
+          query.set("per", String(size));
           router.replace(path + "?" + query, { scroll: false });
         }
       }
@@ -56,7 +55,7 @@ export function ShopPaging({ locale, position, preferences, children, narrowPhon
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
-  }, [path, preferences.automatic, perPage, router]);
+  }, [path, preferences.automatic, perPage, rows.laptop, router]);
 
   useLayoutEffect(() => {
     if (pending || !landing.current) return;
@@ -74,17 +73,29 @@ export function ShopPaging({ locale, position, preferences, children, narrowPhon
     start(() => router.push(url, { scroll: false }));
   }
   function resize(n: PerPage) {
-    const saved = remember("per", String(n));
+    const saved = remember("per", String(fitPageSize(n, false)));
     const url = shopHref(path, current, position, saved ? defaultPer : undefined, { perPage: n });
     start(() => {
       if (url === path + location.search) router.refresh();
       else router.push(url, { scroll: false });
     });
   }
+  function changeRows(next: typeof rows) {
+    remember("rows", bands.map(band => next[band]).join(""));
+    const size = fitPageSize(perPage, matchMedia(laptopQuery).matches && next.laptop === 5);
+    if (size === perPage) return setRows(next);
+    // Commit new columns and their server slice together, including on slow connections.
+    const url = href({ perPage: size });
+    start(() => {
+      setRows(next);
+      if (url === path + location.search) router.refresh();
+      else router.replace(url, { scroll: false });
+    });
+  }
   const pager = { position, t, href: (n: number) => href({ page: n }), onPage: go };
   const summary = `${from}–${to} ${t.of} ${total}. ${t.page} ${page} ${t.of} ${pages}.`;
   return <section className={styles.results} aria-label={t.results}
-    data-narrow-max={narrowPhoneMax} data-default={preferences.automatic ? perPage : undefined}>
+    data-default={preferences.automatic || rows.laptop === 5 ? preferences.defaultPer : undefined}>
     <p role="status" className={styles.sizing}>{t.loading}</p>
     <div className={styles.tools} ref={top} tabIndex={-1} role="group" aria-label={summary}>
       <span role="status" aria-atomic="true">
@@ -92,10 +103,7 @@ export function ShopPaging({ locale, position, preferences, children, narrowPhon
         <span aria-hidden="true"><Range position={position} t={t} /></span>
       </span>
       <PageSize position={position} t={t} onChange={resize} />
-      <RowPicker narrowPhoneMax={narrowPhoneMax} rows={rows} t={t} onChange={next => {
-        remember("rows", bands.map(band => next[band]).join(""));
-        setRows(next);
-      }} />
+      <RowPicker rows={rows} t={t} onChange={changeRows} />
       <Pager compact {...pager} />
     </div>
     <div aria-busy={pending} className={styles.body}>

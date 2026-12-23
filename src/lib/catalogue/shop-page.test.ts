@@ -67,7 +67,7 @@ describe("shop addresses", () => {
     expect(current).toMatchObject({ brand: ["multix", "other"], search: "5LT", page: 3, perPage: 12 });
     expect(href({ brand: [], search: "" })).toBe("/sw/shop");
     expect(href({ page: 1 })).toBe("/sw/shop?brand=multix&brand=other&q=+5LT+");
-    expect(readShopQuery(new URLSearchParams("page=2.5&per=25&sort=typo"), 24))
+    expect(readShopQuery(new URLSearchParams("page=2.5&per=26&sort=typo"), 24))
       .toMatchObject({ page: 1, perPage: 24, sort: "featured" });
   });
   it("resets every filter/sort change and switches Kitchen and category atomically", () => {

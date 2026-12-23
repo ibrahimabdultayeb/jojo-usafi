@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { fill, type Dictionary } from "@/lib/i18n";
 import { pageLinks, type pageRange } from "@/lib/pagination";
-import { perPageOptions, readPerPage, type PerPage } from "@/lib/catalogue/shop-address";
+import { pageSizes, readPerPage, type PerPage } from "@/lib/catalogue/shop-address";
 import { bands, choices, type Rows } from "./preferences";
 import { easing, fade, reducedMotion } from "./motion";
 import styles from "./paging.module.css";
@@ -87,8 +87,8 @@ function Columns({ n }: { n: number }) {
   </svg>;
 }
 
-export function RowPicker({ rows, t, onChange, narrowPhoneMax }: {
-  rows: Rows; t: Copy; onChange: (rows: Rows) => void; narrowPhoneMax: 2 | 3;
+export function RowPicker({ rows, t, onChange }: {
+  rows: Rows; t: Copy; onChange: (rows: Rows) => void;
 }) {
   function group(band: keyof Rows, narrow = false) {
     const active = narrow ? Math.min(2, rows.phone) : rows[band];
@@ -106,7 +106,7 @@ export function RowPicker({ rows, t, onChange, narrowPhoneMax }: {
     </div>;
   }
   return <div className={styles.density} role="group" aria-label={t.perRow}>
-    {narrowPhoneMax === 2 && group("phone", true)}
+    {group("phone", true)}
     {bands.map(band => group(band))}
   </div>;
 }
@@ -114,7 +114,7 @@ export function RowPicker({ rows, t, onChange, narrowPhoneMax }: {
 export function PageSize({ position, t, onChange }: Props & { onChange: (n: PerPage) => void }) {
   const wording = (n: number) => fill(t.pageSize, { n });
   return <GlideSelect size="shop" className={styles.select} value={String(position.perPage)}
-    options={perPageOptions.map(n => ({
+    options={pageSizes(position.perPage).map(n => ({
       value: String(n), textValue: wording(n),
       label: <><span className={styles.short}>{n}</span><span className={styles.wording}>{wording(n)}</span></>,
     }))}

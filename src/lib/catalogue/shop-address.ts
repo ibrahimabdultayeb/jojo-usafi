@@ -1,7 +1,24 @@
 import type { SortKey } from "./format";
 
 export const perPageOptions = [12, 24, 48] as const;
-export type PerPage = typeof perPageOptions[number];
+const fiveColumnOptions = [10, 25, 50] as const;
+const sizes = [...perPageOptions, ...fiveColumnOptions];
+export type PerPage = typeof sizes[number];
+
+export function pageSizes(per: PerPage) {
+  return fiveColumnOptions.some(n => n === per) ? fiveColumnOptions : perPageOptions;
+}
+
+// The three choices retain their small, medium and large meanings across layouts.
+export function fitPageSize(per: PerPage, fiveColumns: boolean): PerPage {
+  const index = pageSizes(per).findIndex(n => n === per);
+  return (fiveColumns ? fiveColumnOptions : perPageOptions)[index];
+}
+
+export function pageKeepingFirst(current: PagePosition, per: PerPage) {
+  return Math.floor((current.page - 1) * current.perPage / per) + 1;
+}
+
 export type ShopParams = Record<string, string | string[] | undefined>;
 export type ShopQuery = {
   category?: string;
@@ -14,7 +31,7 @@ export type ShopQuery = {
 };
 
 export function readPerPage(value?: string | null) {
-  return perPageOptions.find(n => String(n) === value);
+  return sizes.find(n => String(n) === value);
 }
 
 export function shopParams(params: ShopParams) {
@@ -49,7 +66,7 @@ export function shopHref(
   const next = new URLSearchParams(params);
   const per = change.perPage ?? current.perPage;
   const reset = ["category", "need", "brand", "search", "sort"].some(key => key in change);
-  const page = reset ? 1 : change.page ?? Math.floor((current.page - 1) * current.perPage / per) + 1;
+  const page = reset ? 1 : change.page ?? pageKeepingFirst(current, per);
   if ("category" in change || "need" in change) {
     next.delete("category");
     next.delete("need");
