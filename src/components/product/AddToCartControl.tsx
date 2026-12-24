@@ -198,7 +198,7 @@ export function AddToCartButton({ product }: { product: Product }) {
   if (!product.inStock) {
     return (
       <>
-        <button ref={rowRef as RefObject<HTMLButtonElement>} type="button" disabled className="w-full cursor-not-allowed rounded-full bg-slate-200 font-bold text-slate-900 min-h-14 px-6 text-base">
+        <button ref={rowRef as RefObject<HTMLButtonElement>} type="button" disabled className="main-action sold-out w-full cursor-not-allowed rounded-full bg-slate-200 font-bold text-slate-900 min-h-14 px-6 text-base">
           {t.product.outOfStock}
         </button>
         <PdpAddBar target={rowRef} price={product.price} packSize={product.packSize} quantity={0} count={1} inCart={false} soldOut hydrated={hydrated} disabled onAdd={() => {}} onView={openCart} />
@@ -286,7 +286,7 @@ export function AddToCartButton({ product }: { product: Product }) {
           });
         }}
         disabled={!inCart && quantity >= limit} aria-busy={!hydrated}
-        className={`instant-action relative h-14 shrink-0 overflow-hidden rounded-full bg-slate-900 font-display text-base font-bold whitespace-nowrap text-white shadow-lg transition-[width,background-color,scale]! duration-[380ms]! ease-[cubic-bezier(0.32,0.72,0,1)]! motion-reduce:transition-none! hover:bg-brand-600`}
+        className={`instant-action main-action relative h-14 shrink-0 overflow-hidden rounded-full bg-slate-900 font-display text-base font-bold whitespace-nowrap text-white shadow-lg transition-[width,background-color,scale]! duration-[380ms]! ease-[cubic-bezier(0.32,0.72,0,1)]! motion-reduce:transition-none! hover:bg-brand-600`}
       >
         <span aria-hidden={inCart} className={`${fade} gap-2 px-3 pdp-label ${inCart ? "opacity-0" : "opacity-100"}`}>
           <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5 shrink-0 max-lg:hidden" />{t.product.addToCart}</PendingContent>

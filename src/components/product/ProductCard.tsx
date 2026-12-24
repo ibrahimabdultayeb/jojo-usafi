@@ -114,8 +114,8 @@ export function ProductCard({ product, locale }: ProductCardProps) {
 
         <div className="tile-actions relative z-10 mt-auto max-lg:gap-1 flex flex-wrap items-center justify-between gap-2 pt-1">
           <p className="min-w-0 leading-none whitespace-nowrap">
-            <span className="max-lg:text-sm text-[11px] font-bold text-slate-600">{site.currency} </span>
-            <span className="text-lg font-black text-slate-900">{formatAmount(product.price)}</span>
+            <span className="price-tzs max-lg:text-sm text-[11px] font-bold text-slate-600">{site.currency} </span>
+            <span className="price-figure text-lg font-black text-slate-900">{formatAmount(product.price)}</span>
           </p>
           <AddToCartControl product={product} />
         </div>
