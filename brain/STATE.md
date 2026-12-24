@@ -438,6 +438,11 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   category hover from the whole card with one card moving at a time (docs/qa/OWNER-DEC24-MOTION/), product photos always centred
   (docs/qa/REDESIGN-CARD/), 1 or 2 per row on phones (docs/qa/REDESIGN-SHOP/), Jojo blue buttons and Archivo prices on laptops
   (docs/qa/LAPTOP-STYLE/). No migrations. 1,996 tests. Tablets keep 2/3/4 per row, laptops 3/4/5.
+- Wave 29 LIVE (24 Dec): `dpl_59DdbetBXX9ooTXQvVjD397sLo3b`, commit `0d07cb49`. Live photos have versioned file names, so the pack
+  measurements never applied and packs showed about a third too small. Now matched to the exact published file
+  (scripts/build-card-frames.mjs, docs/qa/REDESIGN-CARD/). A photo replaced in Admin falls back to a centred, smaller view until the
+  script is rerun. LESSON: local photo names differ from live, so check photo work with the published names. Image resizing is
+  already on for live. No migrations. 1,998 tests.
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).
