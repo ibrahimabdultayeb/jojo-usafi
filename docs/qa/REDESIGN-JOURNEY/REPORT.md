@@ -237,7 +237,7 @@ My first version of the check used Playwright's own tap, which scrolls a sticky 
 ### Found while testing (not changed here)
 - **Existing Shop reading-place quirk at WebKit 768.** Reading page 2 near its top in portrait (about 300px down), turning to landscape (24 per page) and back lands on page 1: the product being read is gone. It reproduces identically on the build **without** my changes (fails at 300px, passes at 420px on both; [A/B runs](evidence-fixes/rotation-768-ab.txt)). Chromium is fine. File: `src/components/shop/paging/rotation.ts` (Shop owner).
 - **Turning an iPad across 1024 with search open ends the search.** Above 1024 it becomes the laptop's inline field. This is existing design, and the page is right afterwards.
-- **For Frontend (FamilyCard):** at 360 in Kiswahili with 3 per row, a compact card cuts its essential product type ("Car Wash Sham…"), seen by the corrected "…" measure.
+- **Earlier phone layout (removed 24 Dec)** At 360 in Kiswahili with 3 per row, a compact card cut its essential product type ("Car Wash Sham…"), seen by the corrected "…" measure.
 - **Correction to my previous round:** see the Combined version below (JU-000162, and 15 stray pictures now removed).
 
 ### Checks (fixes round)

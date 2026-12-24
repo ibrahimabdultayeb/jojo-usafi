@@ -1,6 +1,28 @@
-# Shop review · 23 December 2026
+# Shop review · 24 December 2026
 
-## Merged Shop and product cards
+## Phone layouts
+
+**Shop opens with two products per row on phones.** Shoppers can switch to a list. A saved phone choice of three now resolves to two in the first HTML response. The other saved choices stay independent. With a saved 3/4/5, choosing the list and reloading gave 1/4/5.
+
+| English · 390px, default | Kiswahili · 430px, list with keyboard focus |
+| --- | --- |
+| ![Two columns and the second button selected](phone24-en-grid.jpg) | ![List with the first button selected](phone24-sw-list.jpg) |
+
+[320px in Kiswahili](phone24-sw-320.jpg) · [Keyboard focus at 390px](phone24-en-list.jpg) · [Last page at 360px](phone24-en-last.jpg) · [Kitchen filter](phone24-sw-filter.jpg)
+
+**Landscape follows the existing width rules.** A 568×320 phone still has two buttons. At 844×390 the tablet controls fit on one line, offering 2/3/4 with three selected by default. At 1024 CSS pixels laptops offer 3/4/5. Windows WebKit with a classic scrollbar had 1016 CSS pixels in a 1024px window and showed tablet choices. Touch WebKit at 1024px showed laptop choices.
+
+![Kiswahili tablet layout on a landscape phone](phone24-sw-landscape.jpg)
+
+### What changed and what passed
+
+- Removed the extra narrow-phone control, the phone-only three-column fallback and the compact phone branch. The labels use shared English and Kiswahili templates. Compact cards still need the short low-stock label on tablets and laptops. No FamilyCard files or mockups changed.
+- [38 local browser runs](phone-layouts.json) covered Chromium and WebKit, both languages, 320, 360, 390, 430, 768, 820, 844×390, 1024 and 1440px, plus touch WebKit at 1024. With an old saved three and `?rows=3`, all 496 sampled phone frames before and during start-up showed two columns, two buttons and the second selected. The picker never moved or showed a blank segment. Targets measured 44×44px. The highlight glided 44px in each direction over 380ms and settled exactly on centre. Checked Tab, Enter, Space, button names and pressed states. No spoken screen-reader session.
+- Switching, Next, product detail and Back, rotation, last page, filtering, single and empty results passed. Back restored the same products and scroll position. The last phone page showed 37–48 in six pairs. Kitchen showed nine products in five rows. With JavaScript disabled, the picker stayed hidden and paging, filter links and product visits worked. The [Shop journey](journey.mjs) reached 48 product groups and 95 product links per language and passed sorting and offline retry. No browser errors in the 38 runs.
+- On a 390→768px resize with the height unchanged, WebKit sometimes sent the resize before the new layout was ready. Shop now listens for the layout change too. The product stayed centred in 10/10 repeats after the fix, up from 2/10. On page two, the same product also stayed visible through 390↔768px and 768↔1024px round trips with automatic page sizing.
+- [Grid checks](grid.mjs) passed 142 cases across 15 widths, 686 rows and 2,046 card appearances. Typecheck, ESLint on `src`, translation checks (2,560 keys), Vitest (1,988 tests) and the production build passed. Local Supabase only. The wider journey script was updated and syntax-checked. Browser runs covered Shop and product visits.
+
+## Merged Shop and product cards · 23 December 2026
 
 **The median Add became available 0.30 s sooner in English and 0.66 s sooner in Kiswahili.** Both met the 4.90 s readiness target. Blocking did not consistently fall. English increased by 146 ms and Kiswahili fell by 33 ms. The ranges overlap. Other Node processes were active and the machine load varied. The 7.111 s Kiswahili visit is included.
 
