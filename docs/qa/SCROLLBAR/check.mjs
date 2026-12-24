@@ -29,7 +29,7 @@ for (const [width, height] of [[345, 700], [345, 560], [820, 1000], [1440, 900]]
   if (name === "cart") {
     // Enough lines for the cart to scroll.
     const add = page.getByRole("button", { name: /^Add .* cart/i });
-    for (let i = 0, added = 0; i < 12 && added < 6; i++) if (await add.nth(i).isEnabled().catch(() => false)) { await add.nth(i).click(); added++; await page.waitForTimeout(350); }
+    for (let i = 0, added = 0; i < 12 && added < 6; i++) if (await add.nth(i).isEnabled({ timeout: 500 }).catch(() => false)) { await add.nth(i).click(); added++; await page.waitForTimeout(350); }
   }
   const target = find(page);
   // Bring a card's own picker into view; leave pinned controls where they are.

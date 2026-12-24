@@ -16,7 +16,7 @@ for (const engine of ["chromium", "webkit"]) {
     if (await gate.isVisible().catch(() => false)) { await gate.click(); await page.waitForTimeout(1200); }
     if (name === "cart") {
       const add = page.getByRole("button", { name: /^Add .* cart/i });
-      for (let i = 0, n = 0; i < 12 && n < 7; i++) if (await add.nth(i).isEnabled().catch(() => false)) { await add.nth(i).click(); n++; await page.waitForTimeout(350); }
+      for (let i = 0, n = 0; i < 12 && n < 7; i++) if (await add.nth(i).isEnabled({ timeout: 500 }).catch(() => false)) { await add.nth(i).click(); n++; await page.waitForTimeout(350); }
     }
     await page.evaluate(() => window.scrollTo({ top: 50, behavior: "instant" }));
     await page.waitForTimeout(600);
