@@ -16,9 +16,6 @@ export function useCardDensity(): CardDensity {
   const rows = useContext(GridRows);
   const viewport = useSyncExternalStore(subscribe, width, serverWidth);
   if (!viewport) return "regular";
-  if (viewport < 600) {
-    if (rows.phone === 1) return "list";
-    return viewport >= 360 && rows.phone === 3 ? "compact" : "regular";
-  }
+  if (viewport < 600) return rows.phone === 1 ? "list" : "regular";
   return (viewport < 1024 ? rows.tablet === 4 : rows.laptop === 5) ? "compact" : "regular";
 }

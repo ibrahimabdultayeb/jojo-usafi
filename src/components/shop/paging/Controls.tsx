@@ -91,12 +91,11 @@ function Columns({ n }: { n: number }) {
 export function RowPicker({ rows, t, onChange }: {
   rows: Rows; t: Copy; onChange: (rows: Rows) => void;
 }) {
-  function group(band: keyof Rows, narrow = false) {
-    const active = narrow ? Math.min(2, rows.phone) : rows[band];
-    const key = narrow ? "narrow" : band;
-    return <div key={key} data-band={key}>
+  function group(band: keyof Rows) {
+    const active = rows[band];
+    return <div key={band} data-band={band}>
       <Track active={active}>
-        {choices[band].filter(n => !narrow || n <= 2).map(n =>
+        {choices[band].map(n =>
           <button type="button" key={n} aria-label={fill(t.rowSize, { n })}
             aria-pressed={active === n} onClick={() => {
               if (active !== n) onChange({ ...rows, [band]: n });
@@ -107,8 +106,7 @@ export function RowPicker({ rows, t, onChange }: {
     </div>;
   }
   return <div className={styles.density} role="group" aria-label={t.perRow}>
-    {group("phone", true)}
-    {bands.map(band => group(band))}
+    {bands.map(group)}
   </div>;
 }
 

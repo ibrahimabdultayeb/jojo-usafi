@@ -1,7 +1,7 @@
 import { fitPageSize, readPerPage, type PerPage } from "@/lib/catalogue/shop-address";
 
 export const bands = ["phone", "tablet", "laptop"] as const;
-export const choices = { phone: [1, 2, 3], tablet: [2, 3, 4], laptop: [3, 4, 5] } as const;
+export const choices = { phone: [1, 2], tablet: [2, 3, 4], laptop: [3, 4, 5] } as const;
 export type Band = typeof bands[number];
 export type Rows = Record<Band, number>;
 export const preferenceKeys = { per: "jojo_shop_per", rows: "jojo_shop_rows", wide: "jojo_shop_wide" };
@@ -25,8 +25,7 @@ export function shopPreferences(
   });
   if (explicit && explicit !== fitPageSize(explicit, false)) rows.laptop = 5;
   const perPage = fitPageSize(override ?? defaultPer, wide && rows.laptop === 5);
-  const firstRow = wide ? rows.laptop : width >= 600 ? rows.tablet
-    : width < 360 ? Math.min(rows.phone, 2) : rows.phone;
+  const firstRow = wide ? rows.laptop : width >= 600 ? rows.tablet : rows.phone;
   return { rows, firstRow, remembered, defaultPer, perPage, automatic: !override };
 }
 
