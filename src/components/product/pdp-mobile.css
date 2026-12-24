@@ -51,7 +51,8 @@
     container-type: size;
     background: transparent;
   }
-  .pdp-pack { inset: 5%; width: 90%; height: 90%; padding: 0; }
+  /* The hero starts 6px above the slide. Keep unknown uploads entirely inside it. */
+  .pdp-pack { inset: 6px 0; width: 100%; height: calc(100% - 12px); padding: 0; }
   .pdp-pack[style*="--pf-w"] {
     inset: auto;
     left: 50%;

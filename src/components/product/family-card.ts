@@ -33,14 +33,31 @@ export function cardNote(product: Product, t: Pick<Dictionary, "product">) {
   return { kind: "empty", text: "" };
 }
 
+function localFrame(sku: string) {
+  if (!Object.hasOwn(frames, sku) || sku === "versions" || sku === "bounds") return;
+  return frames[sku as Exclude<keyof typeof frames, "versions" | "bounds">];
+}
+
 /** Apply measurements only to the matching approved original, never to a
  * replacement upload, even if it belongs to the same SKU. */
 export function packFrame({ image, sku }: Pick<Product, "image" | "sku">) {
   if (!image) return;
-  const path = image.src.split(/[?#]/, 1)[0];
-  if (path !== `/products/${sku}.webp` &&
-      !path.endsWith(`/storage/v1/object/public/product-media/${sku}/primary.webp`)) return;
-  const frame: number[] | undefined = Object.hasOwn(frames, sku) ? frames[sku as keyof typeof frames] : undefined;
+  const src = image.src.split(/[?#]/, 1)[0];
+  const path = src.replace(/^https?:\/\/[^/]+/, "");
+  const folder = `/storage/v1/object/public/product-media/${sku}/`;
+  let frame: number[] | undefined;
+  if (src === `/products/${sku}.webp` || path === folder + "primary.webp") {
+    frame = localFrame(sku);
+  } else {
+    const prefix = folder + sku.toLowerCase() + "-primary-";
+    if (!path.startsWith(prefix)) return;
+    const match = /^([a-f0-9]{8})\.webp$/.exec(path.slice(prefix.length));
+    if (!match) return;
+    const key = sku + "/" + match[1];
+    const index = frames.versions[key as keyof typeof frames.versions];
+    if (index === undefined) return;
+    frame = index === -1 ? localFrame(sku) : frames.bounds[index];
+  }
   if (!frame || image.width !== frame[0] || image.height !== frame[1]) return;
   const [width, height, left, top, w, h] = frame;
   // Scale the whole photo to fit the pack on BOTH axes. Only the white
@@ -55,17 +72,18 @@ export function packFrame({ image, sku }: Pick<Product, "image" | "sku">) {
 /** Lazy images can use their actual CSS width. For eager images and older
  * browsers estimate the padded original, including the measured enlargement. */
 export function cardImageSizes(density: CardDensity, scale: number, priority: boolean) {
-  const ratio = (scale * .9).toFixed(3);
+  const ratio = Math.ceil(scale * 900) / 1000;
   const size = (height: string) => `calc(${height} * ${ratio})`;
-  const sizes = density === "list" ? size("133px") : density === "compact" ? [
-    // Shop uses five columns on laptops, four on tablets and three on phones.
-    `(min-width: 1024px) ${size("clamp(98px, (min(100vw, 1320px) - 360px) * .125, 184px)")}`,
-    `(min-width: 600px) ${size("clamp(98px, (100vw - 88px) * .15625, 184px)")}`,
+  const sizes = density === "list" ? size("115px") : density === "compact" ? [
+    // Five columns on laptops, four on tablets. The narrow card height is 59px.
+    `(min-width: 1084px) ${size("max(98px, (min(100vw, 1320px) - 384px) * .125)")}`,
+    `(min-width: 1024px) ${size("59px")}`,
+    `(min-width: 656px) ${size("max(98px, (100vw - 96px) * .15625)")}`,
     size("59px"),
   ].join(", ") : [
     `(min-width: 1024px) ${size("clamp(98px, (min(100vw, 1320px) - 328px) * .21, 184px)")}`,
     `(min-width: 600px) ${size("184px")}`,
-    size("clamp(98px, (100vw - 50px) * .3125, 184px)"),
+    size("clamp(98px, (100vw - 42px) * .3125, 184px)"),
   ].join(", ");
   return priority ? sizes : `auto, ${sizes}`;
 }

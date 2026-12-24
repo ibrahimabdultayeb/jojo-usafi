@@ -7,7 +7,7 @@ import { cartQuantityLimit } from "@/lib/cart-lines";
 import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { PhotoZoom } from "./PhotoZoom";
-import { ProductHeroPhoto, packFitStyle } from "./ProductHeroPhoto";
+import { ProductHeroPhoto, heroImageSizes, packFitStyle } from "./ProductHeroPhoto";
 import { useVariant } from "./ProductVariants";
 import type { HeroPic } from "./variant-switch";
 
@@ -151,7 +151,7 @@ export function PdpGallery({ slides, activeSku, label, photoOf, soldOutLabel, mi
                 <div data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${heroClassName}`}>
                   {slide.image && !broken.has(slide.sku) ? (
                     <Image src={slide.image.src} alt={slide.alt} width={slide.image.width} height={slide.image.height}
-                      sizes="100vw" quality={90} loading={near ? "eager" : "lazy"} fetchPriority="low" draggable={false}
+                      sizes={heroImageSizes(slide.fit)} quality={90} loading={near ? "eager" : "lazy"} fetchPriority="low" draggable={false}
                       onError={() => setBroken(prev => new Set(prev).add(slide.sku))}
                       style={packFitStyle(slide.fit)}
                       className="pdp-pack absolute inset-0 h-full w-full object-contain p-6 md:p-10" />

@@ -13,6 +13,19 @@ import { peekVariantSwitch, setCurrentHero, type HeroPic } from "./variant-switc
 export const packFitStyle = (fit?: HeroPic["fit"]) =>
   (fit ? { "--pf-w": fit.width, "--pf-t": fit.translate } : undefined) as CSSProperties | undefined;
 
+// Match the height of the gallery's measured frame in pdp-mobile.css. The
+// browser needs enough pixels for the enlarged original, including its margins.
+export function heroImageSizes(fit?: HeroPic["fit"]) {
+  if (!fit) return "(min-width: 1024px) 560px, (min-width: 640px) 46vw, 100vw";
+  const ratio = Math.ceil(fit.scale * 900) / 1000;
+  return [
+    "(min-width: 1024px) 560px",
+    `(orientation: landscape) and (max-height: 500px) calc(max(160px, 100svh - 188px) * ${ratio})`,
+    `(min-width: 640px) calc((clamp(320px, 50vw, 440px) - 20px) * ${ratio})`,
+    Math.ceil(320 * ratio) + "px",
+  ].join(", ");
+}
+
 /**
  * The large product-page photograph.
  *
@@ -92,7 +105,6 @@ export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, 
   }, [stack.length, newestShown]);
 
   const layer = "pdp-pack absolute inset-0 h-full w-full object-contain p-6 md:p-10";
-  const sizes = "(min-width: 1024px) 560px, (min-width: 640px) 46vw, 100vw";
   const missing = !target || (!!newest && failed.has(newest.src));
   const hasImage = !!target;
   useEffect(() => { if (missing && hasImage) onFail?.(); }, [missing, hasImage, onFail]);
@@ -103,7 +115,7 @@ export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, 
         const visible = index === 0 || (loaded.has(pic.src) && revealed);
         return (
           <Image key={pic.src} src={pic.src} alt={pic.alt} width={pic.width} height={pic.height}
-            sizes={sizes} quality={90} priority
+            sizes={heroImageSizes(pic.fit)} quality={90} priority
             ref={(img: HTMLImageElement | null) => { if (img && img.complete && img.naturalWidth > 0) markLoaded(pic.src); }}
             onLoad={() => markLoaded(pic.src)} onError={() => markFailed(pic.src)}
             aria-hidden={index !== stack.length - 1 || undefined}

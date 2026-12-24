@@ -57,7 +57,15 @@ describe("family card", () => {
   });
 
   it("matches measured packs only to their approved originals", () => {
-    for (const [sku, [width, height, x, y, w, h]] of Object.entries(frames)) {
+    const { versions, bounds, ...local } = frames;
+    expect(Object.keys(versions)).toHaveLength(95);
+    for (const [file, index] of Object.entries(versions)) {
+      const [sku, code] = file.split("/");
+      const [width, height, , , , h] = index === -1 ? local[sku as keyof typeof local] : bounds[index];
+      const src = `https://example.org/storage/v1/object/public/product-media/${sku}/${sku.toLowerCase()}-primary-${code}.webp`;
+      expect(packFrame({ sku, image: { src, width, height, source: "" } })?.scale).toBeCloseTo(width / h);
+    }
+    for (const [sku, [width, height, x, y, w, h]] of Object.entries(local)) {
       const image = { src: `https://example.org/storage/v1/object/public/product-media/${sku}/primary.webp`, width, height, source: "" };
       expect(x >= 0 && x + w <= width && y >= 0 && y + h <= height && w > 0 && h > 0).toBe(true);
       expect(packFrame({ sku, image })?.scale).toBeCloseTo(width / h);
@@ -68,7 +76,7 @@ describe("family card", () => {
   });
 
   it("allows lazy layout sizing and accounts for the padded original for eager requests", () => {
-    expect(cardImageSizes("list", 1.25, false)).toBe("auto, calc(133px * 1.125)");
+    expect(cardImageSizes("list", 1.25, false)).toBe("auto, calc(115px * 1.125)");
     expect(cardImageSizes("compact", 1.25, true)).toContain("calc(59px * 1.125)");
     expect(cardImageSizes("regular", 1.25, true)).toMatch(/^\(min-width: 1024px\).*1\.125/);
   });

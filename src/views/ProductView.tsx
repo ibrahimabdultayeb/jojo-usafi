@@ -57,7 +57,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
       inStock: size.inStock,
       image: size.image && { src: size.image.src, width: size.image.width, height: size.image.height },
       alt: altFor(size),
-      fit: frame && { width: frame.width, translate: frame.translate },
+      fit: frame,
     };
   });
 

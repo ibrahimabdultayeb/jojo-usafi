@@ -4,7 +4,7 @@
  * note here (client memory only; never persisted, never read during server rendering).
  */
 /** `fit` places a measured pack so it fills the phone/tablet photo area (see family-card.ts packFrame). */
-export interface HeroPic { src: string; width: number; height: number; alt: string; fit?: { width: string; translate: string } }
+export interface HeroPic { src: string; width: number; height: number; alt: string; fit?: { width: string; translate: string; scale: number } }
 export interface VariantSwitch { from: HeroPic | null; at: number; swiped: boolean }
 
 let current: HeroPic | null = null;

@@ -73,7 +73,9 @@
   animation: fade 160ms ease-out;
 }
 .pack { left: 50%; top: 50%; height: auto; }
-.contained { width: 90%; height: 90%; object-fit: contain; }
+/* Unknown uploads use the whole safe area without guessing their margins. */
+.contained { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.photo:has(.contained) .tag { top: 3px; padding-block: 1px; }
 .missing { display: grid; justify-items: center; text-align: center; color: var(--shop-muted); }
 
 .body {
