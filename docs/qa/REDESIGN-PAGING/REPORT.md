@@ -2,7 +2,7 @@
 
 [Phone comparison](phone-comparison.jpg) · [Page 1](pager-en-first.png) · [Page 100](pager-three-digits.png) · [Kiswahili at 320px](after-sw-320.jpg) · [Five columns](five-columns.jpg)
 
-The toolbar fits one 44px row. Phones have page links only below the products. Below 360px the choices are one or two columns. A saved third column returns at 360px. Arrows use icons at all widths, with English and Kiswahili names for screen readers. Both pagers disappear on one page.
+The toolbar fits one 44px row. Phones have page links only below the products. Since 24 December, widths below 600px offer a list or a two-column grid. Two is the default, including for old phone settings of three. Tablets keep 2/3/4 and laptops keep 3/4/5. Arrows use icons at all widths, with English and Kiswahili names for screen readers. Both pagers disappear on one page.
 
 Best sellers lead a continuous grid. Five columns use **10, 25 or 50** items for 2, 5 or 10 full rows. All other layouts use 12, 24 or 48. Changing page size or selecting five columns keeps the first visible family on the new page. Only the final page can have a short row.
 

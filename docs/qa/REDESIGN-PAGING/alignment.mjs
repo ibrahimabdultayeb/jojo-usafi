@@ -74,7 +74,7 @@ async function run(width,lang) {
     await p.evaluate(()=>document.fonts.ready);
     const record = {width,lang,long,...await p.evaluate(measure)};
     const density = p.locator("button[aria-pressed]:visible");
-    assert.equal(await density.count(),width<360 ? 2 : 3);
+    assert.equal(await density.count(),width<600 ? 2 : 3);
     assert.equal(await density.nth(1).getAttribute("aria-pressed"),"true");
     records.push(record);
     const bar = await p.locator("section > [role=group]").boundingBox();
@@ -128,19 +128,19 @@ async function run(width,lang) {
     }
   }
   if (!before && width === 320) {
-    // Save three on a wider phone and verify the automatic cap across a resize.
-    await p.setViewportSize({width:360,height:820});
-    await p.locator("button[aria-pressed]:visible").last().click();
+    // Legacy phone three falls back to two. The tablet four must survive the resize.
+    await p.context().addCookies([{name:"jojo_shop_rows",value:"345",url:"http://127.0.0.1:3404"}]);
     await p.goto("http://127.0.0.1:3404/dev/shop-paging?lang="+lang+"&page=2");
-    for (const w of [320,360,320]) {
+    for (const w of [320,360,599,600,844,390]) {
       await p.setViewportSize({width:w,height:820});
-      const expected=w===320 ? 2 : 3;
+      const expected=w<600 ? 2 : 4;
       const actual=await p.evaluate(measure);
-      assert.equal(actual.count,expected);
+      assert.equal(actual.count,w<600 ? 2 : 3);
+      assert.equal(await p.locator('button[aria-pressed=true]:visible').getAttribute("aria-label").then(s=>Number(s.match(/\d+/)[0])),expected);
       assert(actual.pillError<=.5 && actual.edges<=.5 && actual.centres<=.5);
       assert.equal(await p.locator("[data-shop-grid]").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length),expected);
     }
-    console.log("Narrow cap OK",lang);
+    console.log("Legacy phone choice OK",lang);
   }
   await p.close();
   console.log(phase,width,lang);

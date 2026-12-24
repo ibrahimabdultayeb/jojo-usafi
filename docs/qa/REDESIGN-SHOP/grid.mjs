@@ -93,7 +93,7 @@ async function run([width,height],lang) {
     localStorage.setItem("jojo-usafi.locale.v1",lang);
     localStorage.setItem("jojo-usafi.cart.v1",JSON.stringify(lines));
   },{lang,lines});
-  const choices = width<360?[2,1]:width<600?[2,1,3]:width<1024?[3,2,4]:[4,3,5];
+  const choices = width<600?[2,1]:width<1024?[3,2,4]:[4,3,5];
   async function record(cols,state,expected) {
     await page.waitForFunction(n => document.querySelectorAll("[data-shop-grid]:not([inert] *) > [data-family]").length===n,expected);
     await page.waitForSelector("[data-family] button[aria-busy=false]");
@@ -133,11 +133,15 @@ async function run([width,height],lang) {
   try {
     await page.goto(route,{timeout:45000});
     await record(choices[0],"default",width>=1024?24:12);
+    const buttons = page.locator('[data-band]:visible button');
+    assert.deepEqual(await buttons.evaluateAll(nodes => nodes.map(el => Number(el.getAttribute("aria-label").match(/\d+/)[0]))),
+      [...choices].sort((a,b)=>a-b));
     for (const cols of choices.slice(1)) {
-      await page.locator('[data-band]:visible button').nth(cols-choices.reduce((a,b)=>Math.min(a,b))).click();
+      await buttons.nth(cols-choices.reduce((a,b)=>Math.min(a,b))).click();
       await record(cols,"density",cols===5?25:width>=1024?24:12);
     }
-    const n = choices.at(-1), per = n===5?25:width>=1024?24:12;
+    const n = width<600?2:choices.at(-1), per = n===5?25:width>=1024?24:12;
+    if (width<600) await buttons.last().click();
     await page.goto(route+"?page="+Math.ceil(48/per));
     await record(n,"last",48%per||per);
     const sold = shelf.find(p=>!p.in_stock);

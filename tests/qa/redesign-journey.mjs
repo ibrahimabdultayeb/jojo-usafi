@@ -917,7 +917,9 @@ async function journey(run) {
     if (n < 2) throw Error(`products-per-row control offers ${n} choice(s)`);
     const labels = await buttons.evaluateAll(bs => bs.map(b => Number(b.getAttribute("aria-label").match(/\d+/)[0])));
     const start = await buttons.evaluateAll(bs => bs.findIndex(b => b.getAttribute("aria-pressed") === "true"));
-    const want = run.size.startsWith("320") ? [1, 2] : Number(run.size.split("x")[0]) >= 1024 ? [3, 4, 5] : Number(run.size.split("x")[0]) >= 600 ? [2, 3, 4] : [1, 2, 3];
+    // WebKit can exclude a classic scrollbar from the width used by CSS.
+    const want = await page.evaluate(() => matchMedia("(min-width: 1024px)").matches ? [3, 4, 5]
+      : matchMedia("(min-width: 600px)").matches ? [2, 3, 4] : [1, 2]);
     if (labels.join() !== want.join()) note(run, "shop, products per row", "per-row choices", `offers ${labels.join(", ")}; expected ${want.join(", ")}`, "warn");
     for (const i of [...labels.keys()].filter(i => i !== start).concat(start)) {
       if ((await rowButtons(run).nth(i).getAttribute("aria-pressed")) !== "true") await run.tap(rowButtons(run).nth(i));

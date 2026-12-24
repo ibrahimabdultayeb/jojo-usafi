@@ -17,6 +17,32 @@ async function open(lang, js=true) {
   await page.addInitScript(l=>localStorage.setItem("jojo-usafi.locale.v1",l),lang);
   return page;
 }
+async function savedLayout(lang,url) {
+  const page=await open(lang);
+  await page.context().addCookies([{name:"jojo_shop_rows",value:"345",url:base}]);
+  await page.goto(url+"?rows=3");
+  await page.waitForFunction(()=>history.state?.shopEntry);
+  const choices=page.locator("[data-band]:visible button");
+  const label=n=>n+(lang==="en"?" per row":" kwa mstari");
+  assert.deepEqual(await choices.evaluateAll(nodes=>nodes.map(b=>b.ariaLabel)),[label(1),label(2)]);
+  assert.equal(await choices.last().getAttribute("aria-pressed"),"true");
+  const item=page.locator(cards).nth(6);
+  await item.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+  await page.waitForTimeout(500);
+  const id=await item.getAttribute("data-family");
+  for(const [width,n] of [[768,4],[390,2]]) {
+    await page.setViewportSize({width,height:844});
+    await page.waitForFunction(([selector,id,n])=>{
+      const shelf=document.querySelector(selector);
+      const match=Array.from(shelf.children).find(el=>el.dataset.family===id);
+      const box=match?.getBoundingClientRect();
+      return getComputedStyle(shelf).gridTemplateColumns.split(" ").length===n &&
+        box && box.top<innerHeight/2 && box.bottom>innerHeight/2;
+    },[grid,id,n]);
+    assert.equal(await page.locator("[data-band]:visible [aria-pressed=true]").getAttribute("aria-label"),label(n));
+  }
+  await page.close();
+}
 async function crawl(lang, url) {
   const page=await open(lang,false);
   const seen=new Set(), families=new Set();
@@ -129,7 +155,8 @@ async function check(lang,url) {
   await page.evaluate(()=>scrollTo({top:300,behavior:"instant"}));
   await page.waitForTimeout(430);
   assert.ok(await aligned()<=.5,"bar separated on scroll up");
-  const link=page.locator(cards+" a[aria-label]").nth(7);
+  // Lazy cards replace their size links on activation. Anchor to the family first.
+  const link=page.locator(cards).nth(7).locator("a[aria-label]").first();
   await link.evaluate(el=>el.scrollIntoView({behavior:"instant",block:"center"}));
   await page.waitForTimeout(600);
   const before=await page.evaluate(()=>scrollY);
@@ -152,6 +179,7 @@ async function check(lang,url) {
 try {
   for (const lang of ["en","sw"]) {
     const url=base+(lang==="sw"?"/sw":"")+"/shop";
+    await savedLayout(lang,url);
     await crawl(lang,url);
     await check(lang,url);
   }
