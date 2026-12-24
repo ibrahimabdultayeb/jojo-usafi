@@ -34,8 +34,15 @@ approved animation listed there, in the real site and in mockups.
   around a button's edge) anywhere. Removed from the hero button.
 - 2026-12-23 owner: storefront money is written **TZS**, never "TSh".
 - 2026-12-23 owner: category tiles carry no product photo; use the Shop By Need background
-  patterns and the arrow-swap hover. The arrow plays once, slowly and smoothly, from a small
-  hover area. No large white arrow circles on the phone hero.
+  patterns and the arrow-swap hover. The arrow plays once, slowly and smoothly. No large white
+  arrow circles on the phone hero.
+- 2026-12-24 owner: the category hover starts from anywhere on the card, but only one card may
+  ever be animating. Moving on stops the last one at once. Replaces the small hover area there.
+- 2026-12-24 owner: hero "View Product" labels open towards the left only. The arrow stays put.
+- 2026-12-24 owner: product photos are always centred on the card, with or without a stock tag.
+- 2026-12-24 owner: phones offer 1 or 2 products per row. The 3-per-row choice is removed.
+- 2026-12-24 owner: laptop buttons and prices use the new look too: Jojo blue main buttons and
+  Archivo 800 prices with a small TZS.
 - 2026-12-23 owner APPROVED the mobile redesign (docs/design/mobile-redesign/, Home version A).
   The new Shop page, with paging, products per row and one card per product, is for every width
   including laptops; 12 per page on phones and tablets, 24 on laptops. Desktop Home stays as it
