@@ -80,7 +80,9 @@
   /* Prices: Archivo 800 in ink with a small, muted TZS close to the amount, like the product
      card's Price. Each place keeps its own size, and tabular figures keep columns aligned.
      The amount: .price-figure, OrderPrice, NavPrice, the support pages' Price, the product page. */
-  :is(.price-figure, .purchase-price, .nav-price, .sp-price, .pdp-amount, .pdp-size-price) {
+  /* Scoped like the buttons, so a place's own font shorthand (e.g. the Home shelf) keeps its
+     size but not the older figures. */
+  .jojo-storefront :is(.price-figure, .purchase-price, .nav-price, .sp-price, .pdp-amount, .pdp-size-price) {
     color: var(--shop-ink);
     font-family: var(--font-display, Archivo), sans-serif;
     font-weight: 800;
@@ -88,11 +90,16 @@
     white-space: nowrap;
   }
   /* The TZS. --price-currency sets a place's size, as in Price.module.css. */
-  :is(.price-tzs, .purchase-price > span, .nav-price small, .sp-price .sp-cur, .pdp-currency, .pdp-size-currency) {
+  .jojo-storefront :is(.price-tzs, .purchase-price > span, .nav-price small, .sp-price .sp-cur, .pdp-currency, .pdp-size-currency) {
     color: var(--shop-muted);
     font: 600 var(--price-currency, var(--shop-text-tag))/1 var(--font-inter, Manrope), sans-serif;
     letter-spacing: normal;
   }
+  /* These amounts sit inside a line of Manrope text. Archivo's taller ascent and descent would
+     stretch that line by a pixel or more, so the figure gets a line height that never can: rows
+     and page heights stay exactly as they were. (.price-figure is left out: on the card and the
+     Home shelf it already sets its own line height, which holds the card's height.) */
+  .jojo-storefront :is(.purchase-price, .nav-price, .sp-price) { line-height: 1; }
   .pdp-amount { --price-currency: var(--shop-text-small); }
   .pdp-size-price { --price-currency: 10px; }
 }
