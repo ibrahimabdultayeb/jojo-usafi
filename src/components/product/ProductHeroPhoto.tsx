@@ -1,17 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { InlineLoader } from "@/components/ui/Loader";
 import { peekVariantSwitch, setCurrentHero, type HeroPic } from "./variant-switch";
-
-/**
- * Measured pack placement as CSS variables. Only the phone/tablet rules in pdp-mobile.css
- * read them, so laptops keep today's padded, contained photo.
- */
-export const packFitStyle = (fit?: HeroPic["fit"]) =>
-  (fit ? { "--pf-w": fit.width, "--pf-t": fit.translate } : undefined) as CSSProperties | undefined;
 
 // Match the height of the gallery's measured frame in pdp-mobile.css. The
 // browser needs enough pixels for the enlarged original, including its margins.
@@ -119,7 +112,7 @@ export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, 
             ref={(img: HTMLImageElement | null) => { if (img && img.complete && img.naturalWidth > 0) markLoaded(pic.src); }}
             onLoad={() => markLoaded(pic.src)} onError={() => markFailed(pic.src)}
             aria-hidden={index !== stack.length - 1 || undefined}
-            style={packFitStyle(pic.fit)}
+            style={pic.fit?.style}
             className={`${layer} transition-opacity duration-300 ease-out motion-reduce:transition-none ${visible && !failed.has(pic.src) ? "opacity-100" : "opacity-0"}`} />
         );
       })}

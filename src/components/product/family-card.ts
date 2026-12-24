@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { cartQuantityLimit } from "@/lib/cart-lines";
 import type { ProductFamily } from "@/lib/catalogue/families";
 import type { Product } from "@/lib/catalogue/types";
@@ -59,12 +60,17 @@ export function packFrame({ image, sku }: Pick<Product, "image" | "sku">) {
     frame = index === -1 ? localFrame(sku) : frames.bounds[index];
   }
   if (!frame || image.width !== frame[0] || image.height !== frame[1]) return;
-  const [width, height, left, top, w, h] = frame;
+  const [width, , left, top, w, h] = frame;
   // Scale the whole photo to fit the pack on BOTH axes. Only the white
   // surround can pass the edge. Centre the pack even for off-centre photos.
   return {
-    width: `min(${90 * width / w}cqw, ${90 * width / h}cqh)`,
-    translate: `${-100 * (left + w / 2) / width}% ${-100 * (top + h / 2) / height}%`,
+    // Resolve both offsets during layout. WebKit rounds percentage translations
+    // independently on size changes. Both fractions use the rendered file width.
+    style: {
+      "--pf-w": `min(${90 * width / w}cqw, ${90 * width / h}cqh)`,
+      "--pf-x": (left + w / 2) / width,
+      "--pf-y": (top + h / 2) / width,
+    } as CSSProperties,
     scale: width / h,
   };
 }

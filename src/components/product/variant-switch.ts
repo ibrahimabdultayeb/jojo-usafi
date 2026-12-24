@@ -1,10 +1,12 @@
+import type { packFrame } from "./family-card";
+
 /**
  * A size switch navigates to another product page, which remounts the page tree.
  * To still cross-fade the photo and glide the scroll, the old page leaves a short-lived
  * note here (client memory only; never persisted, never read during server rendering).
  */
 /** `fit` places a measured pack so it fills the phone/tablet photo area (see family-card.ts packFrame). */
-export interface HeroPic { src: string; width: number; height: number; alt: string; fit?: { width: string; translate: string; scale: number } }
+export interface HeroPic { src: string; width: number; height: number; alt: string; fit?: ReturnType<typeof packFrame> }
 export interface VariantSwitch { from: HeroPic | null; at: number; swiped: boolean }
 
 let current: HeroPic | null = null;

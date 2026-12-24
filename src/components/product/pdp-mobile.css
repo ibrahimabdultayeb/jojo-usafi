@@ -55,12 +55,11 @@
   .pdp-pack { inset: 6px 0; width: 100%; height: calc(100% - 12px); padding: 0; }
   .pdp-pack[style*="--pf-w"] {
     inset: auto;
-    left: 50%;
-    top: 50%;
+    left: calc(50% - var(--pf-w) * var(--pf-x));
+    top: calc(50% - var(--pf-w) * var(--pf-y));
     width: var(--pf-w);
     height: auto;
     max-width: none;
-    translate: var(--pf-t);
     object-fit: fill;
   }
   .pdp-dots {

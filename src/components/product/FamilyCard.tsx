@@ -49,7 +49,7 @@ function PackPhoto({ product, density, priority, missing }: {
       src={image.src}
       alt=""
       className={frame ? styles.pack : styles.contained}
-      style={frame && { width: frame.width, translate: frame.translate }}
+      style={frame?.style}
       width={image.width}
       height={image.height}
       quality={85}
