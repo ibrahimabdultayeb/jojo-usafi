@@ -12,19 +12,21 @@ function landscape() {
 
 /**
  * Keep the pre-turn item across intermediate layouts and an immediate return
- * through a wider row. Only touch layouts need this, including WebKit where
- * a coarse pointer can be reported with zero maxTouchPoints.
+ * through a wider row. A responsive grid can also opt into restoration
+ * when a window resize changes its layout without turning the screen.
  */
 export function keepOnRotation<T>(
   read: () => T | null,
   place: (anchor: T) => void,
   prepare?: (anchor: T) => void,
   rails: (Element | null)[] = [],
+  layout?: { current: () => string; subscribe: (changed: () => void) => () => void },
 ) {
-  if (!navigator.maxTouchPoints && !matchMedia("(any-pointer: coarse)").matches) return;
+  if (!layout && !navigator.maxTouchPoints && !matchMedia("(any-pointer: coarse)").matches) return;
   const viewport = document.documentElement;
   const { screen } = window;
   let wide = landscape();
+  let band = layout?.current();
   let { width, height } = screen;
   let anchor = read();
   let frame = 0;
@@ -41,12 +43,13 @@ export function keepOnRotation<T>(
     // A staged turn can cross the grid breakpoint before the orientation
     // label flips. Look for opposing changes to the two screen dimensions.
     // A browser resize changes the window, zoom scales both axes together.
-    return wide !== landscape() ||
+    return band !== layout?.current() || wide !== landscape() ||
       (screen.width > width && screen.height < height) ||
       (screen.width < width && screen.height > height);
   }
 
   function sampleScreen() {
+    band = layout?.current();
     wide = landscape();
     width = screen.width;
     height = screen.height;
@@ -133,6 +136,8 @@ export function keepOnRotation<T>(
 
   window.addEventListener("scroll", remember, { passive: true });
   rails.forEach(rail => rail?.addEventListener("scroll", onRailScroll, { passive: true }));
+  // WebKit can dispatch resize before existing media queries report their new values.
+  const unsubscribe = layout?.subscribe(rotate);
   window.addEventListener("resize", rotate);
   screen.orientation?.addEventListener("change", rotate);
   window.addEventListener("orientationchange", rotate);
@@ -142,6 +147,7 @@ export function keepOnRotation<T>(
     release();
     window.removeEventListener("scroll", remember);
     rails.forEach(rail => rail?.removeEventListener("scroll", onRailScroll));
+    unsubscribe?.();
     window.removeEventListener("resize", rotate);
     screen.orientation?.removeEventListener("change", rotate);
     window.removeEventListener("orientationchange", rotate);

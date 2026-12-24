@@ -1,17 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { fitPageSize, pageKeepingFirst, pageSizes } from "@/lib/catalogue/shop-address";
-import { shopPreferences } from "./preferences";
+import { choices, shopPreferences } from "./preferences";
 
 describe("Shop first render", () => {
   const read = (width: string | null, cookies: Record<string, string> = {}, per: string | null = null) =>
     shopPreferences(width, name => cookies[name], per);
 
   it("prioritises exactly the first visible row, including saved layouts", () => {
-    for (const [width, expected] of [[320, 2], [360, 3], [599, 3], [600, 4], [1023, 4], [1024, 5]]) {
+    for (const [width, expected] of [[320, 2], [360, 2], [599, 2], [600, 4], [1023, 4], [1024, 5]]) {
       expect(read(String(width), { jojo_shop_rows: "345" }).firstRow).toBe(expected);
     }
     expect(read(null, { jojo_shop_wide: "1" }).firstRow).toBe(4);
     expect(read(null).firstRow).toBe(2);
+  });
+
+  it("falls back to two on the first render for old three-across phones only", () => {
+    expect(choices.phone).toEqual([1, 2]);
+    for (const width of [null, "320", "390", "599"]) {
+      expect(read(width, { jojo_shop_rows: "345" })).toMatchObject({
+        rows: { phone: 2, tablet: 4, laptop: 5 }, firstRow: 2, perPage: 12,
+      });
+      expect(read(width, { jojo_shop_rows: "145" }).firstRow).toBe(1);
+    }
+    expect(read("844", { jojo_shop_rows: "333" }).rows).toEqual({ phone: 2, tablet: 3, laptop: 3 });
   });
 
   it("uses the viewport hint ahead of a stale session cookie", () => {

@@ -129,7 +129,7 @@ async function check(width, lang) {
   await density.last().focus();
   await p.keyboard.press("Space");
   await settled(p);
-  const max = width < 360 ? 2 : cols + 1;
+  const max = width < 600 ? 2 : cols + 1;
   assert.equal(await columns(),max);
   await dimensions(p);
   await p.goto(url + "?lang=" + lang);
@@ -268,7 +268,7 @@ async function motion(width,lang,reduced = false) {
   await pager.locator('[rel="prev"]').click();
   await p.waitForURL(u => !u.searchParams.has("page"));
   await capture("back",reduced ? [] : [0,120,440], reduced ? [160] : [300,380,460,520]);
-  await p.locator("button[aria-pressed]:visible").last().click();
+  await p.locator("button[aria-pressed]:visible").nth(width < 600 ? 0 : 2).click();
   await capture("rows",reduced ? [0,80,160] : [0,90,240,480],reduced ? [160] : [380,480]);
   await p.getByRole("combobox").click();
   await p.getByRole("option").last().waitFor();

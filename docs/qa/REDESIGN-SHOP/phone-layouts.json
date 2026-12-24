@@ -1,0 +1,111 @@
+{
+  "build": "13ce6b2b",
+  "local": true,
+  "step": "Legacy phone 3, every layout, next, product and Back, last page, 9/1/0 results, rotation both ways, no JavaScript",
+  "units": "CSS pixels",
+  "webKitResize390to768": {
+    "height": 844,
+    "productTopBottomScroll": [
+      [
+        308,
+        537,
+        844,
+        170
+      ],
+      [
+        307,
+        538,
+        844,
+        172
+      ],
+      [
+        308,
+        537,
+        844,
+        170
+      ],
+      [
+        307,
+        538,
+        844,
+        172
+      ],
+      [
+        308,
+        537,
+        844,
+        170
+      ],
+      [
+        307,
+        538,
+        844,
+        172
+      ],
+      [
+        308,
+        537,
+        844,
+        170
+      ],
+      [
+        307,
+        538,
+        844,
+        172
+      ],
+      [
+        308,
+        537,
+        844,
+        170
+      ],
+      [
+        307,
+        538,
+        844,
+        172
+      ]
+    ]
+  },
+  "runs": [
+    {"engine":"chromium","width":320,"height":568,"lang":"en","touch":true,"choices":[1,2],"beforeHydration":true,"frames":36,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":320,"height":568,"lang":"sw","touch":true,"choices":[1,2],"beforeHydration":true,"frames":36,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":360,"height":800,"lang":"en","touch":true,"choices":[1,2],"beforeHydration":true,"frames":34,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":360,"height":800,"lang":"sw","touch":true,"choices":[1,2],"beforeHydration":true,"frames":34,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":390,"height":844,"lang":"en","touch":true,"choices":[1,2],"beforeHydration":true,"frames":34,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":390,"height":844,"lang":"sw","touch":true,"choices":[1,2],"beforeHydration":true,"frames":36,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":430,"height":932,"lang":"en","touch":true,"choices":[1,2],"beforeHydration":true,"frames":34,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":430,"height":932,"lang":"sw","touch":true,"choices":[1,2],"beforeHydration":true,"frames":37,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":768,"height":1024,"lang":"en","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":768,"height":1024,"lang":"sw","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":820,"height":1180,"lang":"en","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":820,"height":1180,"lang":"sw","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":844,"height":390,"lang":"en","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":844,"height":390,"lang":"sw","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":1024,"height":768,"lang":"en","touch":false,"choices":[3,4,5],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":1024,"height":768,"lang":"sw","touch":false,"choices":[3,4,5],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":1440,"height":900,"lang":"en","touch":false,"choices":[3,4,5],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"chromium","width":1440,"height":900,"lang":"sw","touch":false,"choices":[3,4,5],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":320,"height":568,"lang":"en","touch":true,"choices":[1,2],"beforeHydration":true,"frames":26,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":320,"height":568,"lang":"sw","touch":true,"choices":[1,2],"beforeHydration":true,"frames":34,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":360,"height":800,"lang":"en","touch":true,"choices":[1,2],"beforeHydration":true,"frames":33,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":360,"height":800,"lang":"sw","touch":true,"choices":[1,2],"beforeHydration":true,"frames":25,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":390,"height":844,"lang":"en","touch":true,"choices":[1,2],"beforeHydration":true,"frames":27,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":390,"height":844,"lang":"sw","touch":true,"choices":[1,2],"beforeHydration":true,"frames":23,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":430,"height":932,"lang":"en","touch":true,"choices":[1,2],"beforeHydration":true,"frames":25,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":430,"height":932,"lang":"sw","touch":true,"choices":[1,2],"beforeHydration":true,"frames":22,"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":768,"height":1024,"lang":"en","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":768,"height":1024,"lang":"sw","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":820,"height":1180,"lang":"en","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":820,"height":1180,"lang":"sw","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":844,"height":390,"lang":"en","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":844,"height":390,"lang":"sw","touch":true,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":1024,"height":768,"lang":"en","touch":false,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":1024,"height":768,"lang":"sw","touch":false,"choices":[2,3,4],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":1024,"height":768,"lang":"en","touch":true,"choices":[3,4,5],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":1024,"height":768,"lang":"sw","touch":true,"choices":[3,4,5],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":1440,"height":900,"lang":"en","touch":false,"choices":[3,4,5],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0},
+    {"engine":"webkit","width":1440,"height":900,"lang":"sw","touch":false,"choices":[3,4,5],"maxOffset":0,"minTarget":44,"shift":0,"back":0,"returnProductVisible":true,"noJS":true,"errors":0}
+  ]
+}

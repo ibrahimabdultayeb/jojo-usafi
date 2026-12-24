@@ -237,7 +237,7 @@ My first version of the check used Playwright's own tap, which scrolls a sticky 
 ### Found while testing (not changed here)
 - **Existing Shop reading-place quirk at WebKit 768.** Reading page 2 near its top in portrait (about 300px down), turning to landscape (24 per page) and back lands on page 1: the product being read is gone. It reproduces identically on the build **without** my changes (fails at 300px, passes at 420px on both; [A/B runs](evidence-fixes/rotation-768-ab.txt)). Chromium is fine. File: `src/components/shop/paging/rotation.ts` (Shop owner).
 - **Turning an iPad across 1024 with search open ends the search.** Above 1024 it becomes the laptop's inline field. This is existing design, and the page is right afterwards.
-- **For Frontend (FamilyCard):** at 360 in Kiswahili with 3 per row, a compact card cuts its essential product type ("Car Wash Sham…"), seen by the corrected "…" measure.
+- **Earlier phone layout (removed 24 Dec)** At 360 in Kiswahili with 3 per row, a compact card cut its essential product type ("Car Wash Sham…"), seen by the corrected "…" measure.
 - **Correction to my previous round:** see the Combined version below (JU-000162, and 15 stray pictures now removed).
 
 ### Checks (fixes round)
@@ -289,7 +289,7 @@ Each offline test made exactly one order after reconnecting.
 ### The new Shop and product card in the suite
 The 60 "pending" checks now run for real, and more were added. In every journey:
 
-- **Products per row:** every choice the screen offers (1–3 on phones, 1–2 at 320px, 2–4 on tablets, 3–5 on laptops). Each one checks that the first row really shows that many cards and that the cards match the "1–12 of 48" range. Every card on the page is measured as the page is scrolled, and one card's quantity bar is used by hand. Then the default comes back, and the suite checks the owner's 12 per page on phones and tablets and 24 on laptops.
+- **Products per row:** every choice the screen offers (1–2 below 600px, 2–4 on tablets and 3–5 on laptops). Each one checks that the first row really shows that many cards and that the cards match the "1–12 of 48" range. Every card on the page is measured as the page is scrolled, and one card's quantity bar is used by hand. Then the default comes back, and the suite checks the owner's 12 per page on phones and tablets and 24 on laptops.
 - **Products per page:** opens the Glide Select, picks the next size, counts the cards, then restores it.
 - **Next page:** the range moves on (13–24, or 25–48), the products change, and the shopper lands where the new products start.
 - **Filter:** Filter sheet → a brand → "Show N" on phones and tablets; the sidebar's brand link on laptops. The results must change.
@@ -352,7 +352,7 @@ This breaks the owner's card rule (one size button opening Glide Select must sho
   |---|---|---|---|
   | 1 | fine | – | – |
   | 2 | fine | **cut** | – |
-  | 3 | fine | **cut (tablet default)** | **cut** |
+  | 3 | fine at the time, removed on 24 Dec | **cut (tablet default)** | **cut** |
   | 4 | – | fine | **cut (laptop default)** |
   | 5 | – | – | fine |
 
@@ -459,7 +459,7 @@ Pictures: [WebKit](evidence-combined/shop-page-2-title-3s-390x844-sw-webkit.jpg)
 
 A sold-out size chosen on a card says "Sold Out" and its Add is disabled.
 
-[List card at 1](evidence-combined/card-at-1-list-390x844-en-chromium.jpg) · [two across](evidence-combined/card-at-1-regular-390x844-en-chromium.jpg) · [three across with the size button](evidence-combined/card-at-1-compact-picker-390x844-en-chromium.jpg) · [sold out](evidence-combined/card-sold-out-size-390x844-en-chromium.jpg)
+[List card at 1](evidence-combined/card-at-1-list-390x844-en-chromium.jpg) · [two across](evidence-combined/card-at-1-regular-390x844-en-chromium.jpg) · [former phone layout with three across](evidence-combined/card-at-1-compact-picker-390x844-en-chromium.jpg) · [sold out](evidence-combined/card-sold-out-size-390x844-en-chromium.jpg)
 
 **Everywhere else:**
 - one bottom bar; no sideways scroll; no "TSh"; no visible native select;

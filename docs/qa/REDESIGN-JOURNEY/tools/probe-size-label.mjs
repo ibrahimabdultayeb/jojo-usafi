@@ -2,7 +2,7 @@
 // same font is measured against the label's exact box (scrollWidth hides a 0.2px overflow, and
 // WebKit reports the cut width). Local only.
 //   node docs/qa/REDESIGN-JOURNEY/tools/probe-size-label.mjs <webkit|chromium> sweep
-//   node docs/qa/REDESIGN-JOURNEY/tools/probe-size-label.mjs <webkit|chromium> 1440x900 [rows cookie, e.g. 344]
+//   node docs/qa/REDESIGN-JOURNEY/tools/probe-size-label.mjs <webkit|chromium> 1440x900 [rows cookie, e.g. 244]
 import { webkit, chromium } from "playwright";
 const BASE = "http://127.0.0.1:3403";
 const engine = process.argv[2] === "chromium" ? chromium : webkit;
@@ -10,7 +10,7 @@ const b = await engine.launch();
 // "sweep": every size × every per-row choice of its band × both languages.
 const SIZES = ["320x568", "360x800", "390x844", "430x932", "844x390", "768x1024", "820x1180", "1024x768", "1440x900", "1920x1080"];
 const jobs = process.argv[3] === "sweep"
-  ? SIZES.flatMap(s => { const w = +s.split("x")[0]; return (w >= 1024 ? ["343", "344", "345"] : w >= 600 ? ["323", "333", "343"] : w < 360 ? ["134", "234"] : ["134", "234", "334"]).map(c => [s, c]); })
+  ? SIZES.flatMap(s => { const w = +s.split("x")[0]; return (w >= 1024 ? ["233", "234", "235"] : w >= 600 ? ["224", "234", "244"] : ["134", "234"]).map(c => [s, c]); })
   : [[process.argv[3] ?? "1440x900", process.argv[4]]];
 const table = [];
 for (const [size, rows] of jobs) {

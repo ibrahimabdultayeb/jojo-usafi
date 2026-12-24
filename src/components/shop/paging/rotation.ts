@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { keepOnRotation } from "@/lib/a11y/rotation";
 import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
-import { laptopQuery } from "./preferences";
+import { shopLayout } from "./layout";
 import { shopViewport } from "./viewport";
 
 type Anchor = { id: string; index: number };
@@ -35,7 +35,7 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
       // can still report the old hidden visibility for several frames after
       // the new 12/24 grid has its final geometry (and vice versa).
       if (defaultSize) {
-        if (defaultSize !== (matchMedia(laptopQuery).matches ? "24" : "12")) return;
+        if (defaultSize !== (shopLayout.current() === "laptop" ? "24" : "12")) return;
       } else if (getComputedStyle(item).visibility === "hidden") return;
       const { top, height } = item.getBoundingClientRect();
       const y = Math.max(shopViewport().top + 8, (innerHeight - height) / 2);
@@ -45,7 +45,7 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
     const cancel = () => { if (!history.state?.jojoPanel) anchor.current = null; };
     const inputs = ["pointerdown", "touchmove", "wheel", "keydown"];
     inputs.forEach(type => window.addEventListener(type, cancel, { capture: true, passive: true }));
-    const stop = keepOnRotation(read, place, saved => { anchor.current = saved; });
+    const stop = keepOnRotation(read, place, saved => { anchor.current = saved; }, [], shopLayout);
     let frame = 0;
     let live = true;
     // A new server slice replaces the original observer. Allow the new
