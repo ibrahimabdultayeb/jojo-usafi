@@ -1,6 +1,68 @@
 # Product cards · 24 December 2026
 
+## Published photos · 24 December follow-up
+
+**At 390px the 750ML Multix bottle grew from about 64px to 98px tall.** The two-across cards still measure 234.75px on the phone. The old page centred a small white square because it didn't recognise the published filename. The new page measures the pack inside the square. The 5LT can and the bottle now share a base line, with room for the stock tag.
+
+| Before · published files with the old code | After · same files and local stock |
+|---|---|
+| ![The shop with the smaller fallback](published/before-shop-en.png) | ![The centred packs fill the available space](published/after-shop-en.png) |
+
+| More pictures at 390px | Before | After |
+|---|---|---|
+| Shop · Kiswahili | [Before](published/before-shop-sw.png) | [After](published/after-shop-sw.png) |
+| List | [Before](published/before-list-en.png) | [After](published/after-list-en.png) |
+| Home shelf | [Before](published/before-home-en.png) | [After](published/after-home-en.png) |
+| Goes Well With | [Before](published/before-related-en.png) | [After](published/after-related-en.png) |
+| Product page · English | [Before](published/before-detail-en.png) | [After](published/after-detail-en.png) |
+| Product page · Kiswahili | [Before](published/before-detail-sw.png) | [After](published/after-detail-sw.png) |
+
+These are local browser captures at 2×, with the exact public photos and paths. English uses Chromium and Kiswahili uses WebKit. The before pictures reproduce the live issue at the merged base `440c3a80`. Prices, ordering and inventory come from local data. The after pictures use the local production build. I checked both sets visually, including the tops of the caps, the handles, the bottoms and the clearance beside the tag.
+
+### File identity and replacements
+
+One public GET of [Shop](https://jojo-usafi.vercel.app/shop?per=48) listed 48 families and 95 sizes. I fetched each public WebP once, sequentially, into a temporary directory outside Git. The 50 smaller files measure 800 × 800 and the other 45 measure 1024 × 1024. No further hosted requests were needed. No keys, sign-in, hosted database access or hosted changes were involved.
+
+All 95 eight-character codes matched the first eight hex digits of the file's SHA-256. **A different file is not guaranteed to get a different eight-character code.** Short prefixes can collide. The [current uploader](../../../src/lib/admin/media-actions.ts) hashes the contents to check for duplicates. Its [path builder](../../../src/lib/admin/media.ts) uses a 14-digit UTC timestamp and uploads disallow overwrite. The older catalogue importer uses a different, unversioned naming scheme.
+
+- The [offline builder](../../../scripts/build-card-frames.mjs) verifies filenames and checksums, trims against white at threshold 8, then records the measured rectangle. Runtime matching requires the exact bucket path, SKU directory, lowercase SKU stem, eight-character code, extension and dimensions. The two original local path formats still work.
+- 32 published measurements match local ones. The remaining 63 need just 18 extra rectangles. Minified JSON grew from 3,436 to 6,052 bytes, or **729 to 1,790 bytes gzipped**. These are data-only figures. No photo data, full URLs or full checksums are in that table.
+- An unfamiliar name, changed code or changed dimensions gets a centred, uncropped photo using the full safe area. The tag keeps its own space above it. Uneven white margins inside an unknown image can only be corrected once measured. A same-path, same-dimension overwrite outside the uploader would be invisible to the browser.
+- **Suggestion for future uploads.** On approval, measure the final encoded file on the server, validate its bounds, and store them with the immutable asset and full checksum. Return only the current file's measurements. Keep the fallback until the checks succeed. No upload or database changes were made.
+
+### Image quality and transfer
+
+For each density I scrolled through the same 12 products in a fresh 390 × 844 phone context with local Next image optimisation enabled. [The delivery check](delivery.mjs) compares decoded response widths with the rendered **whole file** width times screen density, capped by the original. Each run fetched 12 images. After the fix both engines chose the smallest sufficient candidate every time. The figures count image response bodies only. CDN results can vary.
+
+| Engine | Screen | Before, bytes | After, bytes | Saved | New width |
+|---|---:|---:|---:|---:|---:|
+| Chromium · AVIF | 1× | 23,466 | 19,997 | 14.8% | 128px |
+| Chromium · AVIF | 2× | 57,373 | 39,147 | 31.8% | 256px |
+| Chromium · AVIF | 3× | 82,037 | 62,804 | 23.4% | 384px |
+| WebKit · WebP | 1× | 37,920 | 23,032 | 39.3% | 128px |
+| WebKit · WebP | 2× | 105,056 | 63,500 | 39.6% | 256px |
+| WebKit · WebP | 3× | 152,898 | 115,456 | 24.5% | 384px |
+
+The first two eager photos now get a larger size hint. The other ten used to request copies sized for a much wider box. Correcting those requests more than offsets the increase. See the per-product results for Chromium [before](published/before-chromium.json) and [after](published/after-chromium.json), and WebKit [before](published/before-webkit.json) and [after](published/after-webkit.json).
+
+On the phone product page both engines returned 384px at 1× and 768px at 2× for the Multix 750ML and 5LT views. At 3× both received the full originals. The 750ML source has 800px available for a 365px slot, so it cannot supply a true 3× detail image. No request can recover detail beyond the original.
+
+### Verification
+
+The two regression cases in `b0ad6b32` returned an undefined frame on the old implementation for `EP01-A06/ep01-a06-primary-03388e45.webp` and `EP01-A02/ep01-a02-primary-718067d3.webp`. Both passed after the change. The tests also cover the full map and reject unknown versions, dimensions and paths.
+
+- [Alignment](alignment.mjs) independently measured the copied originals. Each engine and language checked 2,710 distinct tracks covering every integer viewport from 320 through 1920px, including fractional rounding and 0–16px scrollbars. Each track used all 95 packs and six tag cases (none, sold out, 2, 4 or 99 left, best seller). **6,178,800 comparisons, maximum centre error 0.024px rounded up, minimum gap 1.447px.** These are conservative rectangles around the visible packs.
+- With the fixture switched off, I confirmed that the local catalogue returned all 95 original `primary.webp` paths. The same track sweep in both languages and both engines passed another 6,178,800 comparisons. The worst centre error was below 0.024px and the closest tag was 1.18px away.
+- Full rows at 20 widths through 3440px included size switches, local stock, quantity and long-price stress cases. Row heights, pack edges and text alignment passed. Moving the offsets into layout fixed a half-pixel WebKit rounding difference between sizes without relaxing the checks. List photos stay centred in their own left area. The real Shop controls passed all 72 combinations at 320, 390, 430, 768, 1024, 1440 and 1920px. Phone choices are one and two. The paging implementation is unchanged.
+- Product-page checks used all 95 images at 320, 390, 430, 640, 768, 820, 844 landscape, 1023, 1024, 1440 and 1920px. They measured every slide on phones and tablets and opened each SKU directly on desktop. At 1023px, WebKit used to round a 475.5px gallery twice on the third slide. The new offset uses the gallery width directly. With motion enabled, switching by keyboard from EP20-A02 to EP20-A09 kept the pack within 0.016px in both engines. See [the three-size tablet gallery](published/after-tablet-1023.png).
+- Home and Goes Well With use the shared card below 1024px. On desktop, Home uses its existing separate cutouts. I checked that layout and image loading through 1920px. The [desktop product photo](published/after-desktop-1440.png) keeps its padded size with a horizontal correction. [Desktop recommendations](published/after-related-1440.png) reserve the same badge clearance on every tile.
+- I also substituted a timestamped name for the 5LT Multix size in a local browser response. Both browsers switched to the full centred fallback with no stale frame, zero file-centre error, a 1px gap to a test “99 left” tag and the same 234.75px card height.
+- The [photo fixture](photo-fixture.mjs) serves only local originals and GETs from four public local catalogue views. Run the builder with `--published <product-media-directory> --check` to recheck the complete snapshot. Without a snapshot, `--check` checks local photos and retains the recorded public bounds. Keep the app at 127.0.0.1 port 3405 and point the app and checks to the fixture at port 3406. When changing sources, confirm the catalogue cache has refreshed and all 95 URLs use the intended origin. The checks reject a stale source. Run alignment with unoptimised originals in development. Use an optimised local build for [placements](placements.mjs) and delivery. Browser arguments are `chromium` and `webkit`, with optional `en` or `sw` for placements and a required `after` for the delivery comparison.
+- Typecheck, ESLint on src, 2,560 translation keys, all 1,998 tests in 182 files and the production build passed. These were local Playwright checks and screenshots. No physical devices or authenticated sessions were used.
+
 ## Centred packs with stock tags
+
+*Earlier review using the local photos, before the change to phone column choices.*
 
 **At 390px, the sold-out 5LT pack was 28.52px to the right of centre.** The tag occupied a column and the pack sat in the middle of what remained. The [owner screenshot](../../design/mobile-redesign/review/owner-24dec-shop-not-centred.png) shows this in the phone Shop on the right.
 

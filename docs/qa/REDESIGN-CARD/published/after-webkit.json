@@ -1,0 +1,275 @@
+[
+  {
+    "dpr": 1,
+    "requests": 12,
+    "bytes": 23032,
+    "rows": [
+      {
+        "sku": "EP01-A06",
+        "required": 125,
+        "width": 128,
+        "bytes": 1544,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-B06",
+        "required": 125,
+        "width": 128,
+        "bytes": 1614,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-C02",
+        "required": 116,
+        "width": 128,
+        "bytes": 2538,
+        "format": "webp"
+      },
+      {
+        "sku": "EP04-D02",
+        "required": 116,
+        "width": 128,
+        "bytes": 2410,
+        "format": "webp"
+      },
+      {
+        "sku": "EP05-A03",
+        "required": 121,
+        "width": 128,
+        "bytes": 2178,
+        "format": "webp"
+      },
+      {
+        "sku": "EP05-B03",
+        "required": 122,
+        "width": 128,
+        "bytes": 1886,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-A05",
+        "required": 124,
+        "width": 128,
+        "bytes": 1594,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-B05",
+        "required": 124,
+        "width": 128,
+        "bytes": 1708,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-C05",
+        "required": 124,
+        "width": 128,
+        "bytes": 1670,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-D05",
+        "required": 124,
+        "width": 128,
+        "bytes": 1634,
+        "format": "webp"
+      },
+      {
+        "sku": "EP16-A02",
+        "required": 116,
+        "width": 128,
+        "bytes": 2566,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-D06",
+        "required": 126,
+        "width": 128,
+        "bytes": 1690,
+        "format": "webp"
+      }
+    ]
+  },
+  {
+    "dpr": 2,
+    "requests": 12,
+    "bytes": 63500,
+    "rows": [
+      {
+        "sku": "EP01-A06",
+        "required": 249,
+        "width": 256,
+        "bytes": 4308,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-B06",
+        "required": 249,
+        "width": 256,
+        "bytes": 4488,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-C02",
+        "required": 232,
+        "width": 256,
+        "bytes": 7358,
+        "format": "webp"
+      },
+      {
+        "sku": "EP04-D02",
+        "required": 232,
+        "width": 256,
+        "bytes": 6594,
+        "format": "webp"
+      },
+      {
+        "sku": "EP05-A03",
+        "required": 242,
+        "width": 256,
+        "bytes": 5576,
+        "format": "webp"
+      },
+      {
+        "sku": "EP05-B03",
+        "required": 243,
+        "width": 256,
+        "bytes": 5336,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-A05",
+        "required": 248,
+        "width": 256,
+        "bytes": 4252,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-B05",
+        "required": 247,
+        "width": 256,
+        "bytes": 4564,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-C05",
+        "required": 248,
+        "width": 256,
+        "bytes": 4822,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-D05",
+        "required": 248,
+        "width": 256,
+        "bytes": 4614,
+        "format": "webp"
+      },
+      {
+        "sku": "EP16-A02",
+        "required": 232,
+        "width": 256,
+        "bytes": 6946,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-D06",
+        "required": 251,
+        "width": 256,
+        "bytes": 4642,
+        "format": "webp"
+      }
+    ]
+  },
+  {
+    "dpr": 3,
+    "requests": 12,
+    "bytes": 115456,
+    "rows": [
+      {
+        "sku": "EP01-A06",
+        "required": 373,
+        "width": 384,
+        "bytes": 7890,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-B06",
+        "required": 373,
+        "width": 384,
+        "bytes": 8284,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-C02",
+        "required": 348,
+        "width": 384,
+        "bytes": 13766,
+        "format": "webp"
+      },
+      {
+        "sku": "EP04-D02",
+        "required": 348,
+        "width": 384,
+        "bytes": 12152,
+        "format": "webp"
+      },
+      {
+        "sku": "EP05-A03",
+        "required": 363,
+        "width": 384,
+        "bytes": 10106,
+        "format": "webp"
+      },
+      {
+        "sku": "EP05-B03",
+        "required": 364,
+        "width": 384,
+        "bytes": 9546,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-A05",
+        "required": 372,
+        "width": 384,
+        "bytes": 7550,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-B05",
+        "required": 370,
+        "width": 384,
+        "bytes": 8092,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-C05",
+        "required": 372,
+        "width": 384,
+        "bytes": 8900,
+        "format": "webp"
+      },
+      {
+        "sku": "EP10-D05",
+        "required": 372,
+        "width": 384,
+        "bytes": 8310,
+        "format": "webp"
+      },
+      {
+        "sku": "EP16-A02",
+        "required": 348,
+        "width": 384,
+        "bytes": 12384,
+        "format": "webp"
+      },
+      {
+        "sku": "EP01-D06",
+        "required": 376,
+        "width": 384,
+        "bytes": 8476,
+        "format": "webp"
+      }
+    ]
+  }
+]
