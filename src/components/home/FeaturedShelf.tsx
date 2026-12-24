@@ -8,8 +8,7 @@ import { groupFamilies } from "@/lib/catalogue/families";
 import { Icon } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
 import { displayProduct, type CardPack } from "@/lib/catalogue/shelf";
-import { formatAmount } from "@/lib/format";
-import { site } from "@/lib/site";
+import { formatPrice } from "@/lib/format";
 import { localePath, type Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
@@ -74,6 +73,8 @@ export function FeaturedShelf({ products, locale }: { products: CardPack[]; loca
           {items.map(({ product, brand, image, family }) => {
             // Sized copies (cutout-files.ts) instead of the full original; same lazy fill image as before.
             const cutout = cutoutImage(image, shelfSizes(image));
+            // "TZS 34,000" with the label in its own span, so laptops can draw it small (shop-tokens.css).
+            const price = formatPrice(product.price), gap = price.indexOf(" ");
             return (
             <li className="showroom-shelf-card" key={product.sku}>
               <FamilyCard family={family} initialSku={product.sku} brandName={brand} locale={locale} density="regular" />
@@ -87,7 +88,7 @@ export function FeaturedShelf({ products, locale }: { products: CardPack[]; loca
                 <h3>{productName(product)}</h3>
               </Link>
               <div className="showroom-shelf-price">
-                <strong className="price-figure"><span className="price-tzs">{site.currency}</span> {formatAmount(product.price)}</strong>
+                <strong className="price-figure"><span className="price-tzs">{price.slice(0, gap)}</span>{price.slice(gap)}</strong>
                 <AddToCartControl product={product} />
               </div>
             </li>
