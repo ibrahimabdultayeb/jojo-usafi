@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 
 export const origin = "http://127.0.0.1:3405";
-export const db = "http://127.0.0.1:54321";
-assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, db);
+export const db = process.env.NEXT_PUBLIC_SUPABASE_URL;
+assert.ok(["http://127.0.0.1:54321", "http://127.0.0.1:3406"].includes(db));
 
 export async function localOnly(page, engine) {
   page.on("pageerror", e => { console.error(e.message); process.exitCode = 1; });

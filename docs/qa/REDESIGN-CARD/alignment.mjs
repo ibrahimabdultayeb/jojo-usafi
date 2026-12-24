@@ -17,6 +17,11 @@ const outlines = {};
 for (const { sku, image } of products) {
   const url = new URL(image.src, origin);
   assert.ok([origin, db].includes(url.origin));
+  if (db.endsWith(":3406")) {
+    assert.equal(url.origin, db);
+    assert.ok(url.pathname.startsWith("/storage/v1/object/public/product-media/" + sku + "/" + sku.toLowerCase() + "-primary-"));
+    assert.match(url.pathname, /-primary-[0-9a-f]{8}\.webp$/);
+  }
   const response = await fetch(url, { redirect: "error" });
   assert.ok(response.ok, "Photo unavailable: " + sku);
   const source = sharp(await response.arrayBuffer());
@@ -24,6 +29,7 @@ for (const { sku, image } of products) {
   const { info } = await source.flatten({ background: "white" })
     .trim({ background: "white", threshold: 8 }).raw().toBuffer({ resolveWithObject: true });
   assert.ok(info.width && info.height, sku);
+  assert.deepEqual([width, height], [image.width, image.height], sku);
   outlines[sku] = {
     src: url.href, width, height,
     left: -info.trimOffsetLeft / width, top: -info.trimOffsetTop / height,
@@ -45,9 +51,9 @@ function trackWidths() {
   const tracks = { list: new Set(), regular: new Set(), compact: new Set() };
   for (let width = 320; width <= 1920; width++) {
     const phone = width < 600, laptop = width >= 1024;
-    const counts = phone ? (width < 360 ? [1, 2] : [1, 2, 3]) : laptop ? [3, 4, 5] : [2, 3, 4];
+    const counts = phone ? [1, 2] : laptop ? [3, 4, 5] : [2, 3, 4];
     for (const count of counts) {
-      const density = count === 1 ? "list" : count === (phone ? 3 : laptop ? 5 : 4) ? "compact" : "regular";
+      const density = count === 1 ? "list" : !phone && count === (laptop ? 5 : 4) ? "compact" : "regular";
       const occupied = (phone ? 32 : laptop ? 64 + 256 : 48) + (count - 1) * (phone ? 10 : 16);
       for (let gutter = 0; gutter <= 16; gutter++) {
         const units = (Math.min(width - gutter, 1320) - occupied) * 64 / count;
@@ -525,7 +531,7 @@ for (const engine of [chromium, webkit]) {
           await p.setViewportSize({ width, height: width === 844 ? 390 : 910 });
           await p.waitForFunction(w => innerWidth === w, width);
           await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-          const columns = width < 600 ? { list:1, regular:2, compact:width < 360 ? 2 : 3 }
+          const columns = width < 600 ? { list:1, regular:2 }
             : width < 1024 ? { list:2, regular:3, compact:4 } : { list:3, regular:4, compact:5 };
           const grids = [columns];
           if (width >= 600) grids.push({regular:width >= 1024 ? 3 : 2});
