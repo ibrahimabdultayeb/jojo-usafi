@@ -1,4 +1,76 @@
-# Product cards · 23 December 2026
+# Product cards · 24 December 2026
+
+## Centred packs with stock tags
+
+**At 390px, the sold-out 5LT pack was 28.52px to the right of centre.** The tag occupied a column and the pack sat in the middle of what remained. The [owner screenshot](../../design/mobile-redesign/review/owner-24dec-shop-not-centred.png) shows this in the phone Shop on the right.
+
+| Before | After |
+|---|---|
+| ![At 390px tagged packs sit to the right](centering/before-390-regular-en.png) | ![At 390px the packs share a centre line](centering/after-390-regular-en.png) |
+
+The pictures use the local catalogue in the development card review, with a sold-out bottle, low-stock packs and a regular 5LT pack grouped together. The local quantities differ from the owner's shop. The layout, stock values and pack sizes match within each pair.
+
+### Three options
+
+1. [Short tags alone](centering/short-only-320.png) left too little room for “Sold Out” beside the widest jerrycan at 320px.
+2. [A strip above every photo](centering/strip-everywhere-390.png) kept the corner clear but made the 390px bottles unnecessarily small.
+3. **Chosen** — [use the corner when it fits](centering/after-390-regular-en.png) and [reserve a slim strip when it doesn't](centering/after-320-regular-en.png). The small tag uses the existing “4 left” and “4 tu” translations. All cards of a given width and density use the same space, even without a tag. List cards keep the photo centred in their left column.
+
+The change is shared by `FamilyCard.tsx` and `FamilyCard.module.css`. The existing measured frames already correct uneven margins. The most off-centre original would have been about 2.3px out at the largest photo height if centred by its file edges. No photo edits or changes to paging, names, prices, size controls, quantity bars or animations.
+
+| More local comparisons | Before | After |
+|---|---|---|
+| 320px · two across · EN | [Before](centering/before-320-regular-en.png) | [After](centering/after-320-regular-en.png) |
+| 390px · two across · SW | [Before](centering/before-390-regular-sw.png) | [After](centering/after-390-regular-sw.png) |
+| 390px · list · EN | [Before](centering/before-390-list-en.png) | [After](centering/after-390-list-en.png) |
+| 390px · list · SW | [Before](centering/before-390-list-sw.png) | [After](centering/after-390-list-sw.png) |
+| 768px · four across · SW | [Before](centering/before-768-compact-sw.png) | [After](centering/after-768-compact-sw.png) |
+| 1024px · five across · EN | [Before](centering/before-1024-compact-en.png) | [After](centering/after-1024-compact-en.png) |
+| 1440px · four across · EN | [Before](centering/before-1440-regular-en.png) | [After](centering/after-1440-regular-en.png) |
+
+I inspected all eight pairs. A separate pixel comparison found zero changes outside the photo regions. The two-across cards at 390px measured 232.25px in Chromium and 234.75px in WebKit with the mobile viewport. The list stayed 133px tall.
+
+### Reproduction and regression checks
+
+The setup branch fast-forwarded to `54e0a32b`. At `ffcb8c87`, with the old CSS still in place, `node docs/qa/REDESIGN-CARD/alignment.mjs chromium en 390` exited 1. The first real “Sold Out” example was EP02-B02, off centre by 28.5156px. Removing a tag also changed the photo height in a list. The shared card fix is `3395d577`. The additional width sweep and comparisons are in `d99a6782`.
+
+[Alignment checks](alignment.mjs) read and trim the 95 local originals independently with the catalogue's white-background threshold of 8. They project each visible bounding box through the decoded image's actual position and scale. A tag must have positive separation from the entire bounding box, a stricter test than checking the irregular outline. Each pack's horizontal centre must be within 1 CSS pixel of the card centre or the list's left photo centre.
+
+| Check in both languages | Chromium | WebKit |
+|---|---:|---:|
+| Full-card photo checks | 163,584 | 163,584 |
+| Largest horizontal error, including width sweep | 0.008px | 0.264px |
+| Smallest tag clearance, including width sweep | 1.190px | 0.949px |
+| Largest edge error from the shared vertical fit in the sweep | 0.015px | 0.295px |
+
+- **Full cards.** All 48 families and 95 selected sizes, English and Kiswahili, at 320, 359, 360, 375, 381, 382, 390, 430, 599, 600, 768, 820, 844, 1023, 1024, 1180, 1320, 1440, 1920 and 3440 CSS pixels. The test checks row heights, pack tops and bottoms, size changes, clipping, text, prices and controls. It includes the old phone three-column option still in this branch, tablet and laptop compact layouts, and extra list examples. Backend owns the phone option change.
+- **Stock coverage.** In addition to actual local stock, the test temporarily exchanges just the tag in the browser. Each size gets no tag, sold out, low counts of 2, 4 and 99, and the best-seller case. The existing high-price and saved-quantity fixture runs separately. Nothing writes inventory.
+- **Between screens.** Every integer viewport from 320 to 1920 maps to its possible column widths with 0–16px scrollbar space and fractional rounding in both directions. The browser reuses decoded images and tags in an isolated photo area at 3,076 distinct density and width combinations per language. That gives 1,753,320 comparisons per browser and language. These are container measurements, separate from the 20 full viewport runs.
+- **Controls.** A local copy of `controls.mjs` with extra image measurements passed all 12 browser, language and density combinations at 390px. Keyboard, touch, size switching, quantities 0, 1 and 5, reduced motion and the existing 300ms spring were exercised. The image position and dimensions stayed fixed when quantity changed.
+
+Run with local Supabase and the development app on `127.0.0.1:3405`. Use `node docs/qa/REDESIGN-CARD/alignment.mjs chromium` and the equivalent `webkit` command. For the width sweep alone, append `en --tracks` or `sw --tracks`. Full viewport and width results above include separate passes of those checks.
+
+### Local build and storefront
+
+| Shop at 390px | Home shelf at 390px | Goes Well With at 390px |
+|---|---|---|
+| ![Tagged and untagged 5LT packs](centering/shop-local-390.png) | ![Home shelf](centering/shelf-local-390.png) | ![Goes Well With](centering/related-local-390.png) |
+
+On the local build of `d99a6782`, Playwright switched the actual Shop controls in both browsers and languages. All 80 first-row checks passed across 320, 390, 430, 768, 1024, 1440 and 1920px. The script also measured the first two shared cards on Home and Goes Well With at 390 and 768px. At 1440px these two sections use separate desktop components. I checked that their images loaded and the mobile cards were hidden. Those desktop components stayed unchanged.
+
+An earlier Chromium pass reported a 1px difference in the price position at 3440px. The full rerun passed with the same 0.5px movement limit and unchanged price styling. WebKit initially interrupted a desktop image decode during a source change. Waiting for the selected source to load before decoding fixed the check. No pack or tag failures remained.
+
+| Local gate on the shared card change | Result |
+|---|---|
+| `npm run typecheck` | Passed |
+| `eslint src` | Passed |
+| `npm run i18n:check` | 2,560 keys passed |
+| `npm test -- --maxWorkers=2` | 1,984 tests passed across 181 files |
+| `npm run build` | All 228 pages generated |
+
+Vitest logged the Vite configuration warning and a Home mock link's non-boolean `prefetch` warning. Windows Playwright and local Supabase only. No physical device or authenticated checkout was tested. Port 3405 was stopped and 3000 kept its original process. No live-site requests, migration, push or deployment.
+
+## Earlier card work · 23 December 2026
 
 ## Compact names and types
 

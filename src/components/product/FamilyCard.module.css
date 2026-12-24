@@ -19,6 +19,7 @@
 }
 
 .photo {
+  position: relative;
   flex: none;
   display: flex;
   height: clamp(98px, 62.5cqw, 184px);
@@ -27,30 +28,44 @@
 }
 
 .tag {
-  align-self: flex-start;
-  max-width: max(46px, 42%);
-  margin: 7px 0 0 6px;
-  padding: 3px 5px;
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  left: 4px;
+  max-width: calc(100% - 8px);
+  padding: 2px 3px;
   background: var(--shop-tint);
   color: var(--shop-blue-press);
   text-align: center;
   border-radius: 8px;
   font: 600 10px/12px var(--font-inter, Manrope), sans-serif;
+  letter-spacing: -.02em;
   pointer-events: none;
 }
-.tag[data-note=empty] { min-width: min(60px, 50%); overflow-wrap: anywhere; }
+.tag[data-note=empty] { font-size: 9px; padding-inline: 2px; overflow-wrap: anywhere; }
 .tag:empty { display: none; }
 .tag[data-note=low] { background: #fff1d6; color: #8a5200; }
 .tag[data-note=out] { background: var(--shop-page); color: var(--shop-muted); }
 
-/* The tag and the measured pack occupy separate columns even for a wide tub. */
+/* Keep the same full-width frame with and without a tag. List cards and
+   narrow grids leave a strip above every pack, including untagged ones. */
 .frame {
   position: relative;
   display: grid;
   place-items: center;
   flex: 1;
+  margin-top: 18px;
   container-type: size;
   overflow: hidden;
+}
+/* At 62.5% photo height and 90% pack fill, even the widest measured
+   original (455 / 663) leaves over 30% clear at either side. */
+@container (min-width: 170px) {
+  .card:not([data-density=list]) .frame:has(.pack) { margin-top: 0; }
+  .card:not([data-density=list]) .photo:has(.pack) .tag {
+    max-width: calc(30% - 4px);
+    top: 6px;
+  }
 }
 .pack, .contained {
   position: absolute;
@@ -178,11 +193,16 @@
 }
 
 .card[data-density=list] { flex-direction: row; }
-.card[data-density=list] .photo { flex-direction: column; width: min(31%, 136px); height: auto; }
-.card[data-density=list] .tag { max-width: calc(100% - 8px); }
+.card[data-density=list] .photo { flex-direction: column; justify-content: center; width: min(31%, 136px); height: auto; }
+/* Fit the widest pack in 31% of the card, even when the name makes the row taller. */
+.card[data-density=list] .frame { max-height: 45cqw; }
 .card[data-density=list] .body { padding: 9px 10px 4px 2px; }
 .card[data-density=list] .details { --price-size: 15px; font-size: 11px; }
 
+/* A very narrow list can wrap the Kiswahili best-seller badge to two lines. */
+@container (width < 280px) {
+  .card[data-density=list] .frame { margin-top: 29px; }
+}
 @container (width < 290px) {
   .card[data-density=list] .picker [role=combobox] { padding-inline: 2px 14px; }
   .card[data-density=list] .picker [role=combobox] svg { right: 2px; }
@@ -194,7 +214,6 @@
 }
 @container (width < 170px) {
   .body { padding-inline: 6px; }
-  .tag { margin: 4px 0 0 3px; padding-inline: 3px; }
 }
 @container (140px <= width < 156px) {
   .details .picker { min-width: 60px; }
@@ -204,7 +223,18 @@
   .details[data-wide] .picker [role=combobox] { padding-inline: 1px 10px; }
   .details[data-wide] .picker [role=combobox] svg { width: 10px; right: 0; }
 }
+/* The 59px compact photo needs only 19px either side of its centre. */
+@container (124px <= width < 140px) {
+  .card[data-density=compact] .frame:has(.pack) { margin-top: 0; }
+  .card[data-density=compact] .photo:has(.pack) .tag {
+    left: 3px;
+    max-width: calc(50% - 23px);
+    font-size: 9px;
+    padding-inline: 2px;
+  }
+}
 @container (width < 140px) {
+  .card[data-density=compact] .tag { padding-block: 1px; }
   .card[data-density=compact] .tag[data-note=empty] { display: none; }
   .card[data-density=compact] .photo { height: 59px; }
   .card[data-density=regular] .name { font-size: 12px; }

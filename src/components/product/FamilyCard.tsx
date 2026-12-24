@@ -76,7 +76,7 @@ export function FamilyCard({
   const flow = compact && main === brandName && type.replace(/[il]/gi, "").length >= 16
     ? type.length >= 20 ? "long" : "narrow" : undefined;
   const note = cardNote(product, t);
-  const tag = compact && note.kind === "low" ? fill(t.product.leftShort, { count: product.stockQty }) : note.text;
+  const tag = note.kind === "low" ? fill(t.product.leftShort, { count: product.stockQty }) : note.text;
   const noteId = useId();
   const href = localePath(language, `/product/${product.slug}`);
   const badge = bestSellerTag && family.bestSeller && !note.text;
