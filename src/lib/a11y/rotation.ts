@@ -1,4 +1,4 @@
-import { afterPageUnlock } from "./scroll-lock";
+import { afterPageUnlock, isPageLocked } from "./scroll-lock";
 
 // The screen can turn even when a split view stays narrow. The window can
 // also resize (zoom, keyboard, browser chrome) without the screen turning.
@@ -23,7 +23,6 @@ export function keepOnRotation<T>(
   layout?: { current: () => string; subscribe: (changed: () => void) => () => void },
 ) {
   if (!layout && !navigator.maxTouchPoints && !matchMedia("(any-pointer: coarse)").matches) return;
-  const viewport = document.documentElement;
   const { screen } = window;
   let wide = landscape();
   let band = layout?.current();
@@ -90,7 +89,7 @@ export function keepOnRotation<T>(
   }
 
   function resume() {
-    if (viewport.style.overflow === "hidden") return;
+    if (isPageLocked()) return;
     // Input can arrive after layout changed but before resize was dispatched.
     if (changed() || pending || restoredY !== undefined) {
       release();
@@ -107,7 +106,7 @@ export function keepOnRotation<T>(
       frame = requestAnimationFrame(() => {
         frame = 0;
         if (changed()) return rotate();
-        if (viewport.style.overflow === "hidden") return afterPageUnlock(align);
+        if (isPageLocked()) return afterPageUnlock(align);
         if (anchor === null) return;
         place(anchor);
         restoredY = scrollY;

@@ -58,9 +58,9 @@ const sample = page => page.evaluate(() => ({
 function panelActive(id) {
   const root = document.documentElement;
   if (history.state?.jojoPanel?.panel !== id || root.style.overflowAnchor !== "none") return false;
-  if (root.style.overflowY === "hidden") return true;
+  // A scrollbar that takes up space stays (owner, 24 Dec). Overlay scrollbars are hidden.
   const gutter = innerWidth - root.getBoundingClientRect().width;
-  return gutter > 0 && matchMedia(`(max-width: ${innerWidth - gutter / 2}px)`).matches;
+  return (root.style.overflowY === "hidden") !== gutter > 0;
 }
 
 async function back(page) {

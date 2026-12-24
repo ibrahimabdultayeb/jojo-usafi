@@ -78,6 +78,9 @@
 }
 .glide-select__menu[data-state=closing] { animation:gs-close var(--gs-out) var(--gs-ease) both; pointer-events:none; }
 .glide-select__list { position:relative; overflow-y:auto; overscroll-behavior:contain; min-height:0; }
+/* Options slide up from 14px below. Clip that travel to the list's own box, or a short list
+   briefly overflows and flashes a scrollbar as it opens. */
+.glide-select__list > .animated-list { overflow:hidden; overflow:clip; }
 .glide-select__pill {
   position:absolute;
   inset:0 0 auto;

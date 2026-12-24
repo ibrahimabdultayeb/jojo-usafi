@@ -1,17 +1,20 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { afterPageUnlock, isTopModal, lockPageScroll } from "./scroll-lock";
+import { afterPageUnlock, isPageLocked, isTopModal, lockPageScroll } from "./scroll-lock";
 
-function setup() {
+/** `gutter` is the space a classic scrollbar takes; overlay scrollbars take none. */
+function setup(gutter = 8) {
   const initial = {
     overflowX: "", overflowY: "scroll", overflowAnchor: "", overscrollBehaviorX: "", overscrollBehaviorY: "",
     paddingRight: "2px", scrollbarGutter: "stable",
   };
   const style = { ...initial, overflow: "", overscrollBehavior: "" };
-  const root = {
-    style, getBoundingClientRect: () => ({ width: style.overflow === "hidden" ? 1200 : 1192 }),
-  };
+  const root = { style, getBoundingClientRect: () => ({ width: 1200 - gutter }) };
   const doc = Object.assign(new EventTarget(), { documentElement: root });
-  const page = { innerWidth: 1200, scrollY: 712, scrollX: 0, scrollTo: vi.fn() };
+  const scroll = new EventTarget();
+  const page = {
+    innerWidth: 1200, scrollY: 712, scrollX: 0, scrollTo: vi.fn(),
+    addEventListener: scroll.addEventListener.bind(scroll), removeEventListener: scroll.removeEventListener.bind(scroll),
+  };
   vi.stubGlobal("document", doc);
   vi.stubGlobal("window", page);
   vi.stubGlobal("location", { href: "/shop" });
@@ -27,27 +30,29 @@ function setup() {
     frames.forEach(fn => fn());
     frames.clear();
   };
-  return { page, style, initial, doc, paint };
+  return { page, style, initial, doc, paint, scroll };
 }
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe("modal page scroll lock", () => {
-  it("counts independent owners and compensates the gutter only once", async () => {
+  it("counts independent owners and keeps the scrollbar throughout", async () => {
     const { style, initial, page, paint } = setup();
     const first = {} as HTMLElement, second = {} as HTMLElement;
     const a = lockPageScroll(first);
     const b = lockPageScroll(second);
     expect(isTopModal(second)).toBe(true);
-    expect(style.paddingRight).toBe("10px");
+    expect(isPageLocked()).toBe(true);
+    expect(style.overflow).toBe("");
     a();
     a();
     await Promise.resolve();
     expect(isTopModal(second)).toBe(true);
-    expect(style.scrollbarGutter).toBe("auto");
+    expect(isPageLocked()).toBe(true);
     page.scrollY = 750;
     b();
     await Promise.resolve();
+    expect(isPageLocked()).toBe(false);
     paint();
     expect(style).toMatchObject(initial);
     expect(page.scrollTo).toHaveBeenLastCalledWith({ left: 0, top: 712, behavior: "instant" });
@@ -59,7 +64,7 @@ describe("modal page scroll lock", () => {
     menu();
     const search = lockPageScroll({} as HTMLElement);
     await Promise.resolve();
-    expect(style.paddingRight).toBe("10px");
+    expect(isPageLocked()).toBe(true);
     expect(page.scrollTo).toHaveBeenCalledTimes(1);
     location.href = "/shop?q=clean";
     page.scrollY = 0;
@@ -100,15 +105,9 @@ describe("modal page scroll lock", () => {
     expect(reset).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps a classic scrollbar that media queries exclude, and holds the page instead", async () => {
-    const { page, style, initial, paint } = setup();
-    // WebKit: the 8px scrollbar is outside the media width (1192 of 1200).
-    const queries: string[] = [];
-    vi.stubGlobal("matchMedia", (query: string) => { queries.push(query); return { matches: true }; });
-    const scroll = new EventTarget();
-    Object.assign(page, { addEventListener: scroll.addEventListener.bind(scroll), removeEventListener: scroll.removeEventListener.bind(scroll) });
+  it("never hides a scrollbar that takes up space, and holds the page instead", async () => {
+    const { page, style, initial, paint, scroll } = setup();
     const unlock = lockPageScroll({} as HTMLElement);
-    expect(queries).toEqual(["(max-width: 1196px)"]);
     expect(style.overflow).toBe("");
     expect(style.paddingRight).toBe("2px");
     expect(style.scrollbarGutter).toBe("stable");
@@ -135,17 +134,16 @@ describe("modal page scroll lock", () => {
     expect(page.scrollTo).not.toHaveBeenCalled(); // the hold ends with the lock
   });
 
-  it("hides the scrollbar and pads the page where media queries include it", async () => {
-    const { style, initial, paint } = setup();
-    vi.stubGlobal("matchMedia", () => ({ matches: false })); // Chromium and Firefox
+  it("hides overflow, without padding, where scrollbars overlay the page", async () => {
+    const { style, paint } = setup(0);
     const unlock = lockPageScroll({} as HTMLElement);
     expect(style.overflow).toBe("hidden");
-    expect(style.scrollbarGutter).toBe("auto");
-    expect(style.paddingRight).toBe("10px");
+    expect(style.paddingRight).toBe("2px");
+    expect(style.scrollbarGutter).toBe("stable");
     unlock();
     await Promise.resolve();
     paint();
-    expect(style).toMatchObject(initial);
+    expect(style).toMatchObject({ overflowX: "", overflowY: "scroll", overflowAnchor: "" });
   });
 
   it("cancels backdrop swipes and momentum without swallowing pinch zoom", async () => {

@@ -3,6 +3,7 @@ import { keepOnRotation } from "./rotation";
 
 const unlock = vi.hoisted(() => ({ locked: false, queue: new Set<() => void>() }));
 vi.mock("./scroll-lock", () => ({
+  isPageLocked: () => unlock.locked,
   afterPageUnlock(action: () => void) {
     if (unlock.locked) unlock.queue.add(action);
     else action();

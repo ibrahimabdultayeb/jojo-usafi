@@ -269,15 +269,18 @@
 
 /* Keep basket content reachable on landscape phones and at browser zoom. */
 .slide-over-panel { overflow: hidden; overscroll-behavior: contain; }
-.slide-over-panel :is(.cart-drawer-items, nav) { scrollbar-gutter: stable; }
+/* The menu and cart scroll without a bar of their own (owner, 24 Dec). They only start to scroll
+   once the entrance ends, so a bar would pop in late, push the contents sideways and sit right
+   beside the page's scrollbar, which now stays visible. */
+.slide-over-panel, .slide-over-panel :is(.cart-drawer-items, .cart-drawer-header + div, nav) { scrollbar-width: none; }
+:is(.slide-over-panel, .slide-over-panel :is(.cart-drawer-items, .cart-drawer-header + div, nav))::-webkit-scrollbar { display: none; }
 .slide-over:not([data-instant]) .slide-over-panel:not([data-settled]) :is(.cart-drawer-items, nav) {
   overflow: hidden;
 }
 .cart-drawer-header { position: sticky; top: 0; z-index: 1; background: white; }
 @media (max-height: 620px) {
-  .slide-over-panel { scrollbar-gutter: stable; }
   .slide-over[data-instant] .slide-over-panel, .slide-over-panel[data-settled] { overflow-y: auto; }
-  .slide-over-panel .cart-drawer-items { flex: 0 0 auto; overflow: visible; scrollbar-gutter: auto; }
+  .slide-over-panel .cart-drawer-items { flex: 0 0 auto; overflow: visible; }
 }
 
 /* Shared Lattice API: layout and accessible labels survive pending states. */

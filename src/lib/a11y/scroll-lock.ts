@@ -14,6 +14,11 @@ export function afterPageUnlock(action: () => void) {
   else action();
 }
 
+/** True while anything holds the page still, whether or not its scrollbar shows. */
+export function isPageLocked() {
+  return !!restore;
+}
+
 export function isTopModal(surface: HTMLElement) {
   return locks.at(-1)?.surface === surface;
 }
@@ -81,28 +86,20 @@ function freezePage() {
     cancelAnimationFrame(pendingAnchor.frame);
     pendingAnchor = undefined;
   }
-  const { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter } = style;
+  const { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY } = style;
   const { scrollX, scrollY } = window;
   const url = location.href;
-  // Measure before changing overflow. A layout read between hiding a classic
-  // scrollbar and replacing its space can reflow and re-anchor the page.
-  const gutter = window.innerWidth - root.getBoundingClientRect().width;
-  const padding = parseFloat(getComputedStyle(root).paddingRight);
-  // WebKit sizes media queries without a classic scrollbar. Hiding it would
-  // widen every breakpoint by the gutter (1016px becomes 1024px), switching
-  // the page behind the panel, and the header's search sheet, to the laptop
-  // layout. There, keep the scrollbar and hold the position instead.
-  const keepScrollbar = gutter > 0 && typeof matchMedia === "function"
-    && matchMedia(`(max-width: ${window.innerWidth - gutter / 2}px)`).matches;
+  // Owner, 24 Dec: a visible scrollbar must never blink out and back when a
+  // menu, the cart or a dropdown opens. Hiding it also widens everything
+  // pinned to the screen (the phone dock) and, in WebKit, every breakpoint.
+  // So where the scrollbar takes up space, keep it and hold the position.
+  // Overlay scrollbars (phones, tablets, most Macs) take none: hide overflow.
+  const keepScrollbar = window.innerWidth - root.getBoundingClientRect().width > 0;
 
   // Ignore late layout changes behind the overlay (e.g. Shop's sticky toolbar).
   style.overflowAnchor = "none";
   style.overscrollBehavior = "none";
-  if (!keepScrollbar) {
-    style.overflow = "hidden";
-    style.scrollbarGutter = "auto";
-    if (gutter > 0) style.paddingRight = `${padding + gutter}px`;
-  }
+  if (!keepScrollbar) style.overflow = "hidden";
   // Cancel any smooth scroll at the original offset before the next paint.
   window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
   // With the scrollbar kept, wheel, touch and keys are still refused below.
@@ -158,7 +155,7 @@ function freezePage() {
     document.removeEventListener("wheel", onWheel, { capture: true });
     document.removeEventListener("keydown", onKey);
     if (keepScrollbar) window.removeEventListener("scroll", hold);
-    Object.assign(style, { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter });
+    Object.assign(style, { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY });
     // WebKit can apply a late scroll anchor as the scrollbar returns. Restore
     // scrolling now, but wait for that layout before re-enabling anchoring.
     const frame = requestAnimationFrame(() => {
