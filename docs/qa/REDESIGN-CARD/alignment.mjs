@@ -2,14 +2,39 @@
 import assert from "node:assert/strict";
 import { chromium, webkit } from "playwright";
 
-import {origin, localOnly} from "./loopback.mjs";
+import sharp from "sharp";
+import { db, origin, localOnly } from "./loopback.mjs";
 const shelf = await fetch(origin + "/api/shelf?mode=search", { redirect: "error" });
 const { products } = await shelf.json();
 assert.equal(products.length, 95);
 const families = Object.groupBy(products.map(({ familyId, sku, packSize, price }) =>
   ({ familyId, sku, packSize, price })), p => p.familyId || p.sku);
 assert.equal(Object.keys(families).length, 48);
-const widths = [320, 360, 375, 390, 430, 768, 820, 844, 1024, 1180, 1440, 1920];
+// Measure the actual local originals independently of the CSS and packFrame.
+// Trimming white/transparent padding with the catalogue's threshold gives a
+// conservative envelope: disjoint rectangles guarantee disjoint outlines.
+const outlines = {};
+for (const { sku, image } of products) {
+  const url = new URL(image.src, origin);
+  assert.ok([origin, db].includes(url.origin));
+  const response = await fetch(url, { redirect: "error" });
+  assert.ok(response.ok, "Photo unavailable: " + sku);
+  const source = sharp(await response.arrayBuffer());
+  const { width, height } = await source.metadata();
+  const { info } = await source.flatten({ background: "white" })
+    .trim({ background: "white", threshold: 8 }).raw().toBuffer({ resolveWithObject: true });
+  assert.ok(info.width && info.height, sku);
+  outlines[sku] = {
+    src: url.href, width, height,
+    left: -info.trimOffsetLeft / width, top: -info.trimOffsetTop / height,
+    w: info.width / width, h: info.height / height,
+  };
+}
+assert.equal(Object.keys(outlines).length, 95);
+
+const widths = [320, 359, 360, 375, 381, 382, 390, 430, 599, 600, 768, 820, 844, 1023, 1024, 1180, 1320, 1440, 1920, 3440];
+if (process.argv[2]) assert.ok(["chromium", "webkit"].includes(process.argv[2]));
+if (process.argv[3]) assert.ok(["en", "sw"].includes(process.argv[3]));
 if (process.argv[4]) assert.ok(widths.includes(Number(process.argv[4])));
 
 // Change packs once per pass, then resize the same rendered cards. Opening
@@ -171,6 +196,93 @@ function checkNames(selector) {
   return errors;
 }
 
+// Capture the real translated tags before any size switches. Only the tag
+// is exchanged in the DOM for the extra stock fixtures. Restore React's node
+// before leaving the page evaluation. No catalogue or cart mutations.
+function stockLabels(lang) {
+  return Object.fromEntries([...document.querySelectorAll("[data-grid]")].map(grid => {
+    const label = kind => grid.querySelector('[data-note="' + kind + '"]').textContent;
+    const low = label("low");
+    if (!/\d/.test(low) || !label("out")) throw Error("Stock fixtures unavailable");
+    return [grid.dataset.grid, [
+      ["empty", ""], ["out", label("out")],
+      ...[2, 4, 99].map(n => ["low", low.replace(/\d+/, n)]),
+      ["empty", lang === "sw" ? "Inayouzwa Zaidi" : "Best Seller"],
+    ]];
+  }));
+}
+
+function checkPhotos({ selector, count, outlines, labels, reference }) {
+  const box = el => el.getBoundingClientRect();
+  const errors = {};
+  const positions = {};
+  let maxOffset = 0, minClearance = Infinity, checked = 0;
+  const cards = [...document.querySelectorAll(selector)].map(card => {
+    const original = card.querySelector("[data-note]");
+    const img = card.querySelector("img");
+    const sku = card.dataset.sku;
+    const source = outlines[sku];
+    if (!img?.complete || img.naturalWidth !== source.width || img.naturalHeight !== source.height ||
+        img.currentSrc !== source.src) throw Error("Wrong or missing photo " + sku);
+    return { card, original, tag: original.cloneNode(false), img, sku, source };
+  });
+  try {
+    for (const [i, state] of [null, ...labels].entries()) {
+      if (state) {
+        for (const { original, tag } of cards) {
+          if (i === 1) original.replaceWith(tag);
+          tag.dataset.note = state[0];
+          tag.textContent = state[1];
+        }
+      }
+      let row;
+      for (const [index, { card, original, tag, img, sku, source }] of cards.entries()) {
+        checked++;
+        const note = state ? tag : original;
+        const fail = (reason, details) => {
+          const error = errors[reason] ??= { count: 0, sku, label: note.textContent, details };
+          error.count++;
+        };
+        const rect = box(card);
+        const photo = box(note.parentElement);
+        const frame = box(img.parentElement);
+        const area = card.dataset.density === "list" ? photo : rect;
+        const r = box(img);
+        const left = r.x + r.width * source.left, top = r.y + r.height * source.top;
+        const right = left + r.width * source.w, bottom = top + r.height * source.h;
+        const centre = (left + right) / 2;
+        const offset = Math.abs(centre - (area.left + area.right) / 2);
+        maxOffset = Math.max(maxOffset, offset);
+        if (offset > 1) fail("pack off centre", offset);
+        if (!r.width || !r.height || left < frame.left || right > frame.right ||
+            top < frame.top || bottom > frame.bottom || left < photo.left || right > photo.right ||
+            top < photo.top || bottom > photo.bottom) fail("pack clipped", [left, top, right, bottom]);
+        const t = box(note);
+        const optional = note.dataset.note === "empty" && card.dataset.density === "compact" && rect.width < 140;
+        if (note.textContent && !t.width && !optional) fail("tag hidden");
+        if (t.width) {
+          const clearance = Math.max(left - t.right, t.left - right, top - t.bottom, t.top - bottom);
+          minClearance = Math.min(minClearance, clearance);
+          if (clearance <= 0) fail("tag touches pack", { clearance, left, top, tagRight: t.right, tagBottom: t.bottom });
+          if (t.left < photo.left || t.right > photo.right || t.top < photo.top || t.bottom > photo.bottom ||
+              note.scrollWidth > note.clientWidth + 1) fail("tag clipped");
+        }
+        const tracks = [rect.height, centre - rect.x, top - rect.y, bottom - rect.y];
+        const key = card.dataset.family;
+        const before = positions[key] ?? reference?.[key];
+        if (before && tracks.some((v, j) => Math.abs(v - before[j]) > .5)) fail("pack moved", [before, tracks]);
+        positions[key] ??= tracks;
+        const line = [rect.height, top, bottom];
+        if (index % count === 0) row = line;
+        if (line.some((v, j) => Math.abs(v - row[j]) > .5)) fail("pack row", [row, line]);
+      }
+    }
+  } finally {
+    for (const { original, tag } of cards) if (tag.isConnected) tag.replaceWith(original);
+  }
+  return { errors, positions, maxOffset, minClearance, checked };
+}
+
 function measure({ columns, stress }) {
   const box = el => el.getBoundingClientRect();
   const root = document.querySelector("main");
@@ -236,7 +348,6 @@ function measure({ columns, stress }) {
         }
       }
       if (box(photo).bottom > box(pill).top + .5 && box(photo).right > box(pill).left + .5) fail("photo overlap");
-      if (box(tag).width && box(tag).bottom > box(q('[class*="frame"]')).top + .5 && box(tag).right > box(q('[class*="frame"]')).left + .5) fail("tag overlap");
       if (box(tag).width && tag.scrollWidth > tag.clientWidth + 1) fail("tag text", tag.textContent);
       if (density !== "list" && (box(name).top < box(photo).bottom ||
           box(name).bottom > box(name.nextElementSibling).top)) fail("name outside its row", name.innerText);
@@ -267,7 +378,8 @@ function measure({ columns, stress }) {
 for (const engine of [chromium, webkit]) {
   if (process.argv[2] && process.argv[2] !== engine.name()) continue;
   const browser = await engine.launch();
-  const totals = { cases: 0, grids: 0, skus: 0, rows: 0, cards: 0, worst: 0 };
+  const totals = { cases: 0, grids: 0, skus: 0, rows: 0, cards: 0, worst: 0,
+    photoChecks: 0, maxOffset: 0, minClearance: Infinity };
   try {
     for (const lang of ["en","sw"]) for (const stress of [false,true]) {
       if (process.argv[3] && lang !== process.argv[3]) continue;
@@ -279,6 +391,7 @@ for (const engine of [chromium, webkit]) {
       await p.goto(origin + "/dev/family-card?lang=" + lang + (stress ? "&stress=1" : "&stock=1"), { waitUntil:"domcontentloaded", timeout:90000 });
       await p.waitForFunction(() => document.querySelectorAll("[data-grid] [data-open] > button[aria-busy=false]").length === 144);
       await p.evaluate(() => document.fonts.ready);
+      const labels = stress ? null : await p.evaluate(stockLabels, lang);
       const runs = new Map();
       const passes = Math.max(...Object.values(families).map(packs => packs.length));
       for (let pass = 0; pass < passes; pass++) {
@@ -292,6 +405,12 @@ for (const engine of [chromium, webkit]) {
           });
           await p.evaluate(advance, { families, pass });
         }
+        await p.evaluate(async () => {
+          const images = [...document.querySelectorAll("[data-grid] img")];
+          if (images.length !== 144) throw Error("Missing pack images");
+          for (const img of images) img.loading = "eager";
+          await Promise.all(images.map(img => img.decode()));
+        });
         for (const width of widths) {
           if (process.argv[4] && width !== Number(process.argv[4])) continue;
           await p.setViewportSize({ width, height: width === 844 ? 390 : 910 });
@@ -312,6 +431,14 @@ for (const engine of [chromium, webkit]) {
               if (!runs.has(key)) runs.set(key, { skus: new Set() });
               const run = runs.get(key);
               const packs = await p.evaluate(checkPacks, { selector, families, stress, pass, reference: run.positions });
+              const photos = await p.evaluate(checkPhotos, {
+                selector, count: columns[density], outlines, labels: labels?.[density] ?? [], reference: run.photos,
+              });
+              if (Object.keys(photos.errors).length) problems[density + " photos"] = photos.errors;
+              run.photos ??= photos.positions;
+              totals.maxOffset = Math.max(totals.maxOffset, photos.maxOffset);
+              totals.minClearance = Math.min(totals.minClearance, photos.minClearance);
+              totals.photoChecks += photos.checked;
               run.positions ??= packs.positions;
               for (const sku of packs.skus) run.skus.add(sku);
               if (Object.keys(packs.errors).length) problems[density] = packs.errors;
@@ -330,6 +457,7 @@ for (const engine of [chromium, webkit]) {
       }
       for (const [key, run] of runs) {
         assert.equal(run.skus.size, 95, key);
+        assert.deepEqual(run.skus, new Set(Object.keys(outlines)), key);
         totals.grids++;
         totals.skus += run.skus.size;
       }
