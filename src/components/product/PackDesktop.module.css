@@ -1,0 +1,24 @@
+/* The desktop gallery keeps its contained square and 2.5rem padding.
+   Correct only the horizontal offset from the measured white margins. */
+@media (min-width: 1024px) {
+  .hero { container-type: size; }
+  .hero img {
+    translate: calc((.5 - var(--pf-x, .5)) * (min(100cqw, 100cqh) - 5rem)) 0;
+  }
+
+  /* The separate desktop recommendations keep their square photo area.
+     Use the same badge clearance (44px top, 16px bottom) on the whole row. */
+  .tile > div {
+    container-type: size;
+    padding: 44px 16px 16px;
+  }
+  .tile img {
+    position: absolute;
+    width: var(--pf-w);
+    height: auto;
+    max-width: none;
+    padding: 0;
+    left: calc(50% - var(--pf-w) * var(--pf-x));
+    top: calc(50% + 14px - var(--pf-w) * var(--pf-y));
+  }
+}

@@ -12,6 +12,8 @@ import { fill, localePath, type Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { resolveLocalised } from "@/lib/i18n/content";
 import { site } from "@/lib/site";
+import { packFrame } from "./family-card";
+import desktop from "./PackDesktop.module.css";
 
 const badgeStyles: Record<string, string> = {
   bestseller: "bg-gradient-to-r from-brand-600 to-brand-700 text-white ring-2 ring-white shadow-[0_4px_14px_rgb(0_0_0/0.22),0_0_0_4px_rgb(37_99_235/0.20)]",
@@ -49,6 +51,7 @@ export function ProductCard({ product, locale }: ProductCardProps) {
   const { t } = useLocale(locale);
   const brand = useBrand(product.brandId);
   const badge = product.badges[0];
+  const frame = packFrame(product);
   const href = localePath(locale, `/product/${product.slug}`);
   const name = productName(product);
   const description = resolveLocalised(product.descriptions ?? {}, locale);
@@ -77,7 +80,8 @@ export function ProductCard({ product, locale }: ProductCardProps) {
         href={href}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block w-full shrink-0 overflow-hidden bg-white"
+        style={frame?.style}
+        className={`relative block w-full shrink-0 overflow-hidden bg-white ${frame ? desktop.tile : ""}`}
       >
         <ProductPhoto
           product={product}

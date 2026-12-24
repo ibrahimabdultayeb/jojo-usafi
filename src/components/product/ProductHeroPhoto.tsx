@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import desktop from "./PackDesktop.module.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { InlineLoader } from "@/components/ui/Loader";
@@ -102,7 +103,7 @@ export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, 
   const hasImage = !!target;
   useEffect(() => { if (missing && hasImage) onFail?.(); }, [missing, hasImage, onFail]);
   return (
-    <div ref={root} data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
+    <div ref={root} data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${desktop.hero} ${className}`}>
       {stack.length === 0 && <div aria-hidden className="absolute inset-0 bg-slate-100" />}
       {stack.map((pic, index) => {
         const visible = index === 0 || (loaded.has(pic.src) && revealed);

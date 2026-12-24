@@ -180,6 +180,8 @@ const productCard = loadSource("src/components/product/ProductCard.tsx", {
   "@/components/ui/LoadingLink": { default: leaf("a") },
   "@/components/product/AddToCartControl": { AddToCartControl: nothing },
   "@/components/product/ProductPhoto": { ProductPhoto: nothing },
+  "./family-card": { packFrame: nothing },
+  "./PackDesktop.module.css": { default: {} },
   "@/lib/catalogue/labels": { badgeLabel },
   "@/lib/catalogue/format": { productName },
   "@/lib/catalogue/CatalogueContext": { useBrand: () => ({ name: "Multix" }) },
