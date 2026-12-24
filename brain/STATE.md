@@ -434,6 +434,10 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
 - Wave 27 LIVE (24 Dec): `dpl_5wEwRhzRYMv4TeMmF3KuHAdm5i2p`, commit `6343f190`. Safety net for link taps nothing picks up
   (src/lib/a11y/link-recovery.ts): after 450 ms the page opens normally. No migrations. 1,984 tests. Cause of the dead taps still
   unknown; real iPhone check still wanted.
+- Wave 28 LIVE (24 Dec): `dpl_7NNisXfRhWRzPUk1Mf3RAuF4FYY6`, commit `d7331e3c`. Owner feedback of 24 Dec: hero labels open left only,
+  category hover from the whole card with one card moving at a time (docs/qa/OWNER-DEC24-MOTION/), product photos always centred
+  (docs/qa/REDESIGN-CARD/), 1 or 2 per row on phones (docs/qa/REDESIGN-SHOP/), Jojo blue buttons and Archivo prices on laptops
+  (docs/qa/LAPTOP-STYLE/). No migrations. 1,996 tests. Tablets keep 2/3/4 per row, laptops 3/4/5.
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).
