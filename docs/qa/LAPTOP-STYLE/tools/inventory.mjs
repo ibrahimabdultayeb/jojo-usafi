@@ -8,7 +8,8 @@
  *   node docs/qa/LAPTOP-STYLE/tools/inventory.mjs --mode=small  --out=docs/qa/LAPTOP-STYLE/logs/before-small  [--orders]
  *
  * laptop: 1024x768, 1440x900, 1920x1080. small: 390x844 (phone) and 820x1180 (tablet).
- * Options: --browsers=chromium,webkit --langs=en,sw --orders (Order Received: one LOCAL order
+ * Options: --browsers=chromium,webkit --langs=en,sw --screens=home,search (only those screens)
+ * --orders (Order Received: one LOCAL order
  * per browser and language, shopper "Laptop Style Shopper"; the receipt is then measured at
  * every size of the run by resizing the same page).
  * Records every filled main-style button (colour or gradient, text colour, font, corners,
@@ -25,6 +26,7 @@ const OUT = arg("out", `docs/qa/LAPTOP-STYLE/logs/${MODE}`);
 const BROWSERS = arg("browsers", "chromium,webkit").split(",");
 const LANGS = arg("langs", "en,sw").split(",");
 const ORDERS = process.argv.includes("--orders");
+const ONLY = arg("screens", "") ? arg("screens", "").split(",") : null; // e.g. --screens=home,product
 const SIZES = MODE === "laptop" ? [[1024, 768], [1440, 900], [1920, 1080]] : [[390, 844], [820, 1180]];
 if (!/^http:\/\/(127\.0\.0\.1|localhost):54321\/?$/.test(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "")) throw Error("run . ./scripts/dev/Use-LocalSupabase.ps1 first");
 mkdirSync(`${OUT}/pictures`, { recursive: true });
@@ -174,6 +176,7 @@ for (const name of BROWSERS) {
     for (const size of SIZES) {
       const tag = `${name}-${size.join("x")}-${lang}`;
       for (const [screen, cart, steps, popup] of SCREENS) {
+        if (ONLY && !ONLY.includes(screen)) continue;
         const { ctx, page } = await context(browser, name, size, lang, cart === "full" ? CART : []);
         try {
           await steps(page, lang);
