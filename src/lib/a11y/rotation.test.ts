@@ -46,7 +46,14 @@ function setup({ touch = true, width = 744, height = 1133, gutter = 0, legacy = 
   const place = vi.fn();
   const prepare = vi.fn();
   const band = () => window.innerWidth < 600 ? "phone" : "tablet";
-  const stop = keepOnRotation(read, place, prepare, [rail], responsive ? band : undefined);
+  const grid = {
+    current: band,
+    subscribe(update: () => void) {
+      window.addEventListener("gridchange", update);
+      return () => window.removeEventListener("gridchange", update);
+    },
+  };
+  const stop = keepOnRotation(read, place, prepare, [rail], responsive ? grid : undefined);
   const dispatch = (type: string) => window.dispatchEvent(new Event(type));
   const layout = (w: number, h: number) => {
     Object.assign(screen, { width: w, height: h });
@@ -280,6 +287,21 @@ describe("tablet rotation", () => {
     p.settle();
     expect(p.place.mock.calls).toEqual([["Laundry"], ["Laundry"]]);
     p.stop?.();
+  });
+
+  it("keeps the last product when the media query changes after resize", () => {
+    const p = setup({ width: 390, height: 844, responsive: true });
+    p.dispatch("resize");
+    p.window.innerWidth = 768;
+    p.read.mockReturnValue("New row");
+    p.dispatch("gridchange");
+    p.settle();
+    expect(p.place.mock.calls).toEqual([["Laundry"]]);
+    p.stop?.();
+    p.window.innerWidth = 390;
+    p.dispatch("gridchange");
+    p.settle();
+    expect(p.prepare).toHaveBeenCalledTimes(1);
   });
 
   it("ignores non-touch desktop resize", () => {

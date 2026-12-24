@@ -10,7 +10,7 @@ let queries: [MediaQueryList, MediaQueryList] | undefined;
 function breakpoints() {
   return queries ??= [matchMedia("(min-width: 600px)"), matchMedia(laptopQuery)];
 }
-export function currentBand(): Band {
+function currentBand(): Band {
   const [tablet, laptop] = breakpoints();
   return laptop.matches ? "laptop" : tablet.matches ? "tablet" : "phone";
 }
@@ -19,6 +19,8 @@ function subscribe(update: () => void) {
   media.forEach(query => query.addEventListener("change", update));
   return () => media.forEach(query => query.removeEventListener("change", update));
 }
+
+export const shopLayout = { current: currentBand, subscribe };
 
 // Start with regular cards for crawlable size links, even when script is off.
 export function useCardDensity(): CardDensity {
