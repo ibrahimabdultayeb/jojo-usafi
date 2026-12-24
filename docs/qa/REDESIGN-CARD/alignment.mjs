@@ -267,6 +267,7 @@ function checkPhotos({ selector, count, outlines, labels, reference }) {
           if (t.left < photo.left || t.right > photo.right || t.top < photo.top || t.bottom > photo.bottom ||
               note.scrollWidth > note.clientWidth + 1) fail("tag clipped");
         }
+        if (innerWidth === 390 && count === 2 && rect.height > 235) fail("card too tall", rect.height);
         const tracks = [rect.height, centre - rect.x, top - rect.y, bottom - rect.y];
         const key = card.dataset.family;
         const before = positions[key] ?? reference?.[key];
@@ -283,7 +284,7 @@ function checkPhotos({ selector, count, outlines, labels, reference }) {
   return { errors, positions, maxOffset, minClearance, checked };
 }
 
-function measure({ columns, stress }) {
+async function measure({ columns, stress }) {
   const box = el => el.getBoundingClientRect();
   const root = document.querySelector("main");
   const problems = {};
@@ -292,13 +293,10 @@ function measure({ columns, stress }) {
   const gaps = {};
   const info = {};
   // A zero-height inline box sits on the text baseline.
-  const base = el => {
+  const marker = () => {
     const i = document.createElement("i");
     i.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-    el.appendChild(i);
-    const y = box(i).top;
-    i.remove();
-    return y;
+    return i;
   };
   root.style.transition = "none";
   root.style.width = innerWidth >= 1024 ? "calc(min(100%,1320px) - 256px)" : "100%";
@@ -308,8 +306,21 @@ function measure({ columns, stress }) {
     grid.style.transition = "none";
     grid.style.gridTemplateColumns = "repeat(" + count + ",minmax(0,1fr))";
     grid.style.gap = innerWidth < 600 ? "10px" : "16px";
+    await document.fonts.ready;
     const nodes = [...grid.children];
     if (nodes.length !== 48 || new Set(nodes.map(n => n.dataset.family)).size !== 48) throw Error("Incomplete grid");
+    // Insert all baseline probes before reading them. One reflow per card
+    // made a full two-browser sweep particularly slow in Windows WebKit.
+    const probes = nodes.map(card => {
+      const amount = card.querySelector('[data-size="regular"]');
+      const multi = [...card.querySelectorAll("[role=combobox], [aria-pressed]")].filter(el => el.offsetWidth);
+      const size = multi[0]?.querySelector(".glide-select__label, [aria-pressed] > span") ?? card.querySelector('[class*="single"]');
+      return { amount, multi, size, sizeBase: marker(), priceBase: marker() };
+    });
+    for (const { amount, size, priceBase, sizeBase } of probes) {
+      size.appendChild(sizeBase);
+      amount.lastElementChild.appendChild(priceBase);
+    }
     const heights = new Set();
     let reference;
     for (const [index, card] of nodes.entries()) {
@@ -325,13 +336,10 @@ function measure({ columns, stress }) {
       stats[tag.dataset.note] = 1 + (stats[tag.dataset.note] || 0);
       const photo = q("a:first-child");
       const name = q("a[aria-label]");
-      const amount = q('[data-size="regular"]');
-      const price = amount.lastElementChild;
+      const { amount, multi, size, priceBase, sizeBase } = probes[index];
       const pill = q("[data-open]");
       const plus = pill.lastElementChild;
       const minus = pill.querySelector("button");
-      const multi = [...card.querySelectorAll("[role=combobox], [aria-pressed]")].filter(el => el.offsetWidth);
-      const size = multi[0]?.querySelector(".glide-select__label, [aria-pressed] > span") ?? q('[class*="single"]');
       const type = multi[0]?.getAttribute("role") || (multi.length ? "chips" : "one");
       const controls = [...multi, plus];
       if (pill.dataset.open === "true") controls.push(minus);
@@ -359,7 +367,7 @@ function measure({ columns, stress }) {
       if (stress && (!amount.textContent.includes("888,888") || pill.dataset.open !== "true" ||
           !pill.querySelector('span[aria-hidden=true]')?.textContent.includes("99"))) fail("fixture");
       if (!stress && tag.dataset.note === "out" && !plus.disabled) fail("sold out");
-      const sizeY = base(size), amountY = base(price);
+      const sizeY = box(sizeBase).top, amountY = box(priceBase).top;
       const diff = +(sizeY - amountY).toFixed(2);
       gaps[type + ":" + diff] = (gaps[type + ":" + diff] || 0) + 1;
       const tracks = [rect.top, rect.height, box(name).top, sizeY, amountY, box(pill).top];
@@ -369,6 +377,10 @@ function measure({ columns, stress }) {
       if (deviation > .5) fail("row", [type, tracks, reference]);
       if (Math.abs(diff) > .5) fail("baseline", [type,diff]);
       heights.add(+rect.height.toFixed(1));
+    }
+    for (const { sizeBase, priceBase } of probes) {
+      sizeBase.remove();
+      priceBase.remove();
     }
     info[density] = [count, Math.round(box(nodes[0]).width), ...heights];
   }
