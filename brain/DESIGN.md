@@ -41,6 +41,9 @@ approved animation listed there, in the real site and in mockups.
 - 2026-12-24 owner: hero "View Product" labels open towards the left only. The arrow stays put.
 - 2026-12-24 owner: product photos are always centred on the card, with or without a stock tag.
 - 2026-12-24 owner: phones offer 1 or 2 products per row. The 3-per-row choice is removed.
+- 2026-12-24 owner: a visible scrollbar must never blink out and back when a menu, the cart or a
+  dropdown opens. The page's bar stays and the page is held still. Short lists never flash a bar
+  while opening. Check with docs/qa/SCROLLBAR/check.mjs, with classic scrollbars switched on.
 - 2026-12-24 owner: laptop buttons and prices use the new look too: Jojo blue main buttons and
   Archivo 800 prices with a small TZS.
 - 2026-12-23 owner APPROVED the mobile redesign (docs/design/mobile-redesign/, Home version A).

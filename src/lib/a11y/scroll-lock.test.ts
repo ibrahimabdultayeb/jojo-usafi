@@ -146,6 +146,25 @@ describe("modal page scroll lock", () => {
     expect(style).toMatchObject({ overflowX: "", overflowY: "scroll", overflowAnchor: "" });
   });
 
+  it("refuses Page Up and Down from a text field, but leaves its typing and caret keys alone", async () => {
+    const { doc } = setup();
+    class Field { parentElement = null; scrollHeight = 40; clientHeight = 40; scrollWidth = 0; clientWidth = 0; closest(query: string) { return query.startsWith("input") ? this : null; } }
+    vi.stubGlobal("Element", Field);
+    const field = new Field();
+    const unlock = lockPageScroll({ contains: (target: unknown) => target === field } as unknown as HTMLElement);
+    const press = (key: string) => {
+      const event = Object.assign(new Event("keydown", { cancelable: true }), { key });
+      Object.defineProperty(event, "target", { value: field });
+      doc.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(["PageDown", "PageUp"].map(press)).toEqual([true, true]);
+    expect(["ArrowDown", "Home", "End", " ", "a"].map(press)).toEqual([false, false, false, false, false]);
+    unlock();
+    await Promise.resolve();
+    expect(press("PageDown")).toBe(false);
+  });
+
   it("cancels backdrop swipes and momentum without swallowing pinch zoom", async () => {
     const { doc, paint } = setup();
     vi.stubGlobal("Element", class {});

@@ -70,7 +70,10 @@ function onKey(event: KeyboardEvent) {
   const direction = directions[event.key];
   if (!direction) return;
   const target = event.target;
-  if (target instanceof Element && boundary(target)) {
+  // Paging means nothing to a text field, so the browser scrolls whatever is
+  // behind it, and that glide can outlast the panel. Only page a scroller.
+  const paging = event.key === "PageUp" || event.key === "PageDown";
+  if (target instanceof Element && boundary(target) && !paging) {
     if (target.closest('input, textarea, select, [contenteditable="true"], [role="combobox"]')) return;
     if (event.key === " " && target.closest('button, [role="button"], summary')) return;
   }
