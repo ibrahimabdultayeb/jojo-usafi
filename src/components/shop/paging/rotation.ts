@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { keepOnRotation } from "@/lib/a11y/rotation";
 import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
-import { laptopQuery } from "./preferences";
+import { laptopQuery, shopBand } from "./preferences";
 import { shopViewport } from "./viewport";
 
 type Anchor = { id: string; index: number };
@@ -45,7 +45,8 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
     const cancel = () => { if (!history.state?.jojoPanel) anchor.current = null; };
     const inputs = ["pointerdown", "touchmove", "wheel", "keydown"];
     inputs.forEach(type => window.addEventListener(type, cancel, { capture: true, passive: true }));
-    const stop = keepOnRotation(read, place, saved => { anchor.current = saved; });
+    const stop = keepOnRotation(read, place, saved => { anchor.current = saved; }, [],
+      () => shopBand(window.innerWidth));
     let frame = 0;
     let live = true;
     // A new server slice replaces the original observer. Allow the new

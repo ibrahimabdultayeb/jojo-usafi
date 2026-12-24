@@ -7,13 +7,18 @@ export type Rows = Record<Band, number>;
 export const preferenceKeys = { per: "jojo_shop_per", rows: "jojo_shop_rows", wide: "jojo_shop_wide" };
 export const laptopQuery = "(min-width: 1024px)";
 
+export function shopBand(width: number): Band {
+  return width < 600 ? "phone" : width < 1024 ? "tablet" : "laptop";
+}
+
 export function shopPreferences(
   viewportWidth: string | null,
   cookie: (name: string) => string | undefined,
   per: string | null,
 ) {
   const width = Number(viewportWidth);
-  const wide = width > 0 ? width >= 1024 : cookie(preferenceKeys.wide) === "1";
+  const band = width > 0 ? shopBand(width) : cookie(preferenceKeys.wide) === "1" ? "laptop" : "phone";
+  const wide = band === "laptop";
   const defaultPer: PerPage = wide ? 24 : 12;
   const remembered = readPerPage(cookie(preferenceKeys.per));
   const explicit = readPerPage(per);
@@ -25,8 +30,7 @@ export function shopPreferences(
   });
   if (explicit && explicit !== fitPageSize(explicit, false)) rows.laptop = 5;
   const perPage = fitPageSize(override ?? defaultPer, wide && rows.laptop === 5);
-  const firstRow = wide ? rows.laptop : width >= 600 ? rows.tablet : rows.phone;
-  return { rows, firstRow, remembered, defaultPer, perPage, automatic: !override };
+  return { rows, firstRow: rows[band], remembered, defaultPer, perPage, automatic: !override };
 }
 
 export type Preferences = ReturnType<typeof shopPreferences>;

@@ -12,19 +12,21 @@ function landscape() {
 
 /**
  * Keep the pre-turn item across intermediate layouts and an immediate return
- * through a wider row. Only touch layouts need this, including WebKit where
- * a coarse pointer can be reported with zero maxTouchPoints.
+ * through a wider row. A responsive grid can also opt into restoration
+ * when a window resize changes its layout without turning the screen.
  */
 export function keepOnRotation<T>(
   read: () => T | null,
   place: (anchor: T) => void,
   prepare?: (anchor: T) => void,
   rails: (Element | null)[] = [],
+  layout?: () => string,
 ) {
-  if (!navigator.maxTouchPoints && !matchMedia("(any-pointer: coarse)").matches) return;
+  if (!layout && !navigator.maxTouchPoints && !matchMedia("(any-pointer: coarse)").matches) return;
   const viewport = document.documentElement;
   const { screen } = window;
   let wide = landscape();
+  let band = layout?.();
   let { width, height } = screen;
   let anchor = read();
   let frame = 0;
@@ -41,12 +43,13 @@ export function keepOnRotation<T>(
     // A staged turn can cross the grid breakpoint before the orientation
     // label flips. Look for opposing changes to the two screen dimensions.
     // A browser resize changes the window, zoom scales both axes together.
-    return wide !== landscape() ||
+    return band !== layout?.() || wide !== landscape() ||
       (screen.width > width && screen.height < height) ||
       (screen.width < width && screen.height > height);
   }
 
   function sampleScreen() {
+    band = layout?.();
     wide = landscape();
     width = screen.width;
     height = screen.height;
