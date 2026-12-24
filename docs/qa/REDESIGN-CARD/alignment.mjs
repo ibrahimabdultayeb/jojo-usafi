@@ -35,7 +35,94 @@ assert.equal(Object.keys(outlines).length, 95);
 const widths = [320, 359, 360, 375, 381, 382, 390, 430, 599, 600, 768, 820, 844, 1023, 1024, 1180, 1320, 1440, 1920, 3440];
 if (process.argv[2]) assert.ok(["chromium", "webkit"].includes(process.argv[2]));
 if (process.argv[3]) assert.ok(["en", "sw"].includes(process.argv[3]));
-if (process.argv[4]) assert.ok(widths.includes(Number(process.argv[4])));
+const tracksOnly = process.argv[4] === "--tracks";
+if (process.argv[4] && !tracksOnly) assert.ok(widths.includes(Number(process.argv[4])));
+
+// Between the full viewport runs, sweep every possible grid track. The photo
+// CSS uses card container units, so identical track widths share a measurement.
+// Include the two fractional grid rounding directions and 0–16px scrollbar space.
+function trackWidths() {
+  const tracks = { list: new Set(), regular: new Set(), compact: new Set() };
+  for (let width = 320; width <= 1920; width++) {
+    const phone = width < 600, laptop = width >= 1024;
+    const counts = phone ? (width < 360 ? [1, 2] : [1, 2, 3]) : laptop ? [3, 4, 5] : [2, 3, 4];
+    for (const count of counts) {
+      const density = count === 1 ? "list" : count === (phone ? 3 : laptop ? 5 : 4) ? "compact" : "regular";
+      const occupied = (phone ? 32 : laptop ? 64 + 256 : 48) + (count - 1) * (phone ? 10 : 16);
+      for (let gutter = 0; gutter <= 16; gutter++) {
+        const units = (Math.min(width - gutter, 1320) - occupied) * 64 / count;
+        tracks[density].add(Math.floor(units) / 64).add(Math.ceil(units) / 64);
+      }
+    }
+  }
+  return Object.fromEntries(Object.entries(tracks).map(([key, set]) => [key, [...set]]));
+}
+
+// Reuse the selected, decoded image elements. Absolute siblings have no
+// layout effect on one another. This lets us test the cross product of all
+// the outlines and tag shapes without millions of separate page resizes.
+async function sweepTracks({ tracks, outlines, labels }) {
+  const box = el => el.getBoundingClientRect();
+  const originals = window.packSamples;
+  if (originals.size !== 95) throw Error("Incomplete sweep");
+  let checks = 0, maxOffset = 0, minClearance = Infinity, maxEdgeError = 0;
+  for (const [density, widths] of Object.entries(tracks)) {
+    const template = document.querySelector("[data-grid=" + density + "] > [data-family]");
+    const card = template.cloneNode(false);
+    card.style.cssText = "position:absolute;top:0;left:0;visibility:hidden;height:133px";
+    const photo = template.firstElementChild.cloneNode(true);
+    const [tag, frame] = photo.children;
+    const notes = labels[density].map(([kind, text]) => {
+      const note = tag.cloneNode(false);
+      note.removeAttribute("id");
+      note.dataset.note = kind;
+      note.textContent = text;
+      return note;
+    });
+    tag.replaceWith(...notes);
+    frame.replaceChildren(...originals.values());
+    card.append(photo);
+    template.closest("section").append(card);
+    try {
+      await Promise.all([...originals.values()].map(img => img.decode()));
+      await document.fonts.ready;
+      for (const width of widths) {
+        card.style.width = width + "px";
+        const target = box(density === "list" ? photo : card);
+        const bounds = notes.map(box);
+        const clip = box(frame);
+        // Compare each edge to the shared 90% fit, not a particular bottle's
+        // rounded coordinates. WebKit snaps translations to half-pixels.
+        const inset = clip.height * .05;
+        for (const [sku, img] of originals) {
+          const r = box(img), o = outlines[sku];
+          const x = r.x + r.width * o.left, y = r.y + r.height * o.top;
+          const right = x + r.width * o.w, bottom = y + r.height * o.h;
+          const offset = Math.abs((x + right - target.left - target.right) / 2);
+          maxOffset = Math.max(maxOffset, offset);
+          const edgeError = Math.max(Math.abs(y - clip.top - inset), Math.abs(bottom - clip.bottom + inset));
+          maxEdgeError = Math.max(maxEdgeError, edgeError);
+          if (offset > 1 || !r.width || !r.height || x < clip.left || y < clip.top ||
+              right > clip.right || bottom > clip.bottom ||
+              edgeError > .5) {
+            throw Error("Pack alignment " + JSON.stringify({ density, width, sku, offset, edgeError }));
+          }
+          for (const [i, t] of bounds.entries()) {
+            checks++;
+            if (!t.width) {
+              if (notes[i].dataset.note !== "empty") throw Error("Missing stock tag");
+              continue;
+            }
+            const gap = Math.max(x - t.right, t.left - right, y - t.bottom, t.top - bottom);
+            minClearance = Math.min(minClearance, gap);
+            if (gap <= 0) throw Error("Tag collision " + JSON.stringify({ density, width, sku, gap, tag: notes[i].textContent }));
+          }
+        }
+      }
+    } finally { card.remove(); }
+  }
+  return { checks, maxOffset, minClearance, maxEdgeError };
+}
 
 // Change packs once per pass, then resize the same rendered cards. Opening
 // hundreds of modal menus per viewport is prohibitively slow on Windows WebKit.
@@ -395,6 +482,7 @@ for (const engine of [chromium, webkit]) {
   try {
     for (const lang of ["en","sw"]) for (const stress of [false,true]) {
       if (process.argv[3] && lang !== process.argv[3]) continue;
+      if (tracksOnly && stress) continue;
       const ctx = await browser.newContext({ reducedMotion: "reduce", serviceWorkers: "block" });
       const p = await ctx.newPage();
       await localOnly(p, engine);
@@ -423,6 +511,15 @@ for (const engine of [chromium, webkit]) {
           for (const img of images) img.loading = "eager";
           await Promise.all(images.map(img => img.decode()));
         });
+        if (!stress && (tracksOnly || !process.argv[4])) {
+          await p.evaluate(() => {
+            window.packSamples ??= new Map();
+            for (const card of document.querySelectorAll("[data-grid=regular] > [data-family]")) {
+              window.packSamples.set(card.dataset.sku, card.querySelector("img").cloneNode(false));
+            }
+          });
+        }
+        if (tracksOnly) continue;
         for (const width of widths) {
           if (process.argv[4] && width !== Number(process.argv[4])) continue;
           await p.setViewportSize({ width, height: width === 844 ? 390 : 910 });
@@ -467,6 +564,13 @@ for (const engine of [chromium, webkit]) {
           }
         }
       }
+      if (!stress && (tracksOnly || !process.argv[4])) {
+        const tracks = trackWidths();
+        const sweep = await p.evaluate(sweepTracks, { tracks, outlines, labels });
+        const sizes = Object.values(tracks).reduce((n, a) => n + a.length, 0);
+        assert.equal(sweep.checks, sizes * 95 * labels.regular.length);
+        console.log(engine.name(), lang, "320–1920", sizes, "track widths", sweep);
+      }
       for (const [key, run] of runs) {
         assert.equal(run.skus.size, 95, key);
         assert.deepEqual(run.skus, new Set(Object.keys(outlines)), key);
@@ -476,5 +580,5 @@ for (const engine of [chromium, webkit]) {
       await ctx.close();
     }
   } finally { await browser.close(); }
-  console.log(engine.name(), totals);
+  if (!tracksOnly) console.log(engine.name(), totals);
 }
