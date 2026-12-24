@@ -35,6 +35,27 @@ describe("family card", () => {
     expect(cardNote({ ...small, lowStock: false }, en).text).toBe("");
   });
 
+  it.each([
+    ["EP01-A06", "03388e45", 800],
+    ["EP01-A02", "718067d3", 1024],
+  ] as const)("frames only the exact published file for %s", (sku, code, width) => {
+    const root = "https://example.org/storage/v1/object/public/product-media/";
+    const name = sku.toLowerCase() + "-primary-" + code + ".webp";
+    const src = root + sku + "/" + name;
+    const fit = (url: string, height: number = width) =>
+      packFrame({ sku, image: { src: url, width, height, source: "" } });
+    expect(fit(src)?.scale).toBeGreaterThan(1);
+    expect(fit(src + "?v=123#photo")).toEqual(fit(src));
+    expect(fit(src, 600)).toBeUndefined();
+    for (const other of ["01234567", "20261224123300", "1", code + "0"]) {
+      expect(fit(src.replace(code, other))).toBeUndefined();
+    }
+    expect(fit(root + "OTHER/" + name)).toBeUndefined();
+    expect(fit(src.replace("product-media", "website-media"))).toBeUndefined();
+    expect(fit(src.replace(sku.toLowerCase(), "other"))).toBeUndefined();
+    expect(fit(src.replace(".webp", ".jpg"))).toBeUndefined();
+  });
+
   it("matches measured packs only to their approved originals", () => {
     for (const [sku, [width, height, x, y, w, h]] of Object.entries(frames)) {
       const image = { src: `https://example.org/storage/v1/object/public/product-media/${sku}/primary.webp`, width, height, source: "" };
