@@ -305,15 +305,18 @@ body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
  * captures and could flash empty on fast scroll / Back navigation.
  */
 
-/* Keep the former CTA colours without the hero's moving border. */
-.jojo-storefront .storefront-action {
-  background: linear-gradient(115deg, #102f63, #1458ad);
-  color: white;
-  justify-content: center;
-}
-.jojo-storefront .storefront-action:focus-visible {
-  outline: 3px solid #1871ce;
-  outline-offset: 3px;
+/* Phones and tablets keep the former CTA colours where their page rules do not already redraw
+   the button. Laptops use the approved main button instead (shop-tokens.css, owner 24 Dec). */
+.jojo-storefront .storefront-action { justify-content: center; }
+@media (width < 1024px) {
+  .jojo-storefront .storefront-action {
+    background: linear-gradient(115deg, #102f63, #1458ad);
+    color: white;
+  }
+  .jojo-storefront .storefront-action:focus-visible {
+    outline: 3px solid #1871ce;
+    outline-offset: 3px;
+  }
 }
 
 .storefront-breadcrumbs {

@@ -157,7 +157,7 @@ export async function ContactView({ locale }: { locale: Locale }) {
                 {...(channel.action.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-slate-900 px-4 text-sm font-bold break-all text-white transition-colors hover:bg-brand-600"
+                className="main-action mt-4 flex min-h-12 items-center justify-center rounded-full bg-slate-900 px-4 text-sm font-bold break-all text-white transition-colors hover:bg-brand-600"
               >
                 {channel.action.label}
               </a>

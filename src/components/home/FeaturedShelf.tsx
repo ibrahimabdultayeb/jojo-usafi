@@ -8,7 +8,8 @@ import { groupFamilies } from "@/lib/catalogue/families";
 import { Icon } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
 import { displayProduct, type CardPack } from "@/lib/catalogue/shelf";
-import { formatPrice } from "@/lib/format";
+import { formatAmount } from "@/lib/format";
+import { site } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
@@ -86,7 +87,7 @@ export function FeaturedShelf({ products, locale }: { products: CardPack[]; loca
                 <h3>{productName(product)}</h3>
               </Link>
               <div className="showroom-shelf-price">
-                <strong>{formatPrice(product.price)}</strong>
+                <strong className="price-figure"><span className="price-tzs">{site.currency}</span> {formatAmount(product.price)}</strong>
                 <AddToCartControl product={product} />
               </div>
             </li>

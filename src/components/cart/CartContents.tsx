@@ -11,7 +11,6 @@ import { ShelfProgress } from "@/components/ui/ShelfProgress";
 import { useCartControls } from "@/lib/cart";
 import { fullProductNameWith, productName } from "@/lib/catalogue/format";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
-import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { cartQuantityLimit } from "@/lib/cart-lines";
@@ -123,7 +122,7 @@ export default function CartContents({ closeCart, mobile }: { closeCart: () => v
                         </div>
                       </div>
                       <span className="text-base font-black whitespace-nowrap text-slate-900">
-                        {mobile ? <NavPrice amount={lineTotal} /> : formatPrice(lineTotal)}
+                        <NavPrice amount={lineTotal} />
                       </span>
                     </div>
 
@@ -162,7 +161,7 @@ export default function CartContents({ closeCart, mobile }: { closeCart: () => v
                 {t.cart.subtotal}
               </span>
               <span className="font-display text-xl font-black text-slate-900">
-                {formatPrice(subtotal)}
+                <NavPrice amount={subtotal} />
               </span>
             </div>
             <p className="flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed font-semibold text-slate-500">

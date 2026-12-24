@@ -12,15 +12,11 @@ import { useWhatsAppLink } from "@/lib/ContactContext";
 import { orderItemName } from "@/lib/commerce/state";
 import type { Receipt } from "@/lib/commerce/checkout-receipt";
 
-/** Preserve the formatted value, including the space used for copying amounts. */
+/** Preserve the formatted value, including the space used for copying amounts. One markup at
+ * every width: phones and tablets style it in purchase.css, laptops in shop-tokens.css. */
 export function OrderPrice({ value }: { value: string }) {
   if (!value.startsWith("TZS ")) return value;
-  return (
-    <>
-      <span className="max-lg:hidden">{value}</span>
-      <span className="purchase-price lg:hidden"><span>TZS</span>{value.slice(3)}</span>
-    </>
-  );
+  return <span className="purchase-price"><span>TZS</span>{value.slice(3)}</span>;
 }
 
 /**
@@ -162,7 +158,7 @@ export function OrderReceived({ order, name, phone }: Receipt) {
         <div className="receipt-actions mt-6 lg:flex lg:flex-col lg:gap-3">
           <Link
             href={path("/track-order") + "?order=" + encodeURIComponent(order.orderNumber)}
-            className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 text-base font-bold text-white transition hover:bg-slate-800"
+            className="main-action flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 text-base font-bold text-white transition hover:bg-slate-800"
           >
             <span className="lg:hidden">{t.confirmation.trackThis}</span>
             <span className="max-lg:hidden">{t.confirmation.trackMyOrder}</span>
