@@ -305,17 +305,17 @@ body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
  * captures and could flash empty on fast scroll / Back navigation.
  */
 
-/* Phones and tablets keep the former CTA colours where their page rules do not already redraw
-   the button. Laptops use the approved main button instead (shop-tokens.css, owner 24 Dec). */
+/* Main actions are Jojo blue at every width (owner, 24 Dec). Laptop weight and states live in
+   shop-tokens.css; most phone and tablet pages draw their own size and states on top. */
 .jojo-storefront .storefront-action { justify-content: center; }
 @media (width < 1024px) {
   .jojo-storefront .storefront-action {
-    background: linear-gradient(115deg, #102f63, #1458ad);
+    background: var(--shop-blue);
     color: white;
   }
   .jojo-storefront .storefront-action:focus-visible {
-    outline: 3px solid #1871ce;
-    outline-offset: 3px;
+    outline: 3px solid var(--shop-ink);
+    outline-offset: 2px;
   }
 }
 

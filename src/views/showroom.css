@@ -358,6 +358,7 @@
   font: 740 12.5px/1.3 Archivo, sans-serif;
 }
 
+.showroom-stand-list strong { --price-currency: 10px; }
 .showroom-stand-list a:hover { background: #fff; }
 .showroom-stand-list small { color: var(--showroom-muted); font-family: Manrope, sans-serif; font-weight: 650; }
 .showroom-stand-list svg { width: 15px; height: 15px; color: var(--showroom-blue); }

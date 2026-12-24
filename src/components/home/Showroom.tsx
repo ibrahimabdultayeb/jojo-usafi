@@ -127,12 +127,15 @@ export function ShowroomHero({ locale, content, products, hasTiles }: {
             {stands.length > 0 && (
               <div className="showroom-stand-list">
                 <div className="showroom-stand-label">{copy.onStand}</div>
-                {stands.map(({ product }) => (
-                  <Link href={localePath(locale, `/product/${product.slug}`)} key={product.sku}>
-                    <span>{productName(product)} <small>· {product.packSize}</small></span>
-                    <strong>{formatPrice(product.price)}</strong><Icon name="arrowRight" />
-                  </Link>
-                ))}
+                {stands.map(({ product }) => {
+                  const price = formatPrice(product.price), gap = price.indexOf(" ");
+                  return (
+                    <Link href={localePath(locale, `/product/${product.slug}`)} key={product.sku}>
+                      <span>{productName(product)} <small>· {product.packSize}</small></span>
+                      <strong className="price-figure"><span className="price-tzs">{price.slice(0, gap)}</span>{price.slice(gap)}</strong><Icon name="arrowRight" />
+                    </Link>
+                  );
+                })}
               </div>
             )}
           </div>
