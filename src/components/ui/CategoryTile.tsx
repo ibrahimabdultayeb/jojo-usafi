@@ -89,7 +89,7 @@ export function CategoryTile({ category, label, href, size = "regular", onNaviga
       <span className={styles.art} aria-hidden="true">
         <NeedMotif theme={theme} viewBox={CATEGORY_TILE_CROPS[theme]} className={styles.motif} />
       </span>
-      <ArrowSwap size={size === "compact" ? 16 : 20} className={styles.arrow} />
+      <ArrowSwap trigger="tile" size={size === "compact" ? 16 : 20} className={styles.arrow} />
       <span className={styles.label}>{label}</span>
     </TileLink>
   );

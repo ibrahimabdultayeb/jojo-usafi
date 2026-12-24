@@ -266,7 +266,6 @@
   white-space: nowrap;
   /* Keep the arrow centred in the exposed end cap; the label never reflows. */
   clip-path: inset(0 0 0 var(--cut, calc(100% - var(--diameter))) round 100px);
-  transform: translateX(var(--travel, 0px));
 }
 .showroom-stand-cue > span:first-child {
   font-size: 12px;
@@ -274,10 +273,16 @@
   margin-right: 4px;
   opacity: var(--shown, 0);
 }
-/* Make room between the headline and Multix as Softi opens. */
-.showroom-stand-softi { --room: 56px; }
-@media (width < 1024px) {
+/* Anchor the cap once, clear of the copy even with "Tazama Bidhaa".
+   The stage recentres at 1200px, then the copy stops growing at 1280px. */
+.showroom-stand-softi .showroom-stand-cue { right: min(-10px, 50cqw - 650px); }
+@media (1024px <= width < 1200px) {
+  .showroom-stand-softi .showroom-stand-cue { right: -20px; }
+}
+@media (width < 1024px), (hover: none) and (pointer: coarse) {
   .showroom-stand-cue { display: none; }
+}
+@media (width < 1024px) {
   .showroom-stand-product::after { width: max(calc(100% + 12px), 48px); }
   .showroom-stand-product:active img { opacity: .84; }
 }
@@ -291,7 +296,6 @@
 .showroom-stand-product:focus-visible {
   --shown: 1;
   --cut: 0%;
-  --travel: var(--room, 0px);
   outline: 3px solid #123967;
   outline-offset: 2px;
   border-radius: 8px;
@@ -301,12 +305,11 @@
   .showroom-stand-product:hover {
     --shown: 1;
     --cut: 0%;
-    --travel: var(--room, 0px);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-showroom-reduced]) .showroom-stand-cue {
-    transition: clip-path 340ms ease-in-out, transform 340ms ease-in-out;
+    transition: clip-path 340ms ease-in-out;
   }
   :root:not([data-showroom-reduced]) .showroom-stand-cue > span:first-child { transition: opacity 340ms ease-in-out; }
 }

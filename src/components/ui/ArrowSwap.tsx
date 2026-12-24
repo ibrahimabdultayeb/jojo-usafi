@@ -1,5 +1,6 @@
 "use client";
 
+import { bindTileArrow } from "./category-arrow";
 import styles from "./ArrowSwap.module.css";
 
 // Listen on the existing control. The decorative arrow must never change its hit area.
@@ -57,14 +58,16 @@ function bindArrow(arrow: HTMLSpanElement | null) {
   };
 }
 
-export function ArrowSwap({ size = 18, className = "", horizontal = false }: {
+export function ArrowSwap({ size = 18, className = "", horizontal = false, trigger = "nearby" }: {
+  trigger?: "nearby" | "tile" | "fixed";
   size?: number;
   className?: string;
   horizontal?: boolean;
 }) {
+  const bind = trigger === "fixed" ? undefined : trigger === "tile" ? bindTileArrow : bindArrow;
   const path = horizontal ? "M3 12H21M14 5L21 12L14 19" : "M5 19 19 5M6 5h13v13";
   return (
-    <span ref={bindArrow} aria-hidden="true" className={`${styles.arrow} ${className}`} data-arrow-swap>
+    <span ref={bind} aria-hidden="true" className={`${styles.arrow} ${className}`} data-arrow-swap>
       <svg focusable="false" width={size} height={size} viewBox="0 0 24 24"
         data-horizontal={horizontal || undefined} fill="none" stroke="currentColor"
         strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">

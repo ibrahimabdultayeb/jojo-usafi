@@ -30,7 +30,7 @@
   color: #fff;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: box-shadow 200ms, transform 160ms;
+  transition-property: none;
 }
 .tile[data-theme="laundry"] { --sea: var(--need-laundry-sea); --light: var(--need-laundry-light); --accent: var(--need-laundry-accent); --brand: var(--need-laundry-brand); }
 .tile[data-theme="kitchen"] { --sea: var(--need-kitchen-sea); --light: var(--need-kitchen-light); --accent: var(--need-kitchen-accent); --brand: var(--need-kitchen-brand); }
@@ -124,10 +124,10 @@
 }
 
 .tile:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-@media (hover: hover) {
-  .tile:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent); }
+/* Transition in with the arrow. Losing ownership resets the border immediately. */
+.tile[data-category-active] {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent);
 }
-.tile:active { transform: scale(.985); }
-@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:active { transform: none; } }
-:global(html[data-showroom-reduced]) .tile { transition: none; }
-:global(html[data-showroom-reduced]) .tile:active { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-showroom-reduced])) .tile[data-category-active] { transition: box-shadow 200ms; }
+}

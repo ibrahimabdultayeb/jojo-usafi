@@ -71,6 +71,7 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   "react-dom": { preload: () => undefined },
   "./hero-cutouts": heroCutouts,
   "@/components/ui/ArrowSwap": loadSource("src/components/ui/ArrowSwap.tsx", {
+    "./category-arrow": loadSource("src/components/ui/category-arrow.ts", {}),
     "./ArrowSwap.module.css": { default: { arrow: "arrow" } },
   }),
   "./NeedMotif": loadSource("src/components/home/NeedMotif.tsx", {}),

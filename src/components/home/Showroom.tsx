@@ -95,7 +95,7 @@ export function ShowroomHero({ locale, content, products, hasTiles }: {
                   decoding="async" fetchPriority="high" style={{ color: "transparent" }} />
                 <span className="stand-price" aria-hidden="true"><small>{currency}</small> {amount}</span>
                 <span className="showroom-stand-cue" aria-hidden="true">
-                  <span>{copy.viewProduct}</span><ArrowSwap />
+                  <span>{copy.viewProduct}</span><ArrowSwap trigger="fixed" />
                 </span>
               </Link>
             );

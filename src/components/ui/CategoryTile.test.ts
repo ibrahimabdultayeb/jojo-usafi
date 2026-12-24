@@ -46,8 +46,8 @@ const Tile = load<{
     navigations.push(onNavigate);
     return React.createElement("a", props, children as React.ReactNode);
   } },
-  "./ArrowSwap": { ArrowSwap: ({ size, className }: { size: number; className: string }) =>
-    React.createElement("span", { "data-arrow-swap": "", "data-size": size, className }) },
+  "./ArrowSwap": { ArrowSwap: ({ size, className, trigger }: { size: number; className: string; trigger: string }) =>
+    React.createElement("span", { "data-arrow-swap": "", "data-size": size, "data-trigger": trigger, className }) },
   "@/components/home/NeedMotif": NeedMotifModule,
   "@/components/shop/shop-categories": shopCategoriesModule,
   "@/components/home/need-themes.css": {},
@@ -98,7 +98,7 @@ describe("CategoryTile markup", () => {
     const html = render({ category: "kitchen", label: "Kitchen", href: "/shop?need=kitchen" });
     expect(html).toMatch(/^<a href="\/shop\?need=kitchen" class="tile" data-size="regular" data-theme="kitchen" data-category-tile="">/);
     expect(html).toContain(`<svg class="motif" aria-hidden="true" focusable="false" viewBox="${Tile.CATEGORY_TILE_CROPS.kitchen}"`);
-    expect(html).toContain('<span data-arrow-swap="" data-size="20" class="arrow"></span>');
+    expect(html).toContain('<span data-arrow-swap="" data-size="20" data-trigger="tile" class="arrow"></span>');
     expect(html).toMatch(/<span class="label">Kitchen<\/span><\/a>$/);
     expect(html).not.toMatch(/<img/);
     expect((html.match(/<a /g) ?? []).length).toBe(1);
@@ -109,7 +109,7 @@ describe("CategoryTile markup", () => {
     navigations.length = 0;
     const html = render({ category: "vehicle-care", label: "Usafi Wa Magari", href: "/sw/shop?category=vehicle-care", size: "compact", onNavigate });
     expect(html).toContain('data-size="compact" data-theme="vehicle"');
-    expect(html).toContain('data-size="16" class="arrow"');
+    expect(html).toContain('data-size="16" data-trigger="tile" class="arrow"');
     expect(navigations).toEqual([onNavigate]);
   });
 
