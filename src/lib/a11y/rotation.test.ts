@@ -46,7 +46,7 @@ function setup({ touch = true, width = 744, height = 1133, gutter = 0, legacy = 
   const read = vi.fn(() => "Laundry");
   const place = vi.fn();
   const prepare = vi.fn();
-  const band = () => window.innerWidth < 600 ? "phone" : "tablet";
+  const band = vi.fn(() => window.innerWidth < 600 ? "phone" : window.innerWidth < 1024 ? "tablet" : "laptop");
   const grid = {
     current: band,
     subscribe(update: () => void) {
@@ -67,7 +67,7 @@ function setup({ touch = true, width = 744, height = 1133, gutter = 0, legacy = 
     dispatch("resize");
   };
   return {
-    window, orientation, layout, rail, root, read, place, prepare, stop, resize, dispatch, paint,
+    window, orientation, layout, rail, root, read, place, prepare, stop, resize, dispatch, paint, band,
     settle() { paint(); paint(); },
     reflow() { body.offsetHeight += 90; observer?.(); },
   };
@@ -287,6 +287,34 @@ describe("tablet rotation", () => {
     p.dispatch("resize");
     p.settle();
     expect(p.place.mock.calls).toEqual([["Laundry"], ["Laundry"]]);
+    p.stop?.();
+  });
+
+  it.each(["wheel", "touchstart", "touchmove"])("ignores a late breakpoint after %s on a turned iPad", type => {
+    const p = setup({ width: 768, height: 1024, responsive: true });
+    // WebKit has turned, but the cached media query still describes portrait.
+    p.band.mockReturnValue("tablet");
+    p.layout(1024, 768);
+    p.dispatch("orientationchange");
+    p.dispatch(type);
+    vi.stubGlobal("scrollY", 550);
+    p.read.mockReturnValue("Shopper's new row");
+    p.dispatch("resize");
+    p.dispatch("scroll");
+    p.band.mockReturnValue("laptop");
+    p.dispatch("gridchange");
+    p.settle();
+    p.reflow();
+    p.settle();
+    expect(p.prepare).toHaveBeenCalledTimes(1);
+    expect(p.place).not.toHaveBeenCalled();
+
+    // A real width change should restore the new row, even without another turn.
+    p.band.mockReturnValue("tablet");
+    p.window.innerWidth = 1000;
+    p.dispatch("resize");
+    p.settle();
+    expect(p.place.mock.calls).toEqual([["Shopper's new row"]]);
     p.stop?.();
   });
 

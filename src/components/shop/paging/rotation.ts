@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { keepOnRotation } from "@/lib/a11y/rotation";
-import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
+import { afterPageUnlock, isPageLocked } from "@/lib/a11y/scroll-lock";
 import { shopLayout } from "./layout";
 import { shopViewport } from "./viewport";
 
@@ -42,8 +42,8 @@ export function useReadingPlace(top: RefObject<HTMLElement | null>, from: number
       window.scrollBy({ top: top - y, behavior: "instant" });
       anchor.current = null;
     }
-    const cancel = () => { if (!history.state?.jojoPanel) anchor.current = null; };
-    const inputs = ["pointerdown", "touchmove", "wheel", "keydown"];
+    const cancel = () => { if (!isPageLocked() && !history.state?.jojoPanel) anchor.current = null; };
+    const inputs = ["pointerdown", "touchstart", "touchmove", "wheel", "keydown"];
     inputs.forEach(type => window.addEventListener(type, cancel, { capture: true, passive: true }));
     const stop = keepOnRotation(read, place, saved => { anchor.current = saved; }, [], shopLayout);
     let frame = 0;

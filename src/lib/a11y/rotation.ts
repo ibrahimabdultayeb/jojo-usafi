@@ -26,6 +26,7 @@ export function keepOnRotation<T>(
   const { screen } = window;
   let wide = landscape();
   let band = layout?.current();
+  let inputWidth: number | undefined;
   let { width, height } = screen;
   let anchor = read();
   let frame = 0;
@@ -39,10 +40,18 @@ export function keepOnRotation<T>(
   });
 
   function changed() {
+    // WebKit can report the new orientation, then a swipe, then the grid
+    // breakpoint. Accept that last update at the shopper's chosen width
+    // without starting a second correction. Still detect a real turn below.
+    const current = layout?.current();
+    if (inputWidth !== undefined) {
+      if (window.innerWidth === inputWidth) band = current;
+      else inputWidth = undefined;
+    }
     // A staged turn can cross the grid breakpoint before the orientation
     // label flips. Look for opposing changes to the two screen dimensions.
     // A browser resize changes the window, zoom scales both axes together.
-    return band !== layout?.current() || wide !== landscape() ||
+    return band !== current || wide !== landscape() ||
       (screen.width > width && screen.height < height) ||
       (screen.width < width && screen.height > height);
   }
@@ -96,6 +105,7 @@ export function keepOnRotation<T>(
       sampleScreen();
       anchor = read();
     }
+    if (layout) inputWidth = window.innerWidth;
   }
 
   function align() {
@@ -127,6 +137,7 @@ export function keepOnRotation<T>(
   function rotate() {
     if (!changed()) return;
     sampleScreen();
+    inputWidth = undefined;
     release();
     if (anchor === null) return;
     prepare?.(anchor);

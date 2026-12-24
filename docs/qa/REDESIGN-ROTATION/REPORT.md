@@ -66,3 +66,31 @@ The 2,592 observations cover 2,880 turns. Quick pairs have a single final observ
 **Code checks** · `npm run typecheck`, `npx --no-install eslint src`, `npm run i18n:check` (2,560 keys), `npm test -- --maxWorkers=3` (1,946 tests in 180 files), and `npm run build` (228 pages) passed. Vitest printed existing Vite configuration and React prefetch warnings. No authenticated workflow, physical iPhone or iPad, screenshot comparison or production check was run. Pinch, keyboard, browser chrome, split-screen and the legacy Safari angle are simulated unit cases.
 
 **Handoff** · Port 3406 stopped. Port 3000 retained its original process. No push, deployment or migration. After integration, rerun the scrollbar and panel checks alongside the related navigation changes and confirm zoom, keyboard and split-screen behavior on physical Safari devices.
+
+## 24 December 2026 · Input after an iPad turn
+
+**Shop kept the shopper’s 550px scroll position in all 12 WebKit repeats at 768×1024.** The [English landscape capture](after-input-550.jpg) is from an extra check at 1.3 seconds. The automated check at [line 207](../../../tests/qa/mobile-rotate.mjs#L207) still uses 500ms.
+
+On setup `bcde5f1f`, all four English and Kiswahili cases with normal and reduced motion landed at 1251px. In one trace WebKit reported the turn at 6ms, the wheel and scroll to 550 at 96ms and the new grid at 102ms. The layout change started a second correction. At 360ms it added 701.64px. After the fix, the same event order (6ms, 114ms, 120ms) left the page at 550px.
+
+- **Regression test** · `48deca84` reproduced a second correction for wheel, touch start and touch move. Three new cases failed and 19 passed. With `e89b2dd3` all 22 passed. Run `npx --no-install vitest run src/lib/a11y/rotation.test.ts`.
+- **Fix** · After input, Shop accepts a late breakpoint at that same window width without moving the page. A new width or turn can still restore the current product. Touch start also releases a pending product placement across a page-size change. `isPageLocked()` keeps input inside an open panel from cancelling the page’s reading position. No edits to `scroll-lock.ts`.
+
+### Local verification on `e89b2dd3`
+
+| Check | Chromium | WebKit |
+| --- | ---: | ---: |
+| [Mobile rotation](../../../tests/qa/mobile-rotate.mjs), three complete runs | 28 + 28 + 28 passed | 28 + 28 + 28 passed |
+| [Visible scrollbar and panels](../SCROLLBAR/check.mjs) | 23/23 | 23/23 |
+| [Panel Back and Forward](../MOBILE-FIX-BACK/check.mjs) | 6/30 | 30/30 |
+| New input during a 650ms delay loading 24 products | 4/4 | 4/4 |
+
+The 168 rotation cases included quick returns, open filters, repeat visits and Home rails. [Delayed Shop rotation](../REDESIGN-SHOP/rotation.mjs) kept product 19 visible on page two in both languages. WebKit kept the same product centred on all ten 390→768px resizes at a fixed height of 844px, alternating touch and mouse.
+
+With local Supabase on 54321 and `JOJO_QA_PORT=3404`, ran `node tests/qa/mobile-rotate.mjs <engine>`, `node docs/qa/MOBILE-FIX-BACK/check.mjs <engine>`, `node docs/qa/SCROLLBAR/check.mjs http://127.0.0.1:3404 <engine>` and `node docs/qa/REDESIGN-SHOP/rotation.mjs`. Playwright simulated the devices. `npm run typecheck`, `node node_modules/eslint/bin/eslint.js src`, `npm run i18n:check` (2,560 keys), `npm test -- --maxWorkers=3` (2,001 tests in 182 files) and `npm run build` (228 pages) passed.
+
+### Separate Chromium issue with Search
+
+Back moved the page after closing Search on Home, Shop and product pages without a turn. The first Chromium run failed 24 of 30 cases. I repeated the same unmodified suite on a separate build of setup `bcde5f1f` and again on the fixed build with the other suites stopped. Setup failed 22 cases. The fixed build failed 24 again. Both 768px Home cases passed on setup and failed here. All failures were at the Search dismissal check on [line 186](../MOBILE-FIX-BACK/check.mjs#L186).
+
+To isolate it, I opened Search on Shop at 390×844 and 360px down, typed `multix`, pressed Page Down and went Back 100ms later. The lock held the page at 360px, then Chromium continued the key scroll after dismissal. It settled at 405px on setup and 409px on the fix. Wheel alone or no input stayed at 360px on both. The key reached the focused input without being cancelled. This needs separate attention in keyboard handling for the visible scrollbar lock. I left the lock unchanged.
